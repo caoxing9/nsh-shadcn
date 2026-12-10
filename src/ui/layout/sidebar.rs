@@ -30,8 +30,6 @@
 //!   paddings change at once; the label's `opacity` fades (`transition`).
 //! - `size-8!`, `p-2!`, `p-0!` of a collapsed sidebar's buttons are these
 //!   classes' `!` forms.
-//! - The outline button's `shadow-[0_0_0_1px_var(--sidebar-border)]` is
-//!   `ring-1 ring-sidebar-border` (the same 1-point ring).
 //! - `border` (the global border color) is `border-border`.
 //! - `[&>svg]:size-4` and `[&>span:last-child]:truncate` are the button's
 //!   `icon` (`size-4 shrink-0`) and its label's `truncate` (with
@@ -286,8 +284,8 @@ pub(crate) fn menu_button_classes(
                 "hover:bg-sidebar-accent hover:text-sidebar-accent-foreground"
             }
             SidebarMenuButtonVariant::Outline => {
-                "bg-background ring-1 ring-sidebar-border hover:bg-sidebar-accent \
-                 hover:text-sidebar-accent-foreground hover:ring-sidebar-accent"
+                "bg-background shadow-[0_0_0_1px_var(--sidebar-border)] hover:bg-sidebar-accent \
+                 hover:text-sidebar-accent-foreground hover:shadow-[0_0_0_1px_var(--sidebar-accent)]"
             }
         },
         match size {

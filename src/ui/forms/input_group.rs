@@ -20,9 +20,7 @@
 //!   [`InputGroupButton`] in it; `[&>kbd]:…` (shadcn's Kbd, another
 //!   family's) and `[.border-b]:pb-3` / `[.border-t]:pt-3` (a class the
 //!   app adds) are the app's to add with the border.
-//! - `rounded-[calc(var(--radius)-5px)]` (unknown to NSH) is the length it
-//!   comes to, `rounded-[5px]`; `[&>svg…]:size-3.5` / `size-4` are the
-//!   button's icon's classes.
+//! - `[&>svg…]:size-3.5` / `size-4` are the button's icon's classes.
 //! - `transition-[color,box-shadow]` is `transition`; `resize-none` (a
 //!   native field cannot be resized) is left out; `shrink` is added (CSS's
 //!   default for a flex item).
@@ -254,9 +252,9 @@ pub enum InputGroupButtonSize {
 impl InputGroupButtonSize {
     fn classes(self) -> &'static str {
         match self {
-            InputGroupButtonSize::Xs => "h-6 gap-1 rounded-[5px] px-2",
+            InputGroupButtonSize::Xs => "h-6 gap-1 rounded-[calc(var(--radius)-5px)] px-2",
             InputGroupButtonSize::Sm => "h-8 gap-1.5 rounded-md px-2.5",
-            InputGroupButtonSize::IconXs => "size-6 rounded-[5px] p-0",
+            InputGroupButtonSize::IconXs => "size-6 rounded-[calc(var(--radius)-5px)] p-0",
             InputGroupButtonSize::IconSm => "size-8 p-0",
         }
     }
