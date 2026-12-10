@@ -1,6 +1,6 @@
 [package]
 name = "nsh-shadcn"
-version = "0.1.0"
+version = "0.1.1"
 edition = "2024"
 license = "MIT"
 description = "shadcn/ui for NSH (Native Shell): the same components and the same look, in Rust, for Rust and TSX apps"
@@ -18,11 +18,11 @@ include = ["/src/**/*.rs", "/Cargo.toml", "/README.md", "/LICENSE", "/DESIGN.md"
 name = "nsh_shadcn"
 
 [dependencies]
-nsh-core = "0.7.1"
-nsh-base = { version = "0.7.1", default-features = false, features = ["plot"] }
+nsh-core = "0.9.0"
+nsh-base = { version = "0.9.0", default-features = false, features = ["plot"] }
 # The dates Calendar takes (`nsh_base::Date` holds `chrono::NaiveDate`); the version nsh-base uses.
 chrono = { version = "0.4.45", default-features = false, features = ["std"] }
 
 [dev-dependencies]
-nsh-engine = { version = "0.7.1", default-features = false }
-nsh-testing = { version = "0.7.1", default-features = false }
+nsh-engine = { version = "0.9.0", default-features = false }
+nsh-testing = { version = "0.9.0", default-features = false }

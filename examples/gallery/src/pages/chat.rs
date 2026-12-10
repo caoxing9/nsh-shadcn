@@ -256,7 +256,7 @@ fn message_scroller() -> View {
             });
         }
     };
-    let rows = virtual_list(move || lines.with(Vec::len), move |at| {
+    let rows = list(move || lines.with(Vec::len), move |at| {
         dynamic(move || {
             lines
                 .with(|l| l.get(at.index()).cloned())

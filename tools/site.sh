@@ -1,6 +1,6 @@
 #!/bin/sh
 # Builds the docs site in site/: the gallery's web build in site/demo/ and
-# the docs page (tools/preview.py) that runs it live. Needs the NSH CLI 0.7
+# the docs page (tools/preview.py) that runs it live. Needs the NSH CLI 0.9
 # and an LLVM with wasm32 support on PATH for C dependencies
 # (macOS: `brew install llvm`, then PATH="$(brew --prefix llvm)/bin:$PATH").
 set -eu

@@ -10,7 +10,7 @@
 //!
 //! shadcn's scroller is a `div` that scrolls, its rows real DOM nodes
 //! measured on every change. Here the transcript is NSH's virtualized list
-//! (its rows are the app's `virtual_list`, given to
+//! (its rows are the app's `list`, given to
 //! [`MessageScrollerContent`]'s `items`), which lays out and recycles the
 //! rows natively, keeps the rows on screen in place when older ones are
 //! prepended, and scrolls to a row or to the end exactly while rows are
@@ -609,7 +609,7 @@ pub fn MessageScrollerViewport(props: MessageScrollerViewportProps) -> impl Into
 /// The props of [`MessageScrollerContent`].
 #[derive(Clone, PartialEq, Props)]
 pub struct MessageScrollerContentProps {
-    /// The transcript's rows, oldest first: the app's `virtual_list` (in
+    /// The transcript's rows, oldest first: the app's `list` (in
     /// TSX `each` and a row renderer), each row a message, a marker, a
     /// typing indicator.
     pub items: Items,
