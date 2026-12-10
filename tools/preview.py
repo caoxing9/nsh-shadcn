@@ -278,7 +278,7 @@ this site is live: NSH's web build of the gallery, running in the page — press
 <h2>Install</h2>
 <p>A Rust app adds the crate:</p>
 <pre><code>cargo add nsh-shadcn</code></pre>
-<p>A TSX app (or any NSH app) installs it with the NSH CLI 0.7:</p>
+<p>A TSX app (or any NSH app) installs it with the NSH CLI 0.9:</p>
 <pre><code>nsh add nsh-shadcn</code></pre>
 <h2>Use it from Rust</h2>
 <pre><code>${highlight(`use nsh_core::prelude::*;

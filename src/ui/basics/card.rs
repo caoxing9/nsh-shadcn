@@ -4,8 +4,6 @@
 //!
 //! - `border` is `border border-border` (shadcn's global
 //!   `* { @apply border-border }`; NSH has no global rules).
-//! - `CardHeader`'s `@container/card-header` is left out: NSH has no
-//!   container queries, and nothing in a card queries it.
 //! - `has-data-[slot=card-action]:grid-cols-[1fr_auto]` follows the
 //!   header's `action` slot: NSH has no `:has()`, so the action is a prop
 //!   of the header, which takes the second column while it holds one.
@@ -22,7 +20,8 @@ use super::cls;
 
 const CARD: &str = "flex flex-col gap-6 rounded-xl border border-border bg-card py-6 \
     text-card-foreground shadow-sm text-base";
-const HEADER: &str = "grid auto-rows-min grid-rows-[auto_auto] items-start gap-2 px-6";
+const HEADER: &str =
+    "@container/card-header grid auto-rows-min grid-rows-[auto_auto] items-start gap-2 px-6";
 /// `has-data-[slot=card-action]:grid-cols-[1fr_auto]`.
 const HEADER_WITH_ACTION: &str = "grid-cols-[1fr_auto]";
 const TITLE: &str = "leading-none font-semibold";

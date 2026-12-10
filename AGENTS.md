@@ -1,10 +1,10 @@
 # Working on nsh-shadcn
 
-shadcn/ui (new-york-v4) ported 1:1 to NSH 0.7.1, in Rust. Read [DESIGN.md](DESIGN.md) first: it is the contract.
+shadcn/ui (new-york-v4) ported 1:1 to NSH 0.9.0, in Rust. Read [DESIGN.md](DESIGN.md) first: it is the contract.
 
 ## Setup
 
-- The NSH CLI 0.7.1 (`nsh --version`), from <https://nsh.dev> or the `v0.7.1` release of
+- The NSH CLI 0.9.0 (`nsh --version`), from <https://nsh.dev> or the `v0.9.0` release of
   <https://github.com/longbridge/nsh>; Rust stable.
 - shadcn/ui's source, the truth for classes, props and structure:
 
@@ -13,8 +13,8 @@ shadcn/ui (new-york-v4) ported 1:1 to NSH 0.7.1, in Rust. Read [DESIGN.md](DESIG
   git -C shadcn-ui sparse-checkout set apps/v4/registry/new-york-v4
   ```
 
-- NSH's docs at 0.7.1: `git clone https://github.com/longbridge/nsh.git`, then
-  `git -C nsh show "v0.7.1:website/docs/<page>.md"` (also `website/elements/`, `website/modules/`, `docs/dev/`).
+- NSH's docs at 0.9.0: `git clone https://github.com/longbridge/nsh.git`, then
+  `git -C nsh show "v0.9.0:website/docs/<page>.md"` (also `website/elements/`, `website/modules/`, `docs/dev/`).
   Quote the `rev:path`: in zsh `$T:w…` is a history modifier.
 
 ## Where things are
@@ -26,7 +26,7 @@ shadcn/ui (new-york-v4) ported 1:1 to NSH 0.7.1, in Rust. Read [DESIGN.md](DESIG
 | Gallery pages of a family | `examples/gallery/src/pages/<family>.rs` (helpers `section`, `row` in `pages/mod.rs`) |
 | Icons | `src/icon.rs` (`IconName`, `icon(..)`); more Lucide SVGs: `https://unpkg.com/lucide-static@1.81.0/icons/<name>.svg` |
 | shadcn's components and the examples its docs show | `shadcn-ui/apps/v4/registry/new-york-v4/ui/<name>.tsx`, `…/new-york-v4/examples/` |
-| NSH behavior components (`nsh_base::{select, popover, dialog, …}`) and the core API | the `nsh-base` and `nsh-core` 0.7.1 crates' sources (in Cargo's registry once built) |
+| NSH behavior components (`nsh_base::{select, popover, dialog, …}`) and the core API | the `nsh-base` and `nsh-core` 0.9.0 crates' sources (in Cargo's registry once built) |
 | Prior art (behavior, API ideas; not the look) | [nsh-omarchy](https://github.com/huacnlee/nsh-omarchy) (a Rust nshm on nsh-base), [shadcn-nsh](https://github.com/aningdev/shadcn-nsh) (shadcn in TSX on NSH) |
 
 ## How to port a component

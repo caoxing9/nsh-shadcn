@@ -212,9 +212,9 @@ pub fn message_scroller_viewport() -> MessageScrollerViewportElement {
     message_scroller::message_scroller_viewport()
 }
 
-/// A transcript's rows: `message_scroller_content(virtual_list(count, row).keys(..))`,
+/// A transcript's rows: `message_scroller_content(list(count, row).keys(..))`,
 /// with `.message_ids(..)` and `.scroll_anchors(..)`.
-pub fn message_scroller_content(rows: VirtualList) -> MessageScrollerContentElement {
+pub fn message_scroller_content(rows: List) -> MessageScrollerContentElement {
     message_scroller::message_scroller_content().items(rows)
 }
 

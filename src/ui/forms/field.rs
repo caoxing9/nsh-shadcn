@@ -22,9 +22,9 @@
 //!   label's own `flex-auto`. `has-[>[data-slot=field-content]]:items-start`
 //!   follows a [`FieldContent`] inside it, and the checkbox's or radio's
 //!   `mt-px` beside one is theirs.
-//! - `responsive`: container queries (`@container/field-group`,
-//!   `@md/field-group:`) are unknown to NSH; the window's `md:` breakpoint
-//!   stands in for the field group's width.
+//! - `responsive` turns horizontal at the field group's `@md` width
+//!   (`@container/field-group`, `@md/field-group:`), as shadcn's; the
+//!   label's `flex-auto` and the control's `mt-px` follow `horizontal` only.
 //! - FieldLabel's `has-[>[data-slot=field]]:…` (a choice card: a label
 //!   around a Field) applies when a [`Field`] is inside it, and
 //!   `has-data-[state=checked]:…` while that field's control is checked;
@@ -181,7 +181,7 @@ pub fn FieldGroup(props: FieldGroupProps, _cx: Scope<NoEvent>) -> impl IntoEleme
     provide_context(FieldParent::Group);
     view()
         .app_class(Some(cn([
-            "group/field-group flex w-full flex-col gap-7",
+            "group/field-group @container/field-group flex w-full flex-col gap-7",
             if nested { "gap-4" } else { "" },
         ])))
         .child(props.children)
@@ -196,7 +196,7 @@ pub enum FieldOrientation {
     Vertical,
     /// The control beside its label.
     Horizontal,
-    /// Vertical, horizontal from the `md` breakpoint.
+    /// Vertical, horizontal once its field group is `@md` (28rem) wide.
     Responsive,
 }
 
@@ -206,9 +206,12 @@ impl FieldOrientation {
             (FieldOrientation::Vertical, _) => "flex-col",
             (FieldOrientation::Horizontal, false) => "flex-row items-center",
             (FieldOrientation::Horizontal, true) => "flex-row items-center items-start",
-            (FieldOrientation::Responsive, false) => "flex-col md:flex-row md:items-center",
+            (FieldOrientation::Responsive, false) => {
+                "flex-col @md/field-group:flex-row @md/field-group:items-center"
+            }
             (FieldOrientation::Responsive, true) => {
-                "flex-col md:flex-row md:items-center md:items-start"
+                "flex-col @md/field-group:flex-row @md/field-group:items-center \
+                 @md/field-group:items-start"
             }
         }
     }
@@ -589,7 +592,9 @@ mod tests {
     fn every_class_is_known_to_nsh() {
         let mut all = vec![
             SharedString::from("flex flex-col gap-6 gap-3"),
-            SharedString::from("group/field-group flex w-full flex-col gap-7 gap-4"),
+            SharedString::from(
+                "group/field-group @container/field-group flex w-full flex-col gap-7 gap-4",
+            ),
             SharedString::from("group/field-content flex flex-1 flex-col gap-1.5 leading-snug"),
             SharedString::from(
                 "flex w-fit flex-row items-center gap-2 text-sm leading-snug font-medium opacity-50",

@@ -27,9 +27,8 @@
 //! - NSH has no `order-*` (the addon comes after the input anyway),
 //!   `scroll-py-*` (scroll padding for keyboard scrolling) or
 //!   `selection:text-*` (only the highlight's color): left out.
-//! - `transition-[color,box-shadow]` is `transition`;
-//!   `rounded-[calc(var(--radius)-5px)]` is `rounded-[5px]` (the radius is
-//!   10 points); `pointer-coarse:` sizes are left out.
+//! - `transition-[color,box-shadow]` is `transition`; `pointer-coarse:`
+//!   sizes are left out.
 //! - The content is at least as wide as the input group, nsh-base's
 //!   popup at its anchor: Base UI's `w-(--anchor-width)
 //!   min-w-[calc(var(--anchor-width)+--spacing(7))]` makes it the input's
@@ -74,7 +73,7 @@ const BUTTON: &str = "inline-flex shrink-0 items-center justify-center gap-2 rou
     font-medium whitespace-nowrap transition-all outline-none focus-visible:border-ring \
     focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:pointer-events-none \
     disabled:opacity-50 hover:bg-accent hover:text-accent-foreground dark:hover:bg-accent/50 \
-    flex items-center gap-2 text-sm shadow-none size-6 rounded-[5px] p-0";
+    flex items-center gap-2 text-sm shadow-none size-6 rounded-[calc(var(--radius)-5px)] p-0";
 
 /// `ComboboxTrigger`'s chevron.
 const CHEVRON: &str = "pointer-events-none size-4 text-muted-foreground";
