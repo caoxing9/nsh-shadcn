@@ -1,0 +1,102 @@
+# nsh-shadcn
+
+> nsh-shadcn is shadcn/ui ported to Rust on NSH (Native Shell): every component of shadcn's new-york-v4 registry, with shadcn's own classes, variants and look, drawn with native views on macOS, iOS, Android, Windows, Linux and the web. One crate that a Rust app calls and a TSX app imports.
+
+- Install: `cargo add nsh-shadcn` (a Rust app) or `nsh add nsh-shadcn` (any NSH app, TSX included).
+- Version 0.1.1, on NSH 0.9.0 (`nsh-core`, `nsh-base`). License: MIT.
+- Platforms: macOS, iOS, Android, Windows, Linux and the web. No web view: NSH draws native views (in the browser, its web runtime).
+- API: a constructor per component (`button("Save")`, `badge("New")`, `card()`), setters named as shadcn's props
+  (`.variant(..)`, `.size(..)`), shorthands for variants (`.outline()`, `.sm()`), `.app_class("..")` like `className`.
+- From TSX: `import { Button } from "nsh-shadcn"; <Button label="Save" variant="outline" size="sm" onPress={save} />`.
+- Theme: shadcn's tokens (`background`, `primary`, `radius`…); `"theme"` in `nsh.json` takes shadcn `cssVars`.
+- Not affiliated with shadcn/ui. Source: https://github.com/caoxing9/nsh-shadcn. Crate: https://crates.io/crates/nsh-shadcn.
+
+## Docs
+
+- [Introduction](https://caoxing9.github.io/nsh-shadcn/): install, use from Rust and TSX, theme, differences from the browser
+- [README](https://github.com/caoxing9/nsh-shadcn/blob/main/README.md): overview and component list
+- [DESIGN.md](https://github.com/caoxing9/nsh-shadcn/blob/main/DESIGN.md): how a component is ported and checked against shadcn's rendering
+- [Full text for LLMs](https://caoxing9.github.io/nsh-shadcn/llms-full.txt): every component's usage and where NSH differs
+
+## Components
+
+### Actions
+
+- [Button](https://caoxing9.github.io/nsh-shadcn/components/button/): Displays a button or a component that looks like a button.
+
+### Basics
+
+- [Badge](https://caoxing9.github.io/nsh-shadcn/components/badge/): Displays a badge or a component that looks like a badge.
+- [Card](https://caoxing9.github.io/nsh-shadcn/components/card/): Displays a card with header, content, and footer.
+- [Separator](https://caoxing9.github.io/nsh-shadcn/components/separator/): Visually or semantically separates content.
+- [Label](https://caoxing9.github.io/nsh-shadcn/components/label/): Renders an accessible label associated with controls.
+- [Kbd](https://caoxing9.github.io/nsh-shadcn/components/kbd/): Used to display textual user input from keyboard.
+- [Skeleton](https://caoxing9.github.io/nsh-shadcn/components/skeleton/): Use to show a placeholder while content is loading.
+- [Spinner](https://caoxing9.github.io/nsh-shadcn/components/spinner/): An indicator that can be used to show a loading state.
+- [Alert](https://caoxing9.github.io/nsh-shadcn/components/alert/): Displays a callout for user attention.
+- [Avatar](https://caoxing9.github.io/nsh-shadcn/components/avatar/): An image element with a fallback for representing the user.
+- [Aspect Ratio](https://caoxing9.github.io/nsh-shadcn/components/aspect-ratio/): Displays content within a desired ratio.
+- [Empty](https://caoxing9.github.io/nsh-shadcn/components/empty/): Use the Empty component to display an empty state.
+- [Item](https://caoxing9.github.io/nsh-shadcn/components/item/): A versatile component for displaying content with media, title, description, and actions.
+- [Breadcrumb](https://caoxing9.github.io/nsh-shadcn/components/breadcrumb/): Displays the path to the current resource using a hierarchy of links.
+- [Pagination](https://caoxing9.github.io/nsh-shadcn/components/pagination/): Pagination with page navigation, next and previous links.
+- [Progress](https://caoxing9.github.io/nsh-shadcn/components/progress/): Displays an indicator showing the completion progress of a task, typically displayed as a progress bar.
+- [Table](https://caoxing9.github.io/nsh-shadcn/components/table/): A responsive table component.
+
+### Forms
+
+- [Input](https://caoxing9.github.io/nsh-shadcn/components/input/): A text input component for forms and user data entry with built-in styling and accessibility features.
+- [Textarea](https://caoxing9.github.io/nsh-shadcn/components/textarea/): Displays a form textarea or a component that looks like a textarea.
+- [Checkbox](https://caoxing9.github.io/nsh-shadcn/components/checkbox/): A control that allows the user to toggle between checked and not checked.
+- [Radio Group](https://caoxing9.github.io/nsh-shadcn/components/radio-group/): A set of checkable buttons—known as radio buttons—where no more than one of the buttons can be checked at a time.
+- [Switch](https://caoxing9.github.io/nsh-shadcn/components/switch/): A control that allows the user to toggle between checked and not checked.
+- [Slider](https://caoxing9.github.io/nsh-shadcn/components/slider/): An input where the user selects a value from within a given range.
+- [Toggle](https://caoxing9.github.io/nsh-shadcn/components/toggle/): A two-state button that can be either on or off.
+- [Toggle Group](https://caoxing9.github.io/nsh-shadcn/components/toggle-group/): A set of two-state buttons that can be toggled on or off.
+- [Button Group](https://caoxing9.github.io/nsh-shadcn/components/button-group/): A container that groups related buttons together with consistent styling.
+- [Native Select](https://caoxing9.github.io/nsh-shadcn/components/native-select/): A styled native HTML select element with consistent design system integration.
+- [Input OTP](https://caoxing9.github.io/nsh-shadcn/components/input-otp/): Accessible one-time password component with copy-paste functionality.
+- [Input Group](https://caoxing9.github.io/nsh-shadcn/components/input-group/): Add addons, buttons, and helper content to inputs.
+- [Field](https://caoxing9.github.io/nsh-shadcn/components/field/): Combine labels, controls, and help text to compose accessible form fields and grouped inputs.
+
+### Overlays
+
+- [Dialog](https://caoxing9.github.io/nsh-shadcn/components/dialog/): A window overlaid on either the primary window or another dialog window, rendering the content underneath inert.
+- [Alert Dialog](https://caoxing9.github.io/nsh-shadcn/components/alert-dialog/): A modal dialog that interrupts the user with important content and expects a response.
+- [Sheet](https://caoxing9.github.io/nsh-shadcn/components/sheet/): Extends the Dialog component to display content that complements the main content of the screen.
+- [Drawer](https://caoxing9.github.io/nsh-shadcn/components/drawer/): A drawer component for React.
+- [Popover](https://caoxing9.github.io/nsh-shadcn/components/popover/): Displays rich content in a portal, triggered by a button.
+- [Hover Card](https://caoxing9.github.io/nsh-shadcn/components/hover-card/): For sighted users to preview content available behind a link.
+- [Tooltip](https://caoxing9.github.io/nsh-shadcn/components/tooltip/): A popup that displays information related to an element when the element receives keyboard focus or the mouse hovers over it.
+- [Sonner](https://caoxing9.github.io/nsh-shadcn/components/sonner/): An opinionated toast component for React.
+
+### Menus
+
+- [Dropdown Menu](https://caoxing9.github.io/nsh-shadcn/components/dropdown-menu/): Displays a menu to the user — such as a set of actions or functions — triggered by a button.
+- [Context Menu](https://caoxing9.github.io/nsh-shadcn/components/context-menu/): Displays a menu of actions triggered by a right click.
+- [Menubar](https://caoxing9.github.io/nsh-shadcn/components/menubar/): A visually persistent menu common in desktop applications that provides quick access to a consistent set of commands.
+- [Select](https://caoxing9.github.io/nsh-shadcn/components/select/): Displays a list of options for the user to pick from—triggered by a button.
+- [Combobox](https://caoxing9.github.io/nsh-shadcn/components/combobox/): Autocomplete input with a list of suggestions.
+- [Command](https://caoxing9.github.io/nsh-shadcn/components/command/): Command menu for search and quick actions.
+- [Navigation Menu](https://caoxing9.github.io/nsh-shadcn/components/navigation-menu/): A collection of links for navigating websites.
+
+### Layout
+
+- [Tabs](https://caoxing9.github.io/nsh-shadcn/components/tabs/): A set of layered sections of content—known as tab panels—that are displayed one at a time.
+- [Accordion](https://caoxing9.github.io/nsh-shadcn/components/accordion/): A vertically stacked set of interactive headings that each reveal a section of content.
+- [Collapsible](https://caoxing9.github.io/nsh-shadcn/components/collapsible/): An interactive component which expands/collapses a panel.
+- [Scroll Area](https://caoxing9.github.io/nsh-shadcn/components/scroll-area/): Augments native scroll functionality for custom, cross-browser styling.
+- [Resizable](https://caoxing9.github.io/nsh-shadcn/components/resizable/): Accessible resizable panel groups and layouts with keyboard support.
+- [Sidebar](https://caoxing9.github.io/nsh-shadcn/components/sidebar/): A composable, themeable and customizable sidebar component.
+- [Carousel](https://caoxing9.github.io/nsh-shadcn/components/carousel/): A carousel with motion and swipe built using Embla.
+- [Calendar](https://caoxing9.github.io/nsh-shadcn/components/calendar/): A calendar component that allows users to select a date or a range of dates.
+- [Chart](https://caoxing9.github.io/nsh-shadcn/components/chart/): Beautiful charts. Built using Recharts. Copy and paste into your apps.
+
+### Chat
+
+- [Message](https://caoxing9.github.io/nsh-shadcn/components/message/): Displays a message in a conversation, with optional avatar, header, footer, and alignment.
+- [Message Scroller](https://caoxing9.github.io/nsh-shadcn/components/message-scroller/): A chat scroll container that anchors turns, opens saved transcripts, follows streamed responses, loads history without jumping, and jumps to any message.
+- [Bubble](https://caoxing9.github.io/nsh-shadcn/components/bubble/): Displays conversational content in a message bubble. Supports variants, alignment, grouping, reactions, and collapsible content.
+- [Attachment](https://caoxing9.github.io/nsh-shadcn/components/attachment/): Displays a file or image attachment with media, metadata, upload state, and actions.
+- [Marker](https://caoxing9.github.io/nsh-shadcn/components/marker/): Displays an inline status, system note, bordered row, or labeled separator in a conversation.
+- [Direction](https://caoxing9.github.io/nsh-shadcn/components/direction/): A provider component that sets the text direction for your application.
