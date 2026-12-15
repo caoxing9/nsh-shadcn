@@ -63,6 +63,9 @@ collapsed-state tooltips, sub-menus, menu badges/actions or rail.
 
 Not ported: `form` (a react-hook-form wrapper; Field covers the layout).
 
+Compositions, as in shadcn (no component of their own; the gallery shows them): Date Picker (Popover and
+Calendar), Typography (classes on text).
+
 ## FAQ
 
 **Is there a shadcn/ui for Rust?** This is one: shadcn/ui's new-york-v4 components with shadcn's own class strings,
