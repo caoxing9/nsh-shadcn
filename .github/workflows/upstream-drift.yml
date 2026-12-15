@@ -1,0 +1,72 @@
+name: Upstream drift
+
+# Weekly: which shadcn/ui new-york-v4 sources changed since their component
+# was ported (tools/upstream.py). Opens an issue labelled `upstream-drift`, or
+# updates the open one; closes it once nothing has drifted.
+
+on:
+  schedule:
+    - cron: "17 3 * * 1" # Mondays, 03:17 UTC
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - tools/upstream.py
+      - tools/upstream.json
+      - .github/workflows/upstream-drift.yml
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Compare with shadcn/ui
+        id: drift
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          set +e
+          python3 -I tools/upstream.py > "$RUNNER_TEMP/drift.md"
+          code=$?
+          set -e
+          cat "$RUNNER_TEMP/drift.md" >> "$GITHUB_STEP_SUMMARY"
+          cat "$RUNNER_TEMP/drift.md"
+          if [ "$code" -ge 2 ]; then exit "$code"; fi
+          echo "drift=$([ "$code" = 1 ] && echo true || echo false)" >> "$GITHUB_OUTPUT"
+
+      # A pull request only checks that the script runs; the issue is the
+      # scheduled run's.
+      - name: Open or update the issue
+        if: github.event_name != 'pull_request' && steps.drift.outputs.drift == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          gh label create upstream-drift --color FBCA04 \
+            --description "shadcn/ui changed a ported component" 2>/dev/null || true
+          body="$RUNNER_TEMP/drift.md"
+          printf '\n---\nFrom the [Upstream drift run](%s).\n' \
+            "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" >> "$body"
+          issue=$(gh issue list --label upstream-drift --state open --json number --jq '.[0].number // empty')
+          if [ -n "$issue" ]; then
+            gh issue edit "$issue" --body-file "$body"
+          else
+            gh issue create --title "shadcn/ui upstream drift" --label upstream-drift --body-file "$body"
+          fi
+
+      - name: Close the issue when nothing drifted
+        if: github.event_name != 'pull_request' && steps.drift.outputs.drift == 'false'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          for issue in $(gh issue list --label upstream-drift --state open --json number --jq '.[].number'); do
+            gh issue close "$issue" --comment "No drift any more: every ported component's source is as recorded in tools/upstream.json."
+          done
