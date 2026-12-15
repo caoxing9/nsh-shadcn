@@ -41,17 +41,66 @@ nsh add nsh-shadcn     # any NSH app, TSX included
 ## In a TSX app
 
 ```tsx
-import { Button } from "nsh-shadcn";
+import { mount, signal, View } from "nsh";
+import { Button, Card, CardContent, CardHeader, CardTitle, Field, FieldLabel, Input, Toaster, toast } from "nsh-shadcn";
 
-<Button label="Save" variant="outline" size="sm" onPress={save} />;
+function App() {
+  const name = signal("Ada");
+  return (
+    <View class="flex-1 bg-background text-foreground p-6">
+      <Card>
+        <CardHeader>
+          <CardTitle title="Profile" />
+        </CardHeader>
+        <CardContent>
+          <Field>
+            <FieldLabel label="Name" />
+            <Input value={name()} onChange={(e) => name.set(e.value)} />
+          </Field>
+          <Button label="Save" size="sm" onPress={() => toast.success("Saved", { description: name() })} />
+        </CardContent>
+      </Card>
+      <Toaster />
+    </View>
+  );
+}
+
+mount(App);
 ```
+
+Props and values are shadcn's (`variant="outline"`, `size="icon-sm"`); a component's text is a prop (`label`,
+`title`, `text`) since NSH shows text only in a `<Text>`. [`examples/tsx`](https://github.com/caoxing9/nsh-shadcn/tree/main/examples/tsx) is a runnable app (a
+settings screen with tabs, a form, a select, switches, a dialog, a dropdown menu, toasts and dark mode, with its UI
+test) and lists every difference from shadcn's React API. To start an app:
+
+```sh
+nsh init my-app --template ts && cd my-app && nsh add nsh-shadcn
+```
+
+## Theming
+
+shadcn's themes, while the app runs (`nsh_shadcn::theme`): a base color (`neutral`, `stone`, `zinc`, `gray`, `slate`,
+`mauve`, `olive`, `mist`, `taupe`), an accent theme over it (`blue`, `rose`, …, the "Theme" of shadcn's picker) and a
+`--radius`, with shadcn's exact oklch values for light and dark; or a theme of your own, as shadcn's theme editor or
+tweakcn exports it (CSS or JSON).
+
+```rust
+use nsh_shadcn::theme::{self, BaseColor, Radius, ThemeColor, ThemeConfig};
+
+ThemeConfig::new(BaseColor::Zinc).color(ThemeColor::Blue).radius(Radius::Large).apply();
+theme::apply_css(include_str!("theme.css"))?; // `:root { --primary: oklch(…); … } .dark { … }`
+```
+
+Every component follows at once, in both appearances. A fixed theme can also go in `nsh.json`'s `"theme"`
+(`ThemeConfig::to_json()` writes one), and a TSX app sets one with NSH's `setTheme(json)`. In NSH 0.9 `--radius`
+reaches `rounded-(--radius…)` classes and `theme().radius`, not the components' `rounded-md` (see DESIGN.md).
 
 ## Components
 
 | Family | Components |
 |---|---|
 | Actions | Button, Button Group, Toggle, Toggle Group |
-| Basics | Alert, Aspect Ratio, Avatar, Badge, Breadcrumb, Card, Empty, Item, Kbd, Label, Pagination, Progress, Separator, Skeleton, Spinner, Table |
+| Basics | Alert, Aspect Ratio, Avatar, Badge, Breadcrumb, Card, Empty, Item, Kbd, Label, Pagination, Progress, Separator, Skeleton, Spinner, Table, Data Table² |
 | Forms | Checkbox, Field, Input, Input Group, Input OTP, Native Select, Radio Group, Slider, Switch, Textarea |
 | Overlays | Alert Dialog, Dialog, Drawer, Hover Card, Popover, Sheet, Sonner (toasts), Tooltip |
 | Menus | Combobox, Command, Context Menu, Dropdown Menu, Menubar, Navigation Menu¹, Select |
@@ -59,9 +108,20 @@ import { Button } from "nsh-shadcn";
 | Chat | Attachment, Bubble, Marker, Message, Message Scroller, Direction |
 
 ¹ Partial. Navigation Menu opens on press (no hover-open, shared viewport or indicator). Sidebar has no mobile sheet,
-collapsed-state tooltips, sub-menus, menu badges/actions or rail.
+collapsed-state tooltips or menu badges.
+
+² Data Table is shadcn's guide, not a component: a gallery page composing Table, Checkbox, Dropdown Menu, Input and
+Button, on `DataTableState`, a small headless state (sort, filters, column visibility, selection, pages) in place of
+TanStack Table.
 
 Not ported: `form` (a react-hook-form wrapper; Field covers the layout).
+
+## Blocks
+
+[`examples/blocks`](https://github.com/caoxing9/nsh-shadcn/tree/main/examples/blocks): shadcn/ui's blocks, full-window
+templates built with these components only: `login-01` (a login form) and `sidebar-07` (an app shell whose sidebar
+collapses to icons, with a team switcher, collapsible navigation, project actions and a user menu). `cd examples/blocks
+&& nsh run`; `mod+]` shows the next block.
 
 Compositions, as in shadcn (no component of their own; the gallery shows them): Date Picker (Popover and
 Calendar), Typography (classes on text).
@@ -81,8 +141,9 @@ NSH's web runtime draws them in the page. Tailwind classes are parsed by NSH, no
 dark, and compared ([DESIGN.md](https://github.com/caoxing9/nsh-shadcn/blob/main/DESIGN.md)). Where NSH cannot do what
 CSS does, the component's docs page lists the difference.
 
-**Can I theme it?** Yes, with shadcn's tokens: set `"theme"` in `nsh.json` to a file of shadcn `cssVars` (from shadcn's
-themes or tweakcn).
+**Can I theme it?** Yes, with shadcn's tokens: shadcn's base colors and accent themes from Rust while the app runs
+([Theming](#theming)), a theme exported from shadcn's theme editor or tweakcn (CSS or JSON), or `"theme"` in `nsh.json`
+set to a file of shadcn `cssVars`.
 
 ## The docs site
 

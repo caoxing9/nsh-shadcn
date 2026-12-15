@@ -1,8 +1,8 @@
 //! The basics family's pages: Badge, Card, Separator, Label, Kbd, Skeleton,
 //! Spinner, Alert, Avatar, Aspect Ratio, Empty, Item, Breadcrumb,
-//! Pagination, Progress and Table, each with the examples shadcn's docs
-//! show, and Typography: shadcn ships no component for it, only classes
-//! for the page's own elements (`typography-*.tsx`), drawn here.
+//! Pagination, Progress, Table and Data Table, each with the examples
+//! shadcn's docs show, and Typography: shadcn ships no component for it,
+//! only classes for the page's own elements (`typography-*.tsx`), drawn here.
 
 use nsh_base::theme;
 use nsh_core::element::{ImageSrc, input};
@@ -92,6 +92,11 @@ pub fn pages() -> Vec<Page> {
             id: "table",
             title: "Table",
             body: || body(table()),
+        },
+        Page {
+            id: "data-table",
+            title: "Data Table",
+            body: || body(data_table()),
         },
         Page {
             id: "typography",
@@ -843,6 +848,290 @@ fn table() -> View {
             )
             .child(ui::table_caption("A list of your recent invoices.")),
     )
+}
+
+// ---- Data Table ------------------------------------------------------------
+
+/// A payment of `data-table-demo.tsx`.
+struct Payment {
+    id: &'static str,
+    amount: f64,
+    status: &'static str,
+    email: &'static str,
+}
+
+impl ui::DataTableRow for Payment {
+    fn id(&self) -> &str {
+        self.id
+    }
+    fn value(&self, column: &str) -> ui::DataTableValue<'_> {
+        match column {
+            "status" => ui::DataTableValue::Text(self.status),
+            "email" => ui::DataTableValue::Text(self.email),
+            "amount" => ui::DataTableValue::Number(self.amount),
+            _ => ui::DataTableValue::None,
+        }
+    }
+}
+
+const PAYMENTS: [Payment; 5] = [
+    Payment { id: "m5gr84i9", amount: 316.0, status: "success", email: "ken99@example.com" },
+    Payment { id: "3u1reuv4", amount: 242.0, status: "success", email: "Abe45@example.com" },
+    Payment { id: "derv1ws0", amount: 837.0, status: "processing", email: "Monserrat44@example.com" },
+    Payment { id: "5kma53ae", amount: 874.0, status: "success", email: "Silas22@example.com" },
+    Payment { id: "bhqecj4p", amount: 721.0, status: "failed", email: "carmella@example.com" },
+];
+
+/// The columns that hide (`column.getCanHide()`), by id.
+const HIDEABLE: [&str; 3] = ["status", "email", "amount"];
+
+/// A column's width and its cells' classes: NSH has no table layout, so
+/// each cell of a column takes its width. HTML's, for these rows at this
+/// width: the checkbox and actions columns 45.5 and 91 points, the others
+/// 165.55, 375.3 and 136.63, growing from their 16 points of padding by
+/// what they have beyond it (kept in proportion when one hides). The checkbox's cell is shadcn's `[&:has([role=checkbox])]:pr-0`;
+/// its `[&>[role=checkbox]]:translate-y-[2px]` is left out: it moves a
+/// checkbox a browser sets on the text's baseline, 2 points above the
+/// middle, to the middle, where the cell (`justify-center`) puts it here.
+fn data_column(column: &str) -> Option<SharedString> {
+    cls(match column {
+        "select" => "w-[45.5px] pr-0",
+        "status" => "grow-[149.55] basis-0",
+        "email" => "grow-[359.3] basis-0",
+        "amount" => "grow-[120.63] basis-0 text-right",
+        _ => "w-[91px]",
+    })
+}
+
+/// `$316.00`: `Intl.NumberFormat("en-US", { style: "currency", currency: "USD" })`.
+fn usd(amount: f64) -> String {
+    let cents = (amount * 100.0).round() as u64;
+    let (dollars, cents) = (cents / 100, cents % 100);
+    let digits = dollars.to_string();
+    let mut grouped = String::new();
+    for (i, c) in digits.chars().enumerate() {
+        if i > 0 && (digits.len() - i) % 3 == 0 {
+            grouped.push(',');
+        }
+        grouped.push(c);
+    }
+    format!("${grouped}.{cents:02}")
+}
+
+/// A cell or head with no text of its own, holding `content`.
+fn data_cell(head: bool, column: &str, content: impl IntoElement) -> AnyElement {
+    if head {
+        ui::table_head("")
+            .text(None::<SharedString>)
+            .app_class(data_column(column))
+            .child(content)
+            .into_element()
+    } else {
+        ui::table_cell("")
+            .text(None::<SharedString>)
+            .app_class(data_column(column))
+            .child(content)
+            .into_element()
+    }
+}
+
+/// `data-table-demo.tsx`: the payments, filtered by email, sorted by the
+/// Email header, rows selected, columns hidden from "Columns", in pages.
+/// Storage's `pageSize` sets the rows per page (the UI test pages 2 at a
+/// time); TanStack's 10 by default.
+fn data_table() -> View {
+    let page_size = nsh_core::storage::Storage::get_item("pageSize")
+        .and_then(|n| n.parse().ok())
+        .unwrap_or(10);
+    let state = signal(ui::DataTableState::new().with_page_size(page_size));
+    // What the rows are drawn from: the page's rows and the columns shown.
+    // A selection redraws only the checkboxes and rows it changes.
+    let shape = computed(move || {
+        state.with(|s| {
+            let ids: Vec<&'static str> = s.page_rows(&PAYMENTS).iter().map(|p| p.id).collect();
+            let columns: Vec<bool> = HIDEABLE.iter().map(|c| s.is_visible(c)).collect();
+            (ids, columns)
+        })
+    });
+
+    let toolbar = view()
+        .app_class(cls("flex flex-row items-center py-4"))
+        .child(
+            ui::input()
+                .placeholder(Some("Filter emails...".into()))
+                .value(move || {
+                    Some(SharedString::from(state.with(|s| s.filter_value("email").to_owned())))
+                })
+                .on_change(move |value: &SharedString| {
+                    let value = value.clone();
+                    state.update(|s| s.set_filter_value("email", value))
+                })
+                .app_class(cls("max-w-sm"))
+                .test_id("filter"),
+        )
+        .child(
+            ui::dropdown_menu()
+                .align_end()
+                .app_class(cls("ml-auto"))
+                .trigger(
+                    ui::dropdown_menu_trigger("Columns")
+                        .outline()
+                        .app_class(cls("px-3"))
+                        .child(ui::icon(IconName::ChevronDown)),
+                )
+                .children(HIDEABLE.map(move |column| {
+                    ui::dropdown_menu_checkbox_item(column)
+                        .app_class(cls("capitalize"))
+                        .checked(move || state.with(|s| s.is_visible(column)))
+                        .on_checked_change(move |on: &bool| {
+                            state.update(|s| s.toggle_visibility(column, *on))
+                        })
+                })),
+        );
+
+    let header = ui::table_header().child(dynamic(move || {
+        let (_, columns) = shape.get();
+        let mut row = ui::table_row().child(data_cell(
+            true,
+            "select",
+            ui::checkbox()
+                .accessibility_label(Some("Select all".into()))
+                .checked(move || Some(state.with(|s| s.all_page_rows_selected(&PAYMENTS))))
+                .on_checked_change(move |on: &bool| {
+                    state.update(|s| s.toggle_all_page_rows_selected(&PAYMENTS, *on))
+                }),
+        ));
+        if columns[0] {
+            row = row.child(ui::table_head("Status").app_class(data_column("status")));
+        }
+        if columns[1] {
+            row = row.child(data_cell(
+                true,
+                "email",
+                ui::button("Email")
+                    .ghost()
+                    .app_class(cls("self-start px-3"))
+                    .child(ui::icon(IconName::ArrowUpDown))
+                    .on_press(move || {
+                        state.update(|s| {
+                            let asc = s.sorted("email") == Some(ui::SortDirection::Asc);
+                            s.toggle_sorting("email", asc)
+                        })
+                    }),
+            ));
+        }
+        if columns[2] {
+            row = row.child(ui::table_head("Amount").app_class(data_column("amount")));
+        }
+        row.child(data_cell(true, "actions", view())).into_element()
+    }));
+
+    let body = ui::table_body().child(dynamic(move || {
+        let (ids, columns) = shape.get();
+        if ids.is_empty() {
+            return ui::table_row()
+                .child(ui::table_cell("No results.").app_class(cls("h-24 flex-1 text-center")))
+                .into_element();
+        }
+        view()
+            .children(ids.into_iter().map(|id| {
+                let payment = PAYMENTS.iter().find(|p| p.id == id).expect("a payment");
+                let selected = move || state.with(|s| s.is_selected(id));
+                let mut row = ui::table_row().selected(selected).child(data_cell(
+                    false,
+                    "select",
+                    ui::checkbox()
+                        .accessibility_label(Some("Select row".into()))
+                        .checked(move || Some(selected()))
+                        .on_checked_change(move |on: &bool| {
+                            state.update(|s| s.toggle_selected(id, *on))
+                        }),
+                ));
+                if columns[0] {
+                    row = row.child(
+                        ui::table_cell(payment.status)
+                            .app_class(cls("grow-[149.55] basis-0 capitalize")),
+                    );
+                }
+                if columns[1] {
+                    row = row.child(
+                        ui::table_cell(payment.email).app_class(cls("grow-[359.3] basis-0 lowercase")),
+                    );
+                }
+                if columns[2] {
+                    row = row.child(
+                        ui::table_cell(usd(payment.amount))
+                            .app_class(cls("grow-[120.63] basis-0 text-right font-medium")),
+                    );
+                }
+                row.child(data_cell(
+                    false,
+                    "actions",
+                    ui::dropdown_menu()
+                        .align_end()
+                        .app_class(cls("self-start"))
+                        .trigger(
+                            ui::dropdown_menu_trigger("")
+                                .label(None::<SharedString>)
+                                .ghost()
+                                .icon(Some(IconName::Ellipsis))
+                                .app_class(cls("h-8 w-8 p-0"))
+                                .test_id(&format!("actions-{id}")),
+                        )
+                        .child(ui::dropdown_menu_label("Actions"))
+                        .child(ui::dropdown_menu_item("Copy payment ID").on_select(move || {
+                            drop(set_clipboard_text(id));
+                        }))
+                        .child(ui::dropdown_menu_separator())
+                        .child(ui::dropdown_menu_item("View customer"))
+                        .child(ui::dropdown_menu_item("View payment details")),
+                ))
+            }))
+            .into_element()
+    }));
+
+    let footer = view()
+        .app_class(cls("flex flex-row items-center justify-end gap-2 py-4"))
+        .child(
+            text(move || {
+                state.with(|s| {
+                    format!(
+                        "{} of {} row(s) selected.",
+                        s.filtered_selected_count(&PAYMENTS),
+                        s.filtered_rows(&PAYMENTS).len()
+                    )
+                })
+            })
+            .app_class(cls("flex-1 text-sm text-muted-foreground")),
+        )
+        .child(
+            view()
+                .app_class(cls("flex flex-row gap-2"))
+                .child(
+                    ui::button("Previous")
+                        .outline()
+                        .sm()
+                        .disabled(move || !state.with(|s| s.can_previous_page()))
+                        .on_press(move || state.update(|s| s.previous_page())),
+                )
+                .child(
+                    ui::button("Next")
+                        .outline()
+                        .sm()
+                        .disabled(move || !state.with(|s| s.can_next_page(&PAYMENTS)))
+                        .on_press(move || state.update(|s| s.next_page(&PAYMENTS))),
+                ),
+        );
+
+    view()
+        .app_class(cls("w-full"))
+        .child(toolbar)
+        .child(
+            view()
+                .app_class(cls("overflow-hidden rounded-md border border-border"))
+                .child(ui::table().child(header).child(body)),
+        )
+        .child(footer)
 }
 
 // ---- Typography --------------------------------------------------------------

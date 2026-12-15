@@ -26,6 +26,9 @@
 //!   around a `<Button>`: it draws Button's classes itself, as the trigger
 //!   nsh-base's menu presses (a `Button` inside the trigger would take the
 //!   presses itself).
+//! - `DropdownMenuLabel` takes children after its text (shadcn's label
+//!   around an avatar and a name): it is a view with the label's classes,
+//!   its text inheriting them.
 
 use nsh_base::{MenuEvent, menu};
 use nsh_core::prelude::*;
@@ -274,17 +277,21 @@ pub fn DropdownMenuRadioItem(
 #[derive(Debug, Clone, PartialEq, Props)]
 pub struct DropdownMenuLabelProps {
     /// The text.
+    #[prop(default)]
     pub label: Prop<SharedString>,
     /// Lined up with the checkable items' labels.
     #[prop(default)]
     pub inset: Prop<bool>,
+    /// Content after the text (an avatar and a name, in shadcn's
+    /// `<DropdownMenuLabel>` around them).
+    pub children: Prop<Children>,
 }
 
 /// shadcn's DropdownMenuLabel: a heading over items.
 #[component]
 pub fn DropdownMenuLabel(props: DropdownMenuLabelProps, cx: Scope<NoEvent>) -> impl IntoElement {
     let _ = cx;
-    common::label(Kind::Dropdown, props.inset, props.label)
+    common::label_view(Kind::Dropdown, props.inset, props.label, props.children)
 }
 
 /// The props of [`DropdownMenuSeparator`].

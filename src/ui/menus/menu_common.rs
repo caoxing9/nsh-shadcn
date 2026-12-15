@@ -281,6 +281,24 @@ pub(crate) fn label(kind: Kind, inset: Prop<bool>, label: Prop<SharedString>) ->
     text(label).app_class(move || Some(label_classes(kind, inset.get())))
 }
 
+/// A label with content after its text: a view of the label's classes,
+/// its text (none when empty, the text inheriting the view's font) and the
+/// content.
+pub(crate) fn label_view(
+    kind: Kind,
+    inset: Prop<bool>,
+    label: Prop<SharedString>,
+    children: Prop<Children>,
+) -> View {
+    view()
+        .app_class(move || Some(label_classes(kind, inset.get())))
+        .child(dynamic(move || {
+            let label = label.get();
+            (!label.is_empty()).then(|| text(label).into_element())
+        }))
+        .child(children)
+}
+
 /// A separator between groups of items.
 pub(crate) fn separator() -> MenuSeparatorElement {
     menu_separator().app_class(Some(SharedString::from(SEPARATOR)))

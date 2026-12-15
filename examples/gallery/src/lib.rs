@@ -9,6 +9,7 @@
 //! `"dark"`): the appearance to start in.
 
 pub mod pages;
+mod theme_picker;
 
 use nsh_base::theme;
 use nsh_core::element::desktop::window as app_window;
@@ -22,8 +23,17 @@ fn native(registry: &mut Registry) {
     registry.register::<App>();
 }
 
-/// The content area: the page's title and the theme switch, then its body.
-fn content(page: &pages::Page) -> View {
+/// The content area: the page's title and the theme switch (and, but on a
+/// bare page, the theme picker), then its body.
+fn content(page: &pages::Page, bare: bool) -> View {
+    let toggle = ui::button("Toggle theme").outline().sm().on_press(move || {
+        set_color_scheme(if dark() { Appearance::Light } else { Appearance::Dark });
+    });
+    let controls = if bare {
+        toggle.into_element()
+    } else {
+        theme_picker::theme_picker().child(toggle).into_element()
+    };
     view()
         .flex_1()
         .p_8()
@@ -34,9 +44,7 @@ fn content(page: &pages::Page) -> View {
                 .items_center()
                 .justify_between()
                 .child(text(page.title).text_2xl().font_weight(FontWeight::SEMIBOLD))
-                .child(ui::button("Toggle theme").outline().sm().on_press(move || {
-                    set_color_scheme(if dark() { Appearance::Light } else { Appearance::Dark });
-                })),
+                .child(controls),
         )
         .child((page.body)())
 }
@@ -84,7 +92,7 @@ pub fn App() -> impl IntoElement {
     let page = move || {
         let all = pages::all();
         let index = selected.get().min(all.len().saturating_sub(1));
-        content(&all[index])
+        content(&all[index], bare)
     };
     let body = move || {
         // `text-base`: a browser page's body text (16px, line height 1.5),

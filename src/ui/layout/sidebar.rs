@@ -2,9 +2,11 @@
 //! [`SidebarProvider`], [`Sidebar`], [`SidebarHeader`], [`SidebarContent`],
 //! [`SidebarFooter`], [`SidebarGroup`], [`SidebarGroupLabel`],
 //! [`SidebarGroupContent`], [`SidebarMenu`], [`SidebarMenuItem`],
-//! [`SidebarMenuButton`], [`SidebarSeparator`], [`SidebarTrigger`] and
-//! [`SidebarInset`]. It collapses off the canvas or to its icons, with
-//! `mod+b` or its trigger.
+//! [`SidebarMenuButton`], [`SidebarMenuAction`], [`SidebarMenuSub`],
+//! [`SidebarMenuSubItem`], [`SidebarMenuSubButton`], [`SidebarSeparator`],
+//! [`SidebarTrigger`], [`SidebarRail`] and [`SidebarInset`], and
+//! [`use_sidebar`]. It collapses off the canvas or to its icons, with
+//! `mod+b`, its trigger or its rail.
 //!
 //! The classes are shadcn's, word for word, except where NSH has no such
 //! class or the parts differ:
@@ -36,8 +38,42 @@
 //!   `min-w-0 shrink`: NSH's flex items do not shrink by default).
 //! - `SidebarMenuButton`'s `tooltip` (shown while collapsed) is left out:
 //!   tooltips are another family's.
-//! - `peer`, `peer/menu-button` and the menu action's `group-has-*` are left
-//!   out: NSH has no `peer-*` variants (the parts read the state instead).
+//! - `peer`, `peer/menu-button` are left out: NSH has no `peer-*` variants
+//!   (the parts read the state instead). A [`SidebarMenuItem`] tells its
+//!   button and action about each other: the button's
+//!   `group-has-data-[sidebar=menu-action]/menu-item:pr-8` applies while an
+//!   action is in its item, and the action's `peer-data-[size=…]/menu-button:top-*`
+//!   and `peer-data-[active=true]/menu-button:text-sidebar-accent-foreground`
+//!   follow the button's `size` and `isActive`.
+//!   `peer-hover/menu-button:text-sidebar-accent-foreground` is left out.
+//! - `SidebarMenuAction`: `md:opacity-0` (`showOnHover`) is `opacity-0`,
+//!   written before the `group-focus-within/menu-item:` and
+//!   `group-hover/menu-item:opacity-100` it gives way to (in CSS those win
+//!   by specificity); `data-[state=open]:opacity-100` (its menu open) is the
+//!   app's class; `after:absolute after:-inset-2 md:after:hidden` (a hit
+//!   area on phones) is left out. Its content is its children: an `icon`,
+//!   or a menu whose trigger is the icon (shadcn's
+//!   `<DropdownMenuTrigger asChild><SidebarMenuAction>`): the menu's trigger
+//!   takes the presses inside it.
+//! - `SidebarMenuButton`'s `in_trigger` is shadcn's
+//!   `<CollapsibleTrigger asChild>` / `<DropdownMenuTrigger asChild>`
+//!   around it: NSH gives a press to the innermost view that takes presses,
+//!   so a button inside a trigger takes none (and is no button for screen
+//!   readers): the trigger around it does. Its `data-[state=open]:` looks
+//!   are the app's classes, from the menu's open state.
+//! - `SidebarMenuSubButton` is an `<a>`: a view with the link role and a
+//!   `press` event; `aria-disabled:` is `disabled:`. `[&>svg]:…` is its
+//!   `icon`, `[&>span:last-child]:truncate` its label's.
+//! - `SidebarRail`: `hidden … sm:flex` is `flex`; its `after:` line is a
+//!   view inside it, shown on hover through `group-hover/rail:` (the rail is
+//!   `group/rail`); `in-data-[side=…]:cursor-*` and the
+//!   `[[data-side=…][data-state=collapsed]_&]:cursor-*` /
+//!   `[[data-side=…][data-collapsible=offcanvas]_&]:…` selectors read the
+//!   sidebar's state. The rail straddles the sidebar's edge; NSH (as
+//!   AppKit) takes presses only inside the sidebar, so the half over the
+//!   content does not take them.
+//! - [`use_sidebar`] is shadcn's `useSidebar()` without `isMobile`,
+//!   `openMobile` and `setOpenMobile` (there is no mobile sheet).
 //! - `min-h-svh` is the provider's, as shadcn's; an app that places it in
 //!   a box gives it the box's height (`.app_class("!min-h-0 h-full")`: a later `min-h-0` alone does not
 //!   win over `min-h-svh` in NSH).
@@ -111,11 +147,22 @@ pub enum SidebarMenuButtonVariant {
     Outline,
 }
 
+/// How big a sub-menu button is: shadcn's `size` of `SidebarMenuSubButton`.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, PropEnum)]
+#[non_exhaustive]
+pub enum SidebarMenuSubButtonSize {
+    /// Extra small text.
+    Sm,
+    /// Small text.
+    #[default]
+    Md,
+}
+
 /// The sidebar's state, which every part reads: shadcn's `useSidebar()`.
 #[derive(Clone)]
 struct SidebarContext {
     open: Memo<bool>,
-    toggle: Rc<dyn Fn()>,
+    set_open: Rc<dyn Fn(bool)>,
     side: Signal<SidebarSide>,
     variant: Signal<SidebarVariant>,
     collapsible: Signal<SidebarCollapsible>,
@@ -125,6 +172,75 @@ impl SidebarContext {
     fn find() -> Option<Self> {
         use_context::<SidebarContext>()
     }
+    fn toggle(&self) {
+        (self.set_open)(!self.open.get_untracked());
+    }
+}
+
+/// Whether a sidebar is expanded: shadcn's `state` of `useSidebar()`.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+#[non_exhaustive]
+pub enum SidebarState {
+    /// Open.
+    Expanded,
+    /// Collapsed, off the canvas or to its icons.
+    Collapsed,
+}
+
+/// A sidebar's state and what changes it, for a component inside its
+/// [`SidebarProvider`]: shadcn's `useSidebar()`. Its getters are tracked:
+/// read in a closure (a class, a `dynamic`), they follow the sidebar.
+#[derive(Clone)]
+pub struct UseSidebar {
+    ctx: SidebarContext,
+}
+
+impl UseSidebar {
+    /// `expanded` or `collapsed`.
+    pub fn state(&self) -> SidebarState {
+        if self.ctx.open.get() {
+            SidebarState::Expanded
+        } else {
+            SidebarState::Collapsed
+        }
+    }
+    /// Open (expanded).
+    pub fn open(&self) -> bool {
+        self.ctx.open.get()
+    }
+    /// Opens or collapses it.
+    pub fn set_open(&self, open: bool) {
+        (self.ctx.set_open)(open);
+    }
+    /// Opens it while collapsed, collapses it while open.
+    pub fn toggle_sidebar(&self) {
+        self.ctx.toggle();
+    }
+    /// How it collapsed, while collapsed (`None` while open or when it
+    /// does not collapse): the sidebar's `data-collapsible`, which shadcn's
+    /// `group-data-[collapsible=icon]:` reads.
+    pub fn collapsible(&self) -> Option<SidebarCollapsible> {
+        state(&Some(self.ctx.clone())).collapsed()
+    }
+}
+
+/// The sidebar of the [`SidebarProvider`] around the component calling it
+/// (shadcn's `useSidebar()`); `None` outside one. Call it in a component's
+/// body, as a hook.
+pub fn use_sidebar() -> Option<UseSidebar> {
+    SidebarContext::find().map(|ctx| UseSidebar { ctx })
+}
+
+/// What a [`SidebarMenuItem`]'s button and action know of each other
+/// (shadcn's `group-has-*` and `peer-data-*` selectors).
+#[derive(Clone, Copy)]
+struct MenuItemContext {
+    /// Actions in the item.
+    actions: Signal<u32>,
+    /// The button's size.
+    size: Signal<SidebarMenuButtonSize>,
+    /// The button is active.
+    active: Signal<bool>,
 }
 
 /// The sidebar's state as a part reads it.
@@ -260,11 +376,13 @@ pub(crate) fn group_label_classes(state: State) -> SharedString {
     ])
 }
 
-/// shadcn's `sidebarMenuButtonVariants`, active or not.
+/// shadcn's `sidebarMenuButtonVariants`, active or not, with an action
+/// beside it in its item or not.
 pub(crate) fn menu_button_classes(
     variant: SidebarMenuButtonVariant,
     size: SidebarMenuButtonSize,
     active: bool,
+    has_action: bool,
     state: State,
 ) -> SharedString {
     cn([
@@ -273,6 +391,7 @@ pub(crate) fn menu_button_classes(
          hover:text-sidebar-accent-foreground focus-visible:ring-2 active:bg-sidebar-accent \
          active:text-sidebar-accent-foreground disabled:pointer-events-none disabled:opacity-50 \
          aria-expanded:hover:bg-sidebar-accent aria-expanded:hover:text-sidebar-accent-foreground",
+        if has_action { "pr-8" } else { "" },
         if state.icon() { "size-8! p-2!" } else { "" },
         if active {
             "bg-sidebar-accent font-medium text-sidebar-accent-foreground"
@@ -299,6 +418,103 @@ pub(crate) fn menu_button_classes(
                 }
             }
         },
+    ])
+}
+
+/// shadcn's `SidebarMenuAction`, beside a button of `size`, active or not.
+pub(crate) fn menu_action_classes(
+    show_on_hover: bool,
+    size: SidebarMenuButtonSize,
+    button_active: bool,
+    state: State,
+) -> SharedString {
+    cn([
+        "absolute top-1.5 right-1 flex aspect-square w-5 items-center justify-center rounded-md \
+         p-0 text-sidebar-foreground ring-sidebar-ring outline-hidden transition-transform \
+         hover:bg-sidebar-accent hover:text-sidebar-accent-foreground focus-visible:ring-2",
+        match size {
+            SidebarMenuButtonSize::Sm => "top-1",
+            SidebarMenuButtonSize::Default => "top-1.5",
+            SidebarMenuButtonSize::Lg => "top-2.5",
+        },
+        if state.icon() { "hidden" } else { "" },
+        if show_on_hover {
+            "opacity-0 group-focus-within/menu-item:opacity-100 group-hover/menu-item:opacity-100"
+        } else {
+            ""
+        },
+        if show_on_hover && button_active {
+            "text-sidebar-accent-foreground"
+        } else {
+            ""
+        },
+    ])
+}
+
+/// shadcn's `SidebarMenuSub`.
+pub(crate) fn menu_sub_classes(state: State) -> SharedString {
+    cn([
+        "mx-3.5 flex min-w-0 translate-x-px flex-col gap-1 border-l border-sidebar-border px-2.5 \
+         py-0.5",
+        if state.icon() { "hidden" } else { "" },
+    ])
+}
+
+pub(crate) const MENU_SUB_ITEM: &str = "group/menu-sub-item relative";
+
+/// shadcn's `SidebarMenuSubButton`.
+pub(crate) fn menu_sub_button_classes(size: SidebarMenuSubButtonSize, active: bool, state: State) -> SharedString {
+    cn([
+        "flex h-7 min-w-0 -translate-x-px items-center gap-2 overflow-hidden rounded-md px-2 \
+         text-sidebar-foreground ring-sidebar-ring outline-hidden hover:bg-sidebar-accent \
+         hover:text-sidebar-accent-foreground focus-visible:ring-2 active:bg-sidebar-accent \
+         active:text-sidebar-accent-foreground disabled:pointer-events-none disabled:opacity-50",
+        if active {
+            "bg-sidebar-accent text-sidebar-accent-foreground"
+        } else {
+            ""
+        },
+        match size {
+            SidebarMenuSubButtonSize::Sm => "text-xs",
+            SidebarMenuSubButtonSize::Md => "text-sm",
+        },
+        if state.icon() { "hidden" } else { "" },
+    ])
+}
+
+/// The sub button's `[&>svg]:size-4 [&>svg]:shrink-0 [&>svg]:text-sidebar-accent-foreground`.
+pub(crate) const MENU_SUB_ICON: &str = "size-4 shrink-0 text-sidebar-accent-foreground";
+
+/// shadcn's `SidebarRail`.
+pub(crate) fn rail_classes(state: State) -> SharedString {
+    cn([
+        "group/rail absolute inset-y-0 z-20 w-4 -translate-x-1/2 transition-all ease-linear flex",
+        match state.side {
+            SidebarSide::Left => "-right-4",
+            SidebarSide::Right => "left-0",
+        },
+        match (state.side, state.open) {
+            (SidebarSide::Left, true) | (SidebarSide::Right, false) => "cursor-w-resize",
+            (SidebarSide::Left, false) | (SidebarSide::Right, true) => "cursor-e-resize",
+        },
+        if state.offcanvas() {
+            "translate-x-0 hover:bg-sidebar"
+        } else {
+            ""
+        },
+        match (state.offcanvas(), state.side) {
+            (true, SidebarSide::Left) => "-right-2",
+            (true, SidebarSide::Right) => "-left-2",
+            _ => "",
+        },
+    ])
+}
+
+/// The rail's `after:` line.
+pub(crate) fn rail_line_classes(state: State) -> SharedString {
+    cn([
+        "absolute inset-y-0 left-1/2 w-[2px] group-hover/rail:bg-sidebar-border",
+        if state.offcanvas() { "left-full" } else { "" },
     ])
 }
 
@@ -329,20 +545,20 @@ pub enum SidebarProviderEvent {
 pub fn SidebarProvider(props: SidebarProviderProps, cx: Scope<SidebarProviderEvent>) -> impl IntoElement {
     let own = signal(props.default_open.get_untracked());
     let open = computed(move || props.open.get().unwrap_or_else(|| own.get()));
-    let toggle: Rc<dyn Fn()> = Rc::new(move || {
-        let next = !open.get_untracked();
+    let set_open: Rc<dyn Fn(bool)> = Rc::new(move |next| {
         own.set(next);
         cx.emit(SidebarProviderEvent::OpenChange(next));
     });
     let ctx = SidebarContext {
         open,
-        toggle: toggle.clone(),
+        set_open,
         side: signal(SidebarSide::Left),
         variant: signal(SidebarVariant::Sidebar),
         collapsible: signal(SidebarCollapsible::Offcanvas),
     };
     provide_context(ctx.clone());
-    on_key("mod+b", move |_| toggle());
+    let keys = ctx.clone();
+    on_key("mod+b", move |_| keys.toggle());
     let ctx = Some(ctx);
     view()
         .app_class(move || Some(wrapper_classes(state(&ctx))))
@@ -469,6 +685,11 @@ pub fn SidebarMenu(props: SidebarPartProps, _cx: Scope<NoEvent>) -> impl IntoEle
 /// shadcn's SidebarMenuItem: an item of a [`SidebarMenu`].
 #[component]
 pub fn SidebarMenuItem(props: SidebarPartProps, _cx: Scope<NoEvent>) -> impl IntoElement {
+    provide_context(MenuItemContext {
+        actions: signal(0),
+        size: signal(SidebarMenuButtonSize::Default),
+        active: signal(false),
+    });
     view().app_class(Some(SharedString::from(MENU_ITEM))).child(props.children)
 }
 
@@ -492,6 +713,12 @@ pub struct SidebarMenuButtonProps {
     /// No presses, half opacity.
     #[prop(default)]
     pub disabled: Prop<bool>,
+    /// Laid in another component's trigger (shadcn's
+    /// `<CollapsibleTrigger asChild>` or `<DropdownMenuTrigger asChild>`
+    /// around it): it takes no presses and is no button for screen readers,
+    /// so the trigger around it gets them. Read once, when it is made.
+    #[prop(default)]
+    pub in_trigger: Prop<bool>,
     /// Content after the label.
     pub children: Prop<Children>,
 }
@@ -507,25 +734,39 @@ pub enum SidebarMenuButtonEvent {
 #[component]
 pub fn SidebarMenuButton(props: SidebarMenuButtonProps, cx: Scope<SidebarMenuButtonEvent>) -> impl IntoElement {
     let ctx = SidebarContext::find();
+    let item = use_context::<MenuItemContext>();
+    if let Some(item) = item {
+        effect(move || {
+            item.size.set(props.size.get());
+            item.active.set(props.is_active.get());
+        });
+    }
     let label = props.label;
-    view()
-        .role(AccessibilityRole::Button)
+    let button = view()
         .cursor_pointer()
         .disabled(props.disabled)
-        .accessibility_state(move || nsh_core::AccessibilityState {
-            selected: props.is_active.get(),
-            ..Default::default()
-        })
-        .label(move || label.get().unwrap_or_default())
-        .on_press(move || cx.emit(SidebarMenuButtonEvent::Press))
         .app_class(move || {
             Some(menu_button_classes(
                 props.variant.get(),
                 props.size.get(),
                 props.is_active.get(),
+                item.is_some_and(|i| i.actions.get() > 0),
                 state(&ctx),
             ))
-        })
+        });
+    let button = if props.in_trigger.get_untracked() {
+        button
+    } else {
+        button
+            .role(AccessibilityRole::Button)
+            .accessibility_state(move || nsh_core::AccessibilityState {
+                selected: props.is_active.get(),
+                ..Default::default()
+            })
+            .label(move || label.get().unwrap_or_default())
+            .on_press(move || cx.emit(SidebarMenuButtonEvent::Press))
+    };
+    button
         .child(dynamic(move || {
             props.icon.get().map(|name| {
                 icon(name)
@@ -562,7 +803,7 @@ pub struct SidebarTriggerProps {
 /// the sidebar.
 #[component]
 pub fn SidebarTrigger(props: SidebarTriggerProps, _cx: Scope<NoEvent>) -> impl IntoElement {
-    let toggle = SidebarContext::find().map(|c| c.toggle);
+    let ctx = SidebarContext::find();
     crate::ui::button::button()
         .variant(ButtonVariant::Ghost)
         .size(ButtonSize::Icon)
@@ -575,10 +816,169 @@ pub fn SidebarTrigger(props: SidebarTriggerProps, _cx: Scope<NoEvent>) -> impl I
         })
         .app_class(Some(SharedString::from("size-7")))
         .on_press(move || {
-            if let Some(toggle) = &toggle {
-                toggle();
+            if let Some(ctx) = &ctx {
+                ctx.toggle();
             }
         })
+}
+
+/// The props of [`SidebarMenuAction`].
+#[derive(Debug, Clone, PartialEq, Props)]
+pub struct SidebarMenuActionProps {
+    /// Hidden until the pointer is over its item or the item has the
+    /// keyboard focus (`showOnHover`).
+    #[prop(default)]
+    pub show_on_hover: Prop<bool>,
+    /// A Lucide icon.
+    pub icon: Prop<Option<IconName>>,
+    /// What screen readers say (shadcn's `sr-only` text).
+    pub accessibility_label: Prop<Option<SharedString>>,
+    /// Content after the icon: a menu whose trigger is the icon.
+    pub children: Prop<Children>,
+}
+
+/// The events of [`SidebarMenuAction`].
+#[derive(Debug, Clone, PartialEq, Event)]
+pub enum SidebarMenuActionEvent {
+    /// It was pressed.
+    Press,
+}
+
+/// shadcn's SidebarMenuAction: a small button at the end of an item's
+/// button, hidden while the sidebar is collapsed to icons.
+#[component]
+pub fn SidebarMenuAction(props: SidebarMenuActionProps, cx: Scope<SidebarMenuActionEvent>) -> impl IntoElement {
+    let ctx = SidebarContext::find();
+    let item = use_context::<MenuItemContext>();
+    if let Some(item) = item {
+        item.actions.update(|n| *n += 1);
+        cleanup(move || item.actions.update(|n| *n = n.saturating_sub(1)));
+    }
+    view()
+        .role(AccessibilityRole::Button)
+        .cursor_pointer()
+        .label(move || props.accessibility_label.get().unwrap_or_default())
+        .on_press(move || cx.emit(SidebarMenuActionEvent::Press))
+        .app_class(move || {
+            Some(menu_action_classes(
+                props.show_on_hover.get(),
+                item.map_or(SidebarMenuButtonSize::Default, |i| i.size.get()),
+                item.is_some_and(|i| i.active.get()),
+                state(&ctx),
+            ))
+        })
+        .child(dynamic(move || {
+            props.icon.get().map(|name| {
+                icon(name)
+                    .app_class(Some(SharedString::from("size-4 shrink-0")))
+                    .into_element()
+            })
+        }))
+        .child(props.children)
+}
+
+/// shadcn's SidebarMenuSub: the items under an item, hidden while the
+/// sidebar is collapsed to icons.
+#[component]
+pub fn SidebarMenuSub(props: SidebarPartProps, _cx: Scope<NoEvent>) -> impl IntoElement {
+    let ctx = SidebarContext::find();
+    view()
+        .role(AccessibilityRole::List)
+        .app_class(move || Some(menu_sub_classes(state(&ctx))))
+        .child(props.children)
+}
+
+/// shadcn's SidebarMenuSubItem: an item of a [`SidebarMenuSub`].
+#[component]
+pub fn SidebarMenuSubItem(props: SidebarPartProps, _cx: Scope<NoEvent>) -> impl IntoElement {
+    view().app_class(Some(SharedString::from(MENU_SUB_ITEM))).child(props.children)
+}
+
+/// The props of [`SidebarMenuSubButton`].
+#[derive(Debug, Clone, PartialEq, Props)]
+pub struct SidebarMenuSubButtonProps {
+    /// Its text.
+    pub label: Prop<Option<SharedString>>,
+    /// A Lucide icon before the text.
+    pub icon: Prop<Option<IconName>>,
+    /// `sm` or `md` (the default).
+    #[prop(default)]
+    pub size: Prop<SidebarMenuSubButtonSize>,
+    /// The page it leads to is the one shown (`isActive`).
+    #[prop(default)]
+    pub is_active: Prop<bool>,
+    /// No presses, half opacity.
+    #[prop(default)]
+    pub disabled: Prop<bool>,
+    /// Content after the label.
+    pub children: Prop<Children>,
+}
+
+/// The events of [`SidebarMenuSubButton`].
+#[derive(Debug, Clone, PartialEq, Event)]
+pub enum SidebarMenuSubButtonEvent {
+    /// It was pressed.
+    Press,
+}
+
+/// shadcn's SidebarMenuSubButton: a link of a [`SidebarMenuSubItem`].
+#[component]
+pub fn SidebarMenuSubButton(
+    props: SidebarMenuSubButtonProps,
+    cx: Scope<SidebarMenuSubButtonEvent>,
+) -> impl IntoElement {
+    let ctx = SidebarContext::find();
+    let label = props.label;
+    view()
+        .role(AccessibilityRole::Link)
+        .cursor_pointer()
+        .disabled(props.disabled)
+        .accessibility_state(move || nsh_core::AccessibilityState {
+            selected: props.is_active.get(),
+            ..Default::default()
+        })
+        .label(move || label.get().unwrap_or_default())
+        .on_press(move || cx.emit(SidebarMenuSubButtonEvent::Press))
+        .app_class(move || {
+            Some(menu_sub_button_classes(
+                props.size.get(),
+                props.is_active.get(),
+                state(&ctx),
+            ))
+        })
+        .child(dynamic(move || {
+            props.icon.get().map(|name| {
+                icon(name)
+                    .app_class(Some(SharedString::from(MENU_SUB_ICON)))
+                    .into_element()
+            })
+        }))
+        .child(dynamic(move || {
+            label.get().map(|label| {
+                text(label)
+                    .app_class(Some(SharedString::from("min-w-0 shrink truncate")))
+                    .into_element()
+            })
+        }))
+        .child(props.children)
+}
+
+/// shadcn's SidebarRail: a thin strip along the sidebar's inner edge that
+/// opens and collapses it, its line shown under the pointer.
+#[component]
+pub fn SidebarRail(_props: SidebarPartProps, _cx: Scope<NoEvent>) -> impl IntoElement {
+    let ctx = SidebarContext::find();
+    let (a, b, c) = (ctx.clone(), ctx.clone(), ctx);
+    view()
+        .role(AccessibilityRole::Button)
+        .label("Toggle Sidebar")
+        .on_press(move || {
+            if let Some(ctx) = &a {
+                ctx.toggle();
+            }
+        })
+        .app_class(move || Some(rail_classes(state(&b))))
+        .child(view().app_class(move || Some(rail_line_classes(state(&c)))))
 }
 
 /// shadcn's SidebarInset: the content beside an `inset` sidebar (the page
@@ -604,8 +1004,13 @@ pub(crate) fn register(registry: &mut Registry) {
         .register::<SidebarMenu>()
         .register::<SidebarMenuItem>()
         .register::<SidebarMenuButton>()
+        .register::<SidebarMenuAction>()
+        .register::<SidebarMenuSub>()
+        .register::<SidebarMenuSubItem>()
+        .register::<SidebarMenuSubButton>()
         .register::<SidebarSeparator>()
         .register::<SidebarTrigger>()
+        .register::<SidebarRail>()
         .register::<SidebarInset>();
 }
 
@@ -616,7 +1021,7 @@ mod tests {
     #[test]
     fn every_class_is_known_to_nsh() {
         let mut all: Vec<SharedString> =
-            [STATIC, OUTER, HEADER, FOOTER, SEPARATOR, GROUP, GROUP_CONTENT, MENU, MENU_ITEM, "size-4 shrink-0 min-w-0 shrink truncate size-7"]
+            [STATIC, OUTER, HEADER, FOOTER, SEPARATOR, GROUP, GROUP_CONTENT, MENU, MENU_ITEM, MENU_SUB_ITEM, MENU_SUB_ICON, "size-4 shrink-0 min-w-0 shrink truncate size-7"]
                 .into_iter()
                 .map(SharedString::from)
                 .collect();
@@ -637,7 +1042,15 @@ mod tests {
                             inset_classes(s),
                             content_classes(s),
                             group_label_classes(s),
+                            menu_sub_classes(s),
+                            rail_classes(s),
+                            rail_line_classes(s),
                         ]);
+                        for size in [SidebarMenuSubButtonSize::Sm, SidebarMenuSubButtonSize::Md] {
+                            for active in [false, true] {
+                                all.push(menu_sub_button_classes(size, active, s));
+                            }
+                        }
                         for v in [SidebarMenuButtonVariant::Default, SidebarMenuButtonVariant::Outline] {
                             for size in [
                                 SidebarMenuButtonSize::Default,
@@ -645,7 +1058,12 @@ mod tests {
                                 SidebarMenuButtonSize::Lg,
                             ] {
                                 for active in [false, true] {
-                                    all.push(menu_button_classes(v, size, active, s));
+                                    for has_action in [false, true] {
+                                        all.push(menu_button_classes(v, size, active, has_action, s));
+                                    }
+                                    for show_on_hover in [false, true] {
+                                        all.push(menu_action_classes(show_on_hover, size, active, s));
+                                    }
                                 }
                             }
                         }
@@ -656,5 +1074,24 @@ mod tests {
         let mut unknown: Vec<String> = all.iter().flat_map(|c| crate::cn::unknown_classes(c)).collect();
         unknown.dedup();
         assert!(unknown.is_empty(), "classes NSH does not know: {unknown:?}");
+    }
+
+    /// An action in the item makes room for itself (`pr-8`), which the
+    /// collapsed sidebar's `p-2!` overrides; the action and the sub-menu
+    /// hide while collapsed to icons; the action sits by the button's size.
+    #[test]
+    fn parts_follow_the_item_and_the_sidebar() {
+        let open = State { open: true, collapsible: SidebarCollapsible::Icon, ..State::default() };
+        let icons = State { open: false, ..open };
+        let (v, size) = (SidebarMenuButtonVariant::Default, SidebarMenuButtonSize::Default);
+        assert!(menu_button_classes(v, size, false, true, open).contains(" pr-8"));
+        assert!(!menu_button_classes(v, size, false, false, open).contains("pr-8"));
+        let collapsed = menu_button_classes(v, size, false, true, icons);
+        assert!(collapsed.find("pr-8") < collapsed.find("p-2!"));
+        assert!(menu_action_classes(true, size, false, icons).ends_with("hidden opacity-0 group-focus-within/menu-item:opacity-100 group-hover/menu-item:opacity-100"));
+        assert!(menu_action_classes(false, SidebarMenuButtonSize::Lg, false, open).contains("top-2.5"));
+        assert!(menu_sub_classes(icons).ends_with("hidden"));
+        assert!(!menu_sub_classes(open).contains("hidden"));
+        assert!(menu_sub_button_classes(SidebarMenuSubButtonSize::Md, false, icons).ends_with("hidden"));
     }
 }

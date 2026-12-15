@@ -57,6 +57,7 @@ pub use field::{
     FieldLabelProps, FieldLegend, FieldLegendElement, FieldLegendProps, FieldLegendVariant,
     FieldOrientation, FieldProps, FieldSeparator, FieldSeparatorElement, FieldSeparatorProps,
     FieldSet, FieldSetElement, FieldSetProps, FieldTitle, FieldTitleElement, FieldTitleProps,
+    FIELD_DESCRIPTION_LINK,
 };
 pub use input::{
     Input, InputElement, InputEvent, InputProps, InputType, Textarea, TextareaElement,

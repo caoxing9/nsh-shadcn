@@ -1,8 +1,8 @@
 <!doctype html><html><head><meta charset="utf-8"><style>
 body{margin:0;font:13px -apple-system,sans-serif;background:#888}
 .row{display:flex;gap:8px;padding:8px}.cell{display:flex;flex-direction:column;gap:4px;color:#fff}
-img{width:440px;height:320px;display:block}
-.diff{position:relative;width:440px;height:320px}.diff img{position:absolute;inset:0}.diff img+img{mix-blend-mode:difference}
+img{width:440px;height:auto;display:block}
+.diff{position:relative;width:440px}.diff img+img{position:absolute;inset:0;mix-blend-mode:difference}
 </style></head><body>
 <script>
 const name = new URLSearchParams(location.search).get('c') || 'button';

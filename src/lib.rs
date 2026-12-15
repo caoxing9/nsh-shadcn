@@ -23,6 +23,7 @@
 
 mod cn;
 pub mod icon;
+pub mod theme;
 mod ui;
 
 pub use icon::{IconName, icon, labeled_icon};
