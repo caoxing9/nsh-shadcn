@@ -4,6 +4,11 @@
 //! `--normal-border: var(--border)`, `--border-radius: var(--radius)`) and
 //! Lucide icons for the types.
 //!
+//! TSX imports `Toaster` and sonner's `toast` as sonner exports them:
+//! `toast("Saved", { description, action: { label, onClick }, duration, id })`,
+//! `toast.success(..)`, `toast.info(..)`, `toast.warning(..)`,
+//! `toast.error(..)`, `toast.loading(..)` and `toast.dismiss(id?)`.
+//!
 //! Behavior is `nsh_base`'s toasts: a [`nsh_base::ToastManager`] keeps the
 //! toasts (sonner's 4 seconds each, paused while the stack is expanded),
 //! [`nsh_base::ToastStack`] lays them out as sonner's collapsed layers
@@ -41,6 +46,7 @@ use std::rc::Rc;
 use std::time::Duration;
 
 use nsh_base::{Anchor, ToastManager, ToastMotion, ToastOptions, ToastStackState, ToastTransitionStatus};
+use nsh_core::element::{Arg, JsHost, JsIn, JsKind, JsOwned, JsValue, PropError, TsTypes};
 use nsh_core::prelude::*;
 use nsh_core::time::now;
 
@@ -105,17 +111,23 @@ impl ToastType {
 #[non_exhaustive]
 pub enum ToasterPosition {
     /// `top-left`.
+    #[prop(rename = "top-left", alias = "topLeft")]
     TopLeft,
     /// `top-center`.
+    #[prop(rename = "top-center", alias = "topCenter")]
     TopCenter,
     /// `top-right`.
+    #[prop(rename = "top-right", alias = "topRight")]
     TopRight,
     /// `bottom-left`.
+    #[prop(rename = "bottom-left", alias = "bottomLeft")]
     BottomLeft,
     /// `bottom-center`.
+    #[prop(rename = "bottom-center", alias = "bottomCenter")]
     BottomCenter,
     /// `bottom-right` (sonner's default).
     #[default]
+    #[prop(rename = "bottom-right", alias = "bottomRight")]
     BottomRight,
 }
 
@@ -174,6 +186,20 @@ impl ToasterPosition {
 /// A toast's id: what [`SonnerToast::show`] returns and [`dismiss`] takes.
 pub type ToastId = u64;
 
+thread_local! {
+    /// The last toast id given out. Not a signal: TSX's `toast(..)` takes
+    /// its id in the JS call, outside the reactive runtime.
+    static LAST_ID: std::cell::Cell<ToastId> = const { std::cell::Cell::new(0) };
+}
+
+/// A new toast id.
+fn next_id() -> ToastId {
+    LAST_ID.with(|last| {
+        last.set(last.get() + 1);
+        last.get()
+    })
+}
+
 /// What a toast shows.
 #[derive(Clone, Debug, PartialEq)]
 struct Shown {
@@ -192,7 +218,6 @@ type Actions = HashMap<ToastId, Rc<dyn Fn()>>;
 struct Store {
     manager: Rc<RefCell<Option<ToastManager<ToastId, Shown>>>>,
     actions: Rc<RefCell<Actions>>,
-    next: Rc<RefCell<ToastId>>,
     /// Counts the changes the toaster shows.
     version: u64,
 }
@@ -299,13 +324,7 @@ impl SonnerToast {
     /// Shows it; its id.
     pub fn show(self) -> ToastId {
         let s = store();
-        let id = self.id.unwrap_or_else(|| {
-            s.with_untracked(|s| {
-                let mut next = s.next.borrow_mut();
-                *next += 1;
-                *next
-            })
-        });
+        let id = self.id.unwrap_or_else(next_id);
         s.with_untracked(|s| {
             let mut actions = s.actions.borrow_mut();
             match self.on_action {
@@ -479,8 +498,184 @@ fn toast_item(
         }))
 }
 
+// ---- The TSX functions -----------------------------------------------------
+
+/// What `toast(message, data)` takes in TSX after the message: sonner's
+/// `ExternalToast`, the options shadcn's examples use.
+#[derive(Clone, Default)]
+pub struct ToastData {
+    description: Option<SharedString>,
+    /// The button's label and what it runs.
+    action: Option<(SharedString, Callback<()>)>,
+    /// `None`: the type's default; `Some(None)`: until dismissed.
+    duration: Option<Option<Duration>>,
+    id: Option<ToastId>,
+}
+
+/// Field `key` of `value`: `None` when it is `undefined` or `null`.
+fn field<T: JsValue>(value: JsIn<'_>, key: &str) -> Result<Option<T>, PropError> {
+    let owned = value.field(key)?;
+    let field = owned.get();
+    if field.is_nullish() {
+        return Ok(None);
+    }
+    T::from_js(field)
+        .map(Some)
+        .map_err(|e| PropError(format!("`{key}`: {e}")))
+}
+
+impl JsValue for ToastData {
+    fn ts_type(types: &mut TsTypes) -> String {
+        types.declare("ExternalToast", |types| {
+            let on_click = <Callback<()> as Arg>::ts_type(types);
+            format!(
+                "/** What `toast(message, data)` takes after the message: sonner's `ExternalToast`. */\n\
+                 export interface ExternalToast {{\n  \
+                 /** Text under the title. */\n  description?: string | null;\n  \
+                 /** A button at the toast's end: pressing it runs `onClick` and dismisses the toast. */\n  \
+                 action?: {{ /** Its label (\"Undo\"). */ label: string; /** Runs when it is pressed. */ onClick: {on_click} }} | null;\n  \
+                 /** Milliseconds it shows (4000; a loading toast stays); `Infinity` or `null`: until dismissed. */\n  \
+                 duration?: number | null;\n  \
+                 /** The id of a shown toast to replace where it is (a loading toast becoming its result). */\n  \
+                 id?: number | null;\n}}"
+            )
+        })
+    }
+
+    fn from_js(value: JsIn<'_>) -> Result<Self, PropError> {
+        if value.kind() != JsKind::Object {
+            return Err(value.expected("toast options: { description, action, duration, id }"));
+        }
+        let mut data = ToastData {
+            description: field(value, "description")?,
+            id: field(value, "id")?,
+            ..ToastData::default()
+        };
+        let action = value.field("action")?;
+        let action = action.get();
+        if !action.is_nullish() {
+            let label: SharedString =
+                field(action, "label")?.ok_or_else(|| PropError("`action.label` is missing".into()))?;
+            let on_click = <Callback<()> as Arg>::from_js(action.field("onClick")?.get())
+                .map_err(|e| PropError(format!("`action.onClick`: {e}")))?;
+            data.action = Some((label, on_click));
+        }
+        let duration = value.field("duration")?;
+        let duration = duration.get();
+        match duration.kind() {
+            JsKind::Undefined => {}
+            JsKind::Null => data.duration = Some(None),
+            _ => {
+                let ms = duration
+                    .as_number()
+                    .ok_or_else(|| duration.expected("milliseconds"))?;
+                data.duration = Some(ms.is_finite().then(|| Duration::from_secs_f64(ms.max(0.0) / 1000.0)));
+            }
+        }
+        Ok(data)
+    }
+
+    fn to_js<'a>(&self, _host: &'a dyn JsHost) -> Result<JsOwned<'a>, PropError> {
+        Err(PropError("toast options are not sent to JS".into()))
+    }
+}
+
+/// The toast sonner's `toast(message, data)` (or `toast.success(..)`, …)
+/// makes in TSX, with its id.
+fn js_toast(kind: ToastType, message: String, data: Option<ToastData>) -> (ToastId, SonnerToast) {
+    let data = data.unwrap_or_default();
+    let mut toast = toast(message);
+    toast = match kind {
+        ToastType::Loading => toast.loading(),
+        kind => toast.kind(kind),
+    };
+    if let Some(description) = data.description {
+        toast = toast.description(description);
+    }
+    if let Some((label, on_click)) = data.action {
+        toast = toast.action(label, move || on_click.post(()));
+    }
+    if let Some(duration) = data.duration {
+        toast = toast.duration(duration);
+    }
+    let id = data.id.unwrap_or_else(next_id);
+    (id, toast.id(id))
+}
+
+/// Shows a toast from a JS call: its id at once, the toast in a task of
+/// the core (a JS call runs outside the reactive runtime), in order with
+/// what JS did before.
+fn show_from_js(kind: ToastType, message: String, data: Option<ToastData>, cx: CallCx) -> ToastId {
+    let (id, toast) = js_toast(kind, message, data);
+    cx.start(async move {
+        toast.show();
+    });
+    id
+}
+
+/// sonner's `toast`, imported by name: `import { toast } from "nsh-shadcn"`.
+#[module]
+pub struct Sonner;
+
+#[module(flat)]
+impl Sonner {
+    /// Shows a toast in the page's `Toaster` (sonner's `toast(message, data)`):
+    /// `toast("Event has been created", { description: "Sunday at 9:00", action: { label: "Undo", onClick: undo } })`.
+    /// Returns its id, for `toast.dismiss(id)` and the `id` option.
+    /// `toast.success`, `toast.info`, `toast.warning`, `toast.error` and
+    /// `toast.loading` show one with the type's icon.
+    pub fn toast(message: String, data: Option<ToastData>, cx: CallCx) -> ToastId {
+        show_from_js(ToastType::Default, message, data, cx)
+    }
+}
+
+/// sonner's `toast.success(..)` and the other members of `toast`.
+#[module]
+pub struct ToastMembers;
+
+#[module(name = "toast")]
+impl ToastMembers {
+    /// A toast with the `circle-check` icon: `toast.success("Saved")`.
+    pub fn success(message: String, data: Option<ToastData>, cx: CallCx) -> ToastId {
+        show_from_js(ToastType::Success, message, data, cx)
+    }
+
+    /// A toast with the `info` icon.
+    pub fn info(message: String, data: Option<ToastData>, cx: CallCx) -> ToastId {
+        show_from_js(ToastType::Info, message, data, cx)
+    }
+
+    /// A toast with the `triangle-alert` icon.
+    pub fn warning(message: String, data: Option<ToastData>, cx: CallCx) -> ToastId {
+        show_from_js(ToastType::Warning, message, data, cx)
+    }
+
+    /// A toast with the `octagon-x` icon.
+    pub fn error(message: String, data: Option<ToastData>, cx: CallCx) -> ToastId {
+        show_from_js(ToastType::Error, message, data, cx)
+    }
+
+    /// A toast with a spinning `loader-circle` that stays until it is
+    /// replaced (`toast.success(message, { id })`) or dismissed.
+    pub fn loading(message: String, data: Option<ToastData>, cx: CallCx) -> ToastId {
+        show_from_js(ToastType::Loading, message, data, cx)
+    }
+
+    /// Dismisses the toast `id`, or every toast without one.
+    pub fn dismiss(id: Option<ToastId>, cx: CallCx) {
+        cx.start(async move {
+            match id {
+                Some(id) => dismiss(id),
+                None => dismiss_all(),
+            }
+        });
+    }
+}
+
 pub(crate) fn register(registry: &mut Registry) {
     registry.register::<Toaster>();
+    registry.module::<Sonner>();
+    registry.module::<ToastMembers>();
 }
 
 /// Every class a toast draws with, for the unit tests.
@@ -520,5 +715,55 @@ mod tests {
             unknown.extend(crate::cn::unknown_classes(position.classes()));
         }
         assert!(unknown.is_empty(), "classes NSH does not know: {unknown:?}");
+    }
+
+    /// TSX takes sonner's values for `position` (`"top-center"`); the
+    /// camel-case names of earlier versions are read too.
+    #[test]
+    fn positions_are_sonners_values() {
+        let names: Vec<_> = [
+            ToasterPosition::TopLeft,
+            ToasterPosition::TopCenter,
+            ToasterPosition::TopRight,
+            ToasterPosition::BottomLeft,
+            ToasterPosition::BottomCenter,
+            ToasterPosition::BottomRight,
+        ]
+        .iter()
+        .map(PropEnum::js_name)
+        .collect();
+        assert_eq!(
+            names,
+            ["top-left", "top-center", "top-right", "bottom-left", "bottom-center", "bottom-right"]
+        );
+    }
+
+    /// TSX's `toast(message, data)` makes the toast Rust's builder does:
+    /// a new id each time (or the one asked for), the type, the options.
+    #[test]
+    fn js_toast_takes_sonners_options() {
+        let (first, plain) = js_toast(ToastType::Default, "Saved".into(), None);
+        let (second, _) = js_toast(ToastType::Default, "Saved".into(), None);
+        assert_ne!(first, second);
+        assert_eq!(plain.id, Some(first));
+        assert_eq!(plain.shown.title, "Saved");
+        assert_eq!(plain.duration, Some(LIFETIME));
+
+        let data = ToastData {
+            description: Some("Sunday at 9:00".into()),
+            duration: Some(None),
+            id: Some(first),
+            ..ToastData::default()
+        };
+        let (id, success) = js_toast(ToastType::Success, "Created".into(), Some(data));
+        assert_eq!(id, first);
+        assert_eq!(success.id, Some(first));
+        assert_eq!(success.shown.kind, ToastType::Success);
+        assert_eq!(success.shown.description.as_deref(), Some("Sunday at 9:00"));
+        assert_eq!(success.duration, None);
+
+        let (_, loading) = js_toast(ToastType::Loading, "Saving…".into(), None);
+        assert_eq!(loading.shown.kind, ToastType::Loading);
+        assert_eq!(loading.duration, None);
     }
 }
