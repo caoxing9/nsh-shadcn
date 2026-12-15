@@ -43,7 +43,9 @@
 //!   shadcn's; the line is `separator.tsx`'s `bg-border h-px w-full`.
 //! - FieldError's list (`list-disc`, unknown to NSH) draws its bullets as
 //!   text.
-//! - `text-balance`, `[&>a]:…` (links in a description) are left out.
+//! - `text-balance` is left out. `[&>a]:…` (a link in a description) are
+//!   the classes of [`FIELD_DESCRIPTION_LINK`], which the app gives the
+//!   link it puts in the description (a span of its text).
 //!
 //! A press on a [`FieldLabel`] activates its field's control (a checkbox,
 //! a switch, a radio; focuses an input), as an HTML `<label htmlFor>`.
@@ -473,6 +475,9 @@ pub fn FieldTitle(props: FieldTitleProps, _cx: Scope<NoEvent>) -> impl IntoEleme
 pub struct FieldDescriptionProps {
     /// The description's text.
     pub label: Prop<Option<SharedString>>,
+    /// Spans after the text, in its paragraph: a link (shadcn's `<a>`,
+    /// drawn with `[&>a]`'s `underline underline-offset-4`).
+    pub children: Prop<Children>,
 }
 
 /// Every class a description draws with, before the app's.
@@ -488,14 +493,20 @@ pub(crate) fn description_classes(after_legend: bool) -> SharedString {
 #[component]
 pub fn FieldDescription(props: FieldDescriptionProps, _cx: Scope<NoEvent>) -> impl IntoElement {
     let parent = FieldParent::current();
-    text(move || props.label.get().unwrap_or_default()).app_class(move || {
-        let after_legend = matches!(
-            parent,
-            FieldParent::Set(set) if set.legend.get() == Some(FieldLegendVariant::Legend)
-        );
-        Some(description_classes(after_legend))
-    })
+    text(move || props.label.get().unwrap_or_default())
+        .app_class(move || {
+            let after_legend = matches!(
+                parent,
+                FieldParent::Set(set) if set.legend.get() == Some(FieldLegendVariant::Legend)
+            );
+            Some(description_classes(after_legend))
+        })
+        .child(props.children)
 }
+
+/// The classes of a link in a [`FieldDescription`]: its `[&>a]:underline
+/// [&>a]:underline-offset-4 [&>a:hover]:text-primary`.
+pub const FIELD_DESCRIPTION_LINK: &str = "underline underline-offset-4 hover:text-primary";
 
 /// The props of [`FieldSeparator`].
 #[derive(Debug, Clone, PartialEq, Props)]
@@ -605,6 +616,7 @@ mod tests {
             SharedString::from(SEPARATOR_LABEL),
             description_classes(false),
             description_classes(true),
+            SharedString::from(FIELD_DESCRIPTION_LINK),
         ];
         for variant in [FieldLegendVariant::Legend, FieldLegendVariant::Label] {
             all.push(legend_classes(variant, false));
