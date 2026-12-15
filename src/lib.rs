@@ -29,8 +29,9 @@ pub use icon::{IconName, icon, labeled_icon};
 /// The calendar's date type (`chrono`'s), so an app needs no `chrono`
 /// dependency of its own: `NaiveDate::from_ymd_opt(2025, 6, 12)`.
 pub use chrono::NaiveDate;
-/// The value of a [`Calendar`]: one date or a range.
-pub use nsh_base::Date;
+/// The value of a [`Calendar`]: one date or a range; `CalendarValue` its
+/// controlled `selected`, `CalendarMonth` its `default_month`.
+pub use nsh_base::{CalendarMonth, CalendarValue, Date};
 pub use ui::button::{Button, ButtonElement, ButtonEvent, ButtonSize, ButtonVariant};
 #[allow(unused_imports)]
 pub use ui::{basics::*, chat::*, forms::*, layout::*, menus::*, overlays::*};
