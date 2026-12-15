@@ -1,0 +1,11 @@
+{
+  "name": "nsh-shadcn TSX example",
+  "id": "com.example.nshshadcntsxexample",
+  "version": "1.0.0",
+  "build": 1,
+  "dependencies": {
+    "nsh-shadcn": {
+      "path": "../.."
+    }
+  }
+}

@@ -41,9 +41,40 @@ nsh add nsh-shadcn     # any NSH app, TSX included
 ## In a TSX app
 
 ```tsx
-import { Button } from "nsh-shadcn";
+import { mount, signal, View } from "nsh";
+import { Button, Card, CardContent, CardHeader, CardTitle, Field, FieldLabel, Input, Toaster, toast } from "nsh-shadcn";
 
-<Button label="Save" variant="outline" size="sm" onPress={save} />;
+function App() {
+  const name = signal("Ada");
+  return (
+    <View class="flex-1 bg-background text-foreground p-6">
+      <Card>
+        <CardHeader>
+          <CardTitle title="Profile" />
+        </CardHeader>
+        <CardContent>
+          <Field>
+            <FieldLabel label="Name" />
+            <Input value={name()} onChange={(e) => name.set(e.value)} />
+          </Field>
+          <Button label="Save" size="sm" onPress={() => toast.success("Saved", { description: name() })} />
+        </CardContent>
+      </Card>
+      <Toaster />
+    </View>
+  );
+}
+
+mount(App);
+```
+
+Props and values are shadcn's (`variant="outline"`, `size="icon-sm"`); a component's text is a prop (`label`,
+`title`, `text`) since NSH shows text only in a `<Text>`. [`examples/tsx`](https://github.com/caoxing9/nsh-shadcn/tree/main/examples/tsx) is a runnable app (a
+settings screen with tabs, a form, a select, switches, a dialog, a dropdown menu, toasts and dark mode, with its UI
+test) and lists every difference from shadcn's React API. To start an app:
+
+```sh
+nsh init my-app --template ts && cd my-app && nsh add nsh-shadcn
 ```
 
 ## Components
