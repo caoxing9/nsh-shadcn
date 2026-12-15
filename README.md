@@ -108,13 +108,20 @@ reaches `rounded-(--radius…)` classes and `theme().radius`, not the components
 | Chat | Attachment, Bubble, Marker, Message, Message Scroller, Direction |
 
 ¹ Partial. Navigation Menu opens on press (no hover-open, shared viewport or indicator). Sidebar has no mobile sheet,
-collapsed-state tooltips, sub-menus, menu badges/actions or rail.
+collapsed-state tooltips or menu badges.
 
 ² Data Table is shadcn's guide, not a component: a gallery page composing Table, Checkbox, Dropdown Menu, Input and
 Button, on `DataTableState`, a small headless state (sort, filters, column visibility, selection, pages) in place of
 TanStack Table.
 
 Not ported: `form` (a react-hook-form wrapper; Field covers the layout).
+
+## Blocks
+
+[`examples/blocks`](https://github.com/caoxing9/nsh-shadcn/tree/main/examples/blocks): shadcn/ui's blocks, full-window
+templates built with these components only: `login-01` (a login form) and `sidebar-07` (an app shell whose sidebar
+collapses to icons, with a team switcher, collapsible navigation, project actions and a user menu). `cd examples/blocks
+&& nsh run`; `mod+]` shows the next block.
 
 ## FAQ
 

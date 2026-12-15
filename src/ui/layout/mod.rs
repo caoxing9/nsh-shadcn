@@ -55,6 +55,11 @@ pub use sidebar::{
     SidebarMenuButtonVariant, SidebarMenuElement, SidebarMenuItem, SidebarMenuItemElement,
     SidebarProvider, SidebarProviderElement, SidebarProviderEvent, SidebarSeparator,
     SidebarSeparatorElement, SidebarSide, SidebarTrigger, SidebarTriggerElement, SidebarVariant,
+    SidebarMenuAction, SidebarMenuActionElement, SidebarMenuActionEvent, SidebarMenuSub,
+    SidebarMenuSubButton, SidebarMenuSubButtonElement, SidebarMenuSubButtonEvent,
+    SidebarMenuSubButtonSize, SidebarMenuSubElement, SidebarMenuSubItem,
+    SidebarMenuSubItemElement, SidebarRail, SidebarRailElement, SidebarState, UseSidebar,
+    use_sidebar,
 };
 pub use tabs::{
     Tabs, TabsContent, TabsContentElement, TabsElement, TabsEvent, TabsList, TabsListElement,
@@ -267,6 +272,31 @@ pub fn sidebar_menu_item() -> SidebarMenuItemElement {
 /// An item's button: `sidebar_menu_button("Inbox").icon(Some(IconName::Inbox))`.
 pub fn sidebar_menu_button(label: impl Into<SharedString>) -> SidebarMenuButtonElement {
     sidebar::sidebar_menu_button().label(Some(label.into()))
+}
+
+/// A small button at the end of an item's button: `sidebar_menu_action().show_on_hover(true)`.
+pub fn sidebar_menu_action() -> SidebarMenuActionElement {
+    sidebar::sidebar_menu_action()
+}
+
+/// The items under a [`SidebarMenuItem`].
+pub fn sidebar_menu_sub() -> SidebarMenuSubElement {
+    sidebar::sidebar_menu_sub()
+}
+
+/// An item of a [`SidebarMenuSub`].
+pub fn sidebar_menu_sub_item() -> SidebarMenuSubItemElement {
+    sidebar::sidebar_menu_sub_item()
+}
+
+/// A [`SidebarMenuSubItem`]'s link: `sidebar_menu_sub_button("History")`.
+pub fn sidebar_menu_sub_button(label: impl Into<SharedString>) -> SidebarMenuSubButtonElement {
+    sidebar::sidebar_menu_sub_button().label(Some(label.into()))
+}
+
+/// The strip along a [`Sidebar`]'s inner edge that opens and collapses it.
+pub fn sidebar_rail() -> SidebarRailElement {
+    sidebar::sidebar_rail()
 }
 
 /// A line between a [`Sidebar`]'s parts.
