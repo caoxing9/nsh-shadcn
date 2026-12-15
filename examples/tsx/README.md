@@ -29,8 +29,7 @@ nsh run
 ```
 
 Or copy this folder and point its dependency at a published version: `nsh remove nsh-shadcn && nsh add nsh-shadcn`.
-(`toast` from TSX and shadcn's dashed values such as `size="icon-sm"` arrived after nsh-shadcn 0.1.1: until a newer
-version is on crates.io, add it from GitHub.)
+(`toast` from TSX and shadcn's dashed values such as `size="icon-sm"` need nsh-shadcn 0.1.2 or later.)
 
 ## From React's shadcn/ui to TSX on NSH
 
