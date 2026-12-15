@@ -64,8 +64,21 @@ test("message-scroller: opens at the end, anchors a new turn, scrolls back to th
   await app.press("label:Send");
   await app.wait(300);
   await app.press("label:Send");
-  await app.wait(3000);
-  const long = app.layout("text:" + app.texts().find((t) => t.startsWith("MessageScrollerContent is a live region"))!)!;
+  // Until it has streamed far enough to reach the view's end: 3 s on a fast
+  // machine, longer on a CI runner.
+  const longReply = () => {
+    const text = app.texts().find((t) => t.startsWith("MessageScrollerContent is a live region"));
+    return text === undefined ? null : app.layout("text:" + text);
+  };
+  await app.waitUntil(
+    () => {
+      const [long, now] = [longReply(), app.layout("label:Messages")!];
+      return long !== null && long.y + long.height > now.y + now.height - 40;
+    },
+    { timeout: 15000 },
+  );
+  await app.wait(300);
+  const long = longReply()!;
   const now = app.layout("label:Messages")!;
   expect(long.y + long.height).toBeLessThanOrEqual(now.y + now.height + 1);
   expect(long.y + long.height).toBeGreaterThan(now.y + now.height - 40);
