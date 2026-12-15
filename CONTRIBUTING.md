@@ -1,0 +1,50 @@
+# Contributing
+
+[AGENTS.md](AGENTS.md) says how a component is ported and verified, [DESIGN.md](DESIGN.md) why. Every change goes
+through a pull request; CI runs on each.
+
+## CI
+
+`.github/workflows/ci.yml`, on pull requests and `main`:
+
+- **Library** (macOS, Linux, Windows): `cargo test --lib` (every class string known to NSH's parser, every unit test)
+  and `cargo clippy --all-targets -- -D warnings`, on a pinned Rust (`RUST_VERSION`).
+- **Gallery UI tests** (macOS, Linux, Windows): builds `examples/gallery`, installs the NSH CLI (`NSH_VERSION`, with
+  NSH's own installer) and runs every `examples/gallery/tests/*.test.tsx` in real windows
+  (`nsh test --target <platform>`; on Linux on Xvfb). Each platform's screenshots and JUnit reports are uploaded as
+  the `gallery-<platform>` artifact.
+
+Two scheduled workflows open issues instead of changing code:
+
+- **Upstream drift** (weekly, `.github/workflows/upstream-drift.yml`): `python3 -I tools/upstream.py` compares each
+  ported shadcn source, at the commit `tools/upstream.json` records for it, with the same file upstream now, and lists
+  the strings that changed. After porting a component's change, record it:
+  `python3 -I tools/upstream.py --accept <name>`. A newly ported component gets its line in `tools/upstream.json`, and
+  its module doc names its shadcn file ("after shadcn/ui's `<name>.tsx`"): the check fails when the two disagree.
+- **NSH release watch** (daily, `.github/workflows/nsh-release.yml`): `python3 -I tools/nsh_release.py` opens an issue
+  once per stable NSH release newer than `Cargo.toml`'s (nightlies and pre-releases are ignored).
+
+## Screenshots
+
+`screenshots/` holds the macOS screenshots the gallery's tests take (`nsh test --target macos`), compared with
+`reference/` (AGENTS.md, "Verify").
+
+`app.screenshot` on macOS asks the window server for the window as it composited it (Core Animation filters such as
+`dark:brightness-[0.2]`, the window's rounded corners). When the window server's picture is blank, NSH draws the window
+in process instead, which loses those, and the test output says so:
+
+```
+warn screenshot drawn in process, which differs from the screen: the window server's picture is blank
+```
+
+That happens when the **display is asleep** (or the screen locked) while the tests run: it is not a permission (an
+app's own windows need no Screen Recording permission). Keep the display awake for the run and check the output for
+that line before committing screenshots:
+
+```sh
+cd examples/gallery
+caffeinate -d nsh test --target macos tests/basics.test.tsx
+```
+
+`nsh test --target macos` opens its windows on the first display besides the primary one (`--display <N>` picks
+another): that display must be awake too.
