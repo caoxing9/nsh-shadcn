@@ -16,6 +16,7 @@
 "pagination": "Pagination with page navigation, next and previous links.",
 "progress": "Displays an indicator showing the completion progress of a task, typically displayed as a progress bar.",
 "table": "A responsive table component.",
+"data-table": "Powerful table and datagrids built using TanStack Table.",
 "input": "A text input component for forms and user data entry with built-in styling and accessibility features.",
 "textarea": "Displays a form textarea or a component that looks like a textarea.",
 "checkbox": "A control that allows the user to toggle between checked and not checked.",

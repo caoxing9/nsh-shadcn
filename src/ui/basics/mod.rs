@@ -15,6 +15,7 @@ mod avatar;
 mod badge;
 mod breadcrumb;
 mod card;
+mod data_table;
 mod empty;
 mod item;
 mod kbd;
@@ -47,6 +48,7 @@ pub use card::{
     CardDescriptionElement, CardElement, CardFooter, CardFooterElement, CardHeader,
     CardHeaderElement, CardTitle, CardTitleElement,
 };
+pub use data_table::{DataTableRow, DataTableState, DataTableValue, SortDirection};
 pub use empty::{
     Empty, EmptyContent, EmptyContentElement, EmptyDescription, EmptyDescriptionElement,
     EmptyElement, EmptyHeader, EmptyHeaderElement, EmptyMedia, EmptyMediaElement,

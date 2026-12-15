@@ -100,7 +100,7 @@ reaches `rounded-(--radius…)` classes and `theme().radius`, not the components
 | Family | Components |
 |---|---|
 | Actions | Button, Button Group, Toggle, Toggle Group |
-| Basics | Alert, Aspect Ratio, Avatar, Badge, Breadcrumb, Card, Empty, Item, Kbd, Label, Pagination, Progress, Separator, Skeleton, Spinner, Table |
+| Basics | Alert, Aspect Ratio, Avatar, Badge, Breadcrumb, Card, Empty, Item, Kbd, Label, Pagination, Progress, Separator, Skeleton, Spinner, Table, Data Table² |
 | Forms | Checkbox, Field, Input, Input Group, Input OTP, Native Select, Radio Group, Slider, Switch, Textarea |
 | Overlays | Alert Dialog, Dialog, Drawer, Hover Card, Popover, Sheet, Sonner (toasts), Tooltip |
 | Menus | Combobox, Command, Context Menu, Dropdown Menu, Menubar, Navigation Menu¹, Select |
@@ -109,6 +109,10 @@ reaches `rounded-(--radius…)` classes and `theme().radius`, not the components
 
 ¹ Partial. Navigation Menu opens on press (no hover-open, shared viewport or indicator). Sidebar has no mobile sheet,
 collapsed-state tooltips, sub-menus, menu badges/actions or rail.
+
+² Data Table is shadcn's guide, not a component: a gallery page composing Table, Checkbox, Dropdown Menu, Input and
+Button, on `DataTableState`, a small headless state (sort, filters, column visibility, selection, pages) in place of
+TanStack Table.
 
 Not ported: `form` (a react-hook-form wrapper; Field covers the layout).
 
