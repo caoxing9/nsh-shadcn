@@ -1,7 +1,8 @@
 //! The basics family's pages: Badge, Card, Separator, Label, Kbd, Skeleton,
 //! Spinner, Alert, Avatar, Aspect Ratio, Empty, Item, Breadcrumb,
 //! Pagination, Progress, Table and Data Table, each with the examples
-//! shadcn's docs show.
+//! shadcn's docs show, and Typography: shadcn ships no component for it,
+//! only classes for the page's own elements (`typography-*.tsx`), drawn here.
 
 use nsh_base::theme;
 use nsh_core::element::{ImageSrc, input};
@@ -96,6 +97,11 @@ pub fn pages() -> Vec<Page> {
             id: "data-table",
             title: "Data Table",
             body: || body(data_table()),
+        },
+        Page {
+            id: "typography",
+            title: "Typography",
+            body: || body(typography()),
         },
     ]
 }
@@ -1126,4 +1132,139 @@ fn data_table() -> View {
                 .child(ui::table().child(header).child(body)),
         )
         .child(footer)
+}
+
+// ---- Typography --------------------------------------------------------------
+//
+// shadcn's `typography-*.tsx` examples: HTML elements with utility classes,
+// word for word except where NSH has no such class:
+//
+// - `scroll-m-20` (the scroll margin of an anchor's target) is left out: NSH
+//   has no scroll margins.
+// - `border`, `border-b`, `border-l-2` name their color, `border-border`
+//   (shadcn's global `* { @apply border-border }`).
+// - `[&:not(:first-child)]:mt-6` is the paragraph's `mt-6` unless it is its
+//   parent's first child; `[&>li]:mt-2` is each item's `mt-2`.
+// - `list-disc` is a disc of the item's own (NSH has no list markers), in
+//   the list's `ml-6` margin where the browser puts its outside marker.
+// - The table is views: `border-collapse` (the browser's base style of a
+//   table) draws one line between two cells, so each cell has `border-r
+//   border-b`, the first column `border-l`, the header `border-t` (the row's
+//   `border-t` collapses into them); the columns share the width. `[&[align=…]]`
+//   (no cell sets `align`) and the wrapper's `overflow-y-auto` (nothing
+//   overflows) are left out.
+
+/// A view with `classes`.
+fn el(classes: &'static str) -> View {
+    view().app_class(cls(classes))
+}
+
+/// A text with `classes`.
+fn words(content: &'static str, classes: &'static str) -> Text {
+    text(content).app_class(cls(classes))
+}
+
+/// `typography-p.tsx`'s paragraph, `first` when it is its parent's first
+/// child.
+fn typography_p(content: &'static str, first: bool) -> Text {
+    text(content).app_class(Some(SharedString::from(if first {
+        "leading-7"
+    } else {
+        "leading-7 mt-6"
+    })))
+}
+
+/// `typography-list.tsx`'s list item: `mt-2`, its disc in the list's margin.
+fn typography_li(content: &'static str) -> View {
+    el("relative mt-2")
+        .child(el("absolute -left-[13px] top-[10px] size-[5px] rounded-full bg-foreground"))
+        .child(text(content))
+}
+
+/// `typography-table.tsx`'s cell; `header` for a `th`, `first` in the first
+/// column.
+fn typography_cell(content: &'static str, header: bool, first: bool) -> View {
+    let classes = match (header, first) {
+        (true, true) => "flex-1 border-r border-b border-l border-border px-4 py-2 text-left font-bold",
+        (true, false) => "flex-1 border-r border-b border-border px-4 py-2 text-left font-bold",
+        (false, true) => "flex-1 border-r border-b border-l border-border px-4 py-2 text-left",
+        (false, false) => "flex-1 border-r border-b border-border px-4 py-2 text-left",
+    };
+    el(classes).child(text(content))
+}
+
+/// `typography-table.tsx`'s row (`tr`).
+fn typography_tr(cells: [&'static str; 2], header: bool) -> View {
+    let classes = if header { "flex-row m-0 border-t border-border p-0 even:bg-muted" } else { "flex-row m-0 p-0 even:bg-muted" };
+    el(classes)
+        .child(typography_cell(cells[0], header, true))
+        .child(typography_cell(cells[1], header, false))
+}
+
+fn typography_table() -> View {
+    el("my-6 w-full").child(
+        el("w-full")
+            .child(el("").child(typography_tr(["King's Treasury", "People's happiness"], true)))
+            .child(
+                el("")
+                    .child(typography_tr(["Empty", "Overflowing"], false))
+                    .child(typography_tr(["Modest", "Satisfied"], false))
+                    .child(typography_tr(["Full", "Ecstatic"], false)),
+            ),
+    )
+}
+
+fn typography() -> View {
+    let column = || el("flex min-w-0 flex-1 flex-col gap-4");
+    let start = |content: Text| el("flex flex-col items-start").child(content);
+    el("flex flex-col gap-6")
+        .child(words(
+            "Taxing Laughter: The Joke Tax Chronicles",
+            "text-center text-4xl font-extrabold tracking-tight text-balance",
+        ))
+        .child(
+            el("flex flex-row items-start gap-6")
+                .child(
+                    column()
+                        .child(words(
+                            "The People of the Kingdom",
+                            "border-b border-border pb-2 text-3xl font-semibold tracking-tight first:mt-0",
+                        ))
+                        .child(words("The Joke Tax", "text-2xl font-semibold tracking-tight"))
+                        .child(words("People stopped telling jokes", "text-xl font-semibold tracking-tight"))
+                        .child(words(
+                            "A modal dialog that interrupts the user with important content and expects \
+                             a response.",
+                            "text-xl text-muted-foreground",
+                        ))
+                        .child(words("Are you absolutely sure?", "text-lg font-semibold")),
+                )
+                .child(
+                    column()
+                        .child(typography_p(
+                            "The king, seeing how much happier his subjects were, realized the error of \
+                             his ways and repealed the joke tax.",
+                            true,
+                        ))
+                        .child(words(
+                            "\"After all,\" he said, \"everyone enjoys a good joke, so it's only fair that \
+                             they should pay for the privilege.\"",
+                            "mt-6 border-l-2 border-border pl-6 italic",
+                        ))
+                        .child(start(words(
+                            "@radix-ui/react-alert-dialog",
+                            "relative rounded bg-muted px-[0.3rem] py-[0.2rem] font-mono text-sm font-semibold",
+                        )))
+                        .child(start(words("Email address", "text-sm leading-none font-medium")))
+                        .child(words("Enter your email address.", "text-sm text-muted-foreground")),
+                )
+                .child(
+                    column().child(typography_table()).child(
+                        el("my-6 ml-6")
+                            .child(typography_li("1st level of puns: 5 gold coins"))
+                            .child(typography_li("2nd level of jokes: 10 gold coins"))
+                            .child(typography_li("3rd level of one-liners : 20 gold coins")),
+                    ),
+                ),
+        )
 }

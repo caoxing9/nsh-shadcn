@@ -123,6 +123,9 @@ templates built with these components only: `login-01` (a login form) and `sideb
 collapses to icons, with a team switcher, collapsible navigation, project actions and a user menu). `cd examples/blocks
 && nsh run`; `mod+]` shows the next block.
 
+Compositions, as in shadcn (no component of their own; the gallery shows them): Date Picker (Popover and
+Calendar), Typography (classes on text).
+
 ## FAQ
 
 **Is there a shadcn/ui for Rust?** This is one: shadcn/ui's new-york-v4 components with shadcn's own class strings,

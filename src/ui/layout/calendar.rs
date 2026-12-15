@@ -20,8 +20,11 @@
 //! - The header is `nsh_base`'s row of Previous, the caption and Next
 //!   (react-day-picker's `nav` is placed over the caption): the arrows
 //!   go to its ends with `first:mr-auto` / `last:ml-auto`, the caption
-//!   between. With several months their captions sit side by side in the
-//!   middle rather than over each month.
+//!   between. With several months each month's caption ("January 2022",
+//!   `nsh_base`'s month title, no toggles) takes an equal share of the
+//!   row between the arrows (a typed width: the months' `size-8` days and
+//!   `gap-4`, less the arrows), so it sits near the middle of its month
+//!   rather than exactly over it.
 //! - The caption's month and year are `nsh_base`'s toggles, which open its
 //!   month and year views (react-day-picker's caption is a label); with
 //!   `caption_layout="dropdown"` they are drawn as shadcn's dropdowns
@@ -37,7 +40,7 @@
 //!   drawn as ghost buttons, the shown one `bg-primary`.
 //! - `showOutsideDays={false}` hides them (`data-outside:invisible`).
 
-use nsh_base::{CalendarEntry, CalendarItemKind, Date};
+use nsh_base::{CalendarEntry, CalendarItemKind, CalendarMonth, CalendarValue, Date};
 use nsh_core::prelude::*;
 
 use crate::cn::cn;
@@ -151,8 +154,15 @@ pub(crate) fn picker_classes() -> SharedString {
     cn([GHOST, "h-8 w-full px-2 group-selected:bg-primary group-selected:text-primary-foreground"])
 }
 
+/// The width of each month's title with `months` months: the months
+/// (`size-8` days, `gap-4` between) less the two arrows, shared.
+fn title_width(months: u32) -> f32 {
+    let months = months.max(1) as f32;
+    (months * 7.0 * 32.0 + (months - 1.0) * 16.0 - 2.0 * 32.0) / months
+}
+
 /// What an item shows, by kind.
-fn render(entry: &CalendarEntry, layout: CalendarCaptionLayout) -> AnyElement {
+fn render(entry: &CalendarEntry, layout: CalendarCaptionLayout, months: u32) -> AnyElement {
     let class = |c: &str| Some(SharedString::from(c.to_owned()));
     let month_name = |m: i32| MONTHS[((m - 1).clamp(0, 11)) as usize];
     match entry.kind {
@@ -164,6 +174,17 @@ fn render(entry: &CalendarEntry, layout: CalendarCaptionLayout) -> AnyElement {
             view()
                 .app_class(Some(nav_classes()))
                 .child(icon(name).app_class(class("size-4")))
+                .into_element()
+        }
+        // With several months, each month's title: "January 2022".
+        CalendarItemKind::MonthToggle if months > 1 && layout == CalendarCaptionLayout::Label => {
+            view()
+                .w(px(title_width(months)))
+                .items_center()
+                .child(
+                    text(format!("{} {}", month_name(entry.value), entry.year))
+                        .app_class(class(CAPTION_LABEL)),
+                )
                 .into_element()
         }
         CalendarItemKind::MonthToggle | CalendarItemKind::YearToggle => {
@@ -221,11 +242,19 @@ pub struct CalendarProps {
     /// `single` (a date) or `range` (a start and an end).
     #[prop(default)]
     pub mode: Prop<CalendarMode>,
-    /// The selected date or range at first (react-day-picker's
-    /// `defaultSelected`; its `selected`, held by the app, is
-    /// `nsh_base::Calendar`'s `value`).
+    /// The selected date or range (controlled, react-day-picker's
+    /// `selected`): the app owns it and sets it in `on_select`. Left out,
+    /// the calendar keeps its own, from `default_selected`.
+    #[prop(default)]
+    pub selected: Prop<CalendarValue>,
+    /// The selected date or range at first, while `selected` is not set
+    /// (react-day-picker's `defaultSelected`).
     #[prop(default)]
     pub default_selected: Prop<Date>,
+    /// The month shown at first while nothing is selected, as a date in it
+    /// (react-day-picker's `defaultMonth`, `CalendarMonth(date)`;
+    /// default: today's month). A selection's month comes first.
+    pub default_month: Prop<Option<CalendarMonth>>,
     /// `label` ("June 2025", the default) or `dropdown`.
     #[prop(default)]
     pub caption_layout: Prop<CalendarCaptionLayout>,
@@ -259,7 +288,9 @@ pub fn Calendar(props: CalendarProps, cx: Scope<CalendarEvent>) -> impl IntoElem
     let outside = props.show_outside_days;
     nsh_base::calendar()
         .range(move || props.mode.get() == CalendarMode::Range)
+        .value(props.selected)
         .default_value(props.default_selected)
+        .default_month(props.default_month)
         .number_of_months(props.number_of_months)
         .first_day_of_week(props.week_starts_on)
         .disabled_matcher(props.disabled_matcher)
@@ -275,7 +306,9 @@ pub fn Calendar(props: CalendarProps, cx: Scope<CalendarEvent>) -> impl IntoElem
         .month_class(Some(SharedString::from(MONTH)))
         .row_class(Some(SharedString::from(ROW)))
         .item_class(move || Some(item_classes(outside.get())))
-        .render_item(move |entry: &CalendarEntry| render(entry, layout.get()))
+        .render_item(move |entry: &CalendarEntry| {
+            render(entry, layout.get(), props.number_of_months.get())
+        })
         .on_change(move |date: &Date| cx.emit(CalendarEvent::Select(*date)))
         .app_class(Some(SharedString::from(ROOT)))
 }
@@ -311,5 +344,12 @@ mod tests {
         ];
         let unknown: Vec<_> = all.iter().flat_map(|c| crate::cn::unknown_classes(c)).collect();
         assert!(unknown.is_empty(), "classes NSH does not know: {unknown:?}");
+    }
+
+    #[test]
+    fn month_titles_share_the_row_between_the_arrows() {
+        // Two months: 2 × 224 + 16 between, less the two 32-point arrows.
+        assert_eq!(title_width(2), 200.0);
+        assert_eq!(title_width(3), (3.0 * 224.0 + 32.0 - 64.0) / 3.0);
     }
 }

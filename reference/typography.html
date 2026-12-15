@@ -1,0 +1,40 @@
+<!doctype html><html><head><meta charset="utf-8">
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+<style>:root{--radius:0.625rem;--background:oklch(1 0 0);--foreground:oklch(0.145 0 0);--card:oklch(1 0 0);--card-foreground:oklch(0.145 0 0);--popover:oklch(1 0 0);--popover-foreground:oklch(0.145 0 0);--primary:oklch(0.205 0 0);--primary-foreground:oklch(0.985 0 0);--secondary:oklch(0.97 0 0);--secondary-foreground:oklch(0.205 0 0);--muted:oklch(0.97 0 0);--muted-foreground:oklch(0.556 0 0);--accent:oklch(0.97 0 0);--accent-foreground:oklch(0.205 0 0);--destructive:oklch(0.577 0.245 27.325);--border:oklch(0.922 0 0);--input:oklch(0.922 0 0);--ring:oklch(0.708 0 0);--chart-1:oklch(0.87 0 0);--chart-2:oklch(0.556 0 0);--chart-3:oklch(0.439 0 0);--chart-4:oklch(0.371 0 0);--chart-5:oklch(0.269 0 0);--sidebar:oklch(0.985 0 0);--sidebar-foreground:oklch(0.145 0 0);--sidebar-primary:oklch(0.205 0 0);--sidebar-primary-foreground:oklch(0.985 0 0);--sidebar-accent:oklch(0.97 0 0);--sidebar-accent-foreground:oklch(0.205 0 0);--sidebar-border:oklch(0.922 0 0);--sidebar-ring:oklch(0.708 0 0);} .dark{--background:oklch(0.145 0 0);--foreground:oklch(0.985 0 0);--card:oklch(0.205 0 0);--card-foreground:oklch(0.985 0 0);--popover:oklch(0.205 0 0);--popover-foreground:oklch(0.985 0 0);--primary:oklch(0.922 0 0);--primary-foreground:oklch(0.205 0 0);--secondary:oklch(0.269 0 0);--secondary-foreground:oklch(0.985 0 0);--muted:oklch(0.269 0 0);--muted-foreground:oklch(0.708 0 0);--accent:oklch(0.269 0 0);--accent-foreground:oklch(0.985 0 0);--destructive:oklch(0.704 0.191 22.216);--border:oklch(1 0 0 / 10%);--input:oklch(1 0 0 / 15%);--ring:oklch(0.556 0 0);--chart-1:oklch(0.87 0 0);--chart-2:oklch(0.556 0 0);--chart-3:oklch(0.439 0 0);--chart-4:oklch(0.371 0 0);--chart-5:oklch(0.269 0 0);--sidebar:oklch(0.205 0 0);--sidebar-foreground:oklch(0.985 0 0);--sidebar-primary:oklch(0.488 0.243 264.376);--sidebar-primary-foreground:oklch(0.985 0 0);--sidebar-accent:oklch(0.269 0 0);--sidebar-accent-foreground:oklch(0.985 0 0);--sidebar-border:oklch(1 0 0 / 10%);--sidebar-ring:oklch(0.556 0 0);}</style>
+<style type="text/tailwindcss">
+@custom-variant dark (&:is(.dark *));
+@theme inline { --color-background: var(--background);--color-foreground: var(--foreground);--color-card: var(--card);--color-card-foreground: var(--card-foreground);--color-popover: var(--popover);--color-popover-foreground: var(--popover-foreground);--color-primary: var(--primary);--color-primary-foreground: var(--primary-foreground);--color-secondary: var(--secondary);--color-secondary-foreground: var(--secondary-foreground);--color-muted: var(--muted);--color-muted-foreground: var(--muted-foreground);--color-accent: var(--accent);--color-accent-foreground: var(--accent-foreground);--color-destructive: var(--destructive);--color-border: var(--border);--color-input: var(--input);--color-ring: var(--ring);--color-chart-1: var(--chart-1);--color-chart-2: var(--chart-2);--color-chart-3: var(--chart-3);--color-chart-4: var(--chart-4);--color-chart-5: var(--chart-5);--color-sidebar: var(--sidebar);--color-sidebar-foreground: var(--sidebar-foreground);--color-sidebar-primary: var(--sidebar-primary);--color-sidebar-primary-foreground: var(--sidebar-primary-foreground);--color-sidebar-accent: var(--sidebar-accent);--color-sidebar-accent-foreground: var(--sidebar-accent-foreground);--color-sidebar-border: var(--sidebar-border);--color-sidebar-ring: var(--sidebar-ring); --radius-sm: calc(var(--radius) - 4px); --radius-md: calc(var(--radius) - 2px); --radius-lg: var(--radius); --radius-xl: calc(var(--radius) + 4px); }
+@layer base { * { @apply border-border outline-ring/50; } body { @apply bg-background text-foreground; } }
+</style>
+<style>html,body{margin:0;font-family:-apple-system,BlinkMacSystemFont,system-ui,sans-serif;-webkit-font-smoothing:antialiased}</style>
+</head><body>
+<div style="width:880px;height:640px;overflow:hidden" class="relative box-border flex flex-col gap-8 bg-background p-8 text-foreground">
+<div class="flex flex-row items-center justify-between"><div class="text-2xl font-semibold">Typography</div><button class="inline-flex shrink-0 items-center justify-center gap-2 rounded-md text-sm font-medium whitespace-nowrap transition-all outline-none border bg-background shadow-xs dark:border-input dark:bg-input/30 h-8 gap-1.5 px-3">Toggle theme</button></div>
+<!-- title: Typography -->
+<div class="flex flex-col gap-6">
+<div class="flex flex-col"><h1 class="scroll-m-20 text-center text-4xl font-extrabold tracking-tight text-balance">Taxing Laughter: The Joke Tax Chronicles</h1></div>
+<div class="flex flex-row items-start gap-6">
+<div class="flex min-w-0 flex-1 flex-col gap-4">
+<div class="flex flex-col"><h2 class="scroll-m-20 border-b pb-2 text-3xl font-semibold tracking-tight first:mt-0">The People of the Kingdom</h2></div>
+<div class="flex flex-col"><h3 class="scroll-m-20 text-2xl font-semibold tracking-tight">The Joke Tax</h3></div>
+<div class="flex flex-col"><h4 class="scroll-m-20 text-xl font-semibold tracking-tight">People stopped telling jokes</h4></div>
+<div class="flex flex-col"><p class="text-xl text-muted-foreground">A modal dialog that interrupts the user with important content and expects a response.</p></div>
+<div class="flex flex-col"><div class="text-lg font-semibold">Are you absolutely sure?</div></div>
+</div>
+<div class="flex min-w-0 flex-1 flex-col gap-4">
+<div class="flex flex-col"><p class="leading-7 [&amp;:not(:first-child)]:mt-6">The king, seeing how much happier his subjects were, realized the error of his ways and repealed the joke tax.</p></div>
+<div class="flex flex-col"><blockquote class="mt-6 border-l-2 pl-6 italic">&quot;After all,&quot; he said, &quot;everyone enjoys a good joke, so it&apos;s only fair that they should pay for the privilege.&quot;</blockquote></div>
+<div class="flex flex-col items-start"><code class="relative rounded bg-muted px-[0.3rem] py-[0.2rem] font-mono text-sm font-semibold">@radix-ui/react-alert-dialog</code></div>
+<div class="flex flex-col items-start"><small class="text-sm leading-none font-medium">Email address</small></div>
+<div class="flex flex-col"><p class="text-sm text-muted-foreground">Enter your email address.</p></div>
+</div>
+<div class="flex min-w-0 flex-1 flex-col gap-4">
+<div class="flex flex-col"><div class="my-6 w-full overflow-y-auto"><table class="w-full"><thead><tr class="m-0 border-t p-0 even:bg-muted"><th class="border px-4 py-2 text-left font-bold [&amp;[align=center]]:text-center [&amp;[align=right]]:text-right">King&apos;s Treasury</th><th class="border px-4 py-2 text-left font-bold [&amp;[align=center]]:text-center [&amp;[align=right]]:text-right">People&apos;s happiness</th></tr></thead><tbody><tr class="m-0 border-t p-0 even:bg-muted"><td class="border px-4 py-2 text-left [&amp;[align=center]]:text-center [&amp;[align=right]]:text-right">Empty</td><td class="border px-4 py-2 text-left [&amp;[align=center]]:text-center [&amp;[align=right]]:text-right">Overflowing</td></tr><tr class="m-0 border-t p-0 even:bg-muted"><td class="border px-4 py-2 text-left [&amp;[align=center]]:text-center [&amp;[align=right]]:text-right">Modest</td><td class="border px-4 py-2 text-left [&amp;[align=center]]:text-center [&amp;[align=right]]:text-right">Satisfied</td></tr><tr class="m-0 border-t p-0 even:bg-muted"><td class="border px-4 py-2 text-left [&amp;[align=center]]:text-center [&amp;[align=right]]:text-right">Full</td><td class="border px-4 py-2 text-left [&amp;[align=center]]:text-center [&amp;[align=right]]:text-right">Ecstatic</td></tr></tbody></table></div></div>
+<div class="flex flex-col"><ul class="my-6 ml-6 list-disc [&amp;&gt;li]:mt-2"><li>1st level of puns: 5 gold coins</li><li>2nd level of jokes: 10 gold coins</li><li>3rd level of one-liners : 20 gold coins</li></ul></div>
+</div>
+</div>
+</div>
+
+</div>
+<script>document.documentElement.classList.toggle('dark', location.hash === '#dark')</script>
+</body></html>
