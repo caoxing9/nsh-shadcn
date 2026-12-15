@@ -59,12 +59,16 @@ const CONTROL_TEXTAREA: &str = "flex-1 rounded-none border-0 bg-transparent py-3
 pub enum InputGroupAddonAlign {
     /// Before the control, on its line.
     #[default]
+    #[prop(rename = "inline-start", alias = "inlineStart")]
     InlineStart,
     /// After the control, on its line.
+    #[prop(rename = "inline-end", alias = "inlineEnd")]
     InlineEnd,
     /// Above the control, across the group.
+    #[prop(rename = "block-start", alias = "blockStart")]
     BlockStart,
     /// Below the control, across the group.
+    #[prop(rename = "block-end", alias = "blockEnd")]
     BlockEnd,
 }
 
@@ -244,8 +248,10 @@ pub enum InputGroupButtonSize {
     /// 32 points tall.
     Sm,
     /// A 24-point square.
+    #[prop(rename = "icon-xs", alias = "iconXs")]
     IconXs,
     /// A 32-point square.
+    #[prop(rename = "icon-sm", alias = "iconSm")]
     IconSm,
 }
 
@@ -442,5 +448,31 @@ mod tests {
             unknown.extend(crate::cn::unknown_classes(&classes));
         }
         assert!(unknown.is_empty(), "classes NSH does not know: {unknown:?}");
+    }
+
+    /// TSX takes shadcn's values for `align` and `size` (`"inline-end"`,
+    /// `"icon-xs"`); the camel-case names of earlier versions are read too.
+    #[test]
+    fn values_are_shadcns() {
+        let aligns: Vec<_> = [
+            InputGroupAddonAlign::InlineStart,
+            InputGroupAddonAlign::InlineEnd,
+            InputGroupAddonAlign::BlockStart,
+            InputGroupAddonAlign::BlockEnd,
+        ]
+        .iter()
+        .map(PropEnum::js_name)
+        .collect();
+        assert_eq!(aligns, ["inline-start", "inline-end", "block-start", "block-end"]);
+        let sizes: Vec<_> = [
+            InputGroupButtonSize::Xs,
+            InputGroupButtonSize::Sm,
+            InputGroupButtonSize::IconXs,
+            InputGroupButtonSize::IconSm,
+        ]
+        .iter()
+        .map(PropEnum::js_name)
+        .collect();
+        assert_eq!(sizes, ["xs", "sm", "icon-xs", "icon-sm"]);
     }
 }

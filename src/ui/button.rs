@@ -81,10 +81,13 @@ pub enum ButtonSize {
     /// A 36-point square, for an icon alone.
     Icon,
     /// A 24-point square.
+    #[prop(rename = "icon-xs", alias = "iconXs")]
     IconXs,
     /// A 32-point square.
+    #[prop(rename = "icon-sm", alias = "iconSm")]
     IconSm,
     /// A 40-point square.
+    #[prop(rename = "icon-lg", alias = "iconLg")]
     IconLg,
 }
 
@@ -272,5 +275,25 @@ mod tests {
             }
         }
         assert!(unknown.is_empty(), "classes NSH does not know: {unknown:?}");
+    }
+
+    /// TSX takes shadcn's values for `size` (`"icon-sm"`); the camel-case
+    /// names of earlier versions (`"iconSm"`) are read too.
+    #[test]
+    fn sizes_are_shadcns_values() {
+        let names: Vec<_> = [
+            ButtonSize::Default,
+            ButtonSize::Xs,
+            ButtonSize::Sm,
+            ButtonSize::Lg,
+            ButtonSize::Icon,
+            ButtonSize::IconXs,
+            ButtonSize::IconSm,
+            ButtonSize::IconLg,
+        ]
+        .iter()
+        .map(PropEnum::js_name)
+        .collect();
+        assert_eq!(names, ["default", "xs", "sm", "lg", "icon", "icon-xs", "icon-sm", "icon-lg"]);
     }
 }
