@@ -13,8 +13,14 @@ neutral theme and its base layer, with Tailwind 4 in the browser. Open it
 with `#dark` for the dark theme. Screenshot it at 880 x 640, device scale 2,
 as reference/<page>-{light,dark}.png.
 
-    python3 tools/reference.py button     # one page
-    python3 tools/reference.py            # every page
+A block (`tools/reference/blocks/<id>.html`, shadcn's blocks: a login page,
+an app shell) is a page of its own: its body fills a 1280 x 800 page
+(`examples/blocks`' window), with no header. Screenshot it at 1280 x 800,
+device scale 2, as reference/blocks/<id>-{light,dark}.png.
+
+    python3 tools/reference.py button             # one page
+    python3 tools/reference.py blocks/login-01    # one block
+    python3 tools/reference.py                    # every page and block
 """
 
 import os
@@ -96,6 +102,15 @@ def page(name, bodies):
     title = re.match(r"<!--\s*title:\s*(.*?)\s*-->", raw)
     title = title.group(1) if title else name.replace("-", " ").title()
     body = inline_icons(raw, bodies)
+    if name.startswith("blocks/"):
+        content = f"""<div style="width:1280px;height:800px;overflow:hidden" class="relative bg-background text-foreground">
+{body}
+</div>"""
+    else:
+        content = f"""<div style="width:880px;height:640px;overflow:hidden" class="relative box-border flex flex-col gap-8 bg-background p-8 text-foreground">
+<div class="flex flex-row items-center justify-between"><div class="text-2xl font-semibold">{title}</div>{TOGGLE}</div>
+{body}
+</div>"""
     css_vars = lambda d: "".join(f"--{k}:{v};" for k, v in d.items())
     inline = "".join(f"--color-{k}: var(--{k});" for k in LIGHT)
     return f"""<!doctype html><html><head><meta charset="utf-8">
@@ -108,20 +123,19 @@ def page(name, bodies):
 </style>
 <style>html,body{{margin:0;font-family:-apple-system,BlinkMacSystemFont,system-ui,sans-serif;-webkit-font-smoothing:antialiased}}</style>
 </head><body>
-<div style="width:880px;height:640px;overflow:hidden" class="relative box-border flex flex-col gap-8 bg-background p-8 text-foreground">
-<div class="flex flex-row items-center justify-between"><div class="text-2xl font-semibold">{title}</div>{TOGGLE}</div>
-{body}
-</div>
+{content}
 <script>document.documentElement.classList.toggle('dark', location.hash === '#dark')</script>
 </body></html>"""
 
 
 if __name__ == "__main__":
     bodies = icons()
-    names = sys.argv[1:] or sorted(f[:-5] for f in os.listdir(BODIES) if f.endswith(".html"))
-    os.makedirs(OUT, exist_ok=True)
+    names = sys.argv[1:] or sorted(f[:-5] for f in os.listdir(BODIES) if f.endswith(".html")) + sorted(
+        f"blocks/{f[:-5]}" for f in os.listdir(os.path.join(BODIES, "blocks")) if f.endswith(".html")
+    )
     for name in names:
         path = os.path.join(OUT, f"{name}.html")
+        os.makedirs(os.path.dirname(path), exist_ok=True)
         with open(path, "w") as f:
             f.write(page(name, bodies))
         print(path)

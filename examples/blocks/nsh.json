@@ -1,0 +1,8 @@
+{
+  "name": "nsh-shadcn blocks",
+  "id": "io.github.caoxing9.nsh-shadcn.blocks",
+  "version": "1.0.0",
+  "build": 1,
+  "rust": ".",
+  "root": "App"
+}

@@ -59,9 +59,16 @@ import { Button } from "nsh-shadcn";
 | Chat | Attachment, Bubble, Marker, Message, Message Scroller, Direction |
 
 ¹ Partial. Navigation Menu opens on press (no hover-open, shared viewport or indicator). Sidebar has no mobile sheet,
-collapsed-state tooltips, sub-menus, menu badges/actions or rail.
+collapsed-state tooltips or menu badges.
 
 Not ported: `form` (a react-hook-form wrapper; Field covers the layout).
+
+## Blocks
+
+[`examples/blocks`](https://github.com/caoxing9/nsh-shadcn/tree/main/examples/blocks): shadcn/ui's blocks, full-window
+templates built with these components only: `login-01` (a login form) and `sidebar-07` (an app shell whose sidebar
+collapses to icons, with a team switcher, collapsible navigation, project actions and a user menu). `cd examples/blocks
+&& nsh run`; `mod+]` shows the next block.
 
 ## FAQ
 
