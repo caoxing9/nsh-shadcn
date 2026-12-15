@@ -67,6 +67,36 @@ run time with a log line.
   shadcn: its classes come after the component's, and in one class string the
   later class wins (no `tailwind-merge` needed).
 
+## Theming
+
+NSH's theme is shadcn's tokens: `nsh_base::Theme`, read from shadcn's `cssVars` JSON (the registry item format of
+shadcn's themes and tweakcn), each color with a light and a dark value. An app replaces it while it runs with
+`set_tokens` (TSX: `setTheme`), and every class naming a token (`bg-primary`, `border-border`, `ring-ring/50`) and
+every binding reading `nsh_base::theme()` follows, natively, in both appearances. So `src/theme/` is data, not a
+mechanism of its own:
+
+- `ThemeConfig` builds a theme file from shadcn's values, as shadcn's `buildTheme` does: a base color's `cssVars`, an
+  accent theme's over them, and `--radius`. `src/theme/data.rs` is written by `tools/themes.py` from shadcn's
+  repository: the base colors are the `cssVarsV4` of `apps/v4/public/r/colors/<name>.json` (what `shadcn init` writes),
+  the accents those of `apps/v4/registry/themes.ts`. A shadcn update is a run of the script.
+- `theme::from_css` reads a theme as shadcn's theme editor exports it (`:root { … } .dark { … }`, `@theme inline`'s
+  derived radii) by writing it as that JSON. Values NSH cannot read as a color for one of shadcn's color tokens are an
+  error naming them (NSH alone would drop them silently); shadcn v3's HSL channels (`222.2 47.4% 11.2%`) are read as
+  `hsl(…)`; variables NSH draws nothing with (`--shadow-*`, `--spacing`) are left out.
+
+What NSH 0.9 cannot do here:
+
+- **`rounded-sm|md|lg|xl` do not follow `--radius`.** In shadcn they are `calc(var(--radius) ± n)` (`@theme inline`);
+  in NSH they are Tailwind's radius scale, fixed when the app is built (`nsh.json` `"tailwind"`, an internal root prop
+  with no public API to change it while the app runs). So the components keep their corners when `--radius` changes,
+  and with the default `0.625rem` NSH's `rounded-md` is Tailwind's 6 points where shadcn's is 8 px. `--radius`
+  reaches `rounded-(--radius)`, `rounded-[calc(var(--radius)-5px)]` and `theme().radius`; a theme here adds shadcn's
+  derived radii as tokens (`radius-sm`, `radius-md`, `radius-lg`, `radius-xl`), which `rounded-(--radius-md)` names.
+  Making the components follow means writing their `rounded-md` as `rounded-(--radius-md)`, with those tokens in
+  NSH's default theme (else the class is unknown and dropped): a change to every component, not done here.
+- **Replacing, not layering.** `set_tokens` replaces the app's own `nsh.json` theme while the app runs; tokens of the
+  app's own that the new theme does not have are gone until it sets them again.
+
 ## Verifying a component: side by side with shadcn
 
 1. `examples/gallery` shows the component as shadcn's docs do, with a
