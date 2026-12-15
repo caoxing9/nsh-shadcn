@@ -37,7 +37,7 @@ in process instead, which loses those, and the test output says so:
 warn screenshot drawn in process, which differs from the screen: the window server's picture is blank
 ```
 
-That happens when the **display is asleep** (or the screen locked) while the tests run: it is not a permission (an
+That happens when the **display is asleep** while the tests run: it is not a permission (an
 app's own windows need no Screen Recording permission). Keep the display awake for the run and check the output for
 that line before committing screenshots:
 
@@ -48,3 +48,7 @@ caffeinate -d nsh test --target macos tests/basics.test.tsx
 
 `nsh test --target macos` opens its windows on the first display besides the primary one (`--display <N>` picks
 another): that display must be awake too.
+
+CI's macOS screenshots (the `gallery-macos` artifact) are the window server's too, filters and corners included, but
+at 1x: the runner's display is not Retina, while `screenshots/` and `reference/` are at device scale 2. Use them to see
+what a pull request changes; the committed screenshots stay a Retina Mac's.
