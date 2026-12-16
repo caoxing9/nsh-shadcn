@@ -34,7 +34,7 @@ Two scheduled workflows open issues instead of changing code:
 
 Every release is a 0.1.x patch bump. `python3 tools/version.py 0.1.x` sets the version in `Cargo.toml`, the lock
 files and the TSX example's `nsh.lock` in one go (CI fails a pull request where they differ); merge that pull
-request, then tag `v0.1.x`, publish the crate and create the GitHub release.
+request, the docs site rebuilds itself from `main` (`.github/workflows/site.yml`). Then tag `v0.1.x`, publish the crate and create the GitHub release.
 
 ## Screenshots
 
