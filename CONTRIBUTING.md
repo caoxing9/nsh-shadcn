@@ -16,6 +16,10 @@ through a pull request; CI runs on each.
   (`nsh test --target <platform>`; on Linux on Xvfb). Each platform's screenshots and JUnit reports are uploaded as
   the `gallery-<platform>` artifact.
 
+**Docs site** (`.github/workflows/site.yml`): on every push to `main`, `tools/site.sh` builds the site and the result
+is committed to the `gh-pages` branch, so the site shows main's components and `Cargo.toml`'s version without a manual
+step; it then tells the IndexNow engines. On a pull request that touches `tools/` or the workflow it only builds.
+
 Two scheduled workflows open issues instead of changing code:
 
 - **Upstream drift** (weekly, `.github/workflows/upstream-drift.yml`): `python3 -I tools/upstream.py` compares each
@@ -29,8 +33,9 @@ Two scheduled workflows open issues instead of changing code:
 ## Releasing
 
 Every release is a 0.1.x patch bump. `python3 tools/version.py 0.1.x` sets the version in `Cargo.toml`, the lock
-files and the TSX example's `nsh.lock` in one go (CI fails a pull request where they differ); merge that pull
-request, then tag `v0.1.x`, publish the crate and create the GitHub release.
+files and the TSX example's `nsh.lock` in one go (CI fails a pull request where they differ). Merge that pull request:
+the docs site then rebuilds itself from `main` (`.github/workflows/site.yml`). Last, tag `v0.1.x`, publish the crate and
+create the GitHub release.
 
 ## Screenshots
 
