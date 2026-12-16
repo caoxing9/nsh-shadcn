@@ -53,6 +53,9 @@ jobs:
           key: lib
           save-if: ${{ github.ref == 'refs/heads/main' }}
 
+      - name: Version is the same in Cargo.toml, the lock files and the TSX example
+        run: python3 -I tools/version.py
+
       - name: Unit tests (every class known to NSH's parser)
         run: cargo test --lib --locked
 
