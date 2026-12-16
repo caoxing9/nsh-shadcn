@@ -8,7 +8,9 @@ through a pull request; CI runs on each.
 `.github/workflows/ci.yml`, on pull requests and `main`:
 
 - **Library** (macOS, Linux, Windows): `cargo test --lib` (every class string known to NSH's parser, every unit test)
-  and `cargo clippy --all-targets -- -D warnings`, on a pinned Rust (`RUST_VERSION`).
+  and `cargo clippy --all-targets -- -D warnings`, on a pinned Rust (`RUST_VERSION`); and
+  `python3 -I tools/version.py`, which fails when the crate's version differs between `Cargo.toml`, the three
+  `Cargo.lock` files and `examples/tsx/nsh.lock`.
 - **Gallery UI tests** (macOS, Linux, Windows): builds `examples/gallery`, installs the NSH CLI (`NSH_VERSION`, with
   NSH's own installer) and runs every `examples/gallery/tests/*.test.tsx` in real windows
   (`nsh test --target <platform>`; on Linux on Xvfb). Each platform's screenshots and JUnit reports are uploaded as
@@ -23,6 +25,12 @@ Two scheduled workflows open issues instead of changing code:
   its module doc names its shadcn file ("after shadcn/ui's `<name>.tsx`"): the check fails when the two disagree.
 - **NSH release watch** (daily, `.github/workflows/nsh-release.yml`): `python3 -I tools/nsh_release.py` opens an issue
   once per stable NSH release newer than `Cargo.toml`'s (nightlies and pre-releases are ignored).
+
+## Releasing
+
+Every release is a 0.1.x patch bump. `python3 tools/version.py 0.1.x` sets the version in `Cargo.toml`, the lock
+files and the TSX example's `nsh.lock` in one go (CI fails a pull request where they differ); merge that pull
+request, then tag `v0.1.x`, publish the crate and create the GitHub release.
 
 ## Screenshots
 
