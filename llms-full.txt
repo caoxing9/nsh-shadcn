@@ -3,7 +3,7 @@
 > nsh-shadcn is shadcn/ui ported to Rust on NSH (Native Shell): every component of shadcn's new-york-v4 registry, with shadcn's own classes, variants and look, drawn with native views on macOS, iOS, Android, Windows, Linux and the web. One crate that a Rust app calls and a TSX app imports.
 
 - Install: `cargo add nsh-shadcn` (a Rust app) or `nsh add nsh-shadcn` (any NSH app, TSX included).
-- Version 0.1.1, on NSH 0.9.0 (`nsh-core`, `nsh-base`). License: MIT.
+- Version 0.1.2, on NSH 0.9.0 (`nsh-core`, `nsh-base`). License: MIT.
 - Platforms: macOS, iOS, Android, Windows, Linux and the web. No web view: NSH draws native views (in the browser, its web runtime).
 - API: a constructor per component (`button("Save")`, `badge("New")`, `card()`), setters named as shadcn's props
   (`.variant(..)`, `.size(..)`), shorthands for variants (`.outline()`, `.sm()`), `.app_class("..")` like `className`.
@@ -916,6 +916,283 @@ Where NSH differs from the browser:
 - `TableRow`'s `data-[state=selected]:bg-muted` is the `selected` prop's; `has-aria-expanded:bg-muted/50` (a row holding an expanded control) is left out: NSH has no `:has()`.
 - `TableHead` and `TableCell` are views, not table cells: `align-middle` centers their content with `justify-center` (they lay it out in a column). `[&:has([role=checkbox])]:pr-0` and `[&>[role=checkbox]]:translate-y-[2px]` are the app's `pr-0` and the checkbox's `translate-y-[2px]`.
 - `TableCaption` adds `text-center`, the browser's own style of a `<caption>`.
+
+## Data Table (Basics)
+
+Powerful table and datagrids built using TanStack Table. The shadcn/ui Data Table in Rust on NSH, with shadcn's classes and variants, drawn with native views on macOS, iOS, Android, Windows, Linux and the web.
+
+Docs: https://caoxing9.github.io/nsh-shadcn/components/data-table/ · Source: https://github.com/caoxing9/nsh-shadcn/blob/main/src/ui/basics/data_table.rs
+
+```rust
+/// `data-table-demo.tsx`: the payments, filtered by email, sorted by the
+/// Email header, rows selected, columns hidden from "Columns", in pages.
+/// Storage's `pageSize` sets the rows per page (the UI test pages 2 at a
+/// time); TanStack's 10 by default.
+fn data_table() -> View {
+    let page_size = nsh_core::storage::Storage::get_item("pageSize")
+        .and_then(|n| n.parse().ok())
+        .unwrap_or(10);
+    let state = signal(ui::DataTableState::new().with_page_size(page_size));
+    // What the rows are drawn from: the page's rows and the columns shown.
+    // A selection redraws only the checkboxes and rows it changes.
+    let shape = computed(move || {
+        state.with(|s| {
+            let ids: Vec<&'static str> = s.page_rows(&PAYMENTS).iter().map(|p| p.id).collect();
+            let columns: Vec<bool> = HIDEABLE.iter().map(|c| s.is_visible(c)).collect();
+            (ids, columns)
+        })
+    });
+
+    let toolbar = view()
+        .app_class(cls("flex flex-row items-center py-4"))
+        .child(
+            ui::input()
+                .placeholder(Some("Filter emails...".into()))
+                .value(move || {
+                    Some(SharedString::from(state.with(|s| s.filter_value("email").to_owned())))
+                })
+                .on_change(move |value: &SharedString| {
+                    let value = value.clone();
+                    state.update(|s| s.set_filter_value("email", value))
+                })
+                .app_class(cls("max-w-sm"))
+                .test_id("filter"),
+        )
+        .child(
+            ui::dropdown_menu()
+                .align_end()
+                .app_class(cls("ml-auto"))
+                .trigger(
+                    ui::dropdown_menu_trigger("Columns")
+                        .outline()
+                        .app_class(cls("px-3"))
+                        .child(ui::icon(IconName::ChevronDown)),
+                )
+                .children(HIDEABLE.map(move |column| {
+                    ui::dropdown_menu_checkbox_item(column)
+                        .app_class(cls("capitalize"))
+                        .checked(move || state.with(|s| s.is_visible(column)))
+                        .on_checked_change(move |on: &bool| {
+                            state.update(|s| s.toggle_visibility(column, *on))
+                        })
+                })),
+        );
+
+    let header = ui::table_header().child(dynamic(move || {
+        let (_, columns) = shape.get();
+        let mut row = ui::table_row().child(data_cell(
+            true,
+            "select",
+            ui::checkbox()
+                .accessibility_label(Some("Select all".into()))
+                .checked(move || Some(state.with(|s| s.all_page_rows_selected(&PAYMENTS))))
+                .on_checked_change(move |on: &bool| {
+                    state.update(|s| s.toggle_all_page_rows_selected(&PAYMENTS, *on))
+                }),
+        ));
+        if columns[0] {
+            row = row.child(ui::table_head("Status").app_class(data_column("status")));
+        }
+        if columns[1] {
+            row = row.child(data_cell(
+                true,
+                "email",
+                ui::button("Email")
+                    .ghost()
+                    .app_class(cls("self-start px-3"))
+                    .child(ui::icon(IconName::ArrowUpDown))
+                    .on_press(move || {
+                        state.update(|s| {
+                            let asc = s.sorted("email") == Some(ui::SortDirection::Asc);
+                            s.toggle_sorting("email", asc)
+                        })
+                    }),
+            ));
+        }
+        if columns[2] {
+            row = row.child(ui::table_head("Amount").app_class(data_column("amount")));
+        }
+        row.child(data_cell(true, "actions", view())).into_element()
+    }));
+
+    let body = ui::table_body().child(dynamic(move || {
+        let (ids, columns) = shape.get();
+        if ids.is_empty() {
+            return ui::table_row()
+                .child(ui::table_cell("No results.").app_class(cls("h-24 flex-1 text-center")))
+                .into_element();
+        }
+        view()
+            .children(ids.into_iter().map(|id| {
+                let payment = PAYMENTS.iter().find(|p| p.id == id).expect("a payment");
+                let selected = move || state.with(|s| s.is_selected(id));
+                let mut row = ui::table_row().selected(selected).child(data_cell(
+                    false,
+                    "select",
+                    ui::checkbox()
+                        .accessibility_label(Some("Select row".into()))
+                        .checked(move || Some(selected()))
+                        .on_checked_change(move |on: &bool| {
+                            state.update(|s| s.toggle_selected(id, *on))
+                        }),
+                ));
+                if columns[0] {
+                    row = row.child(
+                        ui::table_cell(payment.status)
+                            .app_class(cls("grow-[149.55] basis-0 capitalize")),
+                    );
+                }
+                if columns[1] {
+                    row = row.child(
+                        ui::table_cell(payment.email).app_class(cls("grow-[359.3] basis-0 lowercase")),
+                    );
+                }
+                if columns[2] {
+                    row = row.child(
+                        ui::table_cell(usd(payment.amount))
+                            .app_class(cls("grow-[120.63] basis-0 text-right font-medium")),
+                    );
+                }
+                row.child(data_cell(
+                    false,
+                    "actions",
+                    ui::dropdown_menu()
+                        .align_end()
+                        .app_class(cls("self-start"))
+                        .trigger(
+                            ui::dropdown_menu_trigger("")
+                                .label(None::<SharedString>)
+                                .ghost()
+                                .icon(Some(IconName::Ellipsis))
+                                .app_class(cls("h-8 w-8 p-0"))
+                                .test_id(&format!("actions-{id}")),
+                        )
+                        .child(ui::dropdown_menu_label("Actions"))
+                        .child(ui::dropdown_menu_item("Copy payment ID").on_select(move || {
+                            drop(set_clipboard_text(id));
+                        }))
+                        .child(ui::dropdown_menu_separator())
+                        .child(ui::dropdown_menu_item("View customer"))
+                        .child(ui::dropdown_menu_item("View payment details")),
+                ))
+            }))
+            .into_element()
+    }));
+
+    let footer = view()
+        .app_class(cls("flex flex-row items-center justify-end gap-2 py-4"))
+        .child(
+            text(move || {
+                state.with(|s| {
+                    format!(
+                        "{} of {} row(s) selected.",
+                        s.filtered_selected_count(&PAYMENTS),
+                        s.filtered_rows(&PAYMENTS).len()
+                    )
+                })
+            })
+            .app_class(cls("flex-1 text-sm text-muted-foreground")),
+        )
+        .child(
+            view()
+                .app_class(cls("flex flex-row gap-2"))
+                .child(
+                    ui::button("Previous")
+                        .outline()
+                        .sm()
+                        .disabled(move || !state.with(|s| s.can_previous_page()))
+                        .on_press(move || state.update(|s| s.previous_page())),
+                )
+                .child(
+                    ui::button("Next")
+                        .outline()
+                        .sm()
+                        .disabled(move || !state.with(|s| s.can_next_page(&PAYMENTS)))
+                        .on_press(move || state.update(|s| s.next_page(&PAYMENTS))),
+                ),
+        );
+
+    view()
+        .app_class(cls("w-full"))
+        .child(toolbar)
+        .child(
+            view()
+                .app_class(cls("overflow-hidden rounded-md border border-border"))
+                .child(ui::table().child(header).child(body)),
+        )
+        .child(footer)
+}
+```
+
+Where NSH differs from the browser:
+
+- One sort column, no multi-sort; text sorts as TanStack's `alphanumeric` (case-insensitive, runs of digits by value), numbers by value, missing values last.
+- A filter is TanStack's `includesString` (case-insensitive substring); an empty filter is no filter.
+- Changing a filter or the sort goes back to the first page, as TanStack's `autoResetPageIndex`.
+- Checkbox has no `indeterminate` look (shadcn draws it as an unchecked box with the same check mark), so a select-all checkbox shows [`DataTableState::all_page_rows_selected`] only.
+
+## Typography (Basics)
+
+Styles for headings, paragraphs, lists, etc. The shadcn/ui Typography in Rust on NSH, with shadcn's classes and variants, drawn with native views on macOS, iOS, Android, Windows, Linux and the web.
+
+Docs: https://caoxing9.github.io/nsh-shadcn/components/typography/ · Source: https://github.com/caoxing9/nsh-shadcn/blob/main/src/ui/basics/mod.rs
+
+```rust
+fn typography() -> View {
+    let column = || el("flex min-w-0 flex-1 flex-col gap-4");
+    let start = |content: Text| el("flex flex-col items-start").child(content);
+    el("flex flex-col gap-6")
+        .child(words(
+            "Taxing Laughter: The Joke Tax Chronicles",
+            "text-center text-4xl font-extrabold tracking-tight text-balance",
+        ))
+        .child(
+            el("flex flex-row items-start gap-6")
+                .child(
+                    column()
+                        .child(words(
+                            "The People of the Kingdom",
+                            "border-b border-border pb-2 text-3xl font-semibold tracking-tight first:mt-0",
+                        ))
+                        .child(words("The Joke Tax", "text-2xl font-semibold tracking-tight"))
+                        .child(words("People stopped telling jokes", "text-xl font-semibold tracking-tight"))
+                        .child(words(
+                            "A modal dialog that interrupts the user with important content and expects \
+                             a response.",
+                            "text-xl text-muted-foreground",
+                        ))
+                        .child(words("Are you absolutely sure?", "text-lg font-semibold")),
+                )
+                .child(
+                    column()
+                        .child(typography_p(
+                            "The king, seeing how much happier his subjects were, realized the error of \
+                             his ways and repealed the joke tax.",
+                            true,
+                        ))
+                        .child(words(
+                            "\"After all,\" he said, \"everyone enjoys a good joke, so it's only fair that \
+                             they should pay for the privilege.\"",
+                            "mt-6 border-l-2 border-border pl-6 italic",
+                        ))
+                        .child(start(words(
+                            "@radix-ui/react-alert-dialog",
+                            "relative rounded bg-muted px-[0.3rem] py-[0.2rem] font-mono text-sm font-semibold",
+                        )))
+                        .child(start(words("Email address", "text-sm leading-none font-medium")))
+                        .child(words("Enter your email address.", "text-sm text-muted-foreground")),
+                )
+                .child(
+                    column().child(typography_table()).child(
+                        el("my-6 ml-6")
+                            .child(typography_li("1st level of puns: 5 gold coins"))
+                            .child(typography_li("2nd level of jokes: 10 gold coins"))
+                            .child(typography_li("3rd level of one-liners : 20 gold coins")),
+                    ),
+                ),
+        )
+}
+```
 
 ## Input (Forms)
 
@@ -2072,7 +2349,7 @@ Where NSH differs from the browser:
 - FieldLegend: a `<legend>` is laid out by the browser outside its fieldset's flex gap; here it is a flex item, so its `mb-3` less the set's gap is a negative margin.
 - FieldSeparator: `-my-2 h-5`, the line `absolute inset-0 top-1/2`, as shadcn's; the line is `separator.tsx`'s `bg-border h-px w-full`.
 - FieldError's list (`list-disc`, unknown to NSH) draws its bullets as text.
-- `text-balance`, `[&>a]:…` (links in a description) are left out.
+- `text-balance` is left out. `[&>a]:…` (a link in a description) are the classes of [`FIELD_DESCRIPTION_LINK`], which the app gives the link it puts in the description (a span of its text).
 
 ## Dialog (Overlays)
 
@@ -2497,6 +2774,7 @@ Where NSH differs from the browser:
 - `DropdownMenuContent` is the root's: its `className` is the `content_class` prop, on the view around the items inside the popup's border (nsh-base gives submenus their menu's popup classes, so a width on the popup would size every submenu too): `w-56` makes the content 2 points wider than shadcn's; its `side`, `align` and `sideOffset` the root's (`align` center and `sideOffset` 4 by default, as Radix's and shadcn's). `DropdownMenuPortal`, `DropdownMenuGroup` and `DropdownMenuRadioGroup` have no classes and no part here: items are the root's children in order, and a radio item says whether it is `checked`.
 - `DropdownMenuSub` draws its `DropdownMenuSubTrigger` from its `label` and takes its `DropdownMenuSubContent`'s items as children. nsh-base gives a submenu's popup its menu's popup classes, so a submenu's popup has the content's `shadow-md` rather than `shadow-lg`, and its `content_class` (a width) goes on the view around its items, inside the popup's border.
 - [`DropdownMenuTrigger`] is shadcn's `<DropdownMenuTrigger asChild>` around a `<Button>`: it draws Button's classes itself, as the trigger nsh-base's menu presses (a `Button` inside the trigger would take the presses itself).
+- `DropdownMenuLabel` takes children after its text (shadcn's label around an avatar and a name): it is a view with the label's classes, its text inheriting them.
 
 ## Context Menu (Menus)
 
@@ -3338,7 +3616,12 @@ Where NSH differs from the browser:
 - `border` (the global border color) is `border-border`.
 - `[&>svg]:size-4` and `[&>span:last-child]:truncate` are the button's `icon` (`size-4 shrink-0`) and its label's `truncate` (with `min-w-0 shrink`: NSH's flex items do not shrink by default).
 - `SidebarMenuButton`'s `tooltip` (shown while collapsed) is left out: tooltips are another family's.
-- `peer`, `peer/menu-button` and the menu action's `group-has-*` are left out: NSH has no `peer-*` variants (the parts read the state instead).
+- `peer`, `peer/menu-button` are left out: NSH has no `peer-*` variants (the parts read the state instead). A [`SidebarMenuItem`] tells its button and action about each other: the button's `group-has-data-[sidebar=menu-action]/menu-item:pr-8` applies while an action is in its item, and the action's `peer-data-[size=…]/menu-button:top-*` and `peer-data-[active=true]/menu-button:text-sidebar-accent-foreground` follow the button's `size` and `isActive`. `peer-hover/menu-button:text-sidebar-accent-foreground` is left out.
+- `SidebarMenuAction`: `md:opacity-0` (`showOnHover`) is `opacity-0`, written before the `group-focus-within/menu-item:` and `group-hover/menu-item:opacity-100` it gives way to (in CSS those win by specificity); `data-[state=open]:opacity-100` (its menu open) is the app's class; `after:absolute after:-inset-2 md:after:hidden` (a hit area on phones) is left out. Its content is its children: an `icon`, or a menu whose trigger is the icon (shadcn's `<DropdownMenuTrigger asChild><SidebarMenuAction>`): the menu's trigger takes the presses inside it.
+- `SidebarMenuButton`'s `in_trigger` is shadcn's `<CollapsibleTrigger asChild>` / `<DropdownMenuTrigger asChild>` around it: NSH gives a press to the innermost view that takes presses, so a button inside a trigger takes none (and is no button for screen readers): the trigger around it does. Its `data-[state=open]:` looks are the app's classes, from the menu's open state.
+- `SidebarMenuSubButton` is an `<a>`: a view with the link role and a `press` event; `aria-disabled:` is `disabled:`. `[&>svg]:…` is its `icon`, `[&>span:last-child]:truncate` its label's.
+- `SidebarRail`: `hidden … sm:flex` is `flex`; its `after:` line is a view inside it, shown on hover through `group-hover/rail:` (the rail is `group/rail`); `in-data-[side=…]:cursor-*` and the `[[data-side=…][data-state=collapsed]_&]:cursor-*` / `[[data-side=…][data-collapsible=offcanvas]_&]:…` selectors read the sidebar's state. The rail straddles the sidebar's edge; NSH (as AppKit) takes presses only inside the sidebar, so the half over the content does not take them.
+- [`use_sidebar`] is shadcn's `useSidebar()` without `isMobile`, `openMobile` and `setOpenMobile` (there is no mobile sheet).
 - `min-h-svh` is the provider's, as shadcn's; an app that places it in a box gives it the box's height (`.app_class("!min-h-0 h-full")`: a later `min-h-0` alone does not win over `min-h-svh` in NSH).
 
 ## Carousel (Layout)
@@ -3424,12 +3707,34 @@ Where NSH differs from the browser:
 
 - `--cell-size` (`--spacing(8)`) is written out: `size-8`, `h-8`, `min-w-8`.
 - `nsh_base` gives every item one class (`itemClass`): a day cell's classes (react-day-picker's `day`, `today`, `outside`, `range_*`) are its `data-today:`, `data-outside:`, `data-range-*:` and `selected:` classes, and what is inside each item (the day's button, a weekday's label, the arrows, the caption) is drawn by kind, with `group-*:` classes for the cell's states (`group-hover:` for the ghost button's `hover:`, `group-selected:` for `data-[selected-single=true]:`).
-- The header is `nsh_base`'s row of Previous, the caption and Next (react-day-picker's `nav` is placed over the caption): the arrows go to its ends with `first:mr-auto` / `last:ml-auto`, the caption between. With several months their captions sit side by side in the middle rather than over each month.
+- The header is `nsh_base`'s row of Previous, the caption and Next (react-day-picker's `nav` is placed over the caption): the arrows go to its ends with `first:mr-auto` / `last:ml-auto`, the caption between. With several months each month's caption ("January 2022", `nsh_base`'s month title, no toggles) takes an equal share of the row between the arrows (a typed width: the months' `size-8` days and `gap-4`, less the arrows), so it sits near the middle of its month rather than exactly over it.
 - The caption's month and year are `nsh_base`'s toggles, which open its month and year views (react-day-picker's caption is a label); with `caption_layout="dropdown"` they are drawn as shadcn's dropdowns (`dropdown_root`, `caption_label`), and they open those views in place of a native `<select>`.
 - `nsh_base` gives the weekdays' row the weeks' class (`mt-2 flex w-full`, its `flex` left out: `nsh_base` lays the rows out and hides the weeks a month does not use); the month's `-mt-2` takes the weekdays' margin back.
 - The weekday's `text-[0.8rem]` inherits the page's `leading-normal` in a browser; here it says so.
 - The month and year views (`nsh_base`'s, not react-day-picker's) are drawn as ghost buttons, the shown one `bg-primary`.
 - `showOutsideDays={false}` hides them (`data-outside:invisible`).
+
+## Date Picker (Layout)
+
+A date picker component with range and presets. The shadcn/ui Date Picker in Rust on NSH, with shadcn's classes and variants, drawn with native views on macOS, iOS, Android, Windows, Linux and the web.
+
+Docs: https://caoxing9.github.io/nsh-shadcn/components/date-picker/ · Source: https://github.com/caoxing9/nsh-shadcn/blob/main/src/ui/layout/mod.rs
+
+```rust
+fn date_picker_page() -> View {
+    view()
+        .gap_8()
+        .child(
+            view()
+                .flex_row()
+                .items_start()
+                .gap_8()
+                .child(example("Date Picker", date_picker_demo()))
+                .child(example("Date Range Picker", date_picker_with_range())),
+        )
+        .child(example("With Presets", date_picker_with_presets()))
+}
+```
 
 ## Chart (Layout)
 

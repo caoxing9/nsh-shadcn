@@ -3,7 +3,7 @@
 > nsh-shadcn is shadcn/ui ported to Rust on NSH (Native Shell): every component of shadcn's new-york-v4 registry, with shadcn's own classes, variants and look, drawn with native views on macOS, iOS, Android, Windows, Linux and the web. One crate that a Rust app calls and a TSX app imports.
 
 - Install: `cargo add nsh-shadcn` (a Rust app) or `nsh add nsh-shadcn` (any NSH app, TSX included).
-- Version 0.1.1, on NSH 0.9.0 (`nsh-core`, `nsh-base`). License: MIT.
+- Version 0.1.2, on NSH 0.9.0 (`nsh-core`, `nsh-base`). License: MIT.
 - Platforms: macOS, iOS, Android, Windows, Linux and the web. No web view: NSH draws native views (in the browser, its web runtime).
 - API: a constructor per component (`button("Save")`, `badge("New")`, `card()`), setters named as shadcn's props
   (`.variant(..)`, `.size(..)`), shorthands for variants (`.outline()`, `.sm()`), `.app_class("..")` like `className`.
@@ -42,6 +42,8 @@
 - [Pagination](https://caoxing9.github.io/nsh-shadcn/components/pagination/): Pagination with page navigation, next and previous links.
 - [Progress](https://caoxing9.github.io/nsh-shadcn/components/progress/): Displays an indicator showing the completion progress of a task, typically displayed as a progress bar.
 - [Table](https://caoxing9.github.io/nsh-shadcn/components/table/): A responsive table component.
+- [Data Table](https://caoxing9.github.io/nsh-shadcn/components/data-table/): Powerful table and datagrids built using TanStack Table.
+- [Typography](https://caoxing9.github.io/nsh-shadcn/components/typography/): Styles for headings, paragraphs, lists, etc.
 
 ### Forms
 
@@ -90,6 +92,7 @@
 - [Sidebar](https://caoxing9.github.io/nsh-shadcn/components/sidebar/): A composable, themeable and customizable sidebar component.
 - [Carousel](https://caoxing9.github.io/nsh-shadcn/components/carousel/): A carousel with motion and swipe built using Embla.
 - [Calendar](https://caoxing9.github.io/nsh-shadcn/components/calendar/): A calendar component that allows users to select a date or a range of dates.
+- [Date Picker](https://caoxing9.github.io/nsh-shadcn/components/date-picker/): A date picker component with range and presets.
 - [Chart](https://caoxing9.github.io/nsh-shadcn/components/chart/): Beautiful charts. Built using Recharts. Copy and paste into your apps.
 
 ### Chat
