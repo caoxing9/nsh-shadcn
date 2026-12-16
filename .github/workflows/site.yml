@@ -1,0 +1,119 @@
+name: Docs site
+
+# Builds the docs site (tools/site.sh) and, on main, publishes it to the
+# `gh-pages` branch GitHub Pages serves, so the site always shows main's
+# components and the version in Cargo.toml. Pull requests that touch the
+# site's tools or this file only build it.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    paths:
+      - .github/workflows/site.yml
+      - tools/**
+      - Cargo.toml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: site-${{ github.event.pull_request.number || github.ref }}
+  # A newer push to main supersedes the one waiting, but never cuts a deploy short.
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  # Keep these the same as ci.yml.
+  RUST_VERSION: "1.100.1"
+  NSH_VERSION: v0.9.0
+  CARGO_INCREMENTAL: "0"
+  CARGO_PROFILE_DEV_DEBUG: "0"
+  CARGO_TERM_COLOR: always
+
+jobs:
+  build:
+    name: Build and publish
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Install Rust ${{ env.RUST_VERSION }} with the wasm32 target
+        run: |
+          rustup toolchain install "$RUST_VERSION" --profile minimal --target wasm32-unknown-unknown
+          rustup default "$RUST_VERSION"
+
+      # C dependencies (QuickJS) are built for wasm32 by clang.
+      - name: Install clang
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends clang libclang-dev
+
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+        with:
+          key: site
+          workspaces: examples/gallery -> target
+          save-if: ${{ github.ref == 'refs/heads/main' }}
+
+      - name: Install the NSH CLI ${{ env.NSH_VERSION }}
+        run: |
+          curl -fsSL https://nsh.dev/install.sh | sh
+          echo "$HOME/.nsh/bin" >> "$GITHUB_PATH"
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+      - name: Check the NSH CLI
+        run: |
+          version=$(nsh --version)
+          echo "$version"
+          [[ "$version" == "nsh ${NSH_VERSION#v} "* ]]
+
+      - name: Install uv (Pillow for the thumbnails and the social image)
+        run: |
+          curl -LsSf https://astral.sh/uv/install.sh | sh
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+
+      - name: Build the site
+        run: tools/site.sh
+
+      - name: Publish to gh-pages
+        if: github.event_name != 'pull_request'
+        env:
+          SHA: ${{ github.sha }}
+        run: |
+          set -eu
+          short=${SHA::7}
+          subject=$(git log -1 --format=%s)
+          git clone --quiet --depth 1 --branch gh-pages \
+            "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" "$RUNNER_TEMP/pages"
+          # The whole site is regenerated, so what is not in site/ goes.
+          find "$RUNNER_TEMP/pages" -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
+          cp -a site/. "$RUNNER_TEMP/pages/"
+          cd "$RUNNER_TEMP/pages"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "gh-pages is already up to date"
+            exit 0
+          fi
+          git commit --quiet -m "Docs site built from $short ($subject)"
+          git push --quiet origin gh-pages
+
+      # Pages builds a minute or two after the push; tell the IndexNow engines
+      # once the new version is live. A failure here does not fail the deploy.
+      - name: Tell IndexNow about the pages
+        if: github.event_name != 'pull_request'
+        continue-on-error: true
+        run: |
+          version=$(sed -n 's/^version *= *"\(.*\)"/\1/p' Cargo.toml | head -1)
+          for _ in $(seq 1 30); do
+            if curl -fsS "https://caoxing9.github.io/nsh-shadcn/" | grep -q "v$version"; then
+              python3 -I tools/indexnow.py
+              exit 0
+            fi
+            sleep 20
+          done
+          echo "The site did not show v$version in 10 minutes"
+          exit 1

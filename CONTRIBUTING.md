@@ -14,6 +14,10 @@ through a pull request; CI runs on each.
   (`nsh test --target <platform>`; on Linux on Xvfb). Each platform's screenshots and JUnit reports are uploaded as
   the `gallery-<platform>` artifact.
 
+**Docs site** (`.github/workflows/site.yml`): on every push to `main`, `tools/site.sh` builds the site and the result
+is committed to the `gh-pages` branch, so the site shows main's components and `Cargo.toml`'s version without a manual
+step; it then tells the IndexNow engines. On a pull request that touches `tools/` or the workflow it only builds.
+
 Two scheduled workflows open issues instead of changing code:
 
 - **Upstream drift** (weekly, `.github/workflows/upstream-drift.yml`): `python3 -I tools/upstream.py` compares each
