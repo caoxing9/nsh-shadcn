@@ -944,7 +944,7 @@ function introPage() {
   <p>A component uses shadcn's own class strings. Where NSH has no equivalent (descendant selectors, some
   <code>calc()</code>, tw-animate-css…), its page lists what it does instead, under <b>Where NSH differs</b>.</p>
   <div class="callout">${ICON.info}<p>Requires NSH __NSH__ (<code>nsh-core</code> and <code>nsh-base</code>). An app still
-  on NSH 0.7 stays on <code>nsh-shadcn = "=0.1.0"</code>.</p></div>
+  on NSH 0.9 stays on <code>nsh-shadcn = "=0.1.2"</code>, one on NSH 0.7 on <code>"=0.1.0"</code>.</p></div>
   </div>
   </div>
   <aside class="toc"><p>On this page</p>
