@@ -2,6 +2,12 @@
 //! theme and radius (`nsh_shadcn::theme`), applied to the whole gallery
 //! while it runs. The bare pages (`bare`), which `tools/reference/<page>.html`
 //! draws shadcn's way, leave it out.
+//!
+//! The gallery starts on the theme picked, shadcn's default
+//! (`ThemeConfig::default()`), applied as any other ([`apply_picked`]): NSH's
+//! own default theme has no derived radii (`radius-md`), so without it
+//! `rounded-md` would be Tailwind's 6 points instead of shadcn's
+//! `calc(var(--radius) - 2px)`, 8 px.
 
 use nsh_core::prelude::*;
 use nsh_shadcn::theme::{BaseColor, Radius, ThemeColor, ThemeConfig};
@@ -13,6 +19,11 @@ const NO_ACCENT: &str = "default";
 /// The theme picked, which every page's header shows.
 fn picked() -> Signal<ThemeConfig> {
     global::<ThemeConfig>()
+}
+
+/// Draws the gallery with the theme picked: at start, shadcn's default.
+pub fn apply_picked() {
+    picked().get_untracked().apply();
 }
 
 /// Picks `next` and draws the gallery with it.
