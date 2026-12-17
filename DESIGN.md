@@ -83,17 +83,18 @@ mechanism of its own:
   derived radii) by writing it as that JSON. Values NSH cannot read as a color for one of shadcn's color tokens are an
   error naming them (NSH alone would drop them silently); shadcn v3's HSL channels (`222.2 47.4% 11.2%`) are read as
   `hsl(…)`; variables NSH draws nothing with (`--shadow-*`, `--spacing`) are left out.
+- **`rounded-sm|md|lg|xl` follow `--radius` once a theme from here is applied.** In shadcn they are
+  `calc(var(--radius) ± n)` (`@theme inline`). A theme here adds those as tokens (`radius-sm`, `radius-md`,
+  `radius-lg`, `radius-xl`), and since NSH 0.10 a theme's `radius-<step>` is what `rounded-<step>` draws with, so the
+  components' corners follow `--radius` with no change to their classes. A derived radius below zero
+  (`--radius: 0` makes `radius-sm` `-4px`) is written as `max(0px, …)`: a browser draws the invalid length as none,
+  NSH would drop the class.
 
-What NSH 0.9 cannot do here:
+What NSH 0.10 cannot do here:
 
-- **`rounded-sm|md|lg|xl` do not follow `--radius`.** In shadcn they are `calc(var(--radius) ± n)` (`@theme inline`);
-  in NSH they are Tailwind's radius scale, fixed when the app is built (`nsh.json` `"tailwind"`, an internal root prop
-  with no public API to change it while the app runs). So the components keep their corners when `--radius` changes,
-  and with the default `0.625rem` NSH's `rounded-md` is Tailwind's 6 points where shadcn's is 8 px. `--radius`
-  reaches `rounded-(--radius)`, `rounded-[calc(var(--radius)-5px)]` and `theme().radius`; a theme here adds shadcn's
-  derived radii as tokens (`radius-sm`, `radius-md`, `radius-lg`, `radius-xl`), which `rounded-(--radius-md)` names.
-  Making the components follow means writing their `rounded-md` as `rounded-(--radius-md)`, with those tokens in
-  NSH's default theme (else the class is unknown and dropped): a change to every component, not done here.
+- **NSH's default theme has no derived radii.** It has `radius` alone, so an app that applies no theme from here draws
+  Tailwind's steps: with the default `0.625rem`, `rounded-md` is 6 points where shadcn's is 8 px. Applying
+  `ThemeConfig::default()` (or its `to_json()` in `nsh.json` `"theme"`) gives shadcn's.
 - **Replacing, not layering.** `set_tokens` replaces the app's own `nsh.json` theme while the app runs; tokens of the
   app's own that the new theme does not have are gone until it sets them again.
 

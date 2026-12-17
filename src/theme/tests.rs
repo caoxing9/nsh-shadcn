@@ -160,13 +160,68 @@ fn radius_and_its_derived_radii() {
             .to_theme();
         let r = radius.rem() * 16.0;
         assert_eq!(theme.radius.0, r, "{radius:?}");
-        assert_eq!(theme.number("radius-sm"), Some(r - 4.0), "{radius:?}");
-        assert_eq!(theme.number("radius-md"), Some(r - 2.0), "{radius:?}");
+        assert_eq!(
+            theme.number("radius-sm"),
+            Some((r - 4.0).max(0.0)),
+            "{radius:?}"
+        );
+        assert_eq!(
+            theme.number("radius-md"),
+            Some((r - 2.0).max(0.0)),
+            "{radius:?}"
+        );
         assert_eq!(theme.number("radius-lg"), Some(r), "{radius:?}");
         assert_eq!(theme.number("radius-xl"), Some(r + 4.0), "{radius:?}");
     }
     let theme = ThemeConfig::default().radius_rem(0.3).to_theme();
     assert!((theme.radius.0 - 4.8).abs() < 1e-4);
+}
+
+/// The corner radius `class` draws with in `tw`.
+fn corner_radius(tw: &nsh_core::tailwind::Theme, class: &str) -> f32 {
+    use nsh_core::tailwind::{ClassEnvironment, ClassProps, Context, parse};
+    let list = parse(tw, class);
+    assert!(list.unknown().is_empty(), "{:?}", list.unknown());
+    let group = |_: &str| 0;
+    let cx = Context {
+        env: ClassEnvironment::default(),
+        window: nsh_core::Size {
+            width: nsh_core::Points(880.0),
+            height: nsh_core::Points(640.0),
+        },
+        rtl: false,
+        states: 0,
+        position: 0,
+        group: &group,
+    };
+    let mut style = nsh_core::Style::default();
+    list.apply(&cx, tw, &mut style, &mut ClassProps::default(), |_| {});
+    style.view.border_radius.0
+}
+
+/// Since NSH 0.10 a theme's `radius-<step>` tokens are what `rounded-<step>`
+/// draws with, as shadcn's `@theme inline` makes `--radius-md` what
+/// `rounded-md` sets: the components follow `--radius`.
+#[test]
+fn rounded_steps_follow_the_radius() {
+    for radius in Radius::ALL {
+        let mut tw = nsh_core::tailwind::Theme::default();
+        tw.set_tokens(
+            ThemeConfig::new(BaseColor::Neutral)
+                .radius(radius)
+                .to_theme()
+                .tokens(),
+        );
+        let r = radius.rem() * 16.0;
+        for (class, want) in [
+            ("rounded-sm", (r - 4.0).max(0.0)),
+            ("rounded-md", (r - 2.0).max(0.0)),
+            ("rounded-lg", r),
+            ("rounded-xl", r + 4.0),
+        ] {
+            assert_eq!(corner_radius(&tw, class), want, "{radius:?} {class}");
+        }
+    }
 }
 
 #[test]
@@ -258,6 +313,20 @@ fn a_css_theme_reads_as_its_variables() {
     assert_eq!(theme.ring.dark, theme.primary.dark);
     // What it does not set is shadcn's neutral.
     assert_eq!(theme.muted, Theme::default().muted);
+}
+
+/// `--radius: 0` makes `calc(var(--radius) - 4px)` negative, which a
+/// browser draws as no radius: so does the theme, and `rounded-sm` stays
+/// a class NSH knows.
+#[test]
+fn a_css_theme_without_radius_draws_square_corners() {
+    let theme = from_css(&ZINC_CSS.replace("--radius: 0.5rem", "--radius: 0rem")).unwrap();
+    assert_eq!(theme.number("radius-sm"), Some(0.0));
+    assert_eq!(theme.number("radius-md"), Some(0.0));
+    let mut tw = nsh_core::tailwind::Theme::default();
+    tw.set_tokens(theme.tokens());
+    assert_eq!(corner_radius(&tw, "rounded-sm"), 0.0);
+    assert_eq!(corner_radius(&tw, "rounded-md"), 0.0);
 }
 
 #[test]

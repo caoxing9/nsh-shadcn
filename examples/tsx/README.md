@@ -18,7 +18,7 @@ be installed, [rustup.rs](https://rustup.rs)), later runs reuse the build.
 
 ## Start an app from it
 
-NSH 0.9's `nsh init` has its own templates only (`--template ts|rust|mixed`), so start from a fresh app and add
+NSH 0.10's `nsh init` has its own templates only (`--template ts|rust|mixed`), so start from a fresh app and add
 nsh-shadcn:
 
 ```sh
