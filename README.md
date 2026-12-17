@@ -92,8 +92,8 @@ theme::apply_css(include_str!("theme.css"))?; // `:root { --primary: oklch(…);
 ```
 
 Every component follows at once, in both appearances. A fixed theme can also go in `nsh.json`'s `"theme"`
-(`ThemeConfig::to_json()` writes one), and a TSX app sets one with NSH's `setTheme(json)`. In NSH 0.9 `--radius`
-reaches `rounded-(--radius…)` classes and `theme().radius`, not the components' `rounded-md` (see DESIGN.md).
+(`ThemeConfig::to_json()` writes one), and a TSX app sets one with NSH's `setTheme(json)`. The components'
+`rounded-md` and the other steps follow `--radius` once a theme from here is applied (NSH 0.10; see DESIGN.md).
 
 ## Components
 

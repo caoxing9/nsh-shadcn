@@ -18,15 +18,15 @@
 //! theme::apply_css(include_str!("theme.css"))?; // `:root { --primary: … } .dark { … }`
 //! ```
 //!
-//! What NSH 0.9 cannot follow: `rounded-sm|md|lg|xl` are Tailwind's radius
-//! scale, fixed when the app is built (`nsh.json` `"tailwind"`), not
-//! `calc(var(--radius) ± n)` as shadcn's `@theme inline` makes them, so the
-//! components that draw with them keep their corners when `--radius`
-//! changes. `--radius` reaches what names it (`rounded-(--radius)`,
-//! `rounded-[calc(var(--radius)-5px)]`, `nsh_base::theme().radius`), and
-//! the theme adds shadcn's derived radii as tokens (`radius-sm`,
-//! `radius-md`, `radius-lg`, `radius-xl`) for an app's own classes:
-//! `rounded-(--radius-md)`.
+//! The radius: a theme here adds shadcn's derived radii as tokens
+//! (`radius-sm`, `radius-md`, `radius-lg`, `radius-xl`, shadcn's
+//! `@theme inline`), and since NSH 0.10 a `radius-<step>` token is what
+//! `rounded-<step>` draws with, as Tailwind 4's `--radius-md` is what
+//! `rounded-md` sets: with a theme from here applied, the components'
+//! corners follow `--radius`. NSH's own default theme has only `radius`, so
+//! an app that applies none draws Tailwind's steps (`rounded-md` is 6
+//! points, shadcn's 8 px). A derived radius below zero (`--radius: 0`) is
+//! drawn as none, as a browser does with the invalid length.
 
 mod data;
 
@@ -353,8 +353,8 @@ const COLOR_TOKENS: [&str; 31] = [
 /// shadcn's radii derived from `--radius` (its `@theme inline`), which a
 /// theme here adds as tokens.
 const DERIVED_RADII: [(&str, &str); 4] = [
-    ("radius-sm", "calc(var(--radius) - 4px)"),
-    ("radius-md", "calc(var(--radius) - 2px)"),
+    ("radius-sm", "max(0px, calc(var(--radius) - 4px))"),
+    ("radius-md", "max(0px, calc(var(--radius) - 2px))"),
     ("radius-lg", "var(--radius)"),
     ("radius-xl", "calc(var(--radius) + 4px)"),
 ];
@@ -598,7 +598,15 @@ pub fn css_to_json(css: &str) -> Result<String, ThemeError> {
                     continue;
                 }
                 found = true;
-                target.push((name, value.to_string()));
+                // A radius below zero is invalid CSS, so a browser draws
+                // none; NSH 0.10 drops the class instead (`--radius: 0`
+                // makes `calc(var(--radius) - 4px)` negative).
+                let value = if in_theme {
+                    format!("max(0px, {value})")
+                } else {
+                    value.to_string()
+                };
+                target.push((name, value));
             }
         }
         rest = &rest[close + 1..];
