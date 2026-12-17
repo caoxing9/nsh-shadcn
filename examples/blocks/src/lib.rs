@@ -8,6 +8,10 @@
 //! first block without it); `scheme` (`"light"` or `"dark"`): the
 //! appearance to start in. While it runs, `mod+]` and `mod+[` show the
 //! next and the previous block, `mod+j` switches light and dark.
+//!
+//! It starts on shadcn's default theme (`ThemeConfig::default()`): NSH's own
+//! default theme has no derived radii (`radius-md`), so without it
+//! `rounded-md` would be Tailwind's 6 points instead of shadcn's 8 px.
 
 pub mod blocks;
 
@@ -16,6 +20,7 @@ use nsh_core::element::desktop::window as app_window;
 use nsh_core::platform::Appearance;
 use nsh_core::prelude::*;
 use nsh_core::storage::Storage;
+use nsh_shadcn::theme::ThemeConfig;
 
 #[native_module("nsh-shadcn-blocks/native")]
 fn native(registry: &mut Registry) {
@@ -34,6 +39,7 @@ pub fn App() -> impl IntoElement {
         Some("light") => set_color_scheme(Appearance::Light),
         _ => {}
     }
+    ThemeConfig::default().apply();
     let selected = signal(start);
     let count = all.len();
     on_key("mod+]", move |_| selected.update(|i| *i = (*i + 1) % count));
