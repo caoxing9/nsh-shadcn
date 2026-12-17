@@ -94,7 +94,8 @@ What NSH 0.10 cannot do here:
 
 - **NSH's default theme has no derived radii.** It has `radius` alone, so an app that applies no theme from here draws
   Tailwind's steps: with the default `0.625rem`, `rounded-md` is 6 points where shadcn's is 8 px. Applying
-  `ThemeConfig::default()` (or its `to_json()` in `nsh.json` `"theme"`) gives shadcn's.
+  `ThemeConfig::default()` (or its `to_json()` in `nsh.json` `"theme"`) gives shadcn's, as the gallery does when it
+  starts.
 - **Replacing, not layering.** `set_tokens` replaces the app's own `nsh.json` theme while the app runs; tokens of the
   app's own that the new theme does not have are gone until it sets them again.
 

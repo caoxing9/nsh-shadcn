@@ -88,6 +88,7 @@ pub fn App() -> impl IntoElement {
         Some("light") => set_color_scheme(Appearance::Light),
         _ => {}
     }
+    theme_picker::apply_picked();
     let selected = signal(start);
     let page = move || {
         let all = pages::all();
