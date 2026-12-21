@@ -1,9 +1,9 @@
 //! [`DataTableState`]: the state behind shadcn/ui's Data Table
-//! (`data-table-demo.tsx`, the `data-table` docs page), which shadcn builds
-//! from its [`Table`](super::Table) parts and TanStack Table. Data Table has
-//! no classes of its own: an app draws it with Table, Checkbox,
-//! DropdownMenu, Input and Button, and keeps this headless state in a
-//! signal, as shadcn's demo keeps TanStack's.
+//! (the `data-table-demo` example on the `data-table` docs page), which
+//! shadcn builds from its [`Table`](super::Table) parts and TanStack Table.
+//! Data Table has no classes of its own: an app draws it with Table,
+//! Checkbox, DropdownMenu, Input and Button, and keeps this headless state
+//! in a signal, as shadcn's demo keeps TanStack's.
 //!
 //! It is the part of TanStack Table the demo uses, on rows the app
 //! describes with [`DataTableRow`]: a sort by one column, text filters by

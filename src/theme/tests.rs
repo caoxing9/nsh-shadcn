@@ -365,7 +365,8 @@ fn css_values_are_escaped_in_json() {
         "{json}"
     );
     let theme = from_json(&json).unwrap();
-    assert_eq!(theme.font_sans.as_deref(), Some("Inter"));
+    // NSH 0.10.1 keeps the whole CSS fallback list, not only its first family.
+    assert_eq!(theme.font_sans.as_deref(), Some(r#""Inter", sans-serif"#));
 }
 
 #[test]
