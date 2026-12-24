@@ -18,11 +18,11 @@ include = ["/src/**/*.rs", "/Cargo.toml", "/README.md", "/LICENSE", "/DESIGN.md"
 name = "nsh_shadcn"
 
 [dependencies]
-nsh-core = "0.10.1"
-nsh-base = { version = "0.10.1", default-features = false, features = ["plot"] }
+nsh-core = "0.11.0"
+nsh-base = { version = "0.11.0", default-features = false, features = ["plot"] }
 # The dates Calendar takes (`nsh_base::Date` holds `chrono::NaiveDate`); the version nsh-base uses.
 chrono = { version = "0.4.45", default-features = false, features = ["std"] }
 
 [dev-dependencies]
-nsh-engine = { version = "0.10.1", default-features = false }
-nsh-testing = { version = "0.10.1", default-features = false }
+nsh-engine = { version = "0.11.0", default-features = false }
+nsh-testing = { version = "0.11.0", default-features = false }

@@ -22,7 +22,7 @@ env:
   # Pinned: a new Rust's lints must not break CI on their own. Bump on purpose.
   RUST_VERSION: "1.100.1"
   # The NSH CLI; keep it at the version of the `nsh-*` crates in Cargo.toml.
-  NSH_VERSION: v0.10.1
+  NSH_VERSION: v0.11.0
   # CI builds each crate once: no incremental state, no debug info.
   CARGO_INCREMENTAL: "0"
   CARGO_PROFILE_DEV_DEBUG: "0"

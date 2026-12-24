@@ -78,7 +78,11 @@ test("message-scroller: opens at the end, anchors a new turn, scrolls back to th
     { timeout: 15000 },
   );
   await app.wait(300);
-  const long = longReply()!;
+  // The reply may still be streaming: when its text grows between reading it
+  // and looking it up, there is no such view any more, so read it again.
+  let reading = longReply();
+  await app.waitUntil(() => reading !== null || (reading = longReply()) !== null);
+  const long = reading!;
   const now = app.layout("label:Messages")!;
   expect(long.y + long.height).toBeLessThanOrEqual(now.y + now.height + 1);
   expect(long.y + long.height).toBeGreaterThan(now.y + now.height - 40);
