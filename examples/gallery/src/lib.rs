@@ -7,6 +7,9 @@
 //! page's content area alone, without the sidebar, as
 //! `tools/reference/<page>.html` draws shadcn's; `scheme` (`"light"` or
 //! `"dark"`): the appearance to start in.
+//!
+//! On the web the page around it (`host.js`) can turn the running gallery to
+//! another page or appearance: the `show` event, `{ page, scheme }`.
 
 pub mod pages;
 mod theme_picker;
@@ -74,6 +77,15 @@ fn sidebar(selected: Signal<usize>) -> View {
         .child(scroll().flex_1().child(list))
 }
 
+/// Draws in the appearance `scheme` names (`"light"` or `"dark"`), if any.
+fn set_scheme(scheme: Option<&str>) {
+    match scheme {
+        Some("dark") => set_color_scheme(Appearance::Dark),
+        Some("light") => set_color_scheme(Appearance::Light),
+        _ => {}
+    }
+}
+
 /// The gallery's root: a sidebar of every page beside the selected page, or
 /// the page alone (`bare`).
 #[component]
@@ -83,13 +95,16 @@ pub fn App() -> impl IntoElement {
         .and_then(|id| all.iter().position(|p| p.id == id))
         .unwrap_or(0);
     let bare = Storage::get_item("bare").as_deref() == Some("1");
-    match Storage::get_item("scheme").as_deref() {
-        Some("dark") => set_color_scheme(Appearance::Dark),
-        Some("light") => set_color_scheme(Appearance::Light),
-        _ => {}
-    }
+    set_scheme(Storage::get_item("scheme").as_deref());
     theme_picker::apply_picked();
     let selected = signal(start);
+    on_host_event("show", move |to| {
+        set_scheme(to["scheme"].as_str());
+        let page = to["page"].as_str();
+        if let Some(index) = pages::all().iter().position(|p| Some(p.id) == page) {
+            selected.set(index);
+        }
+    });
     let page = move || {
         let all = pages::all();
         let index = selected.get().min(all.len().saturating_sub(1));
