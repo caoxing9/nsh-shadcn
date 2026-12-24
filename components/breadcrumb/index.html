@@ -198,11 +198,15 @@ code {
 .preview-bar .icon-btn:hover { color: var(--foreground); }
 .stage { position: relative; height: 640px; }
 .stage iframe { display: block; width: 100%; height: 100%; border: 0; background: var(--frame); }
-.loading {
-  position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
-  gap: 14px; background: var(--frame); color: var(--muted-foreground); font-size: 13px; transition: opacity .35s;
-}
+/* Until the gallery draws: the component's picture (its card's), so the page is never blank. */
+.loading { position: absolute; inset: 0; background: var(--frame); transition: opacity .15s; }
 .loading.done { opacity: 0; pointer-events: none; }
+.loading img { position: absolute; inset: 0; margin: auto; width: 400px; max-width: 100%; }
+.loading p {
+  position: absolute; left: 0; right: 0; bottom: 20px; margin: 0; display: flex; align-items: center;
+  justify-content: center; gap: 10px; color: var(--muted-foreground); font-size: 13px;
+}
+.loading .spinner { width: 14px; height: 14px; }
 .spinner {
   width: 22px; height: 22px; border-radius: 50%; border: 2px solid var(--border); border-top-color: var(--foreground);
   animation: spin .8s linear infinite;
@@ -305,7 +309,7 @@ pre code { background: none; padding: 0; font: inherit; overflow-wrap: normal; }
 .card .shot { position: relative; aspect-ratio: 8 / 5; background: var(--frame); border-bottom: 1px solid var(--border); overflow: hidden; }
 .card .shot img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .3s; }
 .card:hover .shot img { transform: scale(1.03); }
-.dark .card .shot .light, html:not(.dark) .card .shot .dark-img { display: none; }
+.dark img.light, html:not(.dark) img.dark-img { display: none; }
 .card .meta { padding: 12px 14px 14px; }
 .card .meta div { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 .card .meta b { font-weight: 600; font-size: 14px; }
@@ -560,11 +564,14 @@ function renderSidebar() {
 }
 
 // ---- Cards ------------------------------------------------------------
-function card(c) {
-  const shot = c.thumb
-    ? `<img class="light" src="thumbs/${c.id}-light.webp" alt="" loading="lazy" decoding="async"><img class="dark-img" src="thumbs/${c.id}-dark.webp" alt="" loading="lazy" decoding="async">`
+// A component's picture in light and dark; the stylesheet shows the one of the page's theme.
+function shots(c, loading) {
+  return c.thumb
+    ? `<img class="light" src="thumbs/${c.id}-light.webp" alt="" loading="${loading}" decoding="async"><img class="dark-img" src="thumbs/${c.id}-dark.webp" alt="" loading="${loading}" decoding="async">`
     : "";
-  return `<a class="card" href="${link(c.id)}"><div class="shot">${shot}</div>
+}
+function card(c) {
+  return `<a class="card" href="${link(c.id)}"><div class="shot">${shots(c, "lazy")}</div>
     <div class="meta"><div><b>${esc(c.title)}</b><small>${esc(c.family)}</small></div><p>${esc(c.description)}</p></div></a>`;
 }
 
@@ -688,8 +695,8 @@ function componentPage(c) {
         <div class="preview-bar"><span class="live-dot"></span><span>Live on NSH's web runtime</span><span class="spacer"></span>
           <button class="icon-btn" id="reload" aria-label="Reload the preview" title="Reload">${ICON.refresh}</button>
           <a class="icon-btn" id="popout" href="demo/index.html" target="_blank" rel="noopener" aria-label="Open in a new tab" title="Open in a new tab">${ICON.external}</a></div>
-        <div class="stage"><iframe id="demo" title="${esc(c.title)} (live)"></iframe>
-          <div class="loading" id="loading"><div class="spinner"></div>Starting NSH…</div></div>
+        <div class="stage"><iframe id="demo" title="The live component"></iframe>
+          <div class="loading" id="loading">${shots(c, "eager")}<p><span class="spinner"></span>Starting NSH…</p></div></div>
       </div>
     </div>
     <div class="panel" id="panel-code" ${state.tab === "code" ? "" : "hidden"}>${code}</div>
@@ -706,6 +713,10 @@ function componentPage(c) {
   </div>`;
 }
 
+// ---- The live demo -----------------------------------------------------
+// One iframe runs the gallery for as long as the site is open: starting it loads and starts NSH, turning it to
+// another component is a message (examples/gallery/host.js). An iframe taken out of the document loads again, so
+// the component page (#component) keeps its place and only what is around the iframe changes (showComponent).
 function loadDemo(id) {
   // The gallery reads these when it starts (examples/gallery/src/lib.rs).
   const scheme = isDark() ? "dark" : "light";
@@ -713,11 +724,58 @@ function loadDemo(id) {
   localStorage.setItem(PREFIX + "bare", "1");
   localStorage.setItem(PREFIX + "scheme", scheme);
   const frame = $("#demo"), loading = $("#loading");
-  if (!frame) return;
+  const src = `demo/index.html?${id}-${scheme}`;
+  $("#popout").href = src;
   loading.classList.remove("done");
-  frame.onload = () => setTimeout(() => loading.classList.add("done"), 1200);
-  frame.src = `demo/index.html?${id}-${scheme}`;
-  $("#popout").href = frame.src;
+  frame.onload = () => whenStarted(frame, () => loading.classList.add("done"));
+  // `replace`: a new `src` would add an entry to the browser's history.
+  frame.contentWindow.location.replace(new URL(src, document.baseURI));
+}
+
+// Calls `done` once the gallery has drawn: its page (`nsh package --target web`) then hides its #status. A page that
+// says why it could not start is shown as well.
+function whenStarted(frame, done) {
+  const status = frame.contentDocument?.getElementById("status");
+  if (!status) return done();
+  const check = () => {
+    if (!status.hidden && !status.classList.contains("failed")) return;
+    watch.disconnect();
+    frame.contentWindow.requestAnimationFrame(() => frame.contentWindow.requestAnimationFrame(done));
+  };
+  const watch = new MutationObserver(check);
+  watch.observe(status, { attributes: true });
+  check();
+}
+
+// Shows `id` in the gallery that runs, in the page's theme. While it still starts, it reads the storage or gets the
+// message, whichever comes first.
+function showInDemo(id) {
+  const scheme = isDark() ? "dark" : "light";
+  localStorage.setItem(PREFIX + "page", id);
+  localStorage.setItem(PREFIX + "scheme", scheme);
+  $("#popout").href = `demo/index.html?${id}-${scheme}`;
+  $("#demo").contentWindow.postMessage({ type: "nsh-shadcn:show", page: id, scheme }, location.origin);
+}
+
+function showComponent(c) {
+  const page = $("#component"), next = document.createElement("template");
+  next.innerHTML = componentPage(c);
+  if (!page.firstElementChild) {
+    page.append(next.content);
+    loadDemo(c.id);
+    return;
+  }
+  // Everything but the preview's panel, which has the iframe, is the new page's.
+  const content = $(".content", page), kept = $("#panel-preview", page);
+  const fresh = $(".content", next.content), at = $("#panel-preview", fresh);
+  for (const el of [...content.children]) if (el !== kept) el.remove();
+  while (fresh.firstElementChild !== at) kept.before(fresh.firstElementChild);
+  at.remove();
+  content.append(...fresh.children);
+  $(".toc", page).replaceWith($(".toc", next.content));
+  kept.hidden = false;
+  $(".loading", page).replaceChildren(...$(".loading", at).children);
+  showInDemo(c.id);
 }
 
 function render() {
@@ -728,17 +786,21 @@ function render() {
   state.route = route;
   if (changed && c) state.tab = "preview";
   renderSidebar();
+  // #component (the live demo's page) stays in the document beside #view, hidden, while another page shows.
   const main = $("#main");
+  if (!$("#view")) main.innerHTML = '<div id="view"></div><div id="component"></div>';
+  $("#view").hidden = !!c;
+  $("#component").hidden = !c;
   if (route === "intro") {
-    main.innerHTML = introPage();
+    $("#view").innerHTML = introPage();
     document.title = TITLES.intro;
   } else if (route === "components") {
-    main.innerHTML = componentsPage();
+    $("#view").innerHTML = componentsPage();
     document.title = TITLES.components;
   } else {
-    main.innerHTML = componentPage(c);
+    $("#view").innerHTML = "";
     document.title = TITLES.component(c);
-    loadDemo(c.id);
+    if (changed) showComponent(c);
   }
   if (changed) window.scrollTo(0, 0);
   document.body.classList.remove("nav-open");
@@ -756,7 +818,7 @@ document.addEventListener("click", (e) => {
     $("#panel-code").hidden = state.tab !== "code";
   } else if (t.dataset.filter) {
     state.filter = t.dataset.filter;
-    $("#main").innerHTML = componentsPage();
+    $("#view").innerHTML = componentsPage();
   } else if (t.dataset.install) {
     for (const b of document.querySelectorAll("[data-install]")) b.setAttribute("aria-selected", b === t);
     $("#install-code").innerHTML = codeblock(INSTALL[t.dataset.install], { lang: "sh" });
@@ -771,7 +833,7 @@ $("#theme").onclick = () => {
   const dark = !isDark();
   document.documentElement.classList.toggle("dark", dark);
   localStorage.setItem("docs:theme", dark ? "dark" : "light");
-  if ($("#demo")) loadDemo(state.route);
+  if ($("#demo")) showInDemo($("#component").hidden ? localStorage.getItem(PREFIX + "page") : state.route);
 };
 $("#menu").onclick = () => document.body.classList.toggle("nav-open");
 $("#scrim").onclick = () => document.body.classList.remove("nav-open");
