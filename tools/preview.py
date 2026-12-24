@@ -232,7 +232,8 @@ def write_seo_files(out, data, crate, nsh):
   (`.variant(..)`, `.size(..)`), shorthands for variants (`.outline()`, `.sm()`), `.app_class("..")` like `className`.
 - From TSX: `import {{ Button }} from "nsh-shadcn"; <Button label="Save" variant="outline" size="sm" onPress={{save}} />`.
 - Theme: shadcn's tokens (`background`, `primary`, `radius`…); `"theme"` in `nsh.json` takes shadcn `cssVars`.
-- Not affiliated with shadcn/ui. Source: {REPO}. Crate: https://crates.io/crates/nsh-shadcn."""
+- Skill for coding agents: `npx skills add caoxing9/nsh-shadcn` ({REPO}/blob/main/skills/nsh-shadcn/SKILL.md).
+- Not affiliated with shadcn/ui, nor with shadcn-nsh, another project. Source: {REPO}. Crate: https://crates.io/crates/nsh-shadcn."""
     groups = []
     for _, label in FAMILIES:
         items = [c for c in data if c["family"] == label]

@@ -38,6 +38,13 @@ cargo add nsh-shadcn   # a Rust app
 nsh add nsh-shadcn     # any NSH app, TSX included
 ```
 
+nsh-shadcn is Rust, so a TSX app needs the Rust toolchain too ([rustup.rs](https://rustup.rs)): the first `nsh run`
+builds it, later runs reuse the build.
+
+With an AI coding agent, `npx skills add caoxing9/nsh-shadcn` adds a
+[skill](https://github.com/caoxing9/nsh-shadcn/blob/main/skills/nsh-shadcn/SKILL.md) that tells it how the components
+differ from shadcn's React ones.
+
 ## In a TSX app
 
 ```tsx
@@ -76,6 +83,21 @@ test) and lists every difference from shadcn's React API. To start an app:
 ```sh
 nsh init my-app --template ts && cd my-app && nsh add nsh-shadcn
 ```
+
+## Restyling a component
+
+As in shadcn, pass Tailwind classes: they come after the component's own, so they win. No `tailwind-merge` needed.
+
+```rust
+ui::button("Upgrade").app_class(Some("rounded-full bg-blue-600 px-6 hover:bg-blue-700".into()))
+```
+
+```tsx
+<Button label="Upgrade" class="rounded-full bg-blue-600 px-6 hover:bg-blue-700" />
+```
+
+To change every component at once, change the theme instead. For a look of your own from the ground up, build on
+[`nsh-base`](https://crates.io/crates/nsh-base), the unstyled behavior these components use.
 
 ## Theming
 
@@ -140,6 +162,12 @@ NSH's web runtime draws them in the page. Tailwind classes are parsed by NSH, no
 **How close is it to shadcn/ui?** Each component is rendered next to shadcn's own markup in a browser, in light and
 dark, and compared ([DESIGN.md](https://github.com/caoxing9/nsh-shadcn/blob/main/DESIGN.md)). Where NSH cannot do what
 CSS does, the component's docs page lists the difference.
+
+**How is it different from [shadcn-nsh](https://github.com/aningdev/shadcn-nsh)?** They are separate projects with
+similar names. nsh-shadcn is a Rust crate, for Rust and TSX apps, that keeps to shadcn/ui: its classes, props and look.
+shadcn-nsh is written in TypeScript, for TSX apps: a design system of its own with several themes (shadcn, Apple,
+Material, WinUI, …), components beyond shadcn's, and a CLI that copies the source into your app; it needs no Rust
+toolchain. Choose nsh-shadcn to write Rust or to match shadcn/ui, shadcn-nsh for TSX with several platform styles.
 
 **Can I theme it?** Yes, with shadcn's tokens: shadcn's base colors and accent themes from Rust while the app runs
 ([Theming](#theming)), a theme exported from shadcn's theme editor or tweakcn (CSS or JSON), or `"theme"` in `nsh.json`
