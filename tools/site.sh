@@ -2,7 +2,7 @@
 # Builds the docs site in site/: the gallery's web build in site/demo/ and
 # the docs page (tools/preview.py) that runs it live, with a card per component
 # made from the gallery's screenshots (tools/thumbs.py), and the image links
-# to it show on social sites (tools/og.py). Needs the NSH CLI 0.10,
+# to it show on social sites (tools/og.py). Needs the NSH CLI 0.11,
 # uv (for Pillow) and an LLVM with wasm32 support on PATH for C dependencies
 # (macOS: `brew install llvm`, then PATH="$(brew --prefix llvm)/bin:$PATH").
 set -eu
