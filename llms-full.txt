@@ -3,7 +3,7 @@
 > nsh-shadcn is shadcn/ui ported to Rust on NSH (Native Shell): every component of shadcn's new-york-v4 registry, with shadcn's own classes, variants and look, drawn with native views on macOS, iOS, Android, Windows, Linux and the web. One crate that a Rust app calls and a TSX app imports.
 
 - Install: `cargo add nsh-shadcn` (a Rust app) or `nsh add nsh-shadcn` (any NSH app, TSX included).
-- Version 0.1.3, on NSH 0.10.1 (`nsh-core`, `nsh-base`). License: MIT.
+- Version 0.1.3, on NSH 0.11.0 (`nsh-core`, `nsh-base`). License: MIT.
 - Platforms: macOS, iOS, Android, Windows, Linux and the web. No web view: NSH draws native views (in the browser, its web runtime).
 - API: a constructor per component (`button("Save")`, `badge("New")`, `card()`), setters named as shadcn's props
   (`.variant(..)`, `.size(..)`), shorthands for variants (`.outline()`, `.sm()`), `.app_class("..")` like `className`.
