@@ -24,6 +24,7 @@ shadcn/ui (new-york-v4) ported 1:1 to NSH 0.11.0, in Rust. Read [DESIGN.md](DESI
 | The finished example to copy the pattern from | `src/ui/button.rs`, `examples/gallery/src/pages/button.rs`, `examples/gallery/tests/button.test.tsx`, `tools/reference/button.html` |
 | A family of components | `src/ui/<family>/` (`mod.rs` declares the files, re-exports the public API, registers them) |
 | Gallery pages of a family | `examples/gallery/src/pages/<family>.rs` (helpers `section`, `row` in `pages/mod.rs`) |
+| The skill for agents that use the crate in an app | `skills/nsh-shadcn/SKILL.md`; a change to the public API or to how it is used updates it |
 | Icons | `src/icon.rs` (`IconName`, `icon(..)`); more Lucide SVGs: `https://unpkg.com/lucide-static@1.81.0/icons/<name>.svg` |
 | shadcn's components and the examples its docs show | `shadcn-ui/apps/v4/registry/new-york-v4/ui/<name>.tsx`, `…/new-york-v4/examples/` |
 | NSH behavior components (`nsh_base::{select, popover, dialog, …}`) and the core API | the `nsh-base` and `nsh-core` 0.11.0 crates' sources (in Cargo's registry once built) |

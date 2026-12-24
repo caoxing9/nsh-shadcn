@@ -1,0 +1,120 @@
+---
+name: nsh-shadcn
+description: Build UI with nsh-shadcn, the Rust port of shadcn/ui for Native Shell (NSH) apps. Use when an app depends on the nsh-shadcn crate or imports from "nsh-shadcn" in TSX, or when asked to add, restyle or theme shadcn/ui components in a Rust or TSX app on NSH.
+---
+
+# nsh-shadcn
+
+shadcn/ui (new-york-v4) for [NSH](https://nsh.dev), in Rust: the same components, parts, variants and Tailwind classes,
+drawn with native views. One crate, called from Rust (`nsh_shadcn`) and imported from TSX (`"nsh-shadcn"`). What you
+know of shadcn/ui's structure and props holds; this file is what differs.
+
+Do not confuse it with `shadcn-nsh`, another project: its components, API and CLI do not apply here.
+
+## Install
+
+```sh
+cargo add nsh-shadcn   # a Rust app
+nsh add nsh-shadcn     # any NSH app, TSX included
+```
+
+nsh-shadcn is Rust, so a TSX app needs the Rust toolchain too (<https://rustup.rs>): the first `nsh run` builds it.
+The app's `nsh-core` and `nsh-base` must have the version nsh-shadcn depends on (0.x versions do not mix).
+
+## Look things up, do not guess
+
+- **Rust**: the crate's source, `~/.cargo/registry/src/*/nsh-shadcn-<version>/src/ui/<family>/`. `mod.rs` has the
+  constructors; each component's file has its props, events and, at the top, where it differs from shadcn.
+- **TSX**: `.nsh/types/nsh-shadcn.d.ts`, written by `nsh check`: every component, prop and event, typed.
+- **Usage of a component**: <https://caoxing9.github.io/nsh-shadcn/llms-full.txt> has the Rust of every component's demo
+  and its differences; <https://caoxing9.github.io/nsh-shadcn/llms.txt> is the index.
+- **A whole TSX app**: <https://raw.githubusercontent.com/caoxing9/nsh-shadcn/main/examples/tsx/App.tsx>, and the
+  differences from shadcn's React API in the `README.md` beside it.
+
+## Rust
+
+```rust
+use nsh_core::prelude::*;
+use nsh_shadcn::{self as ui, IconName};
+
+#[component]
+fn Profile() -> impl IntoElement {
+    let saved = signal(0);
+    ui::card()
+        .app_class(Some(SharedString::from("max-w-sm")))
+        .child(ui::card_header().child(ui::card_title("Profile")))
+        .child(
+            ui::card_content()
+                .child(text(move || format!("Saved {} times", saved.get())).text_sm()),
+        )
+        .child(
+            ui::card_footer()
+                .app_class(Some(SharedString::from("gap-2")))
+                .child(ui::button("Save").on_press(move || saved.update(|n| *n += 1)))
+                .child(ui::button("Cancel").outline())
+                .child(ui::icon_button(IconName::Plus, "Add").ghost()),
+        )
+}
+```
+
+- A constructor per part takes what the part must have (`badge("New")`, `card_title("Profile")`); the rest are setters
+  named as shadcn's props (`.variant(ButtonVariant::Outline)`), with shorthands for enums (`.outline()`, `.sm()`).
+- A prop that changes takes a closure reading signals: `.disabled(move || busy.get())`.
+- Restyle with `.app_class(..)`, shadcn's `className`: its classes come last and win.
+
+## TSX
+
+```tsx
+import { signal, View } from "nsh";
+import { Button, Dialog, DialogContent, DialogHeader, DialogTitle, Field, FieldLabel, Input } from "nsh-shadcn";
+
+export function Rename() {
+  const name = signal("Ada");
+  return (
+    <Dialog trigger={<Button label="Rename" variant="outline" size="sm" />}>
+      <DialogContent class="sm:max-w-[425px]">
+        <DialogHeader>
+          <DialogTitle text="Rename" />
+        </DialogHeader>
+        <View class="gap-4">
+          <Field>
+            <FieldLabel label="Name" />
+            <Input value={name()} onChange={(e) => name.set(e.value)} />
+          </Field>
+        </View>
+      </DialogContent>
+    </Dialog>
+  );
+}
+```
+
+- A component's text is a prop, not children: `label` on Button, Badge, FieldLabel, TabsTrigger and menu items, `title`
+  on CardTitle, `text` on DialogTitle and Label. Children are elements only.
+- `class`, not `className`; the app's classes win.
+- Events carry an object: `onChange={(e) => …e.value}`, `onCheckedChange={(e) => …e.checked}`,
+  `onOpenChange={(e) => …e.open}`. A press is `onPress`.
+- `asChild` triggers are props: `<Dialog trigger={<Button … />}>`.
+- Signals, not React state: `const open = signal(false)`, read `open()`, write `open.set(true)`.
+
+## Classes
+
+NSH parses Tailwind 4 itself, and drops a class it does not know with a log line. It has no `calc()`, `peer-*`, `has-*`,
+`[&_svg]:…` or other descendant selectors, and no `before:` / `after:`. `border` needs its color: `border
+border-border`. Flex items do not shrink by default: give text that must wrap or truncate `min-w-0 shrink`.
+Use the theme's tokens (`bg-background`, `text-muted-foreground`), never fixed colors, so dark mode and themes work.
+The app's root view needs `bg-background text-foreground`.
+
+## Theme
+
+```rust
+use nsh_shadcn::theme::{self, BaseColor, Radius, ThemeColor, ThemeConfig};
+
+ThemeConfig::new(BaseColor::Zinc).color(ThemeColor::Blue).radius(Radius::Large).apply();
+theme::apply_css(include_str!("theme.css"))?; // as shadcn's theme editor or tweakcn exports it
+```
+
+Without Rust, set shadcn's `cssVars` JSON as `"theme"` in `nsh.json`, or call NSH's `setTheme(json)`.
+
+## Check
+
+`nsh check` (types), `nsh test` (headless UI tests), and look for "unknown class" lines in the log of `nsh run`.
