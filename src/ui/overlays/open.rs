@@ -71,18 +71,24 @@ impl OpenContext {
     }
 
     /// A `*Title` part shows `title`: it names the modal while the part is
-    /// there.
+    /// there. The modal's content can outlive its root (an app that shows
+    /// another page while it is open), whose slot is gone by then: the
+    /// cleanups write it only while it is there.
     pub fn register_title(&self, title: impl Fn() -> Option<SharedString> + 'static) {
         let slot = self.title;
         effect(move || slot.set(title()));
-        cleanup(move || slot.set(None));
+        cleanup(move || {
+            slot.try_set(None);
+        });
     }
 
     /// A `*Description` part shows `description`.
     pub fn register_description(&self, description: impl Fn() -> Option<SharedString> + 'static) {
         let slot = self.description;
         effect(move || slot.set(description()));
-        cleanup(move || slot.set(None));
+        cleanup(move || {
+            slot.try_set(None);
+        });
     }
 }
 
@@ -111,4 +117,95 @@ pub(crate) fn close(slot: Prop<Option<Slot>>, part: &str) -> AnyElement {
         let state = state.clone();
         button.on_press(move || state.set(false))
     })
+}
+
+#[cfg(test)]
+mod tests {
+    use std::sync::atomic::{AtomicUsize, Ordering};
+    use std::time::Duration;
+
+    use nsh_core::prelude::*;
+    use nsh_engine::EngineConfig;
+    use nsh_testing::{Headless, windowed_root};
+
+    use crate as ui;
+
+    /// An open modal of each kind in turn, its page replaced while it is
+    /// open.
+    #[component]
+    fn Leaving() -> impl IntoElement {
+        let page = signal(0);
+        // Once a modal opened, the page goes.
+        let leave = move |open: bool| {
+            if open {
+                spawn(async move {
+                    timer(Duration::from_millis(400)).await;
+                    page.update(|p| *p += 1);
+                });
+            }
+        };
+        view().child(dynamic(move || match page.get() {
+            0 => ui::dialog()
+                .trigger(ui::button("Open"))
+                .on_open_change(move |open: &bool| leave(*open))
+                .child(
+                    ui::dialog_content()
+                        .child(ui::dialog_title("Dialog title"))
+                        .child(ui::dialog_description("Dialog description")),
+                )
+                .into_element(),
+            1 => ui::alert_dialog()
+                .trigger(ui::button("Open"))
+                .on_open_change(move |open: &bool| leave(*open))
+                .child(
+                    ui::alert_dialog_content()
+                        .child(ui::alert_dialog_media(ui::IconName::Check))
+                        .child(ui::alert_dialog_title("Alert title"))
+                        .child(ui::alert_dialog_description("Alert description")),
+                )
+                .into_element(),
+            2 => ui::sheet()
+                .trigger(ui::button("Open"))
+                .on_open_change(move |open: &bool| leave(*open))
+                .child(
+                    ui::sheet_content()
+                        .child(ui::sheet_title("Sheet title"))
+                        .child(ui::sheet_description("Sheet description")),
+                )
+                .into_element(),
+            3 => ui::drawer()
+                .trigger(ui::button("Open"))
+                .on_open_change(move |open: &bool| leave(*open))
+                .child(
+                    ui::drawer_content()
+                        .child(ui::drawer_title("Drawer title"))
+                        .child(ui::drawer_description("Drawer description")),
+                )
+                .into_element(),
+            _ => text("Another page").into_element(),
+        }))
+    }
+
+    // A panic in a cleanup is caught and logged natively, but ends a web
+    // app: count those of this crate's overlays.
+    #[test]
+    fn a_page_with_an_open_modal_can_go() {
+        static PANICS: AtomicUsize = AtomicUsize::new(0);
+        let report = std::panic::take_hook();
+        std::panic::set_hook(Box::new(move |info| {
+            if info.location().is_some_and(|at| at.file().contains("overlays")) {
+                PANICS.fetch_add(1, Ordering::Relaxed);
+            }
+            report(info);
+        }));
+        let mut app = Headless::start(EngineConfig::new(windowed_root::<Leaving>())).unwrap();
+        for title in ["Dialog title", "Alert title", "Sheet title", "Drawer title"] {
+            app.wait_for("Open").unwrap();
+            app.press("Open").unwrap();
+            app.wait_for(title).unwrap();
+            app.wait_for_gone(title, Duration::from_secs(3)).unwrap();
+        }
+        app.wait_for("Another page").unwrap();
+        assert_eq!(PANICS.load(Ordering::Relaxed), 0);
+    }
 }

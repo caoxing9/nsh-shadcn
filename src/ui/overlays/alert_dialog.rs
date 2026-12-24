@@ -261,7 +261,10 @@ pub fn AlertDialogMedia(props: AlertDialogMediaProps) -> impl IntoElement {
     if let Some(layout) = layout {
         layout.media.set(true);
         let media = layout.media;
-        cleanup(move || media.set(false));
+        // `try_set`: the page around an open dialog can go first.
+        cleanup(move || {
+            media.try_set(false);
+        });
     }
     view()
         .app_class(move || Some(SharedString::from(Layout::size(layout).media())))
