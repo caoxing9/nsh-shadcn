@@ -3,13 +3,14 @@
 > nsh-shadcn is shadcn/ui ported to Rust on NSH (Native Shell): every component of shadcn's new-york-v4 registry, with shadcn's own classes, variants and look, drawn with native views on macOS, iOS, Android, Windows, Linux and the web. One crate that a Rust app calls and a TSX app imports.
 
 - Install: `cargo add nsh-shadcn` (a Rust app) or `nsh add nsh-shadcn` (any NSH app, TSX included).
-- Version 0.1.4, on NSH 0.11.0 (`nsh-core`, `nsh-base`). License: MIT.
+- Version 0.1.5, on NSH 0.11.0 (`nsh-core`, `nsh-base`). License: MIT.
 - Platforms: macOS, iOS, Android, Windows, Linux and the web. No web view: NSH draws native views (in the browser, its web runtime).
 - API: a constructor per component (`button("Save")`, `badge("New")`, `card()`), setters named as shadcn's props
   (`.variant(..)`, `.size(..)`), shorthands for variants (`.outline()`, `.sm()`), `.app_class("..")` like `className`.
 - From TSX: `import { Button } from "nsh-shadcn"; <Button label="Save" variant="outline" size="sm" onPress={save} />`.
 - Theme: shadcn's tokens (`background`, `primary`, `radius`…); `"theme"` in `nsh.json` takes shadcn `cssVars`.
-- Not affiliated with shadcn/ui. Source: https://github.com/caoxing9/nsh-shadcn. Crate: https://crates.io/crates/nsh-shadcn.
+- Skill for coding agents: `npx skills add caoxing9/nsh-shadcn` (https://github.com/caoxing9/nsh-shadcn/blob/main/skills/nsh-shadcn/SKILL.md).
+- Not affiliated with shadcn/ui, nor with shadcn-nsh, another project. Source: https://github.com/caoxing9/nsh-shadcn. Crate: https://crates.io/crates/nsh-shadcn.
 
 ## Button (Actions)
 
@@ -3124,8 +3125,6 @@ A collection of links for navigating websites. The shadcn/ui Navigation Menu in 
 
 Docs: https://caoxing9.github.io/nsh-shadcn/components/navigation-menu/ · Source: https://github.com/caoxing9/nsh-shadcn/blob/main/src/ui/menus/navigation_menu.rs
 
-Partial: opens on press (no hover-open, shared viewport or indicator).
-
 ```rust
 /// `navigation-menu-demo.tsx` (its desktop look: `viewport={false}`).
 fn navigation_menu() -> View {
@@ -3169,7 +3168,7 @@ fn navigation_menu() -> View {
         .gap_4()
         .items_start()
         .child(
-            ui::navigation_menu().child(
+            ui::navigation_menu().viewport(false).child(
                 ui::navigation_menu_list()
                     .app_class(Some(SharedString::from("flex-wrap")))
                     .child(
@@ -3250,10 +3249,11 @@ fn navigation_menu() -> View {
 
 Where NSH differs from the browser:
 
-- Radix opens an item's content when the pointer rests on its trigger and moves the open content along the bar with the pointer; here a press opens it (nsh-base's `Popover`), and the shared `Viewport` (`viewport={true}`, its size animating from one content to the next) and `NavigationMenuIndicator` are not ported.
+- `viewport` (default true): every content shows in one place, under the menu's start, as in shadcn's `NavigationMenuViewport`; `false`: each under its own trigger (what shadcn's demo uses on the desktop). The viewport is no element of its own: each content is a popup with the viewport's look, so from one to the next they cross-fade, and the size changes at once (NSH's transitions do not animate layout) where Radix animates it and slides the contents (`data-[motion=…]`).
+- `NavigationMenuIndicator` goes in the list, as in Radix, and moves to the open item at once.
 - `NavigationMenuItem` draws its `NavigationMenuTrigger` from its `label` and takes its `NavigationMenuContent` as children (`content_class` is the content's `className`); an item without a `label` places its children as they are (a `NavigationMenuLink`).
 - `data-[state=open]:` on the trigger, and `group-data-[state=open]:` on its chevron, follow the popover's open state, which nsh-base reports (`onOpenChange`): nsh-base gives the trigger's states to a node around the view a Rust component fills the trigger with, so the trigger's own `focus:` and `focus-visible:` classes are not drawn either.
-- The content's `group-data-[viewport=false]/navigation-menu:…` classes are the popover's own; `top-full mt-1.5` is its offset of 6 below the trigger, `md:absolute md:w-auto top-0 left-0 w-full` is nsh-base's placement; `**:data-[slot=navigation-menu-link]:focus:…` (no descendant selectors) is left out. The `data-[motion=…]` slides between contents are not ported; the `fade-in-0 zoom-in-95` entrance and exit are nsh-base's popup transitions (`menu_common.rs`).
+- The content's `group-data-[viewport=false]/navigation-menu:…` classes are the popover's own; `top-full mt-1.5` is its offset of 6 below the trigger, `md:absolute md:w-auto top-0 left-0 w-full` is nsh-base's placement; `**:data-[slot=navigation-menu-link]:focus:…` (no descendant selectors) is left out. The `fade-in-0 zoom-in-95` entrance and exit are nsh-base's popup transitions (`menu_common.rs`).
 - The root's `max-w-max flex-1` (grow, but no wider than the items) is left out, which leaves it as wide as its items: NSH has no `max-w-max`.
 - `list-none` (a `<ul>`'s bullets) and `outline-1` are left out: NSH has no list markers, and its focus ring is the `ring` classes. `transition-[color,box-shadow]` is `transition`.
 - `NavigationMenuLink`'s `data-[active=true]:` is the `active` prop's; `[&_svg]:…` is the app's icon's own class (`size-4 text-muted-foreground`).
@@ -3517,8 +3517,6 @@ A composable, themeable and customizable sidebar component. The shadcn/ui Sideba
 
 Docs: https://caoxing9.github.io/nsh-shadcn/components/sidebar/ · Source: https://github.com/caoxing9/nsh-shadcn/blob/main/src/ui/layout/sidebar.rs
 
-Partial: no mobile sheet, collapsed-state tooltips, sub-menus, menu badges or actions, or rail.
-
 ```rust
 fn sidebar_page() -> View {
     use ui::IconName as I;
@@ -3531,10 +3529,16 @@ fn sidebar_page() -> View {
     ];
     let mut menu = ui::sidebar_menu();
     for (i, (label, icon)) in items.into_iter().enumerate() {
-        menu = menu.child(
-            ui::sidebar_menu_item()
-                .child(ui::sidebar_menu_button(label).icon(Some(icon)).is_active(i == 0)),
+        let mut item = ui::sidebar_menu_item().child(
+            ui::sidebar_menu_button(label)
+                .icon(Some(icon))
+                .is_active(i == 0)
+                .tooltip(Some(label.into())),
         );
+        if label == "Inbox" {
+            item = item.child(ui::sidebar_menu_badge("24"));
+        }
+        menu = menu.child(item);
     }
     let sidebar = ui::sidebar()
         .variant(ui::SidebarVariant::Inset)
@@ -3610,18 +3614,19 @@ Where NSH differs from the browser:
 - `group-data-[collapsible=…]`, `group-data-[variant=…]`, `group-data-[side=…]` and `peer-data-[…]` read the sidebar's state, which its parts know through context: each picks the classes of the state it is in.
 - The CSS variables are written out (NSH has no `calc()`): `w-(--sidebar-width)` is `w-[256px]` (16rem), `--sidebar-width-icon` 48 points, `calc(var(--sidebar-width-icon)+(--spacing(4)))` 64 and its `+2px` 66, `left-[calc(var(--sidebar-width)*-1)]` `left-[-256px]`.
 - The sidebar's container is `fixed inset-y-0 h-svh` in shadcn: placed in the window. Here it is `absolute inset-y-0` in the sidebar, so the sidebar sits where its provider is laid out, and the provider clips (`overflow-hidden`) the sidebar that slides off the canvas.
-- `md:block` / `md:flex` (the desktop layout) are always on: there is no mobile sheet (shadcn's `Sheet` under 768 points) and no `isMobile`.
+- `md:block` / `md:flex` (the desktop layout) and `isMobile` follow the window's width (`window()`), wherever the sidebar is in it. The mobile sheet is `nsh_base::Sheet` with the classes shadcn's `Sheet` and `SheetContent` have; its `sr-only` title is the sheet's label. Its parts look as in an open sidebar: shadcn's `group-data-*` find no sidebar around them there.
 - `transition-[width]`, `transition-[left,right,width]`, `transition-[margin,opacity]` and `transition-[width,height,padding]`: NSH's transitions do not animate layout, so the widths, margins and paddings change at once; the label's `opacity` fades (`transition`).
 - `size-8!`, `p-2!`, `p-0!` of a collapsed sidebar's buttons are these classes' `!` forms.
 - `border` (the global border color) is `border-border`.
 - `[&>svg]:size-4` and `[&>span:last-child]:truncate` are the button's `icon` (`size-4 shrink-0`) and its label's `truncate` (with `min-w-0 shrink`: NSH's flex items do not shrink by default).
-- `SidebarMenuButton`'s `tooltip` (shown while collapsed) is left out: tooltips are another family's.
+- `SidebarMenuButton`'s `tooltip` is its text; it is `nsh_base::Tooltip` with the classes of shadcn's `TooltipContent` (`side="right"`), shown only while collapsed.
+- `SidebarMenuBadge`'s `peer-data-[size=…]` and `peer-data-[active=true]` follow the item's button, as `SidebarMenuAction`'s; `peer-hover/menu-button:…` is left out.
+- `SidebarMenuSkeleton`'s random width (50 to 90%) is its `width` prop, 70% by default. It and [`SidebarInput`] are drawn with Skeleton's classes and with Input.
 - `peer`, `peer/menu-button` are left out: NSH has no `peer-*` variants (the parts read the state instead). A [`SidebarMenuItem`] tells its button and action about each other: the button's `group-has-data-[sidebar=menu-action]/menu-item:pr-8` applies while an action is in its item, and the action's `peer-data-[size=…]/menu-button:top-*` and `peer-data-[active=true]/menu-button:text-sidebar-accent-foreground` follow the button's `size` and `isActive`. `peer-hover/menu-button:text-sidebar-accent-foreground` is left out.
 - `SidebarMenuAction`: `md:opacity-0` (`showOnHover`) is `opacity-0`, written before the `group-focus-within/menu-item:` and `group-hover/menu-item:opacity-100` it gives way to (in CSS those win by specificity); `data-[state=open]:opacity-100` (its menu open) is the app's class; `after:absolute after:-inset-2 md:after:hidden` (a hit area on phones) is left out. Its content is its children: an `icon`, or a menu whose trigger is the icon (shadcn's `<DropdownMenuTrigger asChild><SidebarMenuAction>`): the menu's trigger takes the presses inside it.
 - `SidebarMenuButton`'s `in_trigger` is shadcn's `<CollapsibleTrigger asChild>` / `<DropdownMenuTrigger asChild>` around it: NSH gives a press to the innermost view that takes presses, so a button inside a trigger takes none (and is no button for screen readers): the trigger around it does. Its `data-[state=open]:` looks are the app's classes, from the menu's open state.
 - `SidebarMenuSubButton` is an `<a>`: a view with the link role and a `press` event; `aria-disabled:` is `disabled:`. `[&>svg]:…` is its `icon`, `[&>span:last-child]:truncate` its label's.
 - `SidebarRail`: `hidden … sm:flex` is `flex`; its `after:` line is a view inside it, shown on hover through `group-hover/rail:` (the rail is `group/rail`); `in-data-[side=…]:cursor-*` and the `[[data-side=…][data-state=collapsed]_&]:cursor-*` / `[[data-side=…][data-collapsible=offcanvas]_&]:…` selectors read the sidebar's state. The rail straddles the sidebar's edge; NSH (as AppKit) takes presses only inside the sidebar, so the half over the content does not take them.
-- [`use_sidebar`] is shadcn's `useSidebar()` without `isMobile`, `openMobile` and `setOpenMobile` (there is no mobile sheet).
 - `min-h-svh` is the provider's, as shadcn's; an app that places it in a box gives it the box's height (`.app_class("!min-h-0 h-full")`: a later `min-h-0` alone does not win over `min-h-svh` in NSH).
 
 ## Carousel (Layout)
