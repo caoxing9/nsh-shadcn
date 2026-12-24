@@ -611,10 +611,16 @@ fn sidebar_page() -> View {
     ];
     let mut menu = ui::sidebar_menu();
     for (i, (label, icon)) in items.into_iter().enumerate() {
-        menu = menu.child(
-            ui::sidebar_menu_item()
-                .child(ui::sidebar_menu_button(label).icon(Some(icon)).is_active(i == 0)),
+        let mut item = ui::sidebar_menu_item().child(
+            ui::sidebar_menu_button(label)
+                .icon(Some(icon))
+                .is_active(i == 0)
+                .tooltip(Some(label.into())),
         );
+        if label == "Inbox" {
+            item = item.child(ui::sidebar_menu_badge("24"));
+        }
+        menu = menu.child(item);
     }
     let sidebar = ui::sidebar()
         .variant(ui::SidebarVariant::Inset)

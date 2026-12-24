@@ -32,9 +32,7 @@
 //!   `h-4` (the separator is vertical).
 //! - The avatar shows its fallback ("CN"): the block's
 //!   `/avatars/shadcn.jpg` is not part of it. Its `border` is
-//!   `border-border` (NSH has no global border color), and
-//!   `SidebarMenuButton`'s `tooltip` (shown while collapsed) is left out
-//!   (nsh-shadcn's sidebar has none).
+//!   `border-border` (NSH has no global border color).
 
 use nsh_core::prelude::*;
 use nsh_shadcn as ui;
@@ -256,6 +254,7 @@ fn nav_main() -> ui::SidebarGroupElement {
                         ui::collapsible_trigger().child(
                             ui::sidebar_menu_button(item.title)
                                 .icon(Some(item.icon))
+                                .tooltip(Some(item.title.into()))
                                 .in_trigger(true)
                                 .child(ui::icon(I::ChevronRight).app_class(move || {
                                     cls(if open.get() {

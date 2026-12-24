@@ -97,6 +97,30 @@ test("sidebar: the trigger collapses it to its icons and opens it again", async 
   expect(app.layout("role:button[Inbox]")!.width).toBeGreaterThan(200);
 });
 
+test("sidebar: a button says its name while collapsed to icons", async () => {
+  const app = await page("sidebar", "light");
+  const names = () => app.texts().filter((t: string) => t === "Calendar").length;
+  await app.hover("role:button[Calendar]");
+  await app.wait(300);
+  expect(names()).toBe(1);
+  await app.press("label:Toggle Sidebar");
+  await app.hover("role:button[Inbox]");
+  // The label is cut off now: the name shown is the tooltip's.
+  await app.waitUntil(() => names() === 0);
+  await app.hover("role:button[Calendar]");
+  await app.waitUntil(() => names() === 1);
+});
+
+test("sidebar: a sheet in a narrow window", async () => {
+  const app = await open("..", { width: 600, height: 640, colorScheme: "light", storage: { page: "sidebar", bare: "1" } });
+  expect(app.texts()).not.toContain("Inbox");
+  await app.press("label:Toggle Sidebar");
+  await app.waitFor("Inbox");
+  await app.wait(400);
+  await app.keyboard.press("escape");
+  await app.waitUntil(() => !app.texts().includes("Inbox"));
+});
+
 const shots: Record<string, (app: any) => Promise<void>> = {
   tabs: async () => {},
   accordion: async () => {},

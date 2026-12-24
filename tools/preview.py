@@ -128,10 +128,7 @@ def adaptations(path):
 
 
 # Components shadcn has more of than the port: the docs page says what is left out.
-PARTIAL = {
-    "navigation-menu": "Partial: opens on press (no hover-open, shared viewport or indicator).",
-    "sidebar": "Partial: no mobile sheet, collapsed-state tooltips, sub-menus, menu badges or actions, or rail.",
-}
+PARTIAL = {}
 
 
 def versions():

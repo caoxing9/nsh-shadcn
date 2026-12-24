@@ -48,18 +48,20 @@ pub use scroll_area::{
 
 pub use sidebar::{
     Sidebar, SidebarCollapsible, SidebarContent, SidebarContentElement, SidebarElement,
-    SidebarFooter, SidebarFooterElement, SidebarGroup, SidebarGroupContent,
+    SidebarFooter, SidebarFooterElement, SidebarGroup, SidebarGroupAction,
+    SidebarGroupActionElement, SidebarGroupActionEvent, SidebarGroupContent,
     SidebarGroupContentElement, SidebarGroupElement, SidebarGroupLabel, SidebarGroupLabelElement,
-    SidebarHeader, SidebarHeaderElement, SidebarInset, SidebarInsetElement, SidebarMenu,
-    SidebarMenuButton, SidebarMenuButtonElement, SidebarMenuButtonEvent, SidebarMenuButtonSize,
+    SidebarHeader, SidebarHeaderElement, SidebarInput, SidebarInputElement, SidebarInputEvent,
+    SidebarInset, SidebarInsetElement, SidebarMenu, SidebarMenuAction, SidebarMenuActionElement,
+    SidebarMenuActionEvent, SidebarMenuBadge, SidebarMenuBadgeElement, SidebarMenuButton,
+    SidebarMenuButtonElement, SidebarMenuButtonEvent, SidebarMenuButtonSize,
     SidebarMenuButtonVariant, SidebarMenuElement, SidebarMenuItem, SidebarMenuItemElement,
-    SidebarProvider, SidebarProviderElement, SidebarProviderEvent, SidebarSeparator,
-    SidebarSeparatorElement, SidebarSide, SidebarTrigger, SidebarTriggerElement, SidebarVariant,
-    SidebarMenuAction, SidebarMenuActionElement, SidebarMenuActionEvent, SidebarMenuSub,
-    SidebarMenuSubButton, SidebarMenuSubButtonElement, SidebarMenuSubButtonEvent,
-    SidebarMenuSubButtonSize, SidebarMenuSubElement, SidebarMenuSubItem,
-    SidebarMenuSubItemElement, SidebarRail, SidebarRailElement, SidebarState, UseSidebar,
-    use_sidebar,
+    SidebarMenuSkeleton, SidebarMenuSkeletonElement, SidebarMenuSub, SidebarMenuSubButton,
+    SidebarMenuSubButtonElement, SidebarMenuSubButtonEvent, SidebarMenuSubButtonSize,
+    SidebarMenuSubElement, SidebarMenuSubItem, SidebarMenuSubItemElement, SidebarProvider,
+    SidebarProviderElement, SidebarProviderEvent, SidebarRail, SidebarRailElement,
+    SidebarSeparator, SidebarSeparatorElement, SidebarSide, SidebarState, SidebarTrigger,
+    SidebarTriggerElement, SidebarVariant, UseSidebar, use_sidebar,
 };
 pub use tabs::{
     Tabs, TabsContent, TabsContentElement, TabsElement, TabsEvent, TabsList, TabsListElement,
@@ -312,6 +314,26 @@ pub fn sidebar_trigger() -> SidebarTriggerElement {
 /// The content beside a [`Sidebar`].
 pub fn sidebar_inset() -> SidebarInsetElement {
     sidebar::sidebar_inset()
+}
+
+/// A field in a [`SidebarHeader`]: `sidebar_input().placeholder(Some("Search".into()))`.
+pub fn sidebar_input() -> SidebarInputElement {
+    sidebar::sidebar_input()
+}
+
+/// A small button beside a [`SidebarGroup`]'s title.
+pub fn sidebar_group_action() -> SidebarGroupActionElement {
+    sidebar::sidebar_group_action()
+}
+
+/// A count at the end of an item's button: `sidebar_menu_badge("24")`.
+pub fn sidebar_menu_badge(label: impl Into<SharedString>) -> SidebarMenuBadgeElement {
+    sidebar::sidebar_menu_badge().label(Some(label.into()))
+}
+
+/// An item of a [`SidebarMenu`] that loads.
+pub fn sidebar_menu_skeleton() -> SidebarMenuSkeletonElement {
+    sidebar::sidebar_menu_skeleton()
 }
 
 /// Registers this family's components for TSX (`nsh-shadcn`).
