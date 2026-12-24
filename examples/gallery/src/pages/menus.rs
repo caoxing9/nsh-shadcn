@@ -379,7 +379,7 @@ fn navigation_menu() -> View {
         .gap_4()
         .items_start()
         .child(
-            ui::navigation_menu().child(
+            ui::navigation_menu().viewport(false).child(
                 ui::navigation_menu_list()
                     .app_class(Some(SharedString::from("flex-wrap")))
                     .child(

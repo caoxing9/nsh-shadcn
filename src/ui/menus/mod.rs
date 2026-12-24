@@ -196,6 +196,11 @@ pub fn navigation_menu_link() -> NavigationMenuLinkElement {
     navigation_menu::navigation_menu_link()
 }
 
+/// The arrow under a navigation menu's open item, last in its list.
+pub fn navigation_menu_indicator() -> NavigationMenuIndicatorElement {
+    navigation_menu::navigation_menu_indicator()
+}
+
 /// Registers this family's components for TSX (`nsh-shadcn`).
 pub(crate) fn register(registry: &mut Registry) {
     dropdown_menu::register(registry);

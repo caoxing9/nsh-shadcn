@@ -1,12 +1,14 @@
 //! The sidebar, after shadcn/ui's `sidebar.tsx` (new-york-v4):
 //! [`SidebarProvider`], [`Sidebar`], [`SidebarHeader`], [`SidebarContent`],
-//! [`SidebarFooter`], [`SidebarGroup`], [`SidebarGroupLabel`],
-//! [`SidebarGroupContent`], [`SidebarMenu`], [`SidebarMenuItem`],
-//! [`SidebarMenuButton`], [`SidebarMenuAction`], [`SidebarMenuSub`],
-//! [`SidebarMenuSubItem`], [`SidebarMenuSubButton`], [`SidebarSeparator`],
-//! [`SidebarTrigger`], [`SidebarRail`] and [`SidebarInset`], and
-//! [`use_sidebar`]. It collapses off the canvas or to its icons, with
-//! `mod+b`, its trigger or its rail.
+//! [`SidebarFooter`], [`SidebarInput`], [`SidebarGroup`],
+//! [`SidebarGroupLabel`], [`SidebarGroupAction`], [`SidebarGroupContent`],
+//! [`SidebarMenu`], [`SidebarMenuItem`], [`SidebarMenuButton`],
+//! [`SidebarMenuAction`], [`SidebarMenuBadge`], [`SidebarMenuSkeleton`],
+//! [`SidebarMenuSub`], [`SidebarMenuSubItem`], [`SidebarMenuSubButton`],
+//! [`SidebarSeparator`], [`SidebarTrigger`], [`SidebarRail`] and
+//! [`SidebarInset`], and [`use_sidebar`]. It collapses off the canvas or to
+//! its icons, with `mod+b`, its trigger or its rail; in a window narrower
+//! than 768 points it is a sheet over the page.
 //!
 //! The classes are shadcn's, word for word, except where NSH has no such
 //! class or the parts differ:
@@ -23,9 +25,12 @@
 //!   in the window. Here it is `absolute inset-y-0` in the sidebar, so the
 //!   sidebar sits where its provider is laid out, and the provider clips
 //!   (`overflow-hidden`) the sidebar that slides off the canvas.
-//! - `md:block` / `md:flex` (the desktop layout) are always on: there is
-//!   no mobile sheet (shadcn's `Sheet` under 768 points) and no
-//!   `isMobile`.
+//! - `md:block` / `md:flex` (the desktop layout) and `isMobile` follow the
+//!   window's width (`window()`), wherever the sidebar is in it. The mobile
+//!   sheet is `nsh_base::Sheet` with the classes shadcn's `Sheet` and
+//!   `SheetContent` have; its `sr-only` title is the sheet's label. Its
+//!   parts look as in an open sidebar: shadcn's `group-data-*` find no
+//!   sidebar around them there.
 //! - `transition-[width]`, `transition-[left,right,width]`,
 //!   `transition-[margin,opacity]` and `transition-[width,height,padding]`:
 //!   NSH's transitions do not animate layout, so the widths, margins and
@@ -36,8 +41,15 @@
 //! - `[&>svg]:size-4` and `[&>span:last-child]:truncate` are the button's
 //!   `icon` (`size-4 shrink-0`) and its label's `truncate` (with
 //!   `min-w-0 shrink`: NSH's flex items do not shrink by default).
-//! - `SidebarMenuButton`'s `tooltip` (shown while collapsed) is left out:
-//!   tooltips are another family's.
+//! - `SidebarMenuButton`'s `tooltip` is its text; it is `nsh_base::Tooltip`
+//!   with the classes of shadcn's `TooltipContent` (`side="right"`), shown
+//!   only while collapsed.
+//! - `SidebarMenuBadge`'s `peer-data-[size=…]` and `peer-data-[active=true]`
+//!   follow the item's button, as `SidebarMenuAction`'s;
+//!   `peer-hover/menu-button:…` is left out.
+//! - `SidebarMenuSkeleton`'s random width (50 to 90%) is its `width` prop,
+//!   70% by default. It and [`SidebarInput`] are drawn with Skeleton's
+//!   classes and with Input.
 //! - `peer`, `peer/menu-button` are left out: NSH has no `peer-*` variants
 //!   (the parts read the state instead). A [`SidebarMenuItem`] tells its
 //!   button and action about each other: the button's
@@ -72,8 +84,6 @@
 //!   sidebar's state. The rail straddles the sidebar's edge; NSH (as
 //!   AppKit) takes presses only inside the sidebar, so the half over the
 //!   content does not take them.
-//! - [`use_sidebar`] is shadcn's `useSidebar()` without `isMobile`,
-//!   `openMobile` and `setOpenMobile` (there is no mobile sheet).
 //! - `min-h-svh` is the provider's, as shadcn's; an app that places it in
 //!   a box gives it the box's height (`.app_class("!min-h-0 h-full")`: a later `min-h-0` alone does not
 //!   win over `min-h-svh` in NSH).
@@ -166,14 +176,25 @@ struct SidebarContext {
     side: Signal<SidebarSide>,
     variant: Signal<SidebarVariant>,
     collapsible: Signal<SidebarCollapsible>,
+    /// The window is narrower than [`MOBILE_BREAKPOINT`].
+    is_mobile: Memo<bool>,
+    /// The mobile sheet is open.
+    open_mobile: Signal<bool>,
 }
+
+/// `useIsMobile()`'s `MOBILE_BREAKPOINT`: narrower windows show the sheet.
+const MOBILE_BREAKPOINT: f32 = 768.0;
 
 impl SidebarContext {
     fn find() -> Option<Self> {
         use_context::<SidebarContext>()
     }
     fn toggle(&self) {
-        (self.set_open)(!self.open.get_untracked());
+        if self.is_mobile.get_untracked() {
+            self.open_mobile.update(|open| *open = !*open);
+        } else {
+            (self.set_open)(!self.open.get_untracked());
+        }
     }
 }
 
@@ -212,7 +233,20 @@ impl UseSidebar {
     pub fn set_open(&self, open: bool) {
         (self.ctx.set_open)(open);
     }
-    /// Opens it while collapsed, collapses it while open.
+    /// The window is narrower than 768 points: the sidebar is a sheet.
+    pub fn is_mobile(&self) -> bool {
+        self.ctx.is_mobile.get()
+    }
+    /// The sheet of a narrow window is open.
+    pub fn open_mobile(&self) -> bool {
+        self.ctx.open_mobile.get()
+    }
+    /// Opens or closes the sheet of a narrow window.
+    pub fn set_open_mobile(&self, open: bool) {
+        self.ctx.open_mobile.set(open);
+    }
+    /// Opens it while collapsed, collapses it while open (in a narrow
+    /// window, its sheet).
     pub fn toggle_sidebar(&self) {
         self.ctx.toggle();
     }
@@ -269,11 +303,23 @@ impl State {
 }
 
 fn state(ctx: &Option<SidebarContext>) -> State {
-    ctx.as_ref().map_or(State { open: true, ..State::default() }, |c| State {
-        open: c.open.get(),
-        side: c.side.get(),
-        variant: c.variant.get(),
-        collapsible: c.collapsible.get(),
+    let open = State {
+        open: true,
+        ..State::default()
+    };
+    ctx.as_ref().map_or(open, |c| {
+        if c.is_mobile.get() && c.collapsible.get() != SidebarCollapsible::None {
+            return State {
+                side: c.side.get(),
+                ..open
+            };
+        }
+        State {
+            open: c.open.get(),
+            side: c.side.get(),
+            variant: c.variant.get(),
+            collapsible: c.collapsible.get(),
+        }
     })
 }
 
@@ -289,6 +335,70 @@ pub(crate) fn wrapper_classes(state: State) -> SharedString {
 pub(crate) const STATIC: &str = "flex h-full w-[256px] flex-col bg-sidebar text-sidebar-foreground";
 /// shadcn's outer `Sidebar` element (`md:block`).
 pub(crate) const OUTER: &str = "group block text-sidebar-foreground relative";
+
+/// The mobile sheet: `SheetContent`'s classes on its side, then the
+/// sidebar's (`w-(--sidebar-width)`, 18rem there, and no padding).
+pub(crate) fn sheet_classes(side: SidebarSide) -> SharedString {
+    cn([
+        "fixed z-50 flex flex-col gap-4 shadow-lg transition ease-in-out text-base",
+        match side {
+            SidebarSide::Left => "inset-y-0 left-0 h-full border-r border-border sm:max-w-sm",
+            SidebarSide::Right => "inset-y-0 right-0 h-full border-l border-border sm:max-w-sm",
+        },
+        "w-[288px] bg-sidebar p-0 text-sidebar-foreground",
+    ])
+}
+/// The sheet's overlay (`SheetOverlay`).
+pub(crate) const SHEET_OVERLAY: &str = "fixed inset-0 z-50 bg-black/50";
+
+/// A button's tooltip: `TooltipContent`'s classes and its arrow's, on the
+/// right, and its entrance and exit.
+const TOOLTIP: &str = "relative z-50 w-fit rounded-md bg-foreground px-3 py-1.5 text-xs text-balance \
+    text-background";
+const TOOLTIP_ARROW: &str = "z-50 size-2.5 rotate-45 rounded-[2px] bg-foreground absolute top-1/2 \
+    -mt-[5px] -left-[3px]";
+const TOOLTIP_MOTION: &str =
+    "transition duration-150 ease-[cubic-bezier(0.25,0.1,0.25,1)] origin-left";
+const TOOLTIP_STARTING: &str = "opacity-0 scale-95 -translate-x-2";
+const TOOLTIP_ENDING: &str = "opacity-0 scale-95";
+
+pub(crate) const INPUT: &str = "h-8 w-full bg-background shadow-none";
+pub(crate) const MENU_SKELETON: &str = "flex h-8 items-center gap-2 rounded-md px-2";
+pub(crate) const MENU_SKELETON_ICON: &str = "animate-pulse bg-accent size-4 rounded-md";
+pub(crate) const MENU_SKELETON_TEXT: &str = "animate-pulse rounded-md bg-accent h-4 flex-1";
+
+/// shadcn's `SidebarGroupAction`.
+pub(crate) fn group_action_classes(state: State) -> SharedString {
+    cn([
+        "absolute top-3.5 right-3 flex aspect-square w-5 items-center justify-center rounded-md p-0 \
+         text-sidebar-foreground ring-sidebar-ring outline-hidden transition-transform \
+         hover:bg-sidebar-accent hover:text-sidebar-accent-foreground focus-visible:ring-2",
+        if state.icon() { "hidden" } else { "" },
+    ])
+}
+
+/// shadcn's `SidebarMenuBadge`, beside a button of `size`, active or not.
+pub(crate) fn menu_badge_classes(
+    size: SidebarMenuButtonSize,
+    button_active: bool,
+    state: State,
+) -> SharedString {
+    cn([
+        "pointer-events-none absolute right-1 flex h-5 min-w-5 items-center justify-center \
+         rounded-md px-1 text-xs font-medium text-sidebar-foreground tabular-nums select-none",
+        if button_active {
+            "text-sidebar-accent-foreground"
+        } else {
+            ""
+        },
+        match size {
+            SidebarMenuButtonSize::Sm => "top-1",
+            SidebarMenuButtonSize::Default => "top-1.5",
+            SidebarMenuButtonSize::Lg => "top-2.5",
+        },
+        if state.icon() { "hidden" } else { "" },
+    ])
+}
 
 /// shadcn's `sidebar-gap`: the room the sidebar takes in the layout.
 pub(crate) fn gap_classes(state: State) -> SharedString {
@@ -555,6 +665,8 @@ pub fn SidebarProvider(props: SidebarProviderProps, cx: Scope<SidebarProviderEve
         side: signal(SidebarSide::Left),
         variant: signal(SidebarVariant::Sidebar),
         collapsible: signal(SidebarCollapsible::Offcanvas),
+        is_mobile: computed(|| window().width.0 < MOBILE_BREAKPOINT),
+        open_mobile: signal(false),
     };
     provide_context(ctx.clone());
     let keys = ctx.clone();
@@ -577,7 +689,9 @@ pub struct SidebarProps {
     /// `offcanvas` (the default), `icon` or `none`.
     #[prop(default)]
     pub collapsible: Prop<SidebarCollapsible>,
-    /// Its header, content and footer.
+    /// Its header, content and footer (made again when the window gets
+    /// narrower or wider than 768 points).
+    #[prop(lazy)]
     pub children: Prop<Children>,
 }
 
@@ -599,17 +713,66 @@ pub fn Sidebar(props: SidebarProps, _cx: Scope<NoEvent>) -> impl IntoElement {
             .child(props.children)
             .into_element();
     }
-    let (a, b, c) = (ctx.clone(), ctx.clone(), ctx);
+    let mobile = {
+        let ctx = ctx.clone();
+        move || ctx.as_ref().is_some_and(|c| c.is_mobile.get())
+    };
+    let outer = mobile.clone();
     view()
-        .app_class(Some(SharedString::from(OUTER)))
-        .child(view().app_class(move || Some(gap_classes(state(&a)))))
-        .child(
-            view().app_class(move || Some(container_classes(state(&b)))).child(
+        .app_class(move || (!outer()).then(|| SharedString::from(OUTER)))
+        .child(dynamic(move || {
+            if mobile() {
+                return vec![sheet(ctx.clone(), props.children)];
+            }
+            let (a, b, c) = (ctx.clone(), ctx.clone(), ctx.clone());
+            vec![
                 view()
-                    .app_class(move || Some(inner_classes(state(&c))))
-                    .child(props.children),
-            ),
-        )
+                    .app_class(move || Some(gap_classes(state(&a))))
+                    .into_element(),
+                view()
+                    .app_class(move || Some(container_classes(state(&b))))
+                    .child(
+                        view()
+                            .app_class(move || Some(inner_classes(state(&c))))
+                            .child(props.children),
+                    )
+                    .into_element(),
+            ]
+        }))
+        .into_element()
+}
+
+/// The sidebar of a narrow window: shadcn's `Sheet` and `SheetContent` on
+/// the sidebar's side, without its close button.
+fn sheet(ctx: Option<SidebarContext>, children: Prop<Children>) -> AnyElement {
+    let Some(ctx) = ctx else {
+        return children.into_element();
+    };
+    let (open, side) = (ctx.open_mobile, ctx.side);
+    // Gone with the narrow window: it does not come back open.
+    cleanup(move || {
+        open.try_set(false);
+    });
+    nsh_base::sheet()
+        .open(move || Some(open.get()))
+        .side(move || match side.get() {
+            SidebarSide::Left => Placement::Left,
+            SidebarSide::Right => Placement::Right,
+        })
+        .accessibility_label(Some(SharedString::from("Sidebar")))
+        .backdrop_class(Some(SharedString::from(SHEET_OVERLAY)))
+        .popup_class(move || Some(sheet_classes(side.get())))
+        .on_open_change(move |e: &nsh_base::SheetEvent| {
+            if let nsh_base::SheetEvent::OpenChange(now, _) = e {
+                open.set(*now);
+            }
+        })
+        .child(dynamic(move || {
+            view()
+                .app_class(Some(SharedString::from("flex h-full w-full flex-col")))
+                .child(children)
+                .into_element()
+        }))
         .into_element()
 }
 
@@ -719,6 +882,9 @@ pub struct SidebarMenuButtonProps {
     /// so the trigger around it gets them. Read once, when it is made.
     #[prop(default)]
     pub in_trigger: Prop<bool>,
+    /// What it says beside itself, under the pointer, while the sidebar is
+    /// collapsed to icons.
+    pub tooltip: Prop<Option<SharedString>>,
     /// Content after the label.
     pub children: Prop<Children>,
 }
@@ -742,6 +908,7 @@ pub fn SidebarMenuButton(props: SidebarMenuButtonProps, cx: Scope<SidebarMenuBut
         });
     }
     let label = props.label;
+    let tips = ctx.clone();
     let button = view()
         .cursor_pointer()
         .disabled(props.disabled)
@@ -767,6 +934,26 @@ pub fn SidebarMenuButton(props: SidebarMenuButtonProps, cx: Scope<SidebarMenuBut
             .on_press(move || cx.emit(SidebarMenuButtonEvent::Press))
     };
     button
+        .tooltip(
+            nsh_base::tooltip()
+                .open(move || {
+                    let collapsed = !state(&tips).open && props.tooltip.get().is_some();
+                    if collapsed { None } else { Some(false) }
+                })
+                .delay(0.0)
+                .placement(Placement::Right)
+                .align(Align::Center)
+                .offset(px(5.0))
+                .app_class(Some(SharedString::from(TOOLTIP_MOTION)))
+                .starting_class(Some(SharedString::from(TOOLTIP_STARTING)))
+                .ending_class(Some(SharedString::from(TOOLTIP_ENDING)))
+                .child(
+                    view()
+                        .app_class(Some(SharedString::from(TOOLTIP)))
+                        .child(text(move || props.tooltip.get().unwrap_or_default()))
+                        .child(view().app_class(Some(SharedString::from(TOOLTIP_ARROW)))),
+                ),
+        )
         .child(dynamic(move || {
             props.icon.get().map(|name| {
                 icon(name)
@@ -875,6 +1062,152 @@ pub fn SidebarMenuAction(props: SidebarMenuActionProps, cx: Scope<SidebarMenuAct
             })
         }))
         .child(props.children)
+}
+
+/// The props of [`SidebarMenuBadge`].
+#[derive(Debug, Clone, PartialEq, Props)]
+pub struct SidebarMenuBadgeProps {
+    /// Its text, a count.
+    pub label: Prop<Option<SharedString>>,
+    /// Content after the text.
+    pub children: Prop<Children>,
+}
+
+/// shadcn's SidebarMenuBadge: a count at the end of an item's button,
+/// hidden while the sidebar is collapsed to icons.
+#[component]
+pub fn SidebarMenuBadge(props: SidebarMenuBadgeProps, _cx: Scope<NoEvent>) -> impl IntoElement {
+    let ctx = SidebarContext::find();
+    let item = use_context::<MenuItemContext>();
+    view()
+        .app_class(move || {
+            Some(menu_badge_classes(
+                item.map_or(SidebarMenuButtonSize::Default, |i| i.size.get()),
+                item.is_some_and(|i| i.active.get()),
+                state(&ctx),
+            ))
+        })
+        .child(dynamic(move || {
+            props.label.get().map(|label| text(label).into_element())
+        }))
+        .child(props.children)
+}
+
+/// The props of [`SidebarMenuSkeleton`].
+#[derive(Debug, Clone, PartialEq, Props)]
+pub struct SidebarMenuSkeletonProps {
+    /// A block where the icon goes (`showIcon`).
+    #[prop(default)]
+    pub show_icon: Prop<bool>,
+    /// How much of the row its text takes at most, in percent (default 70;
+    /// random from 50 to 90 in shadcn).
+    #[prop(default = 70.0)]
+    pub width: Prop<f32>,
+}
+
+/// shadcn's SidebarMenuSkeleton: an item that loads.
+#[component]
+pub fn SidebarMenuSkeleton(
+    props: SidebarMenuSkeletonProps,
+    _cx: Scope<NoEvent>,
+) -> impl IntoElement {
+    view()
+        .accessibility_elements_hidden(true)
+        .app_class(Some(SharedString::from(MENU_SKELETON)))
+        .child(when(
+            move || props.show_icon.get(),
+            || {
+                view()
+                    .app_class(Some(SharedString::from(MENU_SKELETON_ICON)))
+                    .into_element()
+            },
+        ))
+        .child(
+            view()
+                .app_class(Some(SharedString::from(MENU_SKELETON_TEXT)))
+                .max_w(move || relative(props.width.get() / 100.0)),
+        )
+}
+
+/// The props of [`SidebarGroupAction`].
+#[derive(Debug, Clone, PartialEq, Props)]
+pub struct SidebarGroupActionProps {
+    /// A Lucide icon.
+    pub icon: Prop<Option<IconName>>,
+    /// What screen readers say (shadcn's `sr-only` text).
+    pub accessibility_label: Prop<Option<SharedString>>,
+    /// Content after the icon.
+    pub children: Prop<Children>,
+}
+
+/// The events of [`SidebarGroupAction`].
+#[derive(Debug, Clone, PartialEq, Event)]
+pub enum SidebarGroupActionEvent {
+    /// It was pressed.
+    Press,
+}
+
+/// shadcn's SidebarGroupAction: a small button beside a group's title,
+/// hidden while the sidebar is collapsed to icons.
+#[component]
+pub fn SidebarGroupAction(
+    props: SidebarGroupActionProps,
+    cx: Scope<SidebarGroupActionEvent>,
+) -> impl IntoElement {
+    let ctx = SidebarContext::find();
+    view()
+        .role(AccessibilityRole::Button)
+        .cursor_pointer()
+        .label(move || props.accessibility_label.get().unwrap_or_default())
+        .on_press(move || cx.emit(SidebarGroupActionEvent::Press))
+        .app_class(move || Some(group_action_classes(state(&ctx))))
+        .child(dynamic(move || {
+            props.icon.get().map(|name| {
+                icon(name)
+                    .app_class(Some(SharedString::from("size-4 shrink-0")))
+                    .into_element()
+            })
+        }))
+        .child(props.children)
+}
+
+/// The props of [`SidebarInput`].
+#[derive(Debug, Clone, PartialEq, Props)]
+pub struct SidebarInputProps {
+    /// The text (controlled): the app keeps it and sets the one `onChange`
+    /// reports. Without it the field keeps its own.
+    pub value: Prop<Option<SharedString>>,
+    /// Shown while the field is empty.
+    pub placeholder: Prop<Option<SharedString>>,
+    /// No focus, no editing, half opacity.
+    #[prop(default)]
+    pub disabled: Prop<bool>,
+    /// What screen readers say.
+    pub accessibility_label: Prop<Option<SharedString>>,
+}
+
+/// The events of [`SidebarInput`].
+#[derive(Debug, Clone, PartialEq, Event)]
+pub enum SidebarInputEvent {
+    /// The user changed the text: the text now.
+    #[args(value)]
+    Change(SharedString),
+    /// Return was pressed: its text.
+    #[args(value)]
+    Submit(SharedString),
+}
+
+/// shadcn's SidebarInput: a field in the sidebar's header, to search.
+#[component]
+pub fn SidebarInput(props: SidebarInputProps, cx: Scope<SidebarInputEvent>) -> impl IntoElement {
+    crate::ui::forms::input()
+        .value(props.value)
+        .placeholder(props.placeholder)
+        .disabled(props.disabled)
+        .accessibility_label(props.accessibility_label)
+        .app_class(Some(SharedString::from(INPUT)))
+        .on_change(move |value: &SharedString| cx.emit(SidebarInputEvent::Change(value.clone())))
+        .on_submit(move |value: &SharedString| cx.emit(SidebarInputEvent::Submit(value.clone())))
 }
 
 /// shadcn's SidebarMenuSub: the items under an item, hidden while the
@@ -1011,7 +1344,11 @@ pub(crate) fn register(registry: &mut Registry) {
         .register::<SidebarSeparator>()
         .register::<SidebarTrigger>()
         .register::<SidebarRail>()
-        .register::<SidebarInset>();
+        .register::<SidebarInset>()
+        .register::<SidebarInput>()
+        .register::<SidebarGroupAction>()
+        .register::<SidebarMenuBadge>()
+        .register::<SidebarMenuSkeleton>();
 }
 
 #[cfg(test)]
@@ -1020,11 +1357,33 @@ mod tests {
 
     #[test]
     fn every_class_is_known_to_nsh() {
-        let mut all: Vec<SharedString> =
-            [STATIC, OUTER, HEADER, FOOTER, SEPARATOR, GROUP, GROUP_CONTENT, MENU, MENU_ITEM, MENU_SUB_ITEM, MENU_SUB_ICON, "size-4 shrink-0 min-w-0 shrink truncate size-7"]
-                .into_iter()
-                .map(SharedString::from)
-                .collect();
+        let mut all: Vec<SharedString> = [
+            SHEET_OVERLAY,
+            TOOLTIP,
+            TOOLTIP_ARROW,
+            TOOLTIP_MOTION,
+            TOOLTIP_STARTING,
+            TOOLTIP_ENDING,
+            INPUT,
+            MENU_SKELETON,
+            MENU_SKELETON_ICON,
+            MENU_SKELETON_TEXT,
+            STATIC,
+            OUTER,
+            HEADER,
+            FOOTER,
+            SEPARATOR,
+            GROUP,
+            GROUP_CONTENT,
+            MENU,
+            MENU_ITEM,
+            MENU_SUB_ITEM,
+            MENU_SUB_ICON,
+            "size-4 shrink-0 min-w-0 shrink truncate size-7",
+        ]
+        .into_iter()
+        .map(SharedString::from)
+        .collect();
         for open in [true, false] {
             for side in [SidebarSide::Left, SidebarSide::Right] {
                 for variant in [SidebarVariant::Sidebar, SidebarVariant::Floating, SidebarVariant::Inset] {
@@ -1045,6 +1404,8 @@ mod tests {
                             menu_sub_classes(s),
                             rail_classes(s),
                             rail_line_classes(s),
+                            sheet_classes(side),
+                            group_action_classes(s),
                         ]);
                         for size in [SidebarMenuSubButtonSize::Sm, SidebarMenuSubButtonSize::Md] {
                             for active in [false, true] {
@@ -1058,6 +1419,7 @@ mod tests {
                                 SidebarMenuButtonSize::Lg,
                             ] {
                                 for active in [false, true] {
+                                    all.push(menu_badge_classes(size, active, s));
                                     for has_action in [false, true] {
                                         all.push(menu_button_classes(v, size, active, has_action, s));
                                     }
