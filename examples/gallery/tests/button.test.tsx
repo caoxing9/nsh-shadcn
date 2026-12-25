@@ -1,7 +1,3 @@
-// Button: behavior, and screenshots of its page in light and dark, drawn by
-// macOS (`nsh test --target macos`), to compare with shadcn/ui's own
-// (paths are relative to examples/gallery, where `nsh test` runs)
-// (`reference/button-{light,dark}.png`, `reference/compare.html?c=button`).
 import { expect, open, test } from "nsh/test";
 
 const page = (id: string, colorScheme: "light" | "dark") =>

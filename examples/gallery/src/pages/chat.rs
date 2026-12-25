@@ -1,7 +1,3 @@
-//! The chat family's pages: Message, Message Scroller, Bubble, Attachment,
-//! Marker and Direction, laid out as shadcn's examples show them (the
-//! `max-w-sm` columns of `apps/v4/examples/radix/<name>-*.tsx`).
-
 use nsh_core::prelude::*;
 use nsh_shadcn::{self as ui, IconName};
 
@@ -18,23 +14,18 @@ pub fn pages() -> Vec<Page> {
     ]
 }
 
-/// Two `max-w-sm` columns side by side.
 fn columns(left: View, right: View) -> View {
     view().flex_row().gap_12().items_start().child(left).child(right)
 }
 
-/// A `max-w-sm` column of examples, `gap` points apart.
 fn column(gap: f32) -> View {
     view().w(px(384.0)).gap(px(gap))
 }
 
-/// Muted small text beside an example.
 fn note(s: &'static str) -> Text {
     text(s).text_sm().text_color(move || nsh_base::theme().muted_foreground)
 }
 
-/// shadcn's `Avatar` with its `AvatarFallback` (the gallery shows no
-/// images, so the fallback shows), drawn with avatar.tsx's classes.
 fn avatar(fallback: &'static str) -> View {
     view()
         .app_class(Some(SharedString::from(
@@ -49,8 +40,6 @@ fn avatar(fallback: &'static str) -> View {
         )
 }
 
-/// A photo for image attachments: an SVG landscape (deterministic, and
-/// the same `data:` URI in the reference page).
 pub const PHOTO: &str = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96'%3E\
 %3Cdefs%3E%3ClinearGradient id='s' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%2393c5fd'/%3E\
 %3Cstop offset='1' stop-color='%23e0f2fe'/%3E%3C/linearGradient%3E%3C/defs%3E\
@@ -58,7 +47,6 @@ pub const PHOTO: &str = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000
 %3Cpath d='M0 72 30 40l22 22 14-12 30 26v20H0z' fill='%2365a30d'/%3E\
 %3Cpath d='M0 84 24 64l20 14 18-10 34 18v10H0z' fill='%23365314'/%3E%3C/svg%3E";
 
-/// shadcn's `message-demo`, and `message-attachment` beside it.
 fn message() -> View {
     let demo = column(24.0)
         .child(
@@ -170,16 +158,13 @@ fn message() -> View {
     columns(demo, with_attachment)
 }
 
-/// One message of the scripted conversation.
 #[derive(Clone, PartialEq)]
 struct Line {
     id: SharedString,
     user: bool,
-    /// What shows so far: a reply streams in word by word.
     text: Signal<String>,
 }
 
-/// The conversation of shadcn's `message-scroller-demo`, in order.
 const SCRIPT: [(bool, &str); 8] = [
     (
         true,
@@ -212,8 +197,6 @@ const SCRIPT: [(bool, &str); 8] = [
     ),
 ];
 
-/// A row of the transcript: the user's message in a muted bubble at the
-/// end, the assistant's in a ghost bubble (as shadcn's `MessageAnimated`).
 fn transcript_row(line: Line) -> impl IntoElement {
     let bubble = if line.user { ui::bubble().muted() } else { ui::bubble().ghost() };
     let text = line.text;
@@ -227,9 +210,6 @@ fn transcript_row(line: Line) -> impl IntoElement {
     )
 }
 
-/// shadcn's `message-scroller-demo`: a chat card whose transcript opens at
-/// its end; Send appends the next message of the script (the user's turns
-/// anchor near the top).
 fn message_scroller() -> View {
     let lines = signal(
         SCRIPT[..4]
@@ -239,8 +219,6 @@ fn message_scroller() -> View {
             .collect::<Vec<_>>(),
     );
     let next = move || lines.with(|l| SCRIPT.get(l.len()).copied());
-    // The user's message lands whole; a reply streams in, a word every
-    // 25 ms.
     let send = move || {
         let Some((user, full)) = next() else { return };
         let id = lines.with(|l| format!("m{}", l.len())).into();
@@ -335,7 +313,6 @@ fn message_scroller() -> View {
     )
 }
 
-/// shadcn's `bubble-demo`, and `bubble-variants` beside it.
 fn bubble() -> View {
     let demo = column(32.0)
         .child(ui::bubble().end().child(ui::bubble_content("Hey there! what's up?")))
@@ -408,7 +385,6 @@ fn bubble() -> View {
     columns(demo, variants)
 }
 
-/// shadcn's `attachment-states`, and `attachment-demo` beside it.
 fn attachment() -> View {
     let state = |state: ui::AttachmentState, icon: IconName, title: &'static str, description: &'static str| {
         ui::attachment()
@@ -501,8 +477,6 @@ fn attachment() -> View {
     columns(states, demo)
 }
 
-/// shadcn's `marker-demo` and `marker-variants`, and `marker-border`,
-/// `marker-link-button` and `marker-separator` beside them.
 fn marker() -> View {
     let presses = signal(0_u32);
     let demo = column(32.0)
@@ -567,7 +541,6 @@ fn marker() -> View {
     columns(demo, right)
 }
 
-/// A short exchange, the same on both sides of the Direction page.
 fn exchange(user: &'static str, reply: &'static str, marker: &'static str) -> View {
     column(24.0)
         .child(
@@ -592,8 +565,6 @@ fn exchange(user: &'static str, reply: &'static str, marker: &'static str) -> Vi
         )
 }
 
-/// shadcn's `DirectionProvider`: the same exchange left to right, and
-/// right to left.
 fn direction() -> View {
     columns(
         view().child(ui::direction_provider(ui::Direction::Ltr).child(exchange(

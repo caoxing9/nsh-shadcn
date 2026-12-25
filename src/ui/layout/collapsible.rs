@@ -25,7 +25,6 @@ use nsh_core::prelude::*;
 use crate::icon::{IconSource, icon};
 use crate::ui::button::{ButtonSize, ButtonVariant, button_classes};
 
-/// What a collapsible's parts find of it.
 #[derive(Clone)]
 struct CollapsibleContext {
     open: Memo<bool>,
@@ -179,7 +178,6 @@ pub(crate) fn register(registry: &mut Registry) {
 mod tests {
     use super::*;
 
-    /// The trigger draws with a button's classes and its icon's size.
     #[test]
     fn every_class_is_known_to_nsh() {
         let mut unknown = Vec::new();

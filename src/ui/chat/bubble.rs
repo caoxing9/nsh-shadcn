@@ -83,28 +83,21 @@ pub enum BubbleReactionsAlign {
     End,
 }
 
-/// shadcn's `BubbleGroup` classes.
 const GROUP: &str = "flex min-w-0 flex-col gap-2";
 
-/// shadcn's `bubbleVariants` base classes.
 const BUBBLE: &str = "group/bubble relative flex w-fit max-w-[80%] min-w-0 flex-col gap-1 \
     group-data-align-end/message:self-end data-align-end:self-end data-variant-ghost:max-w-full";
 
-/// shadcn's `BubbleContent` classes (`wrap-break-word` left out).
 const CONTENT: &str = "w-fit max-w-full min-w-0 overflow-hidden rounded-xl border border-transparent px-3 py-2 \
     text-sm leading-relaxed group-data-align-end/bubble:self-end";
 
-/// shadcn's `[button]:…` and `[button,a]:…` classes of the content, which
-/// apply to a pressable one.
 const CONTENT_PRESSABLE: &str = "cursor-pointer text-left transition-colors outline-none focus-visible:border-ring \
     focus-visible:ring-3 focus-visible:ring-ring/50";
 
-/// shadcn's `bubbleReactionsVariants` base classes.
 const REACTIONS: &str = "absolute z-10 flex w-fit shrink-0 items-center justify-center gap-1 rounded-full \
     bg-muted px-1.5 py-0.5 text-sm ring-3 ring-card";
 
 impl BubbleVariant {
-    /// The bubble's own classes of the variant.
     fn bubble_classes(self) -> &'static str {
         match self {
             BubbleVariant::Ghost => "border-none",
@@ -112,8 +105,6 @@ impl BubbleVariant {
         }
     }
 
-    /// The `*:data-[slot=bubble-content]:…` classes of the variant, which
-    /// its content draws.
     fn content_classes(self) -> &'static str {
         match self {
             BubbleVariant::Default => "bg-primary text-primary-foreground",
@@ -126,21 +117,17 @@ impl BubbleVariant {
         }
     }
 
-    /// The `[&>[data-slot=bubble-content]:is(button,a):hover]:…` classes of
-    /// the variant, which a pressable content draws.
     fn hover_classes(self) -> &'static str {
         match self {
             BubbleVariant::Default => "hover:bg-primary/80",
             BubbleVariant::Outline => "hover:bg-muted hover:text-foreground dark:hover:bg-input/30",
             BubbleVariant::Ghost => "hover:bg-muted hover:text-foreground dark:hover:bg-muted/50",
             BubbleVariant::Destructive => "hover:bg-destructive/20 dark:hover:bg-destructive/30",
-            // Computed from the theme: `content_fill`.
             BubbleVariant::Secondary | BubbleVariant::Muted | BubbleVariant::Tinted => "",
         }
     }
 }
 
-/// Every class a content of `variant` draws with, before the app's.
 fn content_classes(variant: Option<BubbleVariant>, pressable: bool) -> SharedString {
     let variant_classes = variant.map(BubbleVariant::content_classes).unwrap_or_default();
     let (pressable_classes, hover) = match (pressable, variant) {
@@ -151,7 +138,6 @@ fn content_classes(variant: Option<BubbleVariant>, pressable: bool) -> SharedStr
     cn([CONTENT, pressable_classes, variant_classes, hover])
 }
 
-/// The classes of the reactions on `side` at `align`, before the app's.
 fn reactions_classes(side: BubbleReactionsSide, align: BubbleReactionsAlign, has_button: bool) -> SharedString {
     cn([
         REACTIONS,
@@ -167,7 +153,6 @@ fn reactions_classes(side: BubbleReactionsSide, align: BubbleReactionsAlign, has
     ])
 }
 
-/// A color in Oklab: lightness and the two opposing axes.
 fn oklab(color: Hsla) -> (f32, f32, f32, f32) {
     let c = color.to_rgb();
     let lin = |v: f32| {
@@ -189,7 +174,6 @@ fn oklab(color: Hsla) -> (f32, f32, f32, f32) {
     )
 }
 
-/// The sRGB color of an Oklab one, clipped to sRGB.
 fn from_oklab(l: f32, a: f32, b: f32, alpha: f32) -> Hsla {
     let l_ = (l + 0.396_337_78 * a + 0.215_803_76 * b).powi(3);
     let m_ = (l - 0.105_561_346 * a - 0.063_854_17 * b).powi(3);
@@ -214,20 +198,15 @@ fn from_oklab(l: f32, a: f32, b: f32, alpha: f32) -> Hsla {
     .into()
 }
 
-/// CSS's `oklch(from <color> <lightness> calc(c * <chroma>) h)`.
 fn relative_oklch(color: Hsla, lightness: f32, chroma: f32) -> Hsla {
     let (_, a, b, alpha) = oklab(color);
     from_oklab(lightness, a * chroma, b * chroma, alpha)
 }
 
-/// CSS's `color-mix(in oklch, <color>, <other> <part>)`; for the neutral
-/// tokens Oklab and Oklch mix alike.
 fn mix(color: Hsla, other: Hsla, part: f32) -> Hsla {
     color.mix_oklab(other, 1.0 - part)
 }
 
-/// The fill and the hovered fill of the content of a `variant` bubble
-/// that classes cannot say (computed from the theme), if any.
 fn content_fill(variant: BubbleVariant) -> Option<(AdaptiveColor, AdaptiveColor)> {
     let theme = nsh_base::theme();
     match variant {
@@ -254,7 +233,6 @@ fn content_fill(variant: BubbleVariant) -> Option<(AdaptiveColor, AdaptiveColor)
     }
 }
 
-/// What a bubble tells its content.
 #[derive(Clone, Copy)]
 struct BubbleContext {
     variant: Prop<BubbleVariant>,
@@ -478,13 +456,10 @@ mod tests {
         assert!(unknown.is_empty(), "classes NSH does not know: {unknown:?}");
     }
 
-    /// The tint of a neutral primary is the gray at the lightness CSS
-    /// gives it.
     #[test]
     fn tinted_fill_follows_css() {
         let black = Hsla::from(Rgba { r: 0.0, g: 0.0, b: 0.0, a: 1.0 });
         let tint = relative_oklch(black, 0.93, 0.4).to_rgb();
-        // oklch(0.93 0 0) is #e8e8e8.
         assert!((tint.r - 0.910).abs() < 0.01, "{}", tint.r);
         assert!((tint.r - tint.b).abs() < 0.001);
     }

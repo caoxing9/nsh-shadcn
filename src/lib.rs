@@ -56,7 +56,6 @@ pub fn icon_button(icon: impl Into<ImageSrc>, label: impl Into<SharedString>) ->
         .accessibility_label(Some(label.into()))
 }
 
-/// What a TSX app imports from `nsh-shadcn`: every component.
 #[native_module("nsh-shadcn")]
 fn native(registry: &mut Registry) {
     ui::register(registry);

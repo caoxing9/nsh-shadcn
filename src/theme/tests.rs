@@ -3,12 +3,10 @@ use nsh_core::{Color, color::Hsla};
 
 use super::*;
 
-/// The color CSS writes `value` as.
 fn css(value: &str) -> Hsla {
     Hsla::from(Color::parse(value).unwrap_or_else(|| panic!("a CSS color: {value}")))
 }
 
-/// `name`'s light and dark colors in `theme`.
 fn colors(theme: &Theme, name: &str) -> (Hsla, Hsla) {
     let c = theme
         .color(name)
@@ -16,7 +14,6 @@ fn colors(theme: &Theme, name: &str) -> (Hsla, Hsla) {
     (c.light, c.dark)
 }
 
-/// The value `vars` gives `name`.
 fn value(vars: &'static [(&'static str, &'static str)], name: &str) -> &'static str {
     let found = vars.iter().find(|(k, _)| *k == name).map(|(_, v)| *v);
     found.unwrap_or_else(|| panic!("`{name}` in the table"))
@@ -110,7 +107,6 @@ fn neutral_is_nsh_default_theme() {
 
 #[test]
 fn shadcn_values_spot_checks() {
-    // shadcn's `zinc`, `slate` and `stone` (public/r/colors/*.json).
     let zinc = ThemeConfig::new(BaseColor::Zinc).to_theme();
     assert_eq!(zinc.primary.light, css("oklch(0.21 0.006 285.885)"));
     assert_eq!(zinc.primary.dark, css("oklch(0.92 0.004 286.32)"));
@@ -147,7 +143,6 @@ fn an_accent_goes_over_the_base_color() {
     assert_eq!(theme.primary.light, css("oklch(0.488 0.243 264.376)"));
     assert_eq!(theme.primary.dark, css("oklch(0.424 0.199 265.638)"));
     assert_eq!(theme.chart_1.light, css("oklch(0.809 0.105 251.813)"));
-    // What the accent leaves is the base color's.
     assert_eq!(theme.background.dark, css("oklch(0.147 0.004 49.25)"));
     assert_eq!(theme.border.light, css("oklch(0.923 0.003 48.717)"));
 }
@@ -177,7 +172,6 @@ fn radius_and_its_derived_radii() {
     assert!((theme.radius.0 - 4.8).abs() < 1e-4);
 }
 
-/// The corner radius `class` draws with in `tw`.
 fn corner_radius(tw: &nsh_core::tailwind::Theme, class: &str) -> f32 {
     use nsh_core::tailwind::{ClassEnvironment, ClassProps, Context, parse};
     let list = parse(tw, class);
@@ -199,9 +193,6 @@ fn corner_radius(tw: &nsh_core::tailwind::Theme, class: &str) -> f32 {
     style.view.border_radius.0
 }
 
-/// Since NSH 0.10 a theme's `radius-<step>` tokens are what `rounded-<step>`
-/// draws with, as shadcn's `@theme inline` makes `--radius-md` what
-/// `rounded-md` sets: the components follow `--radius`.
 #[test]
 fn rounded_steps_follow_the_radius() {
     for radius in Radius::ALL {
@@ -257,7 +248,6 @@ fn names_round_trip() {
     assert_eq!(BaseColor::from_name("purple"), None);
 }
 
-/// A theme as shadcn's theme editor ("Copy code") writes it: zinc.
 const ZINC_CSS: &str = r#"
 @import "tailwindcss";
 @import "tw-animate-css";
@@ -306,18 +296,12 @@ fn a_css_theme_reads_as_its_variables() {
     assert_eq!(theme.primary.light, css("oklch(0.21 0.006 285.885)"));
     assert_eq!(theme.primary.dark, css("oklch(0.92 0.004 286.32)"));
     assert_eq!(theme.border.dark, css("oklch(1 0 0 / 10%)"));
-    // `.dark` leaves it out: `:root`'s value is both's, as in CSS.
     assert_eq!(theme.primary_foreground.dark, css("oklch(0.985 0 0)"));
-    // `var()` names another variable.
     assert_eq!(theme.ring.light, theme.primary.light);
     assert_eq!(theme.ring.dark, theme.primary.dark);
-    // What it does not set is shadcn's neutral.
     assert_eq!(theme.muted, Theme::default().muted);
 }
 
-/// `--radius: 0` makes `calc(var(--radius) - 4px)` negative, which a
-/// browser draws as no radius: so does the theme, and `rounded-sm` stays
-/// a class NSH knows.
 #[test]
 fn a_css_theme_without_radius_draws_square_corners() {
     let theme = from_css(&ZINC_CSS.replace("--radius: 0.5rem", "--radius: 0rem")).unwrap();
@@ -348,8 +332,6 @@ fn what_nsh_cannot_read_is_an_error_that_names_it() {
         let err = from_css(&format!(":root {{ --primary: {bad}; }}")).unwrap_err();
         assert!(err.0.contains("primary"), "{bad}: {err}");
     }
-    // What is no token of shadcn's and no color or length NSH reads (a
-    // shadow, tweakcn's `--spacing`) is not drawn with, and left out.
     from_css(":root { --shadow-sm: 0 1px 3px 0px hsl(0 0% 0% / 0.10); --spacing: 0.25rem; }")
         .unwrap();
     assert!(from_css("body { color: red; }").is_err());
@@ -365,14 +347,11 @@ fn css_values_are_escaped_in_json() {
         "{json}"
     );
     let theme = from_json(&json).unwrap();
-    // NSH 0.10.1 keeps the whole CSS fallback list, not only its first family.
     assert_eq!(theme.font_sans.as_deref(), Some(r#""Inter", sans-serif"#));
 }
 
 #[test]
 fn shadcn_v3_hsl_channels_read_as_hsl() {
-    // shadcn's themes before Tailwind 4 (`hsl(var(--primary))` in the
-    // Tailwind config).
     let theme =
         from_css(":root { --primary: 222.2 47.4% 11.2%; } .dark { --primary: 210 40% 98%; }")
             .unwrap();

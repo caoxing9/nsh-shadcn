@@ -40,7 +40,6 @@ pub enum ResizableOrientation {
     Vertical,
 }
 
-/// shadcn's `ResizablePanelGroup` classes.
 pub(crate) fn group_classes(orientation: ResizableOrientation) -> &'static str {
     match orientation {
         ResizableOrientation::Horizontal => "flex h-full w-full",
@@ -48,7 +47,6 @@ pub(crate) fn group_classes(orientation: ResizableOrientation) -> &'static str {
     }
 }
 
-/// shadcn's `ResizableHandle` classes: the line on the boundary.
 pub(crate) fn handle_classes(orientation: ResizableOrientation) -> &'static str {
     match orientation {
         ResizableOrientation::Horizontal => "relative flex w-px items-center justify-center bg-border",
@@ -58,7 +56,6 @@ pub(crate) fn handle_classes(orientation: ResizableOrientation) -> &'static str 
     }
 }
 
-/// shadcn's grip: the `withHandle` box.
 pub(crate) fn grip_classes(orientation: ResizableOrientation) -> &'static str {
     match orientation {
         ResizableOrientation::Horizontal => {
@@ -70,7 +67,6 @@ pub(crate) fn grip_classes(orientation: ResizableOrientation) -> &'static str {
     }
 }
 
-/// The grip's icon.
 pub(crate) const GRIP_ICON: &str = "size-2.5";
 
 /// The props of [`ResizablePanelGroup`].
@@ -149,9 +145,6 @@ pub struct ResizablePanelProps {
 /// shadcn's ResizablePanel: a panel of a [`ResizablePanelGroup`].
 #[component]
 pub fn ResizablePanel(props: ResizablePanelProps, _cx: Scope<NoEvent>) -> impl IntoElement {
-    // A percent is a basis in proportion to the others': when every panel
-    // has one, `nsh_base` grows them by their bases, so they share the
-    // group in these proportions.
     nsh_base::resizable_panel()
         .size(move || props.default_size.get().map(px))
         .min_size(props.min_size)

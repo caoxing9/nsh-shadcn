@@ -160,8 +160,6 @@ impl DropdownMenuElement {
     }
 }
 
-// ---- parts (context_menu.rs and menubar.rs have the same, by name) ----
-
 /// The props of [`DropdownMenuItem`].
 #[derive(Debug, Clone, PartialEq, Props)]
 pub struct DropdownMenuItemProps {

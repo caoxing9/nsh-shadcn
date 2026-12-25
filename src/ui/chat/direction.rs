@@ -21,7 +21,6 @@ pub enum Direction {
     Rtl,
 }
 
-/// The direction a provider gives.
 #[derive(Clone, Copy)]
 struct DirectionContext(Prop<Direction>);
 

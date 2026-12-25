@@ -1,5 +1,3 @@
-//! Home: numbers that follow the tasks.
-
 use nsh_core::prelude::*;
 use nsh_shadcn as ui;
 
@@ -24,7 +22,6 @@ pub fn page(tasks: Signal<Vec<Task>>, page: Signal<Page>) -> View {
         )
 }
 
-/// A card with one number, which follows what `value` reads.
 fn number(title: &'static str, description: &'static str, value: impl Fn() -> usize + 'static) -> ui::CardElement {
     ui::card()
         .app_class("min-w-[220px] flex-1")

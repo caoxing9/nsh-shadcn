@@ -1,9 +1,3 @@
-//! The basics family's pages: Badge, Card, Separator, Label, Kbd, Skeleton,
-//! Spinner, Alert, Avatar, Aspect Ratio, Empty, Item, Breadcrumb,
-//! Pagination, Progress, Table and Data Table, each with the examples
-//! shadcn's docs show, and Typography: shadcn ships no component for it,
-//! only classes for the page's own elements (`typography-*.tsx`), drawn here.
-
 use nsh_base::theme;
 use nsh_core::element::{ImageSrc, input};
 use nsh_core::prelude::*;
@@ -106,9 +100,6 @@ pub fn pages() -> Vec<Page> {
     ]
 }
 
-/// A page's body at the browser's base text size (16 points, 24 tall), which
-/// shadcn's components inherit from the page's `<body>` in
-/// `tools/reference/<id>.html`; NSH's default text is smaller.
 fn body(content: View) -> View {
     view().app_class(cls("text-base")).child(content)
 }
@@ -117,23 +108,16 @@ fn cls(classes: &'static str) -> Option<SharedString> {
     Some(SharedString::from(classes))
 }
 
-/// shadcn's Input classes (the forms family's), drawn here for the card's
-/// form: NSH has no `transition-[color,box-shadow]`, `file:` or
-/// `selection:text-*`.
 const INPUT: &str = "h-9 w-full min-w-0 rounded-md border border-input bg-transparent px-3 py-1 \
     text-base shadow-xs outline-none placeholder:text-muted-foreground \
     disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 md:text-sm \
     dark:bg-input/30 focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50";
 
-/// shadcn's Checkbox classes (the forms family's), on the box of
-/// `nsh_base`'s checkbox, for the label's example.
 const CHECKBOX: &str = "size-4 shrink-0 rounded-[4px] border border-input shadow-xs transition-shadow \
     outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 \
     disabled:cursor-not-allowed disabled:opacity-50 checked:border-primary checked:bg-primary \
     checked:text-primary-foreground dark:bg-input/30 dark:checked:bg-primary \
     items-center justify-center";
-
-// ---- Badge -----------------------------------------------------------------
 
 fn badge() -> View {
     let count = "h-5 min-w-5 rounded-full px-1 font-mono tabular-nums";
@@ -177,8 +161,6 @@ fn spinner_badge(label: &'static str, variant: ui::BadgeVariant) -> ui::BadgeEle
         .child(ui::spinner().app_class(cls("size-3")))
         .child(text(label))
 }
-
-// ---- Card ------------------------------------------------------------------
 
 fn card() -> View {
     let field =
@@ -232,8 +214,6 @@ fn card() -> View {
     )
 }
 
-// ---- Separator -------------------------------------------------------------
-
 fn separator() -> View {
     view()
         .child(
@@ -256,8 +236,6 @@ fn separator() -> View {
                 .child(text("Source")),
         )
 }
-
-// ---- Label -----------------------------------------------------------------
 
 fn label() -> View {
     let accepted = signal(false);
@@ -282,8 +260,6 @@ fn label() -> View {
             .child(ui::label("Accept terms and conditions").on_press(toggle)),
     )
 }
-
-// ---- Kbd -------------------------------------------------------------------
 
 fn kbd() -> View {
     view()
@@ -340,8 +316,6 @@ fn kbd() -> View {
         ))
 }
 
-// ---- Skeleton --------------------------------------------------------------
-
 fn skeleton() -> View {
     view()
         .gap_8()
@@ -370,8 +344,6 @@ fn skeleton() -> View {
                 ),
         ))
 }
-
-// ---- Spinner ---------------------------------------------------------------
 
 fn spinner() -> View {
     view()
@@ -413,9 +385,6 @@ fn spinner() -> View {
         ))
 }
 
-/// shadcn's `<Button disabled size="sm"><Spinner />{label}</Button>`: the
-/// spinner goes before the label, as the button's children (its
-/// `has-[>svg]:px-2.5` written out).
 fn spinner_button(label: &'static str, variant: ui::ButtonVariant) -> ui::ButtonElement {
     ui::button(label)
         .variant(variant)
@@ -427,8 +396,6 @@ fn spinner_button(label: &'static str, variant: ui::ButtonVariant) -> ui::Button
         .child(ui::spinner())
         .child(text(label))
 }
-
-// ---- Alert -----------------------------------------------------------------
 
 fn alert() -> View {
     view()
@@ -469,16 +436,12 @@ fn alert() -> View {
         ])
 }
 
-/// A line of a `list-inside list-disc` list (NSH has no list markers): the
-/// disc, then the text where the browser puts it.
 fn bullet(line: &'static str) -> View {
     view()
         .flex_row()
         .child(text("•").app_class(cls("w-[19px] pl-[2px]")))
         .child(text(line))
 }
-
-// ---- Avatar ----------------------------------------------------------------
 
 fn avatar() -> View {
     view()
@@ -543,10 +506,6 @@ fn avatar() -> View {
         ))
 }
 
-// ---- Aspect Ratio ----------------------------------------------------------
-
-/// A landscape, drawn for the page (a network photo would change the
-/// screenshots); `tools/reference/aspect-ratio.html` shows the same image.
 const PHOTO: &str = "data:image/png;base64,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";
 
 fn aspect_ratio() -> View {
@@ -564,8 +523,6 @@ fn aspect_ratio() -> View {
             ),
     )
 }
-
-// ---- Empty -----------------------------------------------------------------
 
 fn empty() -> View {
     view()
@@ -618,8 +575,6 @@ fn empty() -> View {
                 .child(ui::empty_content().child(ui::button("Upload Files").outline().sm())),
         )
 }
-
-// ---- Item ------------------------------------------------------------------
 
 fn item() -> View {
     let open = |title: &'static str, description: &'static str| {
@@ -692,8 +647,6 @@ fn item() -> View {
         ))
 }
 
-// ---- Breadcrumb ------------------------------------------------------------
-
 fn breadcrumb() -> View {
     let opened = signal(SharedString::from("none"));
     let link = move |label: &'static str, href: &'static str| {
@@ -743,8 +696,6 @@ fn breadcrumb() -> View {
         )
 }
 
-// ---- Pagination ------------------------------------------------------------
-
 fn pagination() -> View {
     let page = signal(2_u32);
     let link = move |n: u32| {
@@ -787,8 +738,6 @@ fn pagination() -> View {
         )
 }
 
-// ---- Progress --------------------------------------------------------------
-
 fn progress() -> View {
     let value = signal(13.0_f32);
     set_timeout(std::time::Duration::from_millis(500), move || {
@@ -796,8 +745,6 @@ fn progress() -> View {
     });
     view().child(ui::progress(13.0).value(value).app_class(cls("w-[60%]")))
 }
-
-// ---- Table -----------------------------------------------------------------
 
 const INVOICES: [(&str, &str, &str, &str); 7] = [
     ("INV001", "Paid", "$250.00", "Credit Card"),
@@ -809,10 +756,6 @@ const INVOICES: [(&str, &str, &str, &str); 7] = [
     ("INV007", "Unpaid", "$300.00", "Credit Card"),
 ];
 
-/// The columns' widths: NSH has no table layout, so each cell of a column
-/// takes its width (HTML's, for these rows at this width: Invoice
-/// `w-[100px]`, the others shared by their content: 190, 292 and the
-/// rest).
 const COLUMNS: [&str; 4] = ["w-[100px]", "w-[190px]", "w-[292px]", "flex-1"];
 
 fn table() -> View {
@@ -850,9 +793,6 @@ fn table() -> View {
     )
 }
 
-// ---- Data Table ------------------------------------------------------------
-
-/// A payment of `data-table-demo.tsx`.
 struct Payment {
     id: &'static str,
     amount: f64,
@@ -882,17 +822,8 @@ const PAYMENTS: [Payment; 5] = [
     Payment { id: "bhqecj4p", amount: 721.0, status: "failed", email: "carmella@example.com" },
 ];
 
-/// The columns that hide (`column.getCanHide()`), by id.
 const HIDEABLE: [&str; 3] = ["status", "email", "amount"];
 
-/// A column's width and its cells' classes: NSH has no table layout, so
-/// each cell of a column takes its width. HTML's, for these rows at this
-/// width: the checkbox and actions columns 45.5 and 91 points, the others
-/// 165.55, 375.3 and 136.63, growing from their 16 points of padding by
-/// what they have beyond it (kept in proportion when one hides). The checkbox's cell is shadcn's `[&:has([role=checkbox])]:pr-0`;
-/// its `[&>[role=checkbox]]:translate-y-[2px]` is left out: it moves a
-/// checkbox a browser sets on the text's baseline, 2 points above the
-/// middle, to the middle, where the cell (`justify-center`) puts it here.
 fn data_column(column: &str) -> Option<SharedString> {
     cls(match column {
         "select" => "w-[45.5px] pr-0",
@@ -903,7 +834,6 @@ fn data_column(column: &str) -> Option<SharedString> {
     })
 }
 
-/// `$316.00`: `Intl.NumberFormat("en-US", { style: "currency", currency: "USD" })`.
 fn usd(amount: f64) -> String {
     let cents = (amount * 100.0).round() as u64;
     let (dollars, cents) = (cents / 100, cents % 100);
@@ -918,7 +848,6 @@ fn usd(amount: f64) -> String {
     format!("${grouped}.{cents:02}")
 }
 
-/// A cell or head with no text of its own, holding `content`.
 fn data_cell(head: bool, column: &str, content: impl IntoElement) -> AnyElement {
     if head {
         ui::table_head("")
@@ -935,17 +864,11 @@ fn data_cell(head: bool, column: &str, content: impl IntoElement) -> AnyElement 
     }
 }
 
-/// `data-table-demo.tsx`: the payments, filtered by email, sorted by the
-/// Email header, rows selected, columns hidden from "Columns", in pages.
-/// Storage's `pageSize` sets the rows per page (the UI test pages 2 at a
-/// time); TanStack's 10 by default.
 fn data_table() -> View {
     let page_size = nsh_core::storage::Storage::get_item("pageSize")
         .and_then(|n| n.parse().ok())
         .unwrap_or(10);
     let state = signal(ui::DataTableState::new().with_page_size(page_size));
-    // What the rows are drawn from: the page's rows and the columns shown.
-    // A selection redraws only the checkboxes and rows it changes.
     let shape = computed(move || {
         state.with(|s| {
             let ids: Vec<&'static str> = s.page_rows(&PAYMENTS).iter().map(|p| p.id).collect();
@@ -1134,38 +1057,14 @@ fn data_table() -> View {
         .child(footer)
 }
 
-// ---- Typography --------------------------------------------------------------
-//
-// shadcn's `typography-*.tsx` examples: HTML elements with utility classes,
-// word for word except where NSH has no such class:
-//
-// - `scroll-m-20` (the scroll margin of an anchor's target) is left out: NSH
-//   has no scroll margins.
-// - `border`, `border-b`, `border-l-2` name their color, `border-border`
-//   (shadcn's global `* { @apply border-border }`).
-// - `[&:not(:first-child)]:mt-6` is the paragraph's `mt-6` unless it is its
-//   parent's first child; `[&>li]:mt-2` is each item's `mt-2`.
-// - `list-disc` is a disc of the item's own (NSH has no list markers), in
-//   the list's `ml-6` margin where the browser puts its outside marker.
-// - The table is views: `border-collapse` (the browser's base style of a
-//   table) draws one line between two cells, so each cell has `border-r
-//   border-b`, the first column `border-l`, the header `border-t` (the row's
-//   `border-t` collapses into them); the columns share the width. `[&[align=…]]`
-//   (no cell sets `align`) and the wrapper's `overflow-y-auto` (nothing
-//   overflows) are left out.
-
-/// A view with `classes`.
 fn el(classes: &'static str) -> View {
     view().app_class(cls(classes))
 }
 
-/// A text with `classes`.
 fn words(content: &'static str, classes: &'static str) -> Text {
     text(content).app_class(cls(classes))
 }
 
-/// `typography-p.tsx`'s paragraph, `first` when it is its parent's first
-/// child.
 fn typography_p(content: &'static str, first: bool) -> Text {
     text(content).app_class(Some(SharedString::from(if first {
         "leading-7"
@@ -1174,15 +1073,12 @@ fn typography_p(content: &'static str, first: bool) -> Text {
     })))
 }
 
-/// `typography-list.tsx`'s list item: `mt-2`, its disc in the list's margin.
 fn typography_li(content: &'static str) -> View {
     el("relative mt-2")
         .child(el("absolute -left-[13px] top-[10px] size-[5px] rounded-full bg-foreground"))
         .child(text(content))
 }
 
-/// `typography-table.tsx`'s cell; `header` for a `th`, `first` in the first
-/// column.
 fn typography_cell(content: &'static str, header: bool, first: bool) -> View {
     let classes = match (header, first) {
         (true, true) => "flex-1 border-r border-b border-l border-border px-4 py-2 text-left font-bold",
@@ -1193,7 +1089,6 @@ fn typography_cell(content: &'static str, header: bool, first: bool) -> View {
     el(classes).child(text(content))
 }
 
-/// `typography-table.tsx`'s row (`tr`).
 fn typography_tr(cells: [&'static str; 2], header: bool) -> View {
     let classes = if header { "flex-row m-0 border-t border-border p-0 even:bg-muted" } else { "flex-row m-0 p-0 even:bg-muted" };
     el(classes)

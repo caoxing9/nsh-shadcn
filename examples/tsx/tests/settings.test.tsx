@@ -1,8 +1,3 @@
-// The settings screen, driven through its UI: the tabs, the form, the
-// select, the switches, the dialog, the menu, the toasts and the light /
-// dark switch; then screenshots in light and dark (`nsh test --target macos`
-// draws them in a real macOS window; paths are relative to examples/tsx,
-// where `nsh test` runs).
 import { expect, open, test } from "nsh/test";
 
 const app = (colorScheme: "light" | "dark" = "light") =>
@@ -35,7 +30,6 @@ test("the select chooses a language", async () => {
   await ui.press("label:Language");
   await ui.waitFor("Deutsch");
   await ui.press("Deutsch");
-  // The list closes and the trigger shows the choice.
   await ui.waitFor("English", { state: "gone" });
   expect(ui.texts()).toContain("Deutsch");
 });
@@ -93,7 +87,6 @@ for (const scheme of ["light", "dark"] as const) {
     const ui = await app(scheme);
     await ui.press("Save changes");
     await ui.waitFor("Settings saved");
-    // The toast's entrance is over.
     await ui.wait(700);
     await ui.screenshot(`screenshots/settings-${scheme}.png`);
   });

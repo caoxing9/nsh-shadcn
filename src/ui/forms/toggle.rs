@@ -18,17 +18,14 @@ use super::state::Controllable;
 use crate::cn::cn;
 use crate::icon::{IconSource, icon};
 
-/// shadcn's base classes of every toggle.
 const BASE: &str = "inline-flex items-center justify-center gap-2 rounded-md text-sm font-medium \
     whitespace-nowrap transition outline-none hover:bg-muted hover:text-muted-foreground \
     focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 \
     disabled:pointer-events-none disabled:opacity-50 aria-pressed:bg-accent \
     aria-pressed:text-accent-foreground";
 
-/// shadcn's `aria-invalid:` classes, while invalid.
 const INVALID: &str = "border-destructive ring-destructive/20 dark:ring-destructive/40";
 
-/// shadcn's icon size (`[&_svg:not([class*='size-'])]:size-4`).
 pub(crate) const ICON: &str = "size-4";
 
 /// How a toggle looks: shadcn's `variant`.
@@ -82,7 +79,6 @@ pub fn toggle_variants(variant: ToggleVariant, size: ToggleSize) -> SharedString
     toggle_classes(variant, size, false)
 }
 
-/// [`toggle_variants`], and the invalid classes.
 pub(crate) fn toggle_classes(
     variant: ToggleVariant,
     size: ToggleSize,
@@ -138,7 +134,6 @@ pub enum ToggleEvent {
     PressedChange(bool),
 }
 
-/// The icon, the label and the children of a toggle.
 pub(crate) fn toggle_content(
     icon_name: Prop<IconSource>,
     label: Prop<Option<SharedString>>,

@@ -15,7 +15,6 @@ export function SonnerExample() {
         }
       />
       <Button label="Error" variant="outline" onPress={() => toast.error("Event has not been created")} />
-      {/* Once per app, in its root. */}
       <Toaster position="bottom-right" />
     </View>
   );

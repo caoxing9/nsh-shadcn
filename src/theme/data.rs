@@ -3,15 +3,11 @@
 //! `apps/v4/public/r/colors/<name>.json`; the accent themes are
 //! `apps/v4/registry/themes.ts`'s.
 
-/// A theme's CSS variables, as shadcn's `cssVars` has them, without `--`.
 pub(super) struct Vars {
-    /// `:root`'s.
     pub light: &'static [(&'static str, &'static str)],
-    /// `.dark`'s.
     pub dark: &'static [(&'static str, &'static str)],
 }
 
-/// `neutral`.
 pub(super) const NEUTRAL: Vars = Vars {
     light: &[
         ("background", "oklch(1 0 0)"),
@@ -81,7 +77,6 @@ pub(super) const NEUTRAL: Vars = Vars {
         ("sidebar-ring", "oklch(0.556 0 0)"),
     ],
 };
-/// `stone`.
 pub(super) const STONE: Vars = Vars {
     light: &[
         ("background", "oklch(1 0 0)"),
@@ -151,7 +146,6 @@ pub(super) const STONE: Vars = Vars {
         ("sidebar-ring", "oklch(0.553 0.013 58.071)"),
     ],
 };
-/// `zinc`.
 pub(super) const ZINC: Vars = Vars {
     light: &[
         ("background", "oklch(1 0 0)"),
@@ -221,7 +215,6 @@ pub(super) const ZINC: Vars = Vars {
         ("sidebar-ring", "oklch(0.552 0.016 285.938)"),
     ],
 };
-/// `gray`.
 pub(super) const GRAY: Vars = Vars {
     light: &[
         ("background", "oklch(1 0 0)"),
@@ -291,7 +284,6 @@ pub(super) const GRAY: Vars = Vars {
         ("sidebar-ring", "oklch(0.551 0.027 264.364)"),
     ],
 };
-/// `slate`.
 pub(super) const SLATE: Vars = Vars {
     light: &[
         ("background", "oklch(1 0 0)"),
@@ -361,7 +353,6 @@ pub(super) const SLATE: Vars = Vars {
         ("sidebar-ring", "oklch(0.551 0.027 264.364)"),
     ],
 };
-/// `mauve`.
 pub(super) const MAUVE: Vars = Vars {
     light: &[
         ("background", "oklch(1 0 0)"),
@@ -431,7 +422,6 @@ pub(super) const MAUVE: Vars = Vars {
         ("sidebar-ring", "oklch(0.542 0.034 322.5)"),
     ],
 };
-/// `olive`.
 pub(super) const OLIVE: Vars = Vars {
     light: &[
         ("background", "oklch(1 0 0)"),
@@ -501,7 +491,6 @@ pub(super) const OLIVE: Vars = Vars {
         ("sidebar-ring", "oklch(0.58 0.031 107.3)"),
     ],
 };
-/// `mist`.
 pub(super) const MIST: Vars = Vars {
     light: &[
         ("background", "oklch(1 0 0)"),
@@ -571,7 +560,6 @@ pub(super) const MIST: Vars = Vars {
         ("sidebar-ring", "oklch(0.56 0.021 213.5)"),
     ],
 };
-/// `taupe`.
 pub(super) const TAUPE: Vars = Vars {
     light: &[
         ("background", "oklch(1 0 0)"),
@@ -641,7 +629,6 @@ pub(super) const TAUPE: Vars = Vars {
         ("sidebar-ring", "oklch(0.547 0.021 43.1)"),
     ],
 };
-/// `amber` (over a base color).
 pub(super) const AMBER: Vars = Vars {
     light: &[
         ("primary", "oklch(0.555 0.163 48.998)"),
@@ -670,7 +657,6 @@ pub(super) const AMBER: Vars = Vars {
         ("sidebar-primary-foreground", "oklch(0.279 0.077 45.635)"),
     ],
 };
-/// `blue` (over a base color).
 pub(super) const BLUE: Vars = Vars {
     light: &[
         ("primary", "oklch(0.488 0.243 264.376)"),
@@ -699,7 +685,6 @@ pub(super) const BLUE: Vars = Vars {
         ("sidebar-primary-foreground", "oklch(0.97 0.014 254.604)"),
     ],
 };
-/// `cyan` (over a base color).
 pub(super) const CYAN: Vars = Vars {
     light: &[
         ("primary", "oklch(0.52 0.105 223.128)"),
@@ -728,7 +713,6 @@ pub(super) const CYAN: Vars = Vars {
         ("sidebar-primary-foreground", "oklch(0.302 0.056 229.695)"),
     ],
 };
-/// `emerald` (over a base color).
 pub(super) const EMERALD: Vars = Vars {
     light: &[
         ("primary", "oklch(0.508 0.118 165.612)"),
@@ -757,7 +741,6 @@ pub(super) const EMERALD: Vars = Vars {
         ("sidebar-primary-foreground", "oklch(0.262 0.051 172.552)"),
     ],
 };
-/// `fuchsia` (over a base color).
 pub(super) const FUCHSIA: Vars = Vars {
     light: &[
         ("primary", "oklch(0.518 0.253 323.949)"),
@@ -786,7 +769,6 @@ pub(super) const FUCHSIA: Vars = Vars {
         ("sidebar-primary-foreground", "oklch(0.977 0.017 320.058)"),
     ],
 };
-/// `green` (over a base color).
 pub(super) const GREEN: Vars = Vars {
     light: &[
         ("primary", "oklch(0.527 0.154 150.069)"),
@@ -815,7 +797,6 @@ pub(super) const GREEN: Vars = Vars {
         ("sidebar-primary-foreground", "oklch(0.982 0.018 155.826)"),
     ],
 };
-/// `indigo` (over a base color).
 pub(super) const INDIGO: Vars = Vars {
     light: &[
         ("primary", "oklch(0.457 0.24 277.023)"),
@@ -844,7 +825,6 @@ pub(super) const INDIGO: Vars = Vars {
         ("sidebar-primary-foreground", "oklch(0.962 0.018 272.314)"),
     ],
 };
-/// `lime` (over a base color).
 pub(super) const LIME: Vars = Vars {
     light: &[
         ("primary", "oklch(0.841 0.238 128.85)"),
@@ -873,7 +853,6 @@ pub(super) const LIME: Vars = Vars {
         ("sidebar-primary-foreground", "oklch(0.274 0.072 132.109)"),
     ],
 };
-/// `orange` (over a base color).
 pub(super) const ORANGE: Vars = Vars {
     light: &[
         ("primary", "oklch(0.553 0.195 38.402)"),
@@ -902,7 +881,6 @@ pub(super) const ORANGE: Vars = Vars {
         ("sidebar-primary-foreground", "oklch(0.98 0.016 73.684)"),
     ],
 };
-/// `pink` (over a base color).
 pub(super) const PINK: Vars = Vars {
     light: &[
         ("primary", "oklch(0.525 0.223 3.958)"),
@@ -931,7 +909,6 @@ pub(super) const PINK: Vars = Vars {
         ("sidebar-primary-foreground", "oklch(0.971 0.014 343.198)"),
     ],
 };
-/// `purple` (over a base color).
 pub(super) const PURPLE: Vars = Vars {
     light: &[
         ("primary", "oklch(0.496 0.265 301.924)"),
@@ -960,7 +937,6 @@ pub(super) const PURPLE: Vars = Vars {
         ("sidebar-primary-foreground", "oklch(0.977 0.014 308.299)"),
     ],
 };
-/// `red` (over a base color).
 pub(super) const RED: Vars = Vars {
     light: &[
         ("primary", "oklch(0.505 0.213 27.518)"),
@@ -989,7 +965,6 @@ pub(super) const RED: Vars = Vars {
         ("sidebar-primary-foreground", "oklch(0.971 0.013 17.38)"),
     ],
 };
-/// `rose` (over a base color).
 pub(super) const ROSE: Vars = Vars {
     light: &[
         ("primary", "oklch(0.514 0.222 16.935)"),
@@ -1019,7 +994,6 @@ pub(super) const ROSE: Vars = Vars {
         ("sidebar-primary-foreground", "oklch(0.969 0.015 12.422)"),
     ],
 };
-/// `sky` (over a base color).
 pub(super) const SKY: Vars = Vars {
     light: &[
         ("primary", "oklch(0.5 0.134 242.749)"),
@@ -1048,7 +1022,6 @@ pub(super) const SKY: Vars = Vars {
         ("sidebar-primary-foreground", "oklch(0.293 0.066 243.157)"),
     ],
 };
-/// `teal` (over a base color).
 pub(super) const TEAL: Vars = Vars {
     light: &[
         ("primary", "oklch(0.511 0.096 186.391)"),
@@ -1077,7 +1050,6 @@ pub(super) const TEAL: Vars = Vars {
         ("sidebar-primary-foreground", "oklch(0.277 0.046 192.524)"),
     ],
 };
-/// `violet` (over a base color).
 pub(super) const VIOLET: Vars = Vars {
     light: &[
         ("primary", "oklch(0.491 0.27 292.581)"),
@@ -1106,7 +1078,6 @@ pub(super) const VIOLET: Vars = Vars {
         ("sidebar-primary-foreground", "oklch(0.969 0.016 293.756)"),
     ],
 };
-/// `yellow` (over a base color).
 pub(super) const YELLOW: Vars = Vars {
     light: &[
         ("primary", "oklch(0.852 0.199 91.936)"),

@@ -58,8 +58,6 @@ const LIST: &str = "max-h-[300px] pb-1";
 
 const EMPTY: &str = "py-6 text-center text-sm";
 
-/// `CommandGroup`'s heading (`[&_[cmdk-group-heading]]:…`), with the
-/// group's padding.
 const HEADING: &str = "mx-1 mt-1 px-2 py-1.5 text-xs font-medium text-muted-foreground";
 
 const SEPARATOR: &str = "mt-1 h-px bg-border";
@@ -132,7 +130,6 @@ impl CommandItem {
         self
     }
 
-    /// nsh-base's item.
     fn base(&self) -> nsh_base::CommandItem {
         let mut item = nsh_base::CommandItem::new(self.id.clone(), self.label.clone())
             .keywords(self.keywords.iter().cloned());

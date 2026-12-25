@@ -19,9 +19,7 @@ use crate::icon::{IconSource, icon};
 
 const KBD: &str = "pointer-events-none inline-flex h-5 w-fit min-w-5 items-center justify-center \
     gap-1 rounded-sm bg-muted px-1 font-sans text-xs font-medium text-muted-foreground select-none";
-/// `[&_svg:not([class*='size-'])]:size-3`.
 const ICON: &str = "size-3";
-/// What a key in a tooltip adds.
 #[cfg(test)]
 const IN_TOOLTIP: &str = "bg-background/20 text-background dark:bg-background/10";
 const GROUP: &str = "inline-flex items-center gap-1";

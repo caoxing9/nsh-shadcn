@@ -50,38 +50,30 @@ use nsh_core::prelude::*;
 use super::menu_common;
 use crate::icon::{IconName, icon};
 
-/// `InputGroup`, with `ComboboxInput`'s `w-auto`.
 const GROUP: &str = "group/input-group relative flex w-auto items-center rounded-md border \
     border-input shadow-xs transition outline-none dark:bg-input/30 h-9 min-w-0 \
     focus-within:border-ring focus-within:ring-[3px] focus-within:ring-ring/50";
 
-/// `Input` merged with `InputGroupInput` (and the group's `pr-2` beside an
-/// `inline-end` addon).
 const INPUT: &str = "h-9 w-full min-w-0 flex-1 rounded-none border-0 bg-transparent px-3 py-1 \
     text-base shadow-none transition outline-none selection:bg-primary \
     placeholder:text-muted-foreground \
     disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 md:text-sm \
     focus-visible:ring-0 dark:bg-transparent pr-2";
 
-/// `InputGroupAddon` `align="inline-end"` holding a button.
 const ADDON: &str = "flex h-auto cursor-text items-center justify-center gap-2 py-1.5 text-sm \
     font-medium text-muted-foreground select-none pr-3 mr-[-0.45rem]";
 
-/// `InputGroupButton` (`ghost`, `icon-xs`): Button's base and ghost
-/// classes, then the group button's.
 const BUTTON: &str = "inline-flex shrink-0 items-center justify-center gap-2 rounded-md text-sm \
     font-medium whitespace-nowrap transition-all outline-none focus-visible:border-ring \
     focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:pointer-events-none \
     disabled:opacity-50 hover:bg-accent hover:text-accent-foreground dark:hover:bg-accent/50 \
     flex items-center gap-2 text-sm shadow-none size-6 rounded-[calc(var(--radius)-5px)] p-0";
 
-/// `ComboboxTrigger`'s chevron.
 const CHEVRON: &str = "pointer-events-none size-4 text-muted-foreground";
 
 const CONTENT: &str = "group/combobox-content relative max-h-96 overflow-hidden rounded-md \
     bg-popover text-popover-foreground shadow-md ring-1 ring-foreground/10";
 
-/// The content's `duration-100`, over the popup transition's 150 ms.
 const DURATION: &str = "duration-100";
 
 const LIST: &str = "p-1";
@@ -90,7 +82,6 @@ const ITEM: &str = "group relative flex w-full cursor-default items-center gap-2
     pr-8 pl-2 text-sm outline-hidden select-none focus:bg-accent focus:text-accent-foreground \
     disabled:pointer-events-none disabled:opacity-50 flex-col items-stretch";
 
-/// The content of a row nsh-base renders.
 const ITEM_CONTENT: &str = "flex items-center gap-2";
 
 const INDICATOR: &str = "pointer-events-none absolute -right-6 flex size-4 items-center \
@@ -209,7 +200,6 @@ pub fn Combobox(props: ComboboxProps, cx: Scope<ComboboxEvents>) -> impl IntoEle
         })
 }
 
-/// Every class string the combobox draws with.
 #[cfg(test)]
 fn all_classes() -> Vec<String> {
     [

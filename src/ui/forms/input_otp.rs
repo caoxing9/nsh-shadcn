@@ -33,29 +33,19 @@ use nsh_core::prelude::*;
 use crate::cn::cn;
 use crate::icon::{IconName, icon};
 
-/// shadcn's container classes (`containerClassName`).
 const CONTAINER: &str = "flex items-center gap-2 disabled:opacity-50";
-/// The container's gap with separators: `gap-2`, a 24-point separator,
-/// `gap-2`.
 const CONTAINER_SEPARATED: &str = "gap-10";
-/// shadcn's InputOTPGroup classes.
 const GROUP: &str = "flex items-center";
-/// shadcn's InputOTPSlot classes.
 const SLOT: &str = "relative flex h-9 w-9 items-center justify-center border-y border-r \
     border-input text-sm shadow-xs transition-all outline-none first:rounded-l-md first:border-l \
     last:rounded-r-md focus:z-10 focus:border-ring focus:ring-[3px] focus:ring-ring/50 \
     dark:bg-input/30";
-/// shadcn's `aria-invalid:` classes, while invalid.
 const SLOT_INVALID: &str = "border-destructive focus:border-destructive \
     focus:ring-destructive/20 dark:focus:ring-destructive/40";
-/// shadcn's fake caret.
 const CARET: &str = "h-4 w-px bg-foreground";
-/// The layer the separators are drawn on.
 const SEPARATORS: &str = "pointer-events-none absolute inset-0 flex flex-row items-center gap-2";
-/// A slot's width (`w-9`).
 const SLOT_WIDTH: f32 = 36.0;
 
-/// The classes of the container, a group, a cell and the caret.
 pub(crate) fn otp_classes(separated: bool, invalid: bool) -> [SharedString; 4] {
     [
         cn([CONTAINER, if separated { CONTAINER_SEPARATED } else { "" }]),
@@ -126,7 +116,6 @@ pub fn InputOtp(props: InputOtpProps, cx: Scope<InputOtpEvent>) -> impl IntoElem
     } else {
         field
     };
-    // The separators between the groups, over the container.
     let separators = dynamic(move || {
         let groups = props.groups.get().max(1) as usize;
         if groups < 2 {

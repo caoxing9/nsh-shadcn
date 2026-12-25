@@ -25,21 +25,15 @@ use nsh_core::prelude::*;
 use crate::cn::cn;
 use crate::icon::{IconName, icon};
 
-/// shadcn's `AccordionItem` classes.
 pub(crate) const ITEM: &str = "border-b border-border last:border-b-0";
-/// shadcn's `AccordionPrimitive.Header` classes.
 pub(crate) const HEADER: &str = "flex";
-/// shadcn's `AccordionTrigger` classes (and the `group` its chevron reads).
 pub(crate) const TRIGGER: &str = "flex flex-1 items-start justify-between gap-4 rounded-md py-4 \
     text-left text-sm font-medium transition-all outline-none hover:underline \
     focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 \
     disabled:pointer-events-none disabled:opacity-50 group";
-/// shadcn's chevron classes, turned while open.
 pub(crate) const CHEVRON: &str = "pointer-events-none size-4 shrink-0 translate-y-0.5 \
     text-muted-foreground transition-transform duration-200 group-aria-expanded:rotate-180";
-/// shadcn's `AccordionContent` classes: the panel's.
 pub(crate) const PANEL: &str = "overflow-hidden text-sm";
-/// shadcn's inner `div` of `AccordionContent`.
 pub(crate) const INNER: &str = "pt-0 pb-4";
 
 /// The props of [`Accordion`].
@@ -81,7 +75,6 @@ pub fn Accordion(props: AccordionProps, cx: Scope<AccordionEvent>) -> impl IntoE
     let own = signal(props.default_value.get_untracked());
     let value = computed(move || props.value.get().unwrap_or_else(|| own.get()));
     let change: Rc<dyn Fn(Vec<SharedString>)> = Rc::new(move |next: Vec<SharedString>| {
-        // A single accordion that is not collapsible keeps its open item.
         if next.is_empty() && !props.multiple.get_untracked() && !props.collapsible.get_untracked() {
             return;
         }

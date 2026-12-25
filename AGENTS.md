@@ -27,6 +27,7 @@ shadcn/ui (new-york-v4) ported 1:1 to NSH 0.11.0, in Rust. Read [DESIGN.md](DESI
 | Gallery pages of a family | `examples/gallery/src/pages/<family>.rs` (helpers `section`, `row` in `pages/mod.rs`) |
 | The skill for agents that use the crate in an app | `skills/nsh-shadcn/SKILL.md`; a change to the public API or to how it is used updates it |
 | The starter app users make with `tools/new.sh` (it uses the published crate) | `templates/app/` |
+| The docs site's page: its markup, styles and scripts, a file per part | `tools/page/` (`tools/preview.py` puts it together) |
 | Icons | `src/icon.rs` (`IconName`, `icon(..)`); more Lucide SVGs: `https://unpkg.com/lucide-static@1.81.0/icons/<name>.svg` |
 | shadcn's components and the examples its docs show | `shadcn-ui/apps/v4/registry/new-york-v4/ui/<name>.tsx`, `…/new-york-v4/examples/` |
 | NSH behavior components (`nsh_base::{select, popover, dialog, …}`) and the core API | the `nsh-base` and `nsh-core` 0.11.0 crates' sources (in Cargo's registry once built) |
@@ -62,6 +63,8 @@ shadcn/ui (new-york-v4) ported 1:1 to NSH 0.11.0, in Rust. Read [DESIGN.md](DESI
 ```sh
 cargo test --lib                       # at the crate root: every class known, every unit test
 cargo clippy --all-targets             # no warnings
+python3 -I tools/no_comments.py        # no comments in Rust, Python, shell, YAML, TOML, CSS; --fix removes them
+npx oxlint@1.99.0                      # the same in TypeScript and JavaScript, and file names; --fix removes them
 cd examples/gallery && nsh test --target macos tests/<family>.test.tsx   # real macOS windows open and close
 ```
 
@@ -70,7 +73,11 @@ for dark), open `reference/compare.html?c=<id>`, and fix what does not look like
 
 ## Rules
 
-- Code, comments, docs, commit messages and pull requests in English.
+- Code, docs, commit messages and pull requests in English.
+- **No comments.** The directory, the file, the function and the test name say what a comment would; a file that needs
+  dividers becomes a directory of files. A reason that no name can carry (what NSH cannot do, a workaround) goes in
+  DESIGN.md, "Reasons behind the code". CI fails on a comment. What stays is what a tool publishes: `///` on the crate's
+  public items and `//!` on its modules (docs.rs, the TSX declarations, the docs site), and a tool's own docstring.
 - Do not depend on a component of another family from inside a component; where shadcn composes one (Field uses
   Label), draw it with that component's classes and note it in the module doc.
 - Every change goes through a pull request. A change to a component's public API lists it in the PR.

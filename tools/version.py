@@ -39,7 +39,6 @@ def write(path, text):
 
 
 def found():
-    """Every place's version: {path: version}."""
     out = {"Cargo.toml": TOML_VERSION.search(read("Cargo.toml")).group(2)}
     for path in CARGO_LOCKS:
         match = LOCK_VERSION.search(read(path))

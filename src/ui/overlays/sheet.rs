@@ -78,10 +78,6 @@ const FOOTER: &str = "mt-auto flex flex-col gap-2 p-4";
 const TITLE: &str = "font-semibold text-foreground";
 const DESCRIPTION: &str = "text-sm text-muted-foreground";
 
-/// The panel of a sheet or a drawer while `state` is open: `nsh_base::Sheet`
-/// on `side` over shadcn's overlay, the panel drawn with `classes`, `before`
-/// at its top (a drawer's handle) and `after` at its end (the close
-/// button).
 pub(crate) fn panel(
     state: OpenContext,
     side: impl Fn() -> Placement + 'static,
@@ -271,7 +267,6 @@ pub(crate) fn register(registry: &mut Registry) {
 mod tests {
     use super::*;
 
-    /// Every class a sheet can draw with is one NSH knows.
     #[test]
     fn every_class_is_known_to_nsh() {
         let mut unknown = Vec::new();

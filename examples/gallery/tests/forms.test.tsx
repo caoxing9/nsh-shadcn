@@ -1,7 +1,3 @@
-// Forms: behavior, and screenshots of each page in light and dark, drawn by
-// macOS (`nsh test --target macos`), to compare with shadcn/ui's own
-// (paths are relative to examples/gallery, where `nsh test` runs)
-// (`reference/<id>-{light,dark}.png`, `reference/compare.html?c=<id>`).
 import { expect, open, test } from "nsh/test";
 
 const page = (id: string, colorScheme: "light" | "dark") =>
@@ -121,7 +117,6 @@ for (const id of PAGES) {
   }
 }
 
-// The native select's list opens on its trigger before the screenshot.
 for (const scheme of ["light", "dark"] as const) {
   test(`native-select: screenshot (${scheme})`, async () => {
     const app = await page("native-select", scheme);

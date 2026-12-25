@@ -34,7 +34,6 @@ use crate::icon::{IconSource, icon};
 const ROOT: &str = "relative flex size-8 shrink-0 overflow-hidden rounded-full select-none";
 const IMAGE: &str = "aspect-square size-full";
 const FALLBACK: &str = "flex size-full items-center justify-center rounded-full bg-muted text-sm text-muted-foreground";
-/// `*:data-[slot=avatar]:ring-2 *:data-[slot=avatar]:ring-background`.
 const IN_GROUP: &str = "ring-2 ring-background";
 const BADGE: &str = "absolute right-0 bottom-0 z-10 inline-flex items-center justify-center \
     rounded-full bg-primary text-primary-foreground ring-2 ring-background select-none";
@@ -59,7 +58,6 @@ impl AvatarSize {
     #[cfg(test)]
     const ALL: [AvatarSize; 3] = [AvatarSize::Default, AvatarSize::Sm, AvatarSize::Lg];
 
-    /// `data-[size=lg]:size-10 data-[size=sm]:size-6`.
     fn root(self) -> &'static str {
         match self {
             AvatarSize::Default => "",
@@ -68,7 +66,6 @@ impl AvatarSize {
         }
     }
 
-    /// `group-data-[size=sm]/avatar:text-xs`.
     fn fallback(self) -> &'static str {
         match self {
             AvatarSize::Sm => "text-xs",
@@ -76,7 +73,6 @@ impl AvatarSize {
         }
     }
 
-    /// `group-data-[size=…]/avatar:size-*` of the badge.
     fn badge(self) -> &'static str {
         match self {
             AvatarSize::Sm => "size-2",
@@ -85,7 +81,6 @@ impl AvatarSize {
         }
     }
 
-    /// `group-data-[size=…]/avatar:[&>svg]:…` of the badge's icon.
     fn badge_icon(self) -> &'static str {
         match self {
             AvatarSize::Sm => "hidden",
@@ -93,7 +88,6 @@ impl AvatarSize {
         }
     }
 
-    /// `group-has-data-[size=…]/avatar-group:size-*` of the count.
     fn count(self) -> &'static str {
         match self {
             AvatarSize::Default => "",
@@ -102,7 +96,6 @@ impl AvatarSize {
         }
     }
 
-    /// `[&>svg]:size-4`, `group-has-data-[size=…]/avatar-group:[&>svg]:size-*`.
     fn count_icon(self) -> &'static str {
         match self {
             AvatarSize::Default => "size-4",
@@ -116,11 +109,9 @@ fn root_classes(size: AvatarSize, in_group: bool) -> SharedString {
     cn([ROOT, size.root(), if in_group { IN_GROUP } else { "" }])
 }
 
-/// The avatar's size, for its badge.
 #[derive(Clone, Copy)]
 struct AvatarContext(Prop<AvatarSize>);
 
-/// Avatars inside an [`AvatarGroup`].
 #[derive(Clone, Copy)]
 struct InAvatarGroup;
 

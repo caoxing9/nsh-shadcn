@@ -1,5 +1,3 @@
-//! Button.
-
 use nsh_base::theme;
 use nsh_core::prelude::*;
 use nsh_shadcn::{self as ui, IconName};

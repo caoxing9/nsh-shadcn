@@ -1,0 +1,15 @@
+const DATA = __DATA__;
+const FAMILIES = __FAMILIES__;
+const REPO = "__REPO__";
+const PREFIX = "__PREFIX__";
+const ICON = __ICONS_JSON__;
+const TITLES = {
+  intro: __TITLE_INTRO__,
+  components: __TITLE_COMPONENTS__,
+  component: (c) => `${c.title}: shadcn/ui ${c.title} in Rust for native apps · nsh-shadcn`,
+};
+const $ = (s, el = document) => el.querySelector(s);
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const inline = (s) => esc(String(s).replace(/\[`([^`]+)`\](?:\([^)]*\))?/g, "`$1`")).replace(/`([^`]+)`/g, "<code>$1</code>");
+const state = { route: null, tab: "preview", filter: "All" };
+const isDark = () => document.documentElement.classList.contains("dark");

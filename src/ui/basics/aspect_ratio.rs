@@ -9,7 +9,6 @@ use nsh_core::prelude::*;
 
 use super::cls;
 
-/// Radix's wrapper: `position: relative; width: 100%`.
 const ROOT: &str = "relative w-full";
 
 /// The props of [`AspectRatio`].

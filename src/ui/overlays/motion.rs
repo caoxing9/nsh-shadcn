@@ -8,7 +8,6 @@
 
 use nsh_core::prelude::*;
 
-/// The popup's own look: the transition, from the side facing the trigger.
 pub(crate) fn transition(side: Placement) -> &'static str {
     match side {
         Placement::Bottom => "transition duration-150 ease-[cubic-bezier(0.25,0.1,0.25,1)] origin-top",
@@ -18,8 +17,6 @@ pub(crate) fn transition(side: Placement) -> &'static str {
     }
 }
 
-/// Where it comes from: `fade-in-0 zoom-in-95` and
-/// `data-[side=…]:slide-in-from-…-2`.
 pub(crate) fn starting(side: Placement) -> &'static str {
     match side {
         Placement::Bottom => "opacity-0 scale-95 -translate-y-2",
@@ -29,7 +26,6 @@ pub(crate) fn starting(side: Placement) -> &'static str {
     }
 }
 
-/// Where it goes: `fade-out-0 zoom-out-95`.
 pub(crate) const ENDING: &str = "opacity-0 scale-95";
 
 #[cfg(test)]

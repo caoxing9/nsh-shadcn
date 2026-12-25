@@ -1,8 +1,3 @@
-// The layout family (Tabs, Accordion, Collapsible, Scroll Area, Resizable,
-// Sidebar, Carousel, Calendar, Chart): behavior, and screenshots of each
-// page in light and dark, drawn by macOS (`nsh test --target macos`), to
-// compare with shadcn/ui's own (`reference/<id>-{light,dark}.png`,
-// `reference/compare.html?c=<id>`). Paths are relative to examples/gallery.
 import { expect, open, test } from "nsh/test";
 
 const page = (id: string, colorScheme: "light" | "dark") =>
@@ -41,7 +36,6 @@ test("collapsible: the trigger shows and hides the content", async () => {
 
 test("scroll-area: the tags and the photos scroll", async () => {
   const app = await page("scroll-area", "light");
-  // A scroll view the user cannot scroll fails the step.
   await app.scroll("text:v1.2.0-beta.48", 100);
   await app.scroll("text:v1.2.0-beta.48", -100);
   await app.scroll("text:/Photo by Ornella/", 200);
@@ -49,7 +43,6 @@ test("scroll-area: the tags and the photos scroll", async () => {
 
 test("resizable: panels share the group as their default sizes say", async () => {
   const app = await page("resizable", "light");
-  // The handle demo: Sidebar 25%, Content 75% of a 450-point group at x 32.
   const center = (s: string) => {
     const l = app.layout(s)!;
     return l.x + l.width / 2 - 32;
@@ -105,7 +98,6 @@ test("sidebar: a button says its name while collapsed to icons", async () => {
   expect(names()).toBe(1);
   await app.press("label:Toggle Sidebar");
   await app.hover("role:button[Inbox]");
-  // The label is cut off now: the name shown is the tooltip's.
   await app.waitUntil(() => names() === 0);
   await app.hover("role:button[Calendar]");
   await app.waitUntil(() => names() === 1);

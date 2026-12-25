@@ -1,0 +1,25 @@
+.callout {
+  display: flex; gap: 12px; padding: 14px 16px; border-radius: 10px; border: 1px solid var(--border);
+  background: var(--card); margin: 16px 0;
+}
+.callout svg { margin-top: 3px; color: var(--muted-foreground); }
+.callout p { margin: 0; color: var(--muted-foreground); }
+.props h3 { margin: 32px 0 4px; font-size: 16px; font-weight: 600; }
+.props p { margin: 0 0 12px; color: var(--muted-foreground); font-size: 14px; }
+.props .table { overflow-x: auto; border: 1px solid var(--border); border-radius: 12px; margin-bottom: 12px; }
+.props table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.props th, .props td { padding: 8px 12px; text-align: left; vertical-align: top; }
+.props th { font-weight: 500; color: var(--muted-foreground); white-space: nowrap; }
+.props td { border-top: 1px solid var(--border); }
+.props td:last-child { min-width: 260px; }
+.props td code { font-size: 12px; word-break: normal; overflow-wrap: normal; }
+.props td:first-child { white-space: nowrap; }
+.notes { margin: 0; padding: 0; list-style: none; border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
+.notes li {
+  position: relative; padding: 12px 16px 12px 36px; color: var(--muted-foreground); border-top: 1px solid var(--border);
+  text-wrap: pretty;
+}
+.notes li:first-child { border-top: 0; }
+.notes li::before {
+  content: ""; position: absolute; left: 17px; top: 21px; width: 6px; height: 6px; border-radius: 50%; background: var(--ring);
+}

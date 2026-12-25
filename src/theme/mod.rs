@@ -314,8 +314,6 @@ impl Radius {
     }
 }
 
-/// shadcn's color tokens: every base color sets them all, in both
-/// appearances.
 const COLOR_TOKENS: [&str; 31] = [
     "background",
     "foreground",
@@ -350,8 +348,6 @@ const COLOR_TOKENS: [&str; 31] = [
     "sidebar-ring",
 ];
 
-/// shadcn's radii derived from `--radius` (its `@theme inline`), which a
-/// theme here adds as tokens.
 const DERIVED_RADII: [(&str, &str); 4] = [
     ("radius-sm", "max(0px, calc(var(--radius) - 4px))"),
     ("radius-md", "max(0px, calc(var(--radius) - 2px))"),
@@ -406,8 +402,6 @@ impl ThemeConfig {
         self
     }
 
-    /// Its CSS variables, without `--`: `(theme, light, dark)`, each
-    /// accent value over the base color's (shadcn's `buildTheme`).
     fn vars(&self) -> [Vec<(&'static str, String)>; 3] {
         let mut theme = vec![("radius", format!("{}rem", self.radius_rem))];
         theme.extend(DERIVED_RADII.iter().map(|(k, v)| (*k, v.to_string())));
@@ -491,16 +485,12 @@ pub fn from_json(json: &str) -> Result<Theme, ThemeError> {
     }
 }
 
-/// `json` with HSL channels written as `hsl(…)`, or an error naming a
-/// color token whose value is no color: NSH leaves such a value out
-/// without a word, and the token keeps the default's.
 fn checked(json: &str) -> Result<String, ThemeError> {
     use nsh_core::JsonValue;
     let mut value: JsonValue = json
         .parse()
         .map_err(|e| ThemeError(format!("not JSON: {e}")))?;
     let Some(vars) = value.get_mut("cssVars").and_then(JsonValue::as_object_mut) else {
-        // NSH reports it.
         return Ok(json.to_owned());
     };
     let mut errors = Vec::new();
@@ -531,7 +521,6 @@ fn checked(json: &str) -> Result<String, ThemeError> {
     }
 }
 
-/// Whether `value` is HSL channels: `222.2 47.4% 11.2%`.
 fn is_hsl_channels(value: &str) -> bool {
     let number = |s: &str| !s.is_empty() && s.parse::<f32>().is_ok();
     let parts: Vec<&str> = value.split_whitespace().collect();
@@ -566,7 +555,6 @@ pub fn css_to_json(css: &str) -> Result<String, ThemeError> {
     let mut rest = css.as_str();
     while let Some(open) = rest.find('{') {
         let selector = rest[..open].trim();
-        // The rule's last part (`@layer base` before `{` of `:root`).
         let selector = selector.rsplit([';', '}']).next().unwrap_or("").trim();
         let body_start = open + 1;
         let Some(close) = matching_brace(rest, open) else {
@@ -578,7 +566,6 @@ pub fn css_to_json(css: &str) -> Result<String, ThemeError> {
             ".dark" | ":root.dark" | "html.dark" | ".dark, .dark *" => Some(&mut dark),
             s if s.starts_with("@theme") => Some(&mut theme),
             s if s.starts_with("@layer") || s.starts_with("@media") => {
-                // A block of rules: look inside it.
                 rest = &rest[body_start..];
                 continue;
             }
@@ -598,9 +585,6 @@ pub fn css_to_json(css: &str) -> Result<String, ThemeError> {
                     continue;
                 }
                 found = true;
-                // A radius below zero is invalid CSS, so a browser draws
-                // none; NSH 0.10 drops the class instead (`--radius: 0`
-                // makes `calc(var(--radius) - 4px)` negative).
                 let value = if in_theme {
                     format!("max(0px, {value})")
                 } else {
@@ -619,7 +603,6 @@ pub fn css_to_json(css: &str) -> Result<String, ThemeError> {
     Ok(css_vars_json(&theme, &light, &dark))
 }
 
-/// Where the brace opened at `open` closes.
 fn matching_brace(s: &str, open: usize) -> Option<usize> {
     let mut depth = 0usize;
     for (i, c) in s[open..].char_indices() {
@@ -637,7 +620,6 @@ fn matching_brace(s: &str, open: usize) -> Option<usize> {
     None
 }
 
-/// `css` without its `/* … */` comments.
 fn strip_comments(css: &str) -> String {
     let mut out = String::with_capacity(css.len());
     let mut rest = css;
@@ -652,7 +634,6 @@ fn strip_comments(css: &str) -> String {
     out
 }
 
-/// `{ "cssVars": { "theme": …, "light": …, "dark": … } }`.
 fn css_vars_json<K: AsRef<str>>(
     theme: &[(K, String)],
     light: &[(K, String)],
@@ -673,7 +654,6 @@ fn css_vars_json<K: AsRef<str>>(
     )
 }
 
-/// `s` as a JSON string.
 fn json_string(s: &str) -> String {
     let mut out = String::with_capacity(s.len() + 2);
     out.push('"');

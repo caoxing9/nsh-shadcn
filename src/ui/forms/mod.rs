@@ -236,7 +236,6 @@ pub fn input_group_textarea() -> InputGroupTextareaElement {
     input_group::input_group_textarea()
 }
 
-/// Registers this family's components for TSX (`nsh-shadcn`).
 pub(crate) fn register(registry: &mut Registry) {
     button_group::register(registry);
     checkbox::register(registry);

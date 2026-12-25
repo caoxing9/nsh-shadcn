@@ -1,4 +1,3 @@
-// The app, driven through its UI. `nsh test` runs it headless.
 import { expect, open, test } from "nsh/test";
 
 const app = (width = 1024) => open("..", { width, height: 720 });

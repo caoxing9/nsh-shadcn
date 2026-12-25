@@ -42,7 +42,6 @@ use nsh_core::prelude::*;
 use crate::cn::cn;
 use crate::icon::{IconName, IconSource, icon};
 
-/// Which of shadcn's menus a part belongs to, where their classes differ.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub(crate) enum Kind {
     Dropdown,
@@ -61,22 +60,14 @@ pub enum MenuItemVariant {
     Destructive,
 }
 
-/// The popup of every menu's content (`DropdownMenuContent`,
-/// `ContextMenuContent`), without its `p-1` (on the items' view) and with
-/// nsh-base's transition in place of the animations.
 pub(crate) const CONTENT: &str = "z-50 min-w-[8rem] rounded-md border border-border bg-popover \
     text-popover-foreground shadow-md";
 
-/// `MenubarContent`'s popup: 12rem wide at least.
 pub(crate) const MENUBAR_CONTENT: &str = "z-50 min-w-[12rem] rounded-md border border-border \
     bg-popover text-popover-foreground shadow-md";
 
-/// The look a popup goes out to (tw-animate's `fade-out-0 zoom-out-95`),
-/// and comes in from where it does not slide.
 pub(crate) const PRESENCE: &str = "opacity-0 scale-95";
 
-/// The transition between a popup's looks on `side` of its trigger (or
-/// at it, `None`): tw-animate's 150 ms on CSS's `ease`.
 pub(crate) fn motion(side: Option<Placement>) -> &'static str {
     match side {
         Some(Placement::Bottom) => "transition duration-150 ease-[cubic-bezier(0.25,0.1,0.25,1)] origin-top",
@@ -87,8 +78,6 @@ pub(crate) fn motion(side: Option<Placement>) -> &'static str {
     }
 }
 
-/// The look a popup on `side` comes in from: tw-animate's `fade-in-0
-/// zoom-in-95 slide-in-from-*-2`.
 pub(crate) fn starting(side: Option<Placement>) -> &'static str {
     match side {
         Some(Placement::Bottom) => "opacity-0 scale-95 -translate-y-2",
@@ -99,7 +88,6 @@ pub(crate) fn starting(side: Option<Placement>) -> &'static str {
     }
 }
 
-/// The view around the items: the content's `p-1`.
 pub(crate) const ITEMS: &str = "p-1";
 
 const ITEM: &str = "relative flex cursor-default items-center gap-2 rounded-sm px-2 py-1.5 text-sm \
@@ -119,8 +107,6 @@ const MENUBAR_CHECKABLE: &str = "relative flex cursor-default items-center gap-2
     pr-2 pl-8 text-sm outline-hidden select-none focus:bg-accent focus:text-accent-foreground \
     disabled:pointer-events-none disabled:opacity-50";
 
-/// The span around a checkable item's mark; shown while checked
-/// (Radix's `ItemIndicator` renders nothing otherwise).
 const INDICATOR: &str = "pointer-events-none absolute left-2 flex size-3.5 items-center \
     justify-center opacity-0 checked:opacity-100";
 
@@ -138,15 +124,11 @@ const CONTEXT_SUB_TRIGGER: &str = "flex cursor-default items-center rounded-sm p
 const MENUBAR_SUB_TRIGGER: &str = "flex cursor-default items-center rounded-sm px-2 py-1.5 text-sm \
     outline-none select-none focus:bg-accent focus:text-accent-foreground";
 
-/// `data-[state=open]:bg-accent data-[state=open]:text-accent-foreground`.
 const SUB_TRIGGER_OPEN: &str = "bg-accent text-accent-foreground";
 
-/// `[&_svg:not([class*='size-'])]:size-4 [&_svg:not([class*='text-'])]:text-muted-foreground`.
 const ICON: &str = "size-4 text-muted-foreground";
-/// `data-[variant=destructive]:*:[svg]:text-destructive!`.
 const ICON_DESTRUCTIVE: &str = "size-4 text-destructive";
 
-/// An item's classes.
 pub(crate) fn item_classes(inset: bool, variant: MenuItemVariant) -> SharedString {
     cn([
         ITEM,
@@ -159,7 +141,6 @@ pub(crate) fn item_classes(inset: bool, variant: MenuItemVariant) -> SharedStrin
     ])
 }
 
-/// A checkbox or radio item's classes.
 pub(crate) fn checkable_classes(kind: Kind) -> &'static str {
     match kind {
         Kind::Menubar => MENUBAR_CHECKABLE,
@@ -167,7 +148,6 @@ pub(crate) fn checkable_classes(kind: Kind) -> &'static str {
     }
 }
 
-/// A label's classes.
 pub(crate) fn label_classes(kind: Kind, inset: bool) -> SharedString {
     let base = match kind {
         Kind::Context => CONTEXT_LABEL,
@@ -176,7 +156,6 @@ pub(crate) fn label_classes(kind: Kind, inset: bool) -> SharedString {
     cn([base, if inset { INSET } else { "" }])
 }
 
-/// A submenu trigger's classes, open or not.
 pub(crate) fn sub_trigger_classes(kind: Kind, inset: bool, open: bool) -> SharedString {
     let base = match kind {
         Kind::Dropdown => SUB_TRIGGER,
@@ -190,9 +169,6 @@ pub(crate) fn sub_trigger_classes(kind: Kind, inset: bool, open: bool) -> Shared
     ])
 }
 
-/// The chevron at a submenu trigger's end: `ml-auto size-4`, muted in the
-/// dropdown and context menus (their `[&_svg]` rule), the text's color in
-/// the menubar's (`ml-auto h-4 w-4`, no such rule).
 pub(crate) fn sub_chevron_classes(kind: Kind) -> &'static str {
     match kind {
         Kind::Menubar => "ml-auto h-4 w-4",
@@ -200,7 +176,6 @@ pub(crate) fn sub_chevron_classes(kind: Kind) -> &'static str {
     }
 }
 
-/// An item: icon, label, then the app's content (a shortcut).
 pub(crate) fn item(
     disabled: Prop<bool>,
     inset: Prop<bool>,
@@ -227,11 +202,8 @@ pub(crate) fn item(
         .child(children)
 }
 
-/// The view around what an app's `renderItem` made.
 pub(crate) const ITEM_RENDERED: &str = "min-w-0 flex-1";
 
-/// What a select's or combobox's row shows: the app's `renderItem` of it,
-/// else its title with `title_class`.
 pub(crate) fn item_content(
     renderer: Prop<Option<Renderer<SelectEntry>>>,
     entry: &SelectEntry,
@@ -246,7 +218,6 @@ pub(crate) fn item_content(
     }
 }
 
-/// A checkbox item: a check before the label while `checked`.
 pub(crate) fn checkbox_item(
     kind: Kind,
     checked: Prop<bool>,
@@ -264,7 +235,6 @@ pub(crate) fn checkbox_item(
         .child(children)
 }
 
-/// A radio item: a dot before the label while `checked`.
 pub(crate) fn radio_item(
     kind: Kind,
     checked: Prop<bool>,
@@ -283,8 +253,6 @@ pub(crate) fn radio_item(
         .child(children)
 }
 
-/// Lucide's `circle` filled with the text color: shadcn's
-/// `<CircleIcon className="size-2 fill-current" />`.
 pub(crate) fn dot() -> Svg {
     let markup = IconName::Circle
         .svg_markup()
@@ -295,14 +263,10 @@ pub(crate) fn dot() -> Svg {
         .accessibility_elements_hidden(true)
 }
 
-/// A label: a heading over a group of items, not an item.
 pub(crate) fn label(kind: Kind, inset: Prop<bool>, label: Prop<SharedString>) -> Text {
     text(label).app_class(move || Some(label_classes(kind, inset.get())))
 }
 
-/// A label with content after its text: a view of the label's classes,
-/// its text (none when empty, the text inheriting the view's font) and the
-/// content.
 pub(crate) fn label_view(
     kind: Kind,
     inset: Prop<bool>,
@@ -318,18 +282,14 @@ pub(crate) fn label_view(
         .child(children)
 }
 
-/// A separator between groups of items.
 pub(crate) fn separator() -> MenuSeparatorElement {
     menu_separator().app_class(Some(SharedString::from(SEPARATOR)))
 }
 
-/// A shortcut's text at an item's end.
 pub(crate) fn shortcut(keys: Prop<SharedString>) -> Text {
     text(keys).app_class(Some(SharedString::from(SHORTCUT)))
 }
 
-/// A submenu: its trigger (the label and a chevron), then its items in
-/// a view with the content's `p-1` and the app's `content_class`.
 pub(crate) fn sub(
     kind: Kind,
     label: Prop<SharedString>,
@@ -358,20 +318,16 @@ pub(crate) fn sub(
         .into_element()
 }
 
-/// The view around a content's items: its `p-1` and the app's classes
-/// (a submenu's `w-44`).
 pub(crate) fn items_view(class: Prop<Option<SharedString>>, children: Prop<Children>) -> View {
     view()
         .app_class(move || Some(cn([ITEMS, class.get().as_deref().unwrap_or("")])))
         .child(children)
 }
 
-/// The popup's classes, its transition's, then the app's (`w-56`).
 pub(crate) fn content_classes(base: &str, motion: &str, class: Option<SharedString>) -> SharedString {
     cn([base, motion, class.as_deref().unwrap_or("")])
 }
 
-/// Every class string the parts above can draw with, for the tests.
 #[cfg(test)]
 pub(crate) fn all_classes() -> Vec<String> {
     let mut all = vec![
@@ -408,7 +364,6 @@ pub(crate) fn all_classes() -> Vec<String> {
     all
 }
 
-/// Asserts every class of `classes` is one NSH knows.
 #[cfg(test)]
 pub(crate) fn assert_known(classes: impl IntoIterator<Item = String>) {
     let mut unknown = Vec::new();

@@ -33,10 +33,8 @@ const MENUBAR: &str = "flex h-9 items-center gap-1 rounded-md border border-bord
 
 const TRIGGER: &str = "flex items-center rounded-sm px-2 py-1 text-sm font-medium outline-hidden select-none";
 
-/// `data-[state=open]:bg-accent data-[state=open]:text-accent-foreground`.
 const TRIGGER_OPEN: &str = "bg-accent text-accent-foreground";
 
-/// `alignOffset={-4}`.
 const ALIGN_OFFSET: &str = "-translate-x-1";
 
 /// The props of [`Menubar`].
@@ -109,13 +107,9 @@ pub fn MenubarMenu(props: MenubarMenuProps, cx: Scope<MenubarMenuEvent>) -> impl
         .child(common::items_view(content_class, props.children))
 }
 
-/// A trigger's classes, open or not.
 fn trigger_classes(open: bool) -> SharedString {
     cn([TRIGGER, if open { TRIGGER_OPEN } else { "" }])
 }
-
-// ---- parts (as dropdown_menu.rs's, by name) ----
-
 
 /// The props of [`MenubarItem`].
 #[derive(Debug, Clone, PartialEq, Props)]

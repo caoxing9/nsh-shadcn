@@ -26,7 +26,6 @@ use nsh_core::prelude::*;
 
 use super::field::FieldContext;
 
-/// shadcn's Input classes.
 pub(crate) const INPUT: &str = "shrink h-9 w-full min-w-0 rounded-md border border-input bg-transparent \
     px-3 py-1 text-base shadow-xs transition outline-none selection:bg-primary \
     placeholder:text-muted-foreground disabled:pointer-events-none disabled:cursor-not-allowed \
@@ -35,7 +34,6 @@ pub(crate) const INPUT: &str = "shrink h-9 w-full min-w-0 rounded-md border bord
     aria-invalid:border-destructive aria-invalid:ring-destructive/20 \
     dark:aria-invalid:ring-destructive/40";
 
-/// shadcn's Textarea classes.
 pub(crate) const TEXTAREA: &str = "shrink flex min-h-16 w-full rounded-md border border-input \
     bg-transparent px-3 py-2 text-base shadow-xs transition outline-none \
     placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-[3px] \
@@ -122,9 +120,6 @@ pub enum InputEvent {
     Blur,
 }
 
-/// A native text field with `props`, drawing with `classes`; `multiline`
-/// for a textarea. A [`super::Field`] around it focuses it when its label
-/// is pressed.
 pub(crate) fn text_field(
     props: &InputProps,
     cx: Scope<InputEvent>,
@@ -200,7 +195,6 @@ pub fn Input(props: InputProps, cx: Scope<InputEvent>) -> impl IntoElement {
     })
 }
 
-/// How much taller than its text a textarea is: its `py-2` and border.
 pub(crate) const TEXTAREA_CHROME: f32 = 2.0 * 8.0 + 2.0;
 
 /// shadcn's Textarea: `<Textarea placeholder="Type your message here." />`.
@@ -211,8 +205,6 @@ pub fn Textarea(props: InputProps, cx: Scope<InputEvent>) -> impl IntoElement {
     })
 }
 
-/// A textarea drawing with `classes`, as tall as its text (CSS's
-/// `field-sizing: content`), its classes' `min-h-*` the least.
 pub(crate) fn textarea_field(
     props: &InputProps,
     cx: Scope<InputEvent>,
@@ -237,7 +229,6 @@ impl InputElement {
     }
 }
 
-/// Every class an input or a textarea can draw with, for the tests.
 #[cfg(test)]
 pub(crate) fn all_classes() -> SharedString {
     crate::cn::cn([INPUT, TEXTAREA])

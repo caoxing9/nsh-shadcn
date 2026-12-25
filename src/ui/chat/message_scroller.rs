@@ -141,10 +141,8 @@ pub struct MessageScrollerVisibility {
     pub visible_message_ids: Vec<SharedString>,
 }
 
-/// The height of a row not measured yet, as the list estimates it.
 const ESTIMATED_ROW: f32 = 50.0;
 
-/// What the viewport reports: where it is, how long the content is.
 #[derive(Clone, Copy, Debug, Default, PartialEq)]
 struct Geometry {
     offset: f32,
@@ -152,7 +150,6 @@ struct Geometry {
     viewport: f32,
 }
 
-/// The scroller's state, which its parts share.
 #[derive(Clone, Copy)]
 struct Scroller {
     list: ElementRef,
@@ -161,24 +158,16 @@ struct Scroller {
     edge_threshold: Signal<f32>,
     peek: Signal<f32>,
     margin: Signal<f32>,
-    /// The content's layout: its gap and padding (set by the content).
     gap: Signal<f32>,
     padding: Signal<f32>,
     geometry: Signal<Geometry>,
-    /// Following the end (with `auto_scroll`).
     following: Signal<bool>,
-    /// The turn held at the reading line while its reply streams in.
     anchored: Signal<Option<SharedString>>,
-    /// The rows' ids, and which of them are anchors.
     ids: Signal<Vec<SharedString>>,
     anchors: Signal<Vec<SharedString>>,
-    /// How many rows the list has (from its cells while there are no ids).
     count: Signal<usize>,
-    /// The rows' measured heights, by index (NaN: not measured).
     heights: Signal<Vec<f32>>,
     scrollable: Signal<MessageScrollerScrollable>,
-    /// The first rows are in, and the opening position waits for the list
-    /// to be laid out.
     opening: Signal<bool>,
 }
 
@@ -205,8 +194,6 @@ impl Scroller {
         }
     }
 
-    /// The scroller of the provider around the component being made, or
-    /// a new one.
     fn current() -> Self {
         use_context::<Scroller>().unwrap_or_else(|| {
             let scroller = Scroller::new();
@@ -219,12 +206,10 @@ impl Scroller {
         self.ids.with_untracked(|ids| ids.iter().position(|i| i.as_ref() == id))
     }
 
-    /// The height of row `index`, measured or estimated.
     fn height(heights: &[f32], index: usize) -> f32 {
         heights.get(index).copied().filter(|h| h.is_finite()).unwrap_or(ESTIMATED_ROW)
     }
 
-    /// Where row `index` starts in the content.
     fn row_top(self, index: usize) -> f32 {
         let gap = self.gap.get_untracked();
         let tops: f32 = self
@@ -233,8 +218,6 @@ impl Scroller {
         self.padding.get_untracked() + tops + gap * index as f32
     }
 
-    /// The tail spacer: the room under the last row that lets the anchored
-    /// turn reach the reading line (shadcn's `getTailSpacerHeight`).
     fn spacer(self) -> f32 {
         let Some(anchor) = self.anchored.get() else {
             return 0.0;
@@ -264,8 +247,6 @@ impl Scroller {
         self.list.scroll_to_offset(px(0.0), animated);
     }
 
-    /// Scrolls row `index` to the reading line, the previous one peeking
-    /// above it when `peek`.
     fn scroll_to_row(self, index: usize, align: MessageScrollerScrollAlign, peek: bool, animated: bool) {
         self.following.set(false);
         let margin = self.margin.get_untracked() + if peek { self.peek.get_untracked() } else { 0.0 };
@@ -290,8 +271,6 @@ impl Scroller {
             .scroll_to_index(index as u32, Percentage(position), px(offset), animated);
     }
 
-    /// Hears the viewport: follows the end, and tells which edges can be
-    /// scrolled to.
     fn watch(self) {
         watch_scroll(
             move || self.list.node(),
@@ -308,9 +287,6 @@ impl Scroller {
                     self.open();
                     return;
                 }
-                // The viewport resized (a composer growing, the window): hold
-                // the anchored turn at the reading line, as shadcn's
-                // `reanchorToAnchoredMessage` does.
                 if g.viewport != before.viewport
                     && before.viewport > 0.0
                     && let Some(anchor) = self.anchored.get_untracked()
@@ -327,7 +303,6 @@ impl Scroller {
                     if scrolled_up || !auto {
                         self.following.set(false);
                     } else if !at_end {
-                        // The content grew, or the viewport shrank: stay at the end.
                         self.list.scroll_to_end(false);
                     }
                 } else if auto && at_end && untracked(|| self.spacer()) == 0.0 {
@@ -342,8 +317,6 @@ impl Scroller {
         );
     }
 
-    /// Reacts to the rows changing: opens at the default position, and
-    /// anchors a new turn.
     fn track_rows(self) {
         let before: Rc<RefCell<Vec<SharedString>>> = Rc::default();
         let before_count = Rc::new(Cell::new(0_usize));
@@ -362,16 +335,12 @@ impl Scroller {
                     self.anchored.set(None);
                 }
                 if previous_count == 0 && count > 0 {
-                    // Once the list is laid out (`watch`).
                     self.opening.set(true);
                     return;
                 }
                 if count <= previous_count || ids.is_empty() {
                     return;
                 }
-                // Rows after the previous last one are appended; rows
-                // before the previous first one are prepended, which the
-                // list keeps in place by itself.
                 let start = match previous.last() {
                     Some(last) => match ids.iter().position(|i| i == last) {
                         Some(at) => at + 1,
@@ -393,7 +362,6 @@ impl Scroller {
         });
     }
 
-    /// Scrolls to the opening position, once the first rows are in.
     fn open(self) {
         let (ids, anchors) = (self.ids.get_untracked(), self.anchors.get_untracked());
         match self.default_position.get_untracked() {
@@ -401,7 +369,6 @@ impl Scroller {
             MessageScrollerScrollPosition::End => self.scroll_to_end(false),
             MessageScrollerScrollPosition::LastAnchor => {
                 match ids.iter().rposition(|id| anchors.contains(id)) {
-                    // Past the end when the last turn fits: the list stops at the end.
                     Some(at) => self.scroll_to_row(at, MessageScrollerScrollAlign::Start, true, false),
                     None => self.scroll_to_end(false),
                 }
@@ -484,29 +451,21 @@ pub fn use_message_scroller() -> Option<MessageScrollerHandle> {
     use_context::<Scroller>().map(MessageScrollerHandle)
 }
 
-/// The provider's classes (a view of its own here: see the module doc).
 const PROVIDER: &str = "flex size-full min-h-0 min-w-0 flex-col";
 
-/// shadcn's `MessageScroller` classes.
 const ROOT: &str = "group/message-scroller relative flex size-full min-h-0 flex-col overflow-hidden";
 
-/// shadcn's `MessageScrollerViewport` classes NSH draws.
 const VIEWPORT: &str = "size-full min-h-0 min-w-0";
 
-/// shadcn's `MessageScrollerContent` classes NSH draws on the list (`gap-8`
-/// is the `gap` prop).
 const CONTENT: &str = "flex min-h-full flex-col";
 
-/// shadcn's `MessageScrollerItem` classes NSH draws.
 const ITEM: &str = "min-w-0 shrink-0";
 
-/// shadcn's `MessageScrollerButton` classes on the view around the button.
 const BUTTON_FRAME: &str = "absolute inset-s-1/2 -translate-x-1/2 transition rtl:translate-x-1/2 \
     pointer-events-none scale-95 opacity-0 duration-400 ease-[cubic-bezier(0.7,0,0.84,0)] \
     data-active:pointer-events-auto data-active:translate-y-0 data-active:scale-100 data-active:opacity-100 \
     data-active:duration-200 data-active:ease-[cubic-bezier(0.23,1,0.32,1)]";
 
-/// shadcn's `data-[direction=…]:…` classes of the button.
 fn direction_classes(direction: MessageScrollerButtonDirection) -> &'static str {
     match direction {
         MessageScrollerButtonDirection::End => "bottom-4 translate-y-full",
@@ -514,7 +473,6 @@ fn direction_classes(direction: MessageScrollerButtonDirection) -> &'static str 
     }
 }
 
-/// shadcn's classes of the button itself.
 const BUTTON: &str = "border-border bg-background text-foreground hover:bg-muted hover:text-foreground";
 
 /// The props of [`MessageScrollerProvider`].
@@ -584,8 +542,6 @@ pub struct MessageScrollerViewportProps {
 #[component]
 pub fn MessageScrollerViewport(props: MessageScrollerViewportProps) -> impl IntoElement {
     let scroller = Scroller::current();
-    // shadcn's `scroll-fade-b`: the last min(12%, 40px) fade out, less as
-    // the end comes within 96 points.
     let stops = move || {
         let g = scroller.geometry.get();
         let left = ((g.content - g.viewport).max(0.0) - g.offset).max(0.0);
@@ -647,9 +603,6 @@ pub fn MessageScrollerContent(props: MessageScrollerContentProps) -> impl IntoEl
         }
     });
     let spacer = computed(move || scroller.spacer());
-    // A reply that consumed the tail spacer has filled the viewport: with
-    // `auto_scroll`, following the end takes over from holding its turn
-    // (shadcn's hand-off on the spacer's last point going).
     let had_spacer = Rc::new(Cell::new(false));
     effect(move || {
         let room = spacer.get();

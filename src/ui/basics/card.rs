@@ -22,7 +22,6 @@ const CARD: &str = "flex flex-col gap-6 rounded-xl border border-border bg-card 
     text-card-foreground shadow-sm text-base";
 const HEADER: &str =
     "@container/card-header grid auto-rows-min grid-rows-[auto_auto] items-start gap-2 px-6";
-/// `has-data-[slot=card-action]:grid-cols-[1fr_auto]`.
 const HEADER_WITH_ACTION: &str = "grid-cols-[1fr_auto]";
 const TITLE: &str = "leading-none font-semibold";
 const DESCRIPTION: &str = "text-sm text-muted-foreground";
@@ -149,7 +148,6 @@ mod tests {
             ACTION,
             CONTENT,
             FOOTER,
-            // What an app adds with a border (`[.border-b]:pb-6`, `[.border-t]:pt-6`).
             "border-b pb-6 border-t pt-6",
         ]);
     }

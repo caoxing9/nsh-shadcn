@@ -1,5 +1,3 @@
-//! Runs the app directly on this machine's desktop (`cargo run`).
-
 #![cfg_attr(target_os = "windows", windows_subsystem = "windows")]
 
 #[cfg(target_os = "linux")]

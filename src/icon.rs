@@ -196,7 +196,6 @@ impl IconSource {
         self.0
     }
 
-    /// What `f` makes of the icon, if there is one.
     pub(crate) fn map<U>(self, f: impl FnOnce(ImageSrc) -> U) -> Option<U> {
         self.0.map(f)
     }
@@ -214,8 +213,6 @@ impl From<IconName> for IconSource {
     }
 }
 
-/// What [`ImageSrc`] is made from, or none: `Some(IconName::Plus)`,
-/// `Some(Lucide::Rocket)`.
 impl<T: Into<ImageSrc>> From<Option<T>> for IconSource {
     fn from(icon: Option<T>) -> Self {
         Self(icon.map(Into::into))
@@ -230,15 +227,11 @@ impl<T: Into<ImageSrc>> IntoReactive<IconSource> for Option<T> {
     }
 }
 
-/// Whether `text` is where an image is (a URL, a `data:` URI, a path), not
-/// a name.
 fn is_uri(text: &str) -> bool {
     text.contains([':', '/', '.'])
 }
 
 impl JsValue for IconSource {
-    // An icon set's constants are `string`s, so any string type checks; a
-    // name that is no icon's is an error when it is set.
     fn ts_type(types: &mut TsTypes) -> String {
         format!("{} | (string & {{}}) | null", IconName::ts_type(types))
     }
@@ -285,7 +278,6 @@ pub fn labeled_icon(src: impl IntoReactive<ImageSrc>, label: impl Into<SharedStr
 mod tests {
     use super::*;
 
-    /// An icon of an icon set, as `nsh_icon::Icon` is.
     #[derive(Clone, Copy)]
     struct SetIcon(&'static str);
 

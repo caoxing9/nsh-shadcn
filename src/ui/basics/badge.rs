@@ -18,16 +18,12 @@ use super::cls;
 use crate::cn::cn;
 use crate::icon::{IconSource, icon};
 
-/// shadcn's base classes of every badge.
 const BASE: &str = "inline-flex w-fit shrink-0 items-center justify-center gap-1 overflow-hidden \
     rounded-full border border-transparent px-2 py-0.5 text-xs font-medium whitespace-nowrap \
     transition focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50";
 
-/// `aria-invalid:border-destructive aria-invalid:ring-destructive/20
-/// dark:aria-invalid:ring-destructive/40`.
 const INVALID: &str = "border-destructive ring-destructive/20 dark:ring-destructive/40";
 
-/// shadcn's `[&>svg]:size-3`.
 const ICON: &str = "pointer-events-none size-3";
 
 /// How a badge looks: shadcn's `variant`.

@@ -16,7 +16,6 @@ ROOT = os.path.normpath(os.path.join(HERE, ".."))
 SITE = os.path.join(ROOT, "site")
 SIZE = (1200, 630)
 CARDS = ["dialog", "calendar", "card", "dropdown-menu", "chart", "field"]
-# macOS's system fonts; elsewhere Pillow's own.
 FONTS = ["/System/Library/Fonts/SFNS.ttf", "/System/Library/Fonts/HelveticaNeue.ttc"]
 MONO = ["/System/Library/Fonts/SFNSMono.ttf", "/System/Library/Fonts/Menlo.ttc"]
 
@@ -37,7 +36,6 @@ def font(paths, size, style=None):
 def main():
     img = Image.new("RGB", SIZE, "#ffffff")
     draw = ImageDraw.Draw(img)
-    # The cards: two staggered columns running off the edge, a peek at the components.
     col_w, gap = 260, 20
     x0 = 700
     for i, cid in enumerate(CARDS):
@@ -55,7 +53,6 @@ def main():
         img.paste(card, (x, y), mask)
 
     left = 72
-    # The logo: a rounded square with a prompt, as the site's header draws it.
     draw.rounded_rectangle((left, 84, left + 56, 140), 14, outline="#171717", width=5)
     draw.line([(left + 17, 101), (left + 27, 112), (left + 17, 123)], fill="#171717", width=5, joint="curve")
     draw.line([(left + 32, 123), (left + 42, 123)], fill="#171717", width=5)
@@ -66,7 +63,6 @@ def main():
     body = font(FONTS, 25, "Regular")
     draw.text((left, 392), "Every shadcn/ui component, in Rust,", font=body, fill="#737373")
     draw.text((left, 428), "on native views: desktop, mobile, web.", font=body, fill="#737373")
-    # The install line as a code block.
     mono = font(MONO, 24)
     draw.rounded_rectangle((left, 500, left + 330, 556), 10, fill="#f5f5f5", outline="#e5e5e5", width=2)
     draw.text((left + 22, 528), "cargo add nsh-shadcn", font=mono, fill="#171717", anchor="lm")

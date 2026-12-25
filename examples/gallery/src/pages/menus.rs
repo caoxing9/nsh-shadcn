@@ -1,6 +1,3 @@
-//! Dropdown Menu, Context Menu, Menubar, Select, Combobox, Command and
-//! Navigation Menu, each as shadcn's docs show it (its `-demo` example).
-
 use nsh_base::theme;
 use nsh_core::prelude::*;
 use nsh_shadcn as ui;
@@ -19,7 +16,6 @@ pub fn pages() -> Vec<Page> {
     ]
 }
 
-/// A line under a demo saying what was chosen last.
 fn chosen(last: Signal<SharedString>) -> View {
     view().child(
         text(move || format!("Chosen: {}", last.get()))
@@ -28,7 +24,6 @@ fn chosen(last: Signal<SharedString>) -> View {
     )
 }
 
-/// `dropdown-menu-demo.tsx`.
 fn dropdown_menu() -> View {
     let last = signal(SharedString::from("none"));
     let item = move |label: &'static str| {
@@ -67,7 +62,6 @@ fn dropdown_menu() -> View {
         .child(chosen(last))
 }
 
-/// `context-menu-demo.tsx`.
 fn context_menu() -> View {
     let last = signal(SharedString::from("none"));
     let bookmarks = signal(true);
@@ -146,7 +140,6 @@ fn context_menu() -> View {
         )
 }
 
-/// `menubar-demo.tsx`.
 fn menubar() -> View {
     let last = signal(SharedString::from("none"));
     let bookmarks = signal(false);
@@ -234,7 +227,6 @@ fn menubar() -> View {
         .child(chosen(last))
 }
 
-/// `select-demo.tsx`.
 fn select() -> View {
     let value = signal(None::<SharedString>);
     let fruits = [
@@ -266,8 +258,6 @@ fn select() -> View {
         )
 }
 
-/// The docs' combobox demo (`combobox-demo.tsx` of the Base UI styles,
-/// shadcn's `combobox.tsx`).
 fn combobox() -> View {
     let value = signal(None::<SharedString>);
     let frameworks = ["Next.js", "SvelteKit", "Nuxt.js", "Remix", "Astro"];
@@ -290,7 +280,6 @@ fn combobox() -> View {
         )
 }
 
-/// `command-demo.tsx`.
 fn command() -> View {
     use ui::{CommandItem, IconName};
     let last = signal(SharedString::from("none"));
@@ -327,24 +316,20 @@ fn command() -> View {
         .child(chosen(last))
 }
 
-/// A view with Tailwind classes.
 fn class(classes: &'static str) -> View {
     view().app_class(Some(SharedString::from(classes)))
 }
 
-/// A text with Tailwind classes.
 fn line(words: &'static str, classes: &'static str) -> Text {
     text(words).app_class(Some(SharedString::from(classes)))
 }
 
-/// `navigation-menu-demo.tsx` (its desktop look: `viewport={false}`).
 fn navigation_menu() -> View {
     use ui::IconName;
     let last = signal(SharedString::from("none"));
     let link = move |title: &'static str| {
         ui::navigation_menu_link().on_select(move || last.set(title.into()))
     };
-    // `ListItem`: a title and two lines of description.
     let list_item = move |title: &'static str, description: &'static str| {
         view().child(
             link(title)

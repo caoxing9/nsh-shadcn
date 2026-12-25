@@ -1,5 +1,3 @@
-//! Tasks: a list the user adds to, checks off and deletes from.
-
 use nsh_core::prelude::*;
 use nsh_shadcn::{self as ui, IconName};
 
@@ -10,7 +8,6 @@ pub struct Task {
     pub done: bool,
 }
 
-/// What the app starts with.
 pub fn sample() -> Vec<Task> {
     ["Read src/lib.rs", "Add a page", "Choose a theme in Settings"]
         .into_iter()
@@ -69,7 +66,6 @@ pub fn page(tasks: Signal<Vec<Task>>) -> View {
         )
 }
 
-/// A task's row. `each` makes it once: what changes is read in closures.
 fn row(tasks: Signal<Vec<Task>>, task: ReadSignal<Task>, index: ReadSignal<usize>) -> View {
     let id = task.get_untracked().id;
     view()

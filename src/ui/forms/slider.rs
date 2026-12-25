@@ -33,21 +33,16 @@ use nsh_core::prelude::*;
 
 use crate::cn::cn;
 
-/// shadcn's Root classes.
 const ROOT: &str = "relative flex w-full items-center select-none disabled:opacity-50";
 const ROOT_VERTICAL: &str = "h-full min-h-44 w-auto flex-col";
-/// The press area around the rail.
 const TRACK: &str = "flex flex-1 items-center";
 const TRACK_VERTICAL: &str = "flex-col self-stretch";
-/// shadcn's Track classes (the rail), without `overflow-hidden`.
 const RAIL: &str = "relative grow rounded-full bg-muted";
 const RAIL_HORIZONTAL: &str = "h-1.5 w-full";
 const RAIL_VERTICAL: &str = "h-full w-1.5";
-/// shadcn's Range classes, and `rounded-full`.
 const RANGE: &str = "absolute bg-primary rounded-full";
 const RANGE_HORIZONTAL: &str = "h-full";
 const RANGE_VERTICAL: &str = "w-full";
-/// shadcn's Thumb classes.
 const THUMB: &str = "block size-4 shrink-0 rounded-full border border-primary bg-white shadow-sm \
     ring-ring/50 transition hover:ring-4 focus-visible:ring-4 focus-visible:outline-hidden";
 
@@ -62,7 +57,6 @@ pub enum SliderOrientation {
     Vertical,
 }
 
-/// The classes of the root, the track, the rail, the range and a thumb.
 pub(crate) fn slider_classes(orientation: SliderOrientation) -> [SharedString; 5] {
     let vertical = orientation == SliderOrientation::Vertical;
     [

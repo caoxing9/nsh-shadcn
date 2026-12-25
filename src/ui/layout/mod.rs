@@ -336,7 +336,6 @@ pub fn sidebar_menu_skeleton() -> SidebarMenuSkeletonElement {
     sidebar::sidebar_menu_skeleton()
 }
 
-/// Registers this family's components for TSX (`nsh-shadcn`).
 pub(crate) fn register(registry: &mut Registry) {
     tabs::register(registry);
     accordion::register(registry);

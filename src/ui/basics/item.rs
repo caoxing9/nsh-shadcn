@@ -35,20 +35,16 @@ use crate::icon::{IconSource, icon};
 const ITEM: &str = "group/item flex flex-wrap items-center rounded-md border border-transparent \
     text-sm transition-colors duration-100 outline-none focus-visible:border-ring \
     focus-visible:ring-[3px] focus-visible:ring-ring/50";
-/// `[a]:transition-colors [a]:hover:bg-accent/50`.
 const LINK: &str = "transition-colors hover:bg-accent/50";
 const GROUP: &str = "group/item-group flex flex-col";
 const SEPARATOR: &str = "my-0";
 const MEDIA: &str = "flex shrink-0 items-center justify-center gap-2";
-/// `group-has-[[data-slot=item-description]]/item:translate-y-0.5 …:self-start`.
 const MEDIA_BESIDE_DESCRIPTION: &str = "translate-y-0.5 self-start";
-/// `[&_svg]:pointer-events-none`.
 const MEDIA_ICON: &str = "pointer-events-none";
 const CONTENT: &str = "flex flex-1 flex-col gap-1";
 const TITLE: &str = "flex w-fit items-center gap-2 text-sm leading-snug font-medium";
 const DESCRIPTION: &str =
     "line-clamp-2 text-sm leading-normal font-normal text-balance text-muted-foreground";
-/// `[&>a]:underline [&>a]:underline-offset-4 [&>a:hover]:text-primary`.
 #[cfg(test)]
 const DESCRIPTION_LINK: &str = "underline underline-offset-4 hover:text-primary";
 const ACTIONS: &str = "flex items-center gap-2";
@@ -114,7 +110,6 @@ fn item_classes(variant: ItemVariant, size: ItemSize, link: bool) -> SharedStrin
     ])
 }
 
-/// How many descriptions the item holds, for its media.
 #[derive(Clone, Copy)]
 struct ItemContext {
     descriptions: Signal<u32>,
@@ -242,8 +237,6 @@ impl ItemMediaVariant {
         }
     }
 
-    /// `[&_svg:not([class*='size-'])]:size-4` of the icon tile; Lucide's 24
-    /// points elsewhere.
     fn icon(self) -> &'static str {
         match self {
             ItemMediaVariant::Icon => "size-4",
@@ -252,7 +245,6 @@ impl ItemMediaVariant {
     }
 }
 
-/// `[&_img]:size-full [&_img]:object-cover`.
 const MEDIA_IMAGE: &str = "size-full object-cover";
 
 /// The props of [`ItemMedia`].

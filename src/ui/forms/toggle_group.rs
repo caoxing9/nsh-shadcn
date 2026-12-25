@@ -23,13 +23,9 @@ use super::toggle::{ToggleSize, ToggleVariant, toggle_classes, toggle_content};
 use crate::cn::cn;
 use crate::icon::IconSource;
 
-/// shadcn's root classes.
 const ROOT: &str = "group/toggle-group flex w-fit items-center rounded-md";
-/// shadcn's item classes after `toggleVariants`.
 const ITEM: &str = "w-auto min-w-0 shrink-0 px-3 focus:z-10 focus-visible:z-10";
-/// shadcn's item classes while the spacing is 0: the items join.
 const JOINED: &str = "rounded-none shadow-none first:rounded-l-md last:rounded-r-md";
-/// ... and outlined.
 const JOINED_OUTLINE: &str = "border-l-0 first:border-l";
 
 /// Whether one item or any number can be on: Radix's `type`.
@@ -43,13 +39,11 @@ pub enum ToggleGroupType {
     Multiple,
 }
 
-/// The classes of the group of `spacing`.
 pub(crate) fn group_classes(spacing: u32) -> SharedString {
     let gap = format!("gap-{spacing}");
     cn([ROOT, gap.as_str()])
 }
 
-/// The classes of an item of a group of `variant`, `size` and `spacing`.
 pub(crate) fn item_classes(variant: ToggleVariant, size: ToggleSize, spacing: u32) -> SharedString {
     let joined = spacing == 0;
     let base = toggle_classes(variant, size, false);
@@ -65,7 +59,6 @@ pub(crate) fn item_classes(variant: ToggleVariant, size: ToggleSize, spacing: u3
     ])
 }
 
-/// What an item finds of its group.
 #[derive(Clone, Copy)]
 struct GroupContext {
     kind: Prop<ToggleGroupType>,

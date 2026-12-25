@@ -204,7 +204,6 @@ pub fn navigation_menu_indicator() -> NavigationMenuIndicatorElement {
     navigation_menu::navigation_menu_indicator()
 }
 
-/// Registers this family's components for TSX (`nsh-shadcn`).
 pub(crate) fn register(registry: &mut Registry) {
     dropdown_menu::register(registry);
     context_menu::register(registry);

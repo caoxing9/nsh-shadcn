@@ -21,16 +21,13 @@ use super::field::FieldContext;
 use super::state::Controllable;
 use crate::cn::cn;
 
-/// shadcn's root classes.
 const ROOT: &str = "group/switch inline-flex shrink-0 items-center rounded-full border \
     border-transparent shadow-xs transition-all outline-none focus-visible:border-ring \
     focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:cursor-not-allowed \
     disabled:opacity-50 checked:bg-primary bg-input dark:bg-input/80 dark:checked:bg-primary";
 
-/// The track part: the root's content box.
 const TRACK: &str = "flex flex-1 items-center self-stretch";
 
-/// shadcn's thumb classes.
 const THUMB: &str = "pointer-events-none block rounded-full bg-background ring-0 \
     transition-transform checked:translate-x-[calc(100%-2px)] translate-x-0 \
     dark:checked:bg-primary-foreground dark:bg-foreground";
@@ -62,9 +59,7 @@ impl SwitchSize {
     }
 }
 
-/// Every class the root, then the thumb, draw with.
 pub(crate) fn switch_classes(size: SwitchSize) -> (SharedString, SharedString) {
-    // shadcn's `translate-x-[calc(100%-2px)]` NSH cannot parse.
     let thumb = THUMB.replace(" checked:translate-x-[calc(100%-2px)]", "");
     (cn([ROOT, size.root()]), cn([&thumb, size.thumb()]))
 }

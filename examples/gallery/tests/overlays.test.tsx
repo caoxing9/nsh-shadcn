@@ -1,25 +1,15 @@
-// Overlays: each page's trigger opens its overlay (pressed, or hovered for
-// a tooltip and a hover card), which the test waits for, then screenshots of
-// the open state in light and dark, drawn by macOS (`nsh test --target
-// macos`), to compare with shadcn/ui's own (`reference/<id>-{light,dark}.png`,
-// `reference/compare.html?c=<id>`; paths are relative to examples/gallery,
-// where `nsh test` runs).
 import { expect, open, test } from "nsh/test";
 import type { App } from "nsh/test";
 
 const page = (id: string, colorScheme: "light" | "dark") =>
   open("..", { width: 880, height: 640, colorScheme, storage: { page: id, bare: "1" } });
 
-/// Saves screenshots of `id` in light and dark once `show` opened its
-/// overlay and `shows` is on screen, its entrance over.
 const shoot = (id: string, show: (app: App) => Promise<void>, shows: string, away?: string) => {
   for (const scheme of ["light", "dark"] as const) {
     test(`${id}: screenshot (${scheme})`, async () => {
       const app = await page(id, scheme);
       await show(app);
       await app.waitFor(shows);
-      // The pointer leaves the trigger it pressed, as a still screenshot of
-      // shadcn's has no pointer on it.
       if (away) await app.hover(away);
       await app.wait(700);
       await app.screenshot(`../../screenshots/${id}-${scheme}.png`);
@@ -63,7 +53,6 @@ test("sheet: the trigger opens it, Close closes it; each side opens its own", as
   const app = await page("sheet", "light");
   await app.press("Open");
   await app.waitFor("Edit profile");
-  // The outline Close button (the corner's is "Close" too).
   await app.press("Close >> nth=1");
   await app.waitFor("Edit profile", { state: "gone" });
   await app.press("bottom");
