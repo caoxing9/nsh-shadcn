@@ -5,8 +5,13 @@
 //! element's text color, so an icon takes the color of the text around it,
 //! as `lucide-react` icons do in shadcn. shadcn sizes icons in components
 //! with `size-4` (16 points); [`icon`] does the same.
+//!
+//! [`IconName`] holds only the icons shadcn's own components and examples
+//! use. Wherever a component takes an icon it takes any SVG drawn with
+//! `currentColor` ([`IconSource`]): an icon of the `nsh-icon-*` sets (all of
+//! Lucide, Heroicons, Tabler, …) or an app's own.
 
-use nsh_core::element::{ImageSrc, Svg};
+use nsh_core::element::{ImageSrc, IntoReactive, JsHost, JsIn, JsOwned, JsValue, PropError, Reactive, Svg, TsTypes};
 use nsh_core::prelude::*;
 
 macro_rules! icons {
@@ -151,22 +156,169 @@ impl IconName {
     }
 }
 
+impl From<IconName> for ImageSrc {
+    fn from(name: IconName) -> Self {
+        ImageSrc::svg_markup(&name.svg_markup())
+    }
+}
+
+nsh_core::static_reactive!(ImageSrc: IconName);
+
+/// The icon a component shows, or none: what every `icon` prop takes.
+///
+/// - One of the built-in set: `.icon(IconName::Plus)`, in TSX
+///   `icon="plus"`.
+/// - One of an icon set: `.icon(Some(Lucide::Rocket))` of `nsh-icon-lucide`,
+///   in TSX `icon={Rocket}`, imported from `"nsh-icon-lucide"`.
+/// - Any SVG drawn with `currentColor`, by its URL or `data:` URI, or an
+///   [`ImageSrc`]: `.icon(ImageSrc::svg_markup("<svg …>"))`.
+///
+/// The component sizes and colors it as it does a built-in one.
+#[derive(Clone, Debug, Default, PartialEq)]
+pub struct IconSource(Option<ImageSrc>);
+
+impl IconSource {
+    /// No icon.
+    pub const NONE: IconSource = IconSource(None);
+
+    /// Whether there is an icon.
+    pub fn is_some(&self) -> bool {
+        self.0.is_some()
+    }
+
+    /// Whether there is none.
+    pub fn is_none(&self) -> bool {
+        self.0.is_none()
+    }
+
+    /// Its image, for [`icon`].
+    pub fn src(self) -> Option<ImageSrc> {
+        self.0
+    }
+
+    /// What `f` makes of the icon, if there is one.
+    pub(crate) fn map<U>(self, f: impl FnOnce(ImageSrc) -> U) -> Option<U> {
+        self.0.map(f)
+    }
+}
+
+impl From<ImageSrc> for IconSource {
+    fn from(src: ImageSrc) -> Self {
+        Self(Some(src))
+    }
+}
+
+impl From<IconName> for IconSource {
+    fn from(name: IconName) -> Self {
+        Self(Some(name.into()))
+    }
+}
+
+/// What [`ImageSrc`] is made from, or none: `Some(IconName::Plus)`,
+/// `Some(Lucide::Rocket)`.
+impl<T: Into<ImageSrc>> From<Option<T>> for IconSource {
+    fn from(icon: Option<T>) -> Self {
+        Self(icon.map(Into::into))
+    }
+}
+
+nsh_core::static_reactive!(IconSource: IconSource, IconName, ImageSrc);
+
+impl<T: Into<ImageSrc>> IntoReactive<IconSource> for Option<T> {
+    fn into_reactive(self) -> Reactive<IconSource> {
+        Reactive::Static(self.into())
+    }
+}
+
+/// Whether `text` is where an image is (a URL, a `data:` URI, a path), not
+/// a name.
+fn is_uri(text: &str) -> bool {
+    text.contains([':', '/', '.'])
+}
+
+impl JsValue for IconSource {
+    // An icon set's constants are `string`s, so any string type checks; a
+    // name that is no icon's is an error when it is set.
+    fn ts_type(types: &mut TsTypes) -> String {
+        format!("{} | (string & {{}}) | null", IconName::ts_type(types))
+    }
+
+    fn from_js(value: JsIn<'_>) -> Result<Self, PropError> {
+        if value.is_nullish() {
+            return Ok(Self::NONE);
+        }
+        match value.as_string() {
+            Some(text) if is_uri(&text) => Ok(ImageSrc::from(text).into()),
+            Some(_) => IconName::from_js(value).map(Self::from),
+            None => ImageSrc::from_js(value).map(Self::from),
+        }
+    }
+
+    fn to_js<'a>(&self, host: &'a dyn JsHost) -> Result<JsOwned<'a>, PropError> {
+        self.0.to_js(host)
+    }
+}
+
 /// A decorative icon, 16 points (shadcn's `size-4`), in the text color
-/// around it. Hidden from screen readers: the control beside it says what
-/// it means. Size it with `.app_class("size-3")` or `.size(px(..))`.
-pub fn icon(name: IconName) -> Svg {
-    svg(ImageSrc::svg_markup(&name.svg_markup()))
+/// around it: an [`IconName`], or any image source, a value or a closure
+/// (`move || if dark.get() { IconName::Moon } else { IconName::Sun }`).
+/// Hidden from screen readers: the control beside it says what it means.
+/// Size it with `.app_class("size-3")` or `.size(px(..))`.
+pub fn icon(src: impl IntoReactive<ImageSrc>) -> Svg {
+    svg(src)
         .size(px(16.0))
         .flex_shrink_0()
         .accessibility_elements_hidden(true)
 }
 
 /// An icon that means something on its own: screen readers say `label`.
-pub fn labeled_icon(name: IconName, label: impl Into<SharedString>) -> Svg {
-    svg(ImageSrc::svg_markup(&name.svg_markup()))
+pub fn labeled_icon(src: impl IntoReactive<ImageSrc>, label: impl Into<SharedString>) -> Svg {
+    svg(src)
         .size(px(16.0))
         .flex_shrink_0()
         .accessible(true)
         .role(AccessibilityRole::Image)
         .label(label.into())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    /// An icon of an icon set, as `nsh_icon::Icon` is.
+    #[derive(Clone, Copy)]
+    struct SetIcon(&'static str);
+
+    impl From<SetIcon> for SharedString {
+        fn from(icon: SetIcon) -> Self {
+            icon.0.into()
+        }
+    }
+
+    const ROCKET: SetIcon = SetIcon("data:image/svg+xml,%3Csvg/%3E");
+
+    fn given(icon: impl IntoReactive<IconSource>) -> IconSource {
+        icon.into_reactive().get()
+    }
+
+    #[test]
+    fn an_icon_prop_takes_names_sets_and_sources() {
+        let plus = IconSource::from(IconName::Plus);
+        assert!(plus.is_some());
+        assert_eq!(given(IconName::Plus), plus);
+        assert_eq!(given(Some(IconName::Plus)), plus);
+        assert_eq!(given(|| Some(IconName::Plus)), plus);
+        assert_eq!(given(|| IconName::Plus), plus);
+        assert_eq!(given(ImageSrc::from(IconName::Plus)), plus);
+        assert_eq!(given(Some(ROCKET)), IconSource::from(ImageSrc::from(ROCKET)));
+        assert_eq!(given(None::<IconName>), IconSource::NONE);
+    }
+
+    #[test]
+    fn a_name_is_no_uri() {
+        assert!(IconName::ALL.iter().all(|icon| !is_uri(icon.name())));
+        assert!(is_uri(ROCKET.0));
+        assert!(is_uri("asset:/logo.svg"));
+        assert!(is_uri("logo.svg"));
+    }
 }

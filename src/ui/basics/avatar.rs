@@ -29,7 +29,7 @@ use nsh_core::prelude::*;
 
 use super::cls;
 use crate::cn::cn;
-use crate::icon::{IconName, icon};
+use crate::icon::{IconSource, icon};
 
 const ROOT: &str = "relative flex size-8 shrink-0 overflow-hidden rounded-full select-none";
 const IMAGE: &str = "aspect-square size-full";
@@ -187,8 +187,9 @@ impl AvatarElement {
 /// The props of [`AvatarBadge`].
 #[derive(Debug, Clone, PartialEq, Props)]
 pub struct AvatarBadgeProps {
-    /// A Lucide icon in the badge (none on a small avatar).
-    pub icon: Prop<Option<IconName>>,
+    /// An icon in the badge (none on a small avatar).
+    #[prop(default)]
+    pub icon: Prop<IconSource>,
     /// Content of the badge.
     pub children: Prop<Children>,
 }
@@ -240,8 +241,9 @@ pub struct AvatarGroupCountProps {
     /// The size of the group's avatars (shadcn reads it from them).
     #[prop(default)]
     pub size: Prop<AvatarSize>,
-    /// A Lucide icon in place of the count.
-    pub icon: Prop<Option<IconName>>,
+    /// An icon in place of the count.
+    #[prop(default)]
+    pub icon: Prop<IconSource>,
     /// Content after the count.
     pub children: Prop<Children>,
 }

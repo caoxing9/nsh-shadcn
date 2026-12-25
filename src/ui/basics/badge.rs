@@ -16,7 +16,7 @@ use nsh_core::prelude::*;
 
 use super::cls;
 use crate::cn::cn;
-use crate::icon::{IconName, icon};
+use crate::icon::{IconSource, icon};
 
 /// shadcn's base classes of every badge.
 const BASE: &str = "inline-flex w-fit shrink-0 items-center justify-center gap-1 overflow-hidden \
@@ -75,6 +75,12 @@ impl BadgeVariant {
     }
 }
 
+/// shadcn's `badgeVariants({ variant })`: the classes of a badge, for a view of
+/// the app's own that looks like one.
+pub fn badge_variants(variant: BadgeVariant) -> SharedString {
+    badge_classes(variant, false)
+}
+
 fn badge_classes(variant: BadgeVariant, invalid: bool) -> SharedString {
     cn([BASE, variant.classes(), if invalid { INVALID } else { "" }])
 }
@@ -87,8 +93,9 @@ pub struct BadgeProps {
     /// `default`, `secondary`, `destructive`, `outline`, `ghost` or `link`.
     #[prop(default)]
     pub variant: Prop<BadgeVariant>,
-    /// A Lucide icon before the label, 12 points.
-    pub icon: Prop<Option<IconName>>,
+    /// An icon before the label, 12 points.
+    #[prop(default)]
+    pub icon: Prop<IconSource>,
     /// Marks the badge as invalid (shadcn's `aria-invalid`): a destructive
     /// border.
     #[prop(default)]

@@ -55,6 +55,7 @@ use std::rc::Rc;
 use nsh_core::prelude::*;
 
 use crate::cn::cn;
+use crate::report::report;
 
 /// `label.tsx`'s classes (FieldLabel is a `Label`).
 pub(crate) const LABEL: &str =
@@ -97,7 +98,7 @@ impl FieldParent {
     /// A radio group was placed here.
     pub(crate) fn holds_choice_group(self) {
         if let FieldParent::Set(set) = self {
-            set.choice_group.set(true);
+            crate::report::report(set.choice_group, || true);
         }
     }
 }
@@ -161,7 +162,7 @@ pub fn FieldLegend(props: FieldLegendProps, _cx: Scope<NoEvent>) -> impl IntoEle
     let parent = FieldParent::current();
     if let FieldParent::Set(set) = parent {
         let variant = props.variant;
-        effect(move || set.legend.set(Some(variant.get())));
+        report(set.legend, move || Some(variant.get()));
     }
     let gap_3 = move || matches!(parent, FieldParent::Set(set) if set.choice_group.get());
     text(move || props.label.get().unwrap_or_default())
@@ -254,8 +255,7 @@ impl FieldContext {
         checked: impl Fn() -> bool + 'static,
     ) {
         self.activate.replace(Some(Rc::new(activate)));
-        let field_checked = self.checked;
-        effect(move || field_checked.set(checked()));
+        report(self.checked, checked);
     }
 
     /// The field's control, given only what a press on the label does (an
@@ -332,7 +332,7 @@ pub fn Field(props: FieldProps, _cx: Scope<NoEvent>) -> impl IntoElement {
     };
     let card = use_context::<ChoiceCard>();
     if let Some(card) = card {
-        card.field.set(Some(FieldContextCell(context)));
+        crate::report::report(card.field, move || Some(FieldContextCell(context)));
     }
     provide_context(context);
     provide_context(FieldParent::Other);
@@ -360,7 +360,7 @@ pub struct FieldContentProps {
 #[component]
 pub fn FieldContent(props: FieldContentProps, _cx: Scope<NoEvent>) -> impl IntoElement {
     if let Some(field) = use_context::<FieldContext>() {
-        field.has_content.set(true);
+        crate::report::report(field.has_content, || true);
     }
     provide_context(FieldParent::Other);
     view()

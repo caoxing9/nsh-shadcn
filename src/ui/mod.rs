@@ -10,6 +10,7 @@ pub mod forms;
 pub mod layout;
 pub mod menus;
 pub mod overlays;
+mod variants;
 
 use nsh_core::prelude::*;
 
@@ -22,4 +23,5 @@ pub(crate) fn register(registry: &mut Registry) {
     menus::register(registry);
     layout::register(registry);
     chat::register(registry);
+    variants::register(registry);
 }

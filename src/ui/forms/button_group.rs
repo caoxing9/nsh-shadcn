@@ -23,7 +23,7 @@
 use nsh_core::prelude::*;
 
 use crate::cn::cn;
-use crate::icon::{IconName, icon};
+use crate::icon::{IconSource, icon};
 use crate::ui::button::{ButtonElement, ButtonVariant};
 
 /// shadcn's base classes of a group.
@@ -104,7 +104,7 @@ pub(crate) fn group_classes(
 #[component]
 pub fn ButtonGroup(props: ButtonGroupProps, _cx: Scope<NoEvent>) -> impl IntoElement {
     if let Some(outer) = use_context::<GroupContext>() {
-        outer.holds_group.set(true);
+        crate::report::report(outer.holds_group, || true);
     }
     let holds_group = signal(false);
     provide_context(GroupContext {
@@ -197,8 +197,9 @@ const TEXT: &str = "flex items-center gap-2 rounded-md border border-border bg-m
 /// The props of [`ButtonGroupText`].
 #[derive(Debug, Clone, PartialEq, Props)]
 pub struct ButtonGroupTextProps {
-    /// A Lucide icon before the text.
-    pub icon: Prop<Option<IconName>>,
+    /// An icon before the text.
+    #[prop(default)]
+    pub icon: Prop<IconSource>,
     /// The text.
     pub label: Prop<Option<SharedString>>,
     /// Content after the text.

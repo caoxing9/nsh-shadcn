@@ -21,6 +21,9 @@ pub use context_menu::*;
 pub use dropdown_menu::*;
 pub use menubar::*;
 pub use navigation_menu::*;
+/// What `render_item` draws a row from: a [`Select`]'s or [`Combobox`]'s
+/// item, a [`Command`]'s.
+pub use nsh_base::{CommandEntry, SelectEntry};
 pub use nsh_base::{SelectItem, SelectValue};
 pub use select::{Select, SelectElement, SelectEvents, SelectProps, SelectSize};
 pub use menu_common::MenuItemVariant;

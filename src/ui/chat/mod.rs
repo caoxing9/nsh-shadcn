@@ -56,7 +56,7 @@ pub use message_scroller::{
     MessageScrollerViewport, MessageScrollerViewportElement, MessageScrollerVisibility, use_message_scroller,
 };
 
-use crate::icon::IconName;
+use nsh_core::element::ImageSrc;
 
 /// Consecutive messages of one sender: `message_group().child(message()…)`.
 pub fn message_group() -> MessageGroupElement {
@@ -124,7 +124,7 @@ pub fn marker() -> MarkerElement {
 }
 
 /// A marker's icon: `marker_icon(IconName::GitBranch)`.
-pub fn marker_icon(icon: IconName) -> MarkerIconElement {
+pub fn marker_icon(icon: impl Into<ImageSrc>) -> MarkerIconElement {
     marker::marker_icon().icon(Some(icon))
 }
 
@@ -165,7 +165,7 @@ pub fn attachment_actions() -> AttachmentActionsElement {
 }
 
 /// An attachment's icon button: `attachment_action(IconName::X, "Remove report.pdf")`.
-pub fn attachment_action(icon: IconName, label: impl Into<SharedString>) -> AttachmentActionElement {
+pub fn attachment_action(icon: impl Into<ImageSrc>, label: impl Into<SharedString>) -> AttachmentActionElement {
     attachment::attachment_action()
         .icon(Some(icon))
         .accessibility_label(Some(label.into()))

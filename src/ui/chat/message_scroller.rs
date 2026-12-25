@@ -78,6 +78,7 @@ use nsh_core::prelude::*;
 use crate::cn::cn;
 use crate::icon::IconName;
 use crate::ui::button::{ButtonSize, ButtonVariant, button};
+use crate::report::report;
 
 /// Where a transcript opens: shadcn's `defaultScrollPosition`.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, PropEnum)]
@@ -545,11 +546,11 @@ pub struct MessageScrollerProviderProps {
 #[component]
 pub fn MessageScrollerProvider(props: MessageScrollerProviderProps) -> impl IntoElement {
     let scroller = Scroller::new();
-    effect(move || scroller.auto_scroll.set(props.auto_scroll.get()));
-    effect(move || scroller.default_position.set(props.default_scroll_position.get()));
-    effect(move || scroller.edge_threshold.set(props.scroll_edge_threshold.get()));
-    effect(move || scroller.peek.set(props.scroll_previous_item_peek.get()));
-    effect(move || scroller.margin.set(props.scroll_margin.get()));
+    report(scroller.auto_scroll, move || props.auto_scroll.get());
+    report(scroller.default_position, move || props.default_scroll_position.get());
+    report(scroller.edge_threshold, move || props.scroll_edge_threshold.get());
+    report(scroller.peek, move || props.scroll_previous_item_peek.get());
+    report(scroller.margin, move || props.scroll_margin.get());
     provide_context(scroller);
     view().app_class(Some(SharedString::from(PROVIDER))).child(props.children)
 }
@@ -635,14 +636,14 @@ pub struct MessageScrollerContentProps {
 #[component]
 pub fn MessageScrollerContent(props: MessageScrollerContentProps) -> impl IntoElement {
     let scroller = Scroller::current();
-    effect(move || scroller.ids.set(props.message_ids.get()));
-    effect(move || scroller.anchors.set(props.scroll_anchors.get()));
-    effect(move || scroller.gap.set(props.gap.get()));
-    effect(move || scroller.padding.set(props.padding.get()));
+    report(scroller.ids, move || props.message_ids.get());
+    report(scroller.anchors, move || props.scroll_anchors.get());
+    report(scroller.gap, move || props.gap.get());
+    report(scroller.padding, move || props.padding.get());
     effect(move || {
         let ids = props.message_ids.get();
         if !ids.is_empty() {
-            scroller.count.set(ids.len());
+            untracked(|| scroller.count.set(ids.len()));
         }
     });
     let spacer = computed(move || scroller.spacer());
@@ -691,9 +692,11 @@ pub fn MessageScrollerContent(props: MessageScrollerContentProps) -> impl IntoEl
                 });
                 effect(move || {
                     let count = at.count();
-                    if !untracked(has_ids) {
-                        scroller.count.set(count);
-                    }
+                    untracked(|| {
+                        if !has_ids() {
+                            scroller.count.set(count);
+                        }
+                    });
                 });
                 view()
                     .pb(move || px(if at.is_last() { spacer.get() } else { 0.0 }))

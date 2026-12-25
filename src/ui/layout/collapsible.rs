@@ -22,7 +22,7 @@ use std::rc::Rc;
 use nsh_core::AccessibilityState;
 use nsh_core::prelude::*;
 
-use crate::icon::{IconName, icon};
+use crate::icon::{IconSource, icon};
 use crate::ui::button::{ButtonSize, ButtonVariant, button_classes};
 
 /// What a collapsible's parts find of it.
@@ -83,8 +83,9 @@ pub struct CollapsibleTriggerProps {
     /// The button's size, with a `variant`.
     #[prop(default)]
     pub size: Prop<ButtonSize>,
-    /// A Lucide icon before the label.
-    pub icon: Prop<Option<IconName>>,
+    /// An icon before the label.
+    #[prop(default)]
+    pub icon: Prop<IconSource>,
     /// Its text.
     pub label: Prop<Option<SharedString>>,
     /// What screen readers say, when there is no label (shadcn's

@@ -123,6 +123,12 @@ pub struct SelectProps {
     /// The value is rejected (`aria-invalid`): a destructive border.
     #[prop(default)]
     pub invalid: Prop<bool>,
+    /// What a row shows in place of its item's title, once per item: an
+    /// avatar and a name, a title over a description (the children of
+    /// shadcn's `SelectItem`). The row keeps its check and its states;
+    /// the title still names the item for typeahead and screen readers.
+    /// The trigger shows the chosen item so too, as Radix's `SelectValue`.
+    pub render_item: Prop<Option<Renderer<SelectEntry>>>,
     /// `SelectContent`'s `className`.
     pub content_class: Prop<Option<SharedString>>,
     /// What screen readers call it.
@@ -158,6 +164,22 @@ pub fn Select(props: SelectProps, cx: Scope<SelectEvents>) -> impl IntoElement {
                 .map(|item| item.title.clone())
         })
     });
+    // The chosen item as the app's `renderItem` takes it, if there is one.
+    let custom = computed(move || {
+        let renderer = props.render_item.get()?;
+        let value = value.get()?;
+        items.with(|items| {
+            items.iter().enumerate().find(|(_, item)| item.value == value).map(|(index, item)| {
+                let mut entry = SelectEntry::default();
+                entry.value = item.value.clone();
+                entry.title = item.title.clone();
+                entry.disabled = item.disabled;
+                entry.index = index as u32;
+                entry.group = item.group.clone();
+                (renderer, entry)
+            })
+        })
+    });
     let content_class = props.content_class;
     view().app_class(Some(SharedString::from(ROOT))).child(
         nsh_base::select()
@@ -174,13 +196,13 @@ pub fn Select(props: SelectProps, cx: Scope<SelectEvents>) -> impl IntoElement {
             .list_class(VIEWPORT)
             .item_class(ITEM)
             .group_class(LABEL)
-            .render_item(|entry: &SelectEntry| {
+            .render_item(move |entry: &SelectEntry| {
                 view()
                     .flex_1()
                     .flex_row()
                     .items_center()
                     .gap_2()
-                    .child(text(entry.title.clone()).app_class(Some(SharedString::from(VALUE))))
+                    .child(menu_common::item_content(props.render_item, entry, VALUE))
                     .child(
                         view()
                             .app_class(Some(SharedString::from(INDICATOR)))
@@ -208,15 +230,20 @@ pub fn Select(props: SelectProps, cx: Scope<SelectEvents>) -> impl IntoElement {
                             props.invalid.get(),
                         ))
                     })
-                    .child(
-                        text(move || {
+                    .child(dynamic(move || match custom.get() {
+                        Some((renderer, entry)) => renderer
+                            .render("value", entry)
+                            .app_class(menu_common::ITEM_RENDERED)
+                            .into_element(),
+                        None => text(move || {
                             title
                                 .get()
                                 .or_else(|| props.placeholder.get())
                                 .unwrap_or_default()
                         })
-                        .app_class(Some(SharedString::from(VALUE))),
-                    )
+                        .app_class(VALUE)
+                        .into_element(),
+                    }))
                     .child(icon(IconName::ChevronDown).app_class(Some(SharedString::from(CHEVRON)))),
             ),
     )
@@ -228,7 +255,42 @@ pub(crate) fn register(registry: &mut Registry) {
 
 #[cfg(test)]
 mod tests {
+    use nsh_testing::{Headless, windowed_root};
+
     use super::*;
+
+    #[component]
+    fn People() -> impl IntoElement {
+        let items = || vec![SelectItem::new("ada", "Ada"), SelectItem::new("alan", "Alan")];
+        let row = |entry: &SelectEntry| view().child(text(format!("{} ({})", entry.title, entry.value)));
+        view()
+            .child(
+                crate::select(items())
+                    .placeholder("Choose")
+                    .render_item(row),
+            )
+            .child(
+                crate::combobox(items())
+                    .placeholder("Search")
+                    .render_item(|_: &SelectEntry| text("in the combobox")),
+            )
+    }
+
+    /// The app draws the rows, and the trigger shows the chosen one so.
+    #[test]
+    fn the_app_draws_the_rows_and_the_chosen_item() {
+        let gone = std::time::Duration::from_secs(2);
+        let mut app = Headless::start(nsh_engine::EngineConfig::new(windowed_root::<People>())).unwrap();
+        app.wait_for("Choose").unwrap();
+        app.press("Choose").unwrap();
+        app.wait_for("Ada (ada)").unwrap();
+        app.press("Alan (alan)").unwrap();
+        app.wait_for_gone("Ada (ada)", gone).unwrap();
+        app.wait_for("Alan (alan)").unwrap();
+        assert!(!app.shows("Choose"));
+        app.press("Search").unwrap();
+        app.wait_for("in the combobox").unwrap();
+    }
 
     #[test]
     fn every_class_is_known_to_nsh() {
