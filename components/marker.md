@@ -9,8 +9,6 @@ Live: https://caoxing9.github.io/nsh-shadcn/components/marker/ · Source: https:
 `cargo add nsh-shadcn`, then `use nsh_shadcn as ui;` and `use nsh_core::prelude::*;`. From the gallery, whose `section`, `row` and `cls` are layout helpers of its own:
 
 ```rust
-/// shadcn's `marker-demo` and `marker-variants`, and `marker-border`,
-/// `marker-link-button` and `marker-separator` beside them.
 fn marker() -> View {
     let presses = signal(0_u32);
     let demo = column(32.0)

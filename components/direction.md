@@ -9,8 +9,6 @@ Live: https://caoxing9.github.io/nsh-shadcn/components/direction/ · Source: htt
 `cargo add nsh-shadcn`, then `use nsh_shadcn as ui;` and `use nsh_core::prelude::*;`. From the gallery, whose `section`, `row` and `cls` are layout helpers of its own:
 
 ```rust
-/// shadcn's `DirectionProvider`: the same exchange left to right, and
-/// right to left.
 fn direction() -> View {
     columns(
         view().child(ui::direction_provider(ui::Direction::Ltr).child(exchange(

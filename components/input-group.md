@@ -171,7 +171,6 @@ export function InputGroupExample() {
   const query = signal("");
   return (
     <InputGroup>
-      {/* The parts show in the order they are given: a start addon goes first. */}
       <InputGroupAddon icon="search" />
       <InputGroupInput
         placeholder="Search..."

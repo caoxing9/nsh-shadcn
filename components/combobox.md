@@ -9,8 +9,6 @@ Live: https://caoxing9.github.io/nsh-shadcn/components/combobox/ · Source: http
 `cargo add nsh-shadcn`, then `use nsh_shadcn as ui;` and `use nsh_core::prelude::*;`. From the gallery, whose `section`, `row` and `cls` are layout helpers of its own:
 
 ```rust
-/// The docs' combobox demo (`combobox-demo.tsx` of the Base UI styles,
-/// shadcn's `combobox.tsx`).
 fn combobox() -> View {
     let value = signal(None::<SharedString>);
     let frameworks = ["Next.js", "SvelteKit", "Nuxt.js", "Remix", "Astro"];

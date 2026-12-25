@@ -9,7 +9,6 @@ Live: https://caoxing9.github.io/nsh-shadcn/components/bubble/ · Source: https:
 `cargo add nsh-shadcn`, then `use nsh_shadcn as ui;` and `use nsh_core::prelude::*;`. From the gallery, whose `section`, `row` and `cls` are layout helpers of its own:
 
 ```rust
-/// shadcn's `bubble-demo`, and `bubble-variants` beside it.
 fn bubble() -> View {
     let demo = column(32.0)
         .child(ui::bubble().end().child(ui::bubble_content("Hey there! what's up?")))

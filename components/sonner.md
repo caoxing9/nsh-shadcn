@@ -39,8 +39,6 @@ fn sonner() -> View {
                 }))
                 .child(outline("Promise").on_press(|| {
                     let id = ui::toast("Loading...").loading().show();
-                    // The timer runs on its own: dropping its handle does
-                    // not cancel it.
                     drop(set_timeout(Duration::from_secs(2), move || {
                         ui::toast("Event has been created").success().id(id).show();
                     }));
@@ -113,7 +111,6 @@ export function SonnerExample() {
         }
       />
       <Button label="Error" variant="outline" onPress={() => toast.error("Event has not been created")} />
-      {/* Once per app, in its root. */}
       <Toaster position="bottom-right" />
     </View>
   );

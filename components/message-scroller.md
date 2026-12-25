@@ -9,9 +9,6 @@ Live: https://caoxing9.github.io/nsh-shadcn/components/message-scroller/ · Sour
 `cargo add nsh-shadcn`, then `use nsh_shadcn as ui;` and `use nsh_core::prelude::*;`. From the gallery, whose `section`, `row` and `cls` are layout helpers of its own:
 
 ```rust
-/// shadcn's `message-scroller-demo`: a chat card whose transcript opens at
-/// its end; Send appends the next message of the script (the user's turns
-/// anchor near the top).
 fn message_scroller() -> View {
     let lines = signal(
         SCRIPT[..4]
@@ -21,8 +18,6 @@ fn message_scroller() -> View {
             .collect::<Vec<_>>(),
     );
     let next = move || lines.with(|l| SCRIPT.get(l.len()).copied());
-    // The user's message lands whole; a reply streams in, a word every
-    // 25 ms.
     let send = move || {
         let Some((user, full)) = next() else { return };
         let id = lines.with(|l| format!("m{}", l.len())).into();

@@ -9,7 +9,6 @@ Live: https://caoxing9.github.io/nsh-shadcn/components/menubar/ · Source: https
 `cargo add nsh-shadcn`, then `use nsh_shadcn as ui;` and `use nsh_core::prelude::*;`. From the gallery, whose `section`, `row` and `cls` are layout helpers of its own:
 
 ```rust
-/// `menubar-demo.tsx`.
 fn menubar() -> View {
     let last = signal(SharedString::from("none"));
     let bookmarks = signal(false);

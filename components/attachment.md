@@ -9,7 +9,6 @@ Live: https://caoxing9.github.io/nsh-shadcn/components/attachment/ · Source: ht
 `cargo add nsh-shadcn`, then `use nsh_shadcn as ui;` and `use nsh_core::prelude::*;`. From the gallery, whose `section`, `row` and `cls` are layout helpers of its own:
 
 ```rust
-/// shadcn's `attachment-states`, and `attachment-demo` beside it.
 fn attachment() -> View {
     let state = |state: ui::AttachmentState, icon: IconName, title: &'static str, description: &'static str| {
         ui::attachment()

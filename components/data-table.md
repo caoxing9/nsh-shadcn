@@ -9,17 +9,11 @@ Live: https://caoxing9.github.io/nsh-shadcn/components/data-table/ · Source: ht
 `cargo add nsh-shadcn`, then `use nsh_shadcn as ui;` and `use nsh_core::prelude::*;`. From the gallery, whose `section`, `row` and `cls` are layout helpers of its own:
 
 ```rust
-/// `data-table-demo.tsx`: the payments, filtered by email, sorted by the
-/// Email header, rows selected, columns hidden from "Columns", in pages.
-/// Storage's `pageSize` sets the rows per page (the UI test pages 2 at a
-/// time); TanStack's 10 by default.
 fn data_table() -> View {
     let page_size = nsh_core::storage::Storage::get_item("pageSize")
         .and_then(|n| n.parse().ok())
         .unwrap_or(10);
     let state = signal(ui::DataTableState::new().with_page_size(page_size));
-    // What the rows are drawn from: the page's rows and the columns shown.
-    // A selection redraws only the checkboxes and rows it changes.
     let shape = computed(move || {
         state.with(|s| {
             let ids: Vec<&'static str> = s.page_rows(&PAYMENTS).iter().map(|p| p.id).collect();

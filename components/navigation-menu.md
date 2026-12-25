@@ -9,14 +9,12 @@ Live: https://caoxing9.github.io/nsh-shadcn/components/navigation-menu/ · Sourc
 `cargo add nsh-shadcn`, then `use nsh_shadcn as ui;` and `use nsh_core::prelude::*;`. From the gallery, whose `section`, `row` and `cls` are layout helpers of its own:
 
 ```rust
-/// `navigation-menu-demo.tsx` (its desktop look: `viewport={false}`).
 fn navigation_menu() -> View {
     use ui::IconName;
     let last = signal(SharedString::from("none"));
     let link = move |title: &'static str| {
         ui::navigation_menu_link().on_select(move || last.set(title.into()))
     };
-    // `ListItem`: a title and two lines of description.
     let list_item = move |title: &'static str, description: &'static str| {
         view().child(
             link(title)

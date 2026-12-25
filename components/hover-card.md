@@ -15,8 +15,6 @@ fn hover_card() -> View {
             ui::hover_card_content().app_class(cls("w-80")).child(
                 view()
                     .app_class(cls("flex justify-between gap-4"))
-                    // shadcn's Avatar with its fallback (the image is not
-                    // loaded: it would come from the network).
                     .child(
                         view()
                             .app_class(cls(
@@ -32,9 +30,6 @@ fn hover_card() -> View {
                             ),
                     )
                     .child(
-                        // `shrink`: NSH's views do not shrink by default (CSS's
-                        // do), so the column would keep its text on one line
-                        // past the card.
                         view()
                             .app_class(cls("space-y-1 shrink"))
                             .child(text("@nextjs").app_class(cls("text-sm font-semibold")))

@@ -10,8 +10,6 @@ Live: https://caoxing9.github.io/nsh-shadcn/components/calendar/ · Source: http
 
 ```rust
 fn calendar_page() -> View {
-    // June 12, 2025, and June 9 to 26: a month far from today, so the
-    // pictures do not change with the day they are taken.
     let single = ui::calendar()
         .default_selected(ui::Date::Single(june(12)))
         .caption_layout(ui::CalendarCaptionLayout::Dropdown)
@@ -45,7 +43,6 @@ import { signal } from "nsh";
 import { Calendar, type CalendarValue } from "nsh-shadcn";
 
 export function CalendarExample() {
-  // ISO dates; with `mode="range"`, `[start, end]`.
   const date = signal<CalendarValue>("2026-10-28");
   return (
     <Calendar

@@ -9,7 +9,6 @@ Live: https://caoxing9.github.io/nsh-shadcn/components/message/ · Source: https
 `cargo add nsh-shadcn`, then `use nsh_shadcn as ui;` and `use nsh_core::prelude::*;`. From the gallery, whose `section`, `row` and `cls` are layout helpers of its own:
 
 ```rust
-/// shadcn's `message-demo`, and `message-attachment` beside it.
 fn message() -> View {
     let demo = column(24.0)
         .child(

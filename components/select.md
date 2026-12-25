@@ -9,7 +9,6 @@ Live: https://caoxing9.github.io/nsh-shadcn/components/select/ · Source: https:
 `cargo add nsh-shadcn`, then `use nsh_shadcn as ui;` and `use nsh_core::prelude::*;`. From the gallery, whose `section`, `row` and `cls` are layout helpers of its own:
 
 ```rust
-/// `select-demo.tsx`.
 fn select() -> View {
     let value = signal(None::<SharedString>);
     let fruits = [

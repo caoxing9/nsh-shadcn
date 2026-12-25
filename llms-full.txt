@@ -32,11 +32,6 @@ edits, settings saved across launches, and its UI tests. Source: https://github.
 `src/lib.rs`:
 
 ```rust
-//! The app: a sidebar beside the page it chooses.
-//!
-//! A page is a function in `src/pages/`. To add one, write it there, then
-//! add a variant to [`Page`] and its line in each `match` below.
-
 mod pages;
 mod settings;
 
@@ -51,7 +46,6 @@ fn native(registry: &mut Registry) {
     registry.register::<App>();
 }
 
-/// The pages of the sidebar.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 enum Page {
     Home,
@@ -79,13 +73,11 @@ impl Page {
     }
 }
 
-/// The root component (`nsh.json` `"root"`).
 #[component]
 pub fn App() -> impl IntoElement {
     let settings = Settings::load();
     settings.apply();
     let settings = signal(settings);
-    // State that outlives a page lives here, above the pages.
     let tasks = signal(pages::tasks::sample());
     let page = signal(Page::Home);
     provide_context(page);
@@ -93,7 +85,6 @@ pub fn App() -> impl IntoElement {
     let content = move || {
         view()
             .app_class("flex-1 bg-background text-base text-foreground")
-            // Clear of a phone's status bar and home indicator.
             .p_safe_area()
             .child(
                 ui::sidebar_provider()
@@ -121,8 +112,6 @@ pub fn App() -> impl IntoElement {
         .content(content)
 }
 
-/// The sidebar: a button per page. It collapses to icons (`mod+b`); on a
-/// phone it is a sheet, which goes once a page is chosen.
 #[component]
 fn Navigation() -> impl IntoElement {
     let page = use_context::<Signal<Page>>().expect("App provides the page");
@@ -152,7 +141,6 @@ fn Navigation() -> impl IntoElement {
         .child(ui::sidebar_rail())
 }
 
-/// The bar over the page: the sidebar's button and the page's title.
 fn header(page: Signal<Page>) -> View {
     view()
         .app_class("h-14 shrink-0 flex-row items-center gap-2 border-b border-border px-4")
@@ -165,24 +153,18 @@ fn header(page: Signal<Page>) -> View {
 `src/settings.rs`:
 
 ```rust
-//! What the user chose, kept across launches in NSH's storage.
-
 use nsh_core::platform::Appearance;
 use nsh_core::prelude::*;
 use nsh_core::storage::Storage;
 use nsh_shadcn::theme::{BaseColor, Radius, ThemeColor, ThemeConfig};
 
-/// The app's look: light, dark or the system's, and the accent color.
 #[derive(Clone, Debug, PartialEq)]
 pub struct Settings {
-    /// `system`, `light` or `dark`.
     pub appearance: SharedString,
-    /// An accent of shadcn's theme picker; none is the neutral theme.
     pub color: Option<ThemeColor>,
 }
 
 impl Settings {
-    /// The saved settings, or the defaults.
     pub fn load() -> Self {
         Self {
             appearance: Storage::get_item("appearance").unwrap_or_else(|| "system".into()).into(),
@@ -190,7 +172,6 @@ impl Settings {
         }
     }
 
-    /// Shows the app in these settings.
     pub fn apply(&self) {
         set_color_scheme(match self.appearance.as_str() {
             "light" => Appearance::Light,
@@ -204,10 +185,8 @@ impl Settings {
         theme.apply();
     }
 
-    /// Applies and saves them.
     pub fn save(&self) {
         self.apply();
-        // Storage can be full; the settings then last until the app quits.
         let _ = Storage::set_item("appearance", self.appearance.as_str());
         let _ = Storage::set_item("color", self.color.map_or("", ThemeColor::name));
     }
@@ -217,8 +196,6 @@ impl Settings {
 `src/pages/home.rs`:
 
 ```rust
-//! Home: numbers that follow the tasks.
-
 use nsh_core::prelude::*;
 use nsh_shadcn as ui;
 
@@ -243,7 +220,6 @@ pub fn page(tasks: Signal<Vec<Task>>, page: Signal<Page>) -> View {
         )
 }
 
-/// A card with one number, which follows what `value` reads.
 fn number(title: &'static str, description: &'static str, value: impl Fn() -> usize + 'static) -> ui::CardElement {
     ui::card()
         .app_class("min-w-[220px] flex-1")
@@ -262,8 +238,6 @@ fn number(title: &'static str, description: &'static str, value: impl Fn() -> us
 `src/pages/tasks.rs`:
 
 ```rust
-//! Tasks: a list the user adds to, checks off and deletes from.
-
 use nsh_core::prelude::*;
 use nsh_shadcn::{self as ui, IconName};
 
@@ -274,7 +248,6 @@ pub struct Task {
     pub done: bool,
 }
 
-/// What the app starts with.
 pub fn sample() -> Vec<Task> {
     ["Read src/lib.rs", "Add a page", "Choose a theme in Settings"]
         .into_iter()
@@ -333,7 +306,6 @@ pub fn page(tasks: Signal<Vec<Task>>) -> View {
         )
 }
 
-/// A task's row. `each` makes it once: what changes is read in closures.
 fn row(tasks: Signal<Vec<Task>>, task: ReadSignal<Task>, index: ReadSignal<usize>) -> View {
     let id = task.get_untracked().id;
     view()
@@ -377,8 +349,6 @@ fn row(tasks: Signal<Vec<Task>>, task: ReadSignal<Task>, index: ReadSignal<usize
 `src/pages/settings.rs`:
 
 ```rust
-//! Settings: light and dark, and the theme's color.
-
 use nsh_core::prelude::*;
 use nsh_shadcn::theme::ThemeColor;
 use nsh_shadcn::{self as ui, SelectItem, SelectValue};
@@ -447,7 +417,6 @@ pub fn page(settings: Signal<Settings>) -> View {
 `tests/app.test.tsx`:
 
 ```tsx
-// The app, driven through its UI. `nsh test` runs it headless.
 import { expect, open, test } from "nsh/test";
 
 const app = (width = 1024) => open("..", { width, height: 720 });
@@ -2652,7 +2621,6 @@ const invoices = [
 export function TableExample() {
   return (
     <Table>
-      {/* A row is a flex row: give a column's cells the same width (or flex-1) to line them up. */}
       <TableCaption caption="A list of your recent invoices." />
       <TableHeader>
         <TableRow>
@@ -2770,17 +2738,11 @@ Live: https://caoxing9.github.io/nsh-shadcn/components/data-table/ · Source: ht
 `cargo add nsh-shadcn`, then `use nsh_shadcn as ui;` and `use nsh_core::prelude::*;`. From the gallery, whose `section`, `row` and `cls` are layout helpers of its own:
 
 ```rust
-/// `data-table-demo.tsx`: the payments, filtered by email, sorted by the
-/// Email header, rows selected, columns hidden from "Columns", in pages.
-/// Storage's `pageSize` sets the rows per page (the UI test pages 2 at a
-/// time); TanStack's 10 by default.
 fn data_table() -> View {
     let page_size = nsh_core::storage::Storage::get_item("pageSize")
         .and_then(|n| n.parse().ok())
         .unwrap_or(10);
     let state = signal(ui::DataTableState::new().with_page_size(page_size));
-    // What the rows are drawn from: the page's rows and the columns shown.
-    // A selection redraws only the checkboxes and rows it changes.
     let shape = computed(move || {
         state.with(|s| {
             let ids: Vec<&'static str> = s.page_rows(&PAYMENTS).iter().map(|p| p.id).collect();
@@ -4904,7 +4866,6 @@ export function InputGroupExample() {
   const query = signal("");
   return (
     <InputGroup>
-      {/* The parts show in the order they are given: a start addon goes first. */}
       <InputGroupAddon icon="search" />
       <InputGroupInput
         placeholder="Search..."
@@ -5373,7 +5334,6 @@ import {
 } from "nsh-shadcn";
 
 export function DialogExample() {
-  // Leave `open` out when nothing but the trigger and the close buttons moves it.
   const open = signal(false);
   return (
     <Dialog
@@ -6206,8 +6166,6 @@ fn hover_card() -> View {
             ui::hover_card_content().app_class(cls("w-80")).child(
                 view()
                     .app_class(cls("flex justify-between gap-4"))
-                    // shadcn's Avatar with its fallback (the image is not
-                    // loaded: it would come from the network).
                     .child(
                         view()
                             .app_class(cls(
@@ -6223,9 +6181,6 @@ fn hover_card() -> View {
                             ),
                     )
                     .child(
-                        // `shrink`: NSH's views do not shrink by default (CSS's
-                        // do), so the column would keep its text on one line
-                        // past the card.
                         view()
                             .app_class(cls("space-y-1 shrink"))
                             .child(text("@nextjs").app_class(cls("text-sm font-semibold")))
@@ -6460,8 +6415,6 @@ fn sonner() -> View {
                 }))
                 .child(outline("Promise").on_press(|| {
                     let id = ui::toast("Loading...").loading().show();
-                    // The timer runs on its own: dropping its handle does
-                    // not cancel it.
                     drop(set_timeout(Duration::from_secs(2), move || {
                         ui::toast("Event has been created").success().id(id).show();
                     }));
@@ -6534,7 +6487,6 @@ export function SonnerExample() {
         }
       />
       <Button label="Error" variant="outline" onPress={() => toast.error("Event has not been created")} />
-      {/* Once per app, in its root. */}
       <Toaster position="bottom-right" />
     </View>
   );
@@ -6573,7 +6525,6 @@ Live: https://caoxing9.github.io/nsh-shadcn/components/dropdown-menu/ · Source:
 `cargo add nsh-shadcn`, then `use nsh_shadcn as ui;` and `use nsh_core::prelude::*;`. From the gallery, whose `section`, `row` and `cls` are layout helpers of its own:
 
 ```rust
-/// `dropdown-menu-demo.tsx`.
 fn dropdown_menu() -> View {
     let last = signal(SharedString::from("none"));
     let item = move |label: &'static str| {
@@ -6826,7 +6777,6 @@ Live: https://caoxing9.github.io/nsh-shadcn/components/context-menu/ · Source: 
 `cargo add nsh-shadcn`, then `use nsh_shadcn as ui;` and `use nsh_core::prelude::*;`. From the gallery, whose `section`, `row` and `cls` are layout helpers of its own:
 
 ```rust
-/// `context-menu-demo.tsx`.
 fn context_menu() -> View {
     let last = signal(SharedString::from("none"));
     let bookmarks = signal(true);
@@ -7082,7 +7032,6 @@ Live: https://caoxing9.github.io/nsh-shadcn/components/menubar/ · Source: https
 `cargo add nsh-shadcn`, then `use nsh_shadcn as ui;` and `use nsh_core::prelude::*;`. From the gallery, whose `section`, `row` and `cls` are layout helpers of its own:
 
 ```rust
-/// `menubar-demo.tsx`.
 fn menubar() -> View {
     let last = signal(SharedString::from("none"));
     let bookmarks = signal(false);
@@ -7348,7 +7297,6 @@ Live: https://caoxing9.github.io/nsh-shadcn/components/select/ · Source: https:
 `cargo add nsh-shadcn`, then `use nsh_shadcn as ui;` and `use nsh_core::prelude::*;`. From the gallery, whose `section`, `row` and `cls` are layout helpers of its own:
 
 ```rust
-/// `select-demo.tsx`.
 fn select() -> View {
     let value = signal(None::<SharedString>);
     let fruits = [
@@ -7478,8 +7426,6 @@ Live: https://caoxing9.github.io/nsh-shadcn/components/combobox/ · Source: http
 `cargo add nsh-shadcn`, then `use nsh_shadcn as ui;` and `use nsh_core::prelude::*;`. From the gallery, whose `section`, `row` and `cls` are layout helpers of its own:
 
 ```rust
-/// The docs' combobox demo (`combobox-demo.tsx` of the Base UI styles,
-/// shadcn's `combobox.tsx`).
 fn combobox() -> View {
     let value = signal(None::<SharedString>);
     let frameworks = ["Next.js", "SvelteKit", "Nuxt.js", "Remix", "Astro"];
@@ -7599,7 +7545,6 @@ Live: https://caoxing9.github.io/nsh-shadcn/components/command/ · Source: https
 `cargo add nsh-shadcn`, then `use nsh_shadcn as ui;` and `use nsh_core::prelude::*;`. From the gallery, whose `section`, `row` and `cls` are layout helpers of its own:
 
 ```rust
-/// `command-demo.tsx`.
 fn command() -> View {
     use ui::{CommandItem, IconName};
     let last = signal(SharedString::from("none"));
@@ -7729,14 +7674,12 @@ Live: https://caoxing9.github.io/nsh-shadcn/components/navigation-menu/ · Sourc
 `cargo add nsh-shadcn`, then `use nsh_shadcn as ui;` and `use nsh_core::prelude::*;`. From the gallery, whose `section`, `row` and `cls` are layout helpers of its own:
 
 ```rust
-/// `navigation-menu-demo.tsx` (its desktop look: `viewport={false}`).
 fn navigation_menu() -> View {
     use ui::IconName;
     let last = signal(SharedString::from("none"));
     let link = move |title: &'static str| {
         ui::navigation_menu_link().on_select(move || last.set(title.into()))
     };
-    // `ListItem`: a title and two lines of description.
     let list_item = move |title: &'static str, description: &'static str| {
         view().child(
             link(title)
@@ -9287,8 +9230,6 @@ Live: https://caoxing9.github.io/nsh-shadcn/components/calendar/ · Source: http
 
 ```rust
 fn calendar_page() -> View {
-    // June 12, 2025, and June 9 to 26: a month far from today, so the
-    // pictures do not change with the day they are taken.
     let single = ui::calendar()
         .default_selected(ui::Date::Single(june(12)))
         .caption_layout(ui::CalendarCaptionLayout::Dropdown)
@@ -9322,7 +9263,6 @@ import { signal } from "nsh";
 import { Calendar, type CalendarValue } from "nsh-shadcn";
 
 export function CalendarExample() {
-  // ISO dates; with `mode="range"`, `[start, end]`.
   const date = signal<CalendarValue>("2026-10-28");
   return (
     <Calendar
@@ -9685,7 +9625,6 @@ Live: https://caoxing9.github.io/nsh-shadcn/components/message/ · Source: https
 `cargo add nsh-shadcn`, then `use nsh_shadcn as ui;` and `use nsh_core::prelude::*;`. From the gallery, whose `section`, `row` and `cls` are layout helpers of its own:
 
 ```rust
-/// shadcn's `message-demo`, and `message-attachment` beside it.
 fn message() -> View {
     let demo = column(24.0)
         .child(
@@ -9933,9 +9872,6 @@ Live: https://caoxing9.github.io/nsh-shadcn/components/message-scroller/ · Sour
 `cargo add nsh-shadcn`, then `use nsh_shadcn as ui;` and `use nsh_core::prelude::*;`. From the gallery, whose `section`, `row` and `cls` are layout helpers of its own:
 
 ```rust
-/// shadcn's `message-scroller-demo`: a chat card whose transcript opens at
-/// its end; Send appends the next message of the script (the user's turns
-/// anchor near the top).
 fn message_scroller() -> View {
     let lines = signal(
         SCRIPT[..4]
@@ -9945,8 +9881,6 @@ fn message_scroller() -> View {
             .collect::<Vec<_>>(),
     );
     let next = move || lines.with(|l| SCRIPT.get(l.len()).copied());
-    // The user's message lands whole; a reply streams in, a word every
-    // 25 ms.
     let send = move || {
         let Some((user, full)) = next() else { return };
         let id = lines.with(|l| format!("m{}", l.len())).into();
@@ -10223,7 +10157,6 @@ Live: https://caoxing9.github.io/nsh-shadcn/components/bubble/ · Source: https:
 `cargo add nsh-shadcn`, then `use nsh_shadcn as ui;` and `use nsh_core::prelude::*;`. From the gallery, whose `section`, `row` and `cls` are layout helpers of its own:
 
 ```rust
-/// shadcn's `bubble-demo`, and `bubble-variants` beside it.
 fn bubble() -> View {
     let demo = column(32.0)
         .child(ui::bubble().end().child(ui::bubble_content("Hey there! what's up?")))
@@ -10405,7 +10338,6 @@ Live: https://caoxing9.github.io/nsh-shadcn/components/attachment/ · Source: ht
 `cargo add nsh-shadcn`, then `use nsh_shadcn as ui;` and `use nsh_core::prelude::*;`. From the gallery, whose `section`, `row` and `cls` are layout helpers of its own:
 
 ```rust
-/// shadcn's `attachment-states`, and `attachment-demo` beside it.
 fn attachment() -> View {
     let state = |state: ui::AttachmentState, icon: IconName, title: &'static str, description: &'static str| {
         ui::attachment()
@@ -10673,8 +10605,6 @@ Live: https://caoxing9.github.io/nsh-shadcn/components/marker/ · Source: https:
 `cargo add nsh-shadcn`, then `use nsh_shadcn as ui;` and `use nsh_core::prelude::*;`. From the gallery, whose `section`, `row` and `cls` are layout helpers of its own:
 
 ```rust
-/// shadcn's `marker-demo` and `marker-variants`, and `marker-border`,
-/// `marker-link-button` and `marker-separator` beside them.
 fn marker() -> View {
     let presses = signal(0_u32);
     let demo = column(32.0)
@@ -10832,8 +10762,6 @@ Live: https://caoxing9.github.io/nsh-shadcn/components/direction/ · Source: htt
 `cargo add nsh-shadcn`, then `use nsh_shadcn as ui;` and `use nsh_core::prelude::*;`. From the gallery, whose `section`, `row` and `cls` are layout helpers of its own:
 
 ```rust
-/// shadcn's `DirectionProvider`: the same exchange left to right, and
-/// right to left.
 fn direction() -> View {
     columns(
         view().child(ui::direction_provider(ui::Direction::Ltr).child(exchange(

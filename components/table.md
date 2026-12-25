@@ -81,7 +81,6 @@ const invoices = [
 export function TableExample() {
   return (
     <Table>
-      {/* A row is a flex row: give a column's cells the same width (or flex-1) to line them up. */}
       <TableCaption caption="A list of your recent invoices." />
       <TableHeader>
         <TableRow>

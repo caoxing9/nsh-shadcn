@@ -9,7 +9,6 @@ Live: https://caoxing9.github.io/nsh-shadcn/components/context-menu/ · Source: 
 `cargo add nsh-shadcn`, then `use nsh_shadcn as ui;` and `use nsh_core::prelude::*;`. From the gallery, whose `section`, `row` and `cls` are layout helpers of its own:
 
 ```rust
-/// `context-menu-demo.tsx`.
 fn context_menu() -> View {
     let last = signal(SharedString::from("none"));
     let bookmarks = signal(true);

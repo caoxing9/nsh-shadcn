@@ -9,7 +9,6 @@ Live: https://caoxing9.github.io/nsh-shadcn/components/dropdown-menu/ · Source:
 `cargo add nsh-shadcn`, then `use nsh_shadcn as ui;` and `use nsh_core::prelude::*;`. From the gallery, whose `section`, `row` and `cls` are layout helpers of its own:
 
 ```rust
-/// `dropdown-menu-demo.tsx`.
 fn dropdown_menu() -> View {
     let last = signal(SharedString::from("none"));
     let item = move |label: &'static str| {
