@@ -93,7 +93,7 @@ use std::rc::Rc;
 use nsh_core::prelude::*;
 
 use crate::cn::cn;
-use crate::icon::{IconName, icon};
+use crate::icon::{IconName, IconSource, icon};
 use crate::ui::button::{ButtonSize, ButtonVariant};
 
 /// Which edge the sidebar is on: shadcn's `side`.
@@ -861,9 +861,10 @@ pub fn SidebarMenuItem(props: SidebarPartProps, _cx: Scope<NoEvent>) -> impl Int
 pub struct SidebarMenuButtonProps {
     /// Its text.
     pub label: Prop<Option<SharedString>>,
-    /// A Lucide icon before the text (all that shows while collapsed to
+    /// An icon before the text (all that shows while collapsed to
     /// icons).
-    pub icon: Prop<Option<IconName>>,
+    #[prop(default)]
+    pub icon: Prop<IconSource>,
     /// The page it leads to is the one shown (`isActive`).
     #[prop(default)]
     pub is_active: Prop<bool>,
@@ -1016,8 +1017,9 @@ pub struct SidebarMenuActionProps {
     /// keyboard focus (`showOnHover`).
     #[prop(default)]
     pub show_on_hover: Prop<bool>,
-    /// A Lucide icon.
-    pub icon: Prop<Option<IconName>>,
+    /// An icon.
+    #[prop(default)]
+    pub icon: Prop<IconSource>,
     /// What screen readers say (shadcn's `sr-only` text).
     pub accessibility_label: Prop<Option<SharedString>>,
     /// Content after the icon: a menu whose trigger is the icon.
@@ -1132,8 +1134,9 @@ pub fn SidebarMenuSkeleton(
 /// The props of [`SidebarGroupAction`].
 #[derive(Debug, Clone, PartialEq, Props)]
 pub struct SidebarGroupActionProps {
-    /// A Lucide icon.
-    pub icon: Prop<Option<IconName>>,
+    /// An icon.
+    #[prop(default)]
+    pub icon: Prop<IconSource>,
     /// What screen readers say (shadcn's `sr-only` text).
     pub accessibility_label: Prop<Option<SharedString>>,
     /// Content after the icon.
@@ -1232,8 +1235,9 @@ pub fn SidebarMenuSubItem(props: SidebarPartProps, _cx: Scope<NoEvent>) -> impl 
 pub struct SidebarMenuSubButtonProps {
     /// Its text.
     pub label: Prop<Option<SharedString>>,
-    /// A Lucide icon before the text.
-    pub icon: Prop<Option<IconName>>,
+    /// An icon before the text.
+    #[prop(default)]
+    pub icon: Prop<IconSource>,
     /// `sm` or `md` (the default).
     #[prop(default)]
     pub size: Prop<SidebarMenuSubButtonSize>,

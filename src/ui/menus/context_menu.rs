@@ -33,7 +33,7 @@ use nsh_base::ContextMenuEvents;
 use nsh_core::prelude::*;
 
 use super::menu_common::{self as common, Kind, MenuItemVariant};
-use crate::icon::IconName;
+use crate::icon::IconSource;
 
 /// The props of [`ContextMenu`].
 #[derive(Debug, Clone, PartialEq, Props)]
@@ -88,8 +88,9 @@ pub fn ContextMenu(props: ContextMenuProps, cx: Scope<ContextMenuEvent>) -> impl
 pub struct ContextMenuItemProps {
     /// The text of the item.
     pub label: Prop<Option<SharedString>>,
-    /// A Lucide icon before the label.
-    pub icon: Prop<Option<IconName>>,
+    /// An icon before the label.
+    #[prop(default)]
+    pub icon: Prop<IconSource>,
     /// Lined up with the checkable items' labels.
     #[prop(default)]
     pub inset: Prop<bool>,

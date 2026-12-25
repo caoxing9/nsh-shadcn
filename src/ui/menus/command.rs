@@ -40,9 +40,11 @@
 //!   overlays family's): put a `Command` in one.
 
 use nsh_base::CommandEntry;
+use nsh_core::element::ImageSrc;
 use nsh_core::prelude::*;
 
-use crate::icon::{IconName, icon};
+use super::menu_common;
+use crate::icon::{IconName, IconSource, icon};
 
 const ROOT: &str = "flex w-full flex-col overflow-hidden rounded-md bg-popover \
     text-popover-foreground";
@@ -78,9 +80,9 @@ pub struct CommandItem {
     pub id: SharedString,
     /// Its label: what its row shows and the query matches.
     pub label: SharedString,
-    /// A Lucide icon before the label.
-    #[prop(skip_none)]
-    pub icon: Option<IconName>,
+    /// An icon before the label.
+    #[prop(default)]
+    pub icon: IconSource,
     /// `CommandShortcut`'s text after the label (`⌘P`).
     #[prop(skip_none)]
     pub shortcut: Option<SharedString>,
@@ -107,8 +109,8 @@ impl CommandItem {
     }
 
     /// Its icon.
-    pub fn icon(mut self, icon: IconName) -> Self {
-        self.icon = Some(icon);
+    pub fn icon(mut self, icon: impl Into<ImageSrc>) -> Self {
+        self.icon = Some(icon).into();
         self
     }
 
@@ -150,6 +152,11 @@ pub struct CommandProps {
     pub placeholder: Prop<Option<SharedString>>,
     /// `CommandEmpty`'s text, while no item matches.
     pub empty: Prop<Option<SharedString>>,
+    /// What a row shows in place of its item's icon, label and shortcut,
+    /// once per item (the children of shadcn's `CommandItem`). The query
+    /// still matches the label and keywords, and screen readers say the
+    /// label.
+    pub render_item: Prop<Option<Renderer<CommandEntry>>>,
     /// The search field takes the keyboard focus once shown.
     #[prop(default)]
     pub auto_focus: Prop<bool>,
@@ -188,6 +195,12 @@ pub fn Command(props: CommandProps, cx: Scope<CommandEvents>) -> impl IntoElemen
         .group_class(HEADING)
         .separator_class(SEPARATOR)
         .render_item(move |entry: &CommandEntry| {
+            if let Some(renderer) = props.render_item.get() {
+                return renderer
+                    .render(format!("item:{}", entry.id), entry.clone())
+                    .app_class(menu_common::ITEM_RENDERED)
+                    .into_element();
+            }
             let item = items.with_untracked(|items| items.iter().find(|i| i.id == entry.id).cloned());
             let (glyph, shortcut) = item.map(|i| (i.icon, i.shortcut)).unwrap_or_default();
             view()
@@ -195,6 +208,7 @@ pub fn Command(props: CommandProps, cx: Scope<CommandEvents>) -> impl IntoElemen
                 .child(glyph.map(|name| icon(name).app_class(Some(SharedString::from(ICON)))))
                 .child(text(entry.label.clone()))
                 .child(shortcut.map(|keys| text(keys).app_class(Some(SharedString::from(SHORTCUT)))))
+                .into_element()
         })
         .empty(dynamic(move || {
             empty
@@ -213,9 +227,22 @@ pub(crate) fn register(registry: &mut Registry) {
 mod tests {
     use super::*;
 
+    #[component]
+    fn Rows() -> impl IntoElement {
+        crate::command(vec![CommandItem::new("ada", "Ada").icon(IconName::User)])
+            .render_item(|entry: &CommandEntry| view().child(text(format!("{}, a person", entry.label))))
+    }
+
+    #[test]
+    fn the_app_draws_the_rows() {
+        use nsh_testing::{Headless, windowed_root};
+        let mut app = Headless::start(nsh_engine::EngineConfig::new(windowed_root::<Rows>())).unwrap();
+        app.wait_for("Ada, a person").unwrap();
+    }
+
     #[test]
     fn every_class_is_known_to_nsh() {
-        super::super::menu_common::assert_known(
+        menu_common::assert_known(
             [
                 ROOT, INPUT_WRAPPER, SEARCH_ICON, INPUT, LIST, EMPTY, HEADING, SEPARATOR, ITEM,
                 ITEM_CONTENT, ICON, SHORTCUT,

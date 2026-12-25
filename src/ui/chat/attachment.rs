@@ -42,7 +42,7 @@ use nsh_core::prelude::*;
 
 use super::message::Counter;
 use crate::cn::cn;
-use crate::icon::{IconName, icon};
+use crate::icon::{IconSource, icon};
 use crate::ui::button::{ButtonSize, ButtonVariant, button};
 
 /// Where an attachment is in its upload: shadcn's `state`.
@@ -247,8 +247,9 @@ pub struct AttachmentMediaProps {
     /// `icon` or `image`.
     #[prop(default)]
     pub variant: Prop<AttachmentMediaVariant>,
-    /// A Lucide icon (the file's kind).
-    pub icon: Prop<Option<IconName>>,
+    /// An icon (the file's kind).
+    #[prop(default)]
+    pub icon: Prop<IconSource>,
     /// The image of an `image` media: a URL, a `data:` URI.
     pub src: Prop<Option<SharedString>>,
     /// What screen readers say for the image.
@@ -345,7 +346,8 @@ pub fn AttachmentActions(props: AttachmentActionsProps) -> impl IntoElement {
 #[derive(Debug, Clone, PartialEq, Props)]
 pub struct AttachmentActionProps {
     /// Its icon.
-    pub icon: Prop<Option<IconName>>,
+    #[prop(default)]
+    pub icon: Prop<IconSource>,
     /// What it does, which screen readers say: "Remove report.pdf".
     pub accessibility_label: Prop<Option<SharedString>>,
     /// A [`crate::Button`] variant; shadcn's default is `ghost`.

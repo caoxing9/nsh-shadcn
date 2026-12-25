@@ -23,7 +23,7 @@
 use nsh_core::prelude::*;
 
 use crate::cn::cn;
-use crate::icon::{IconName, icon};
+use crate::icon::{IconSource, icon};
 use crate::ui::button::{ButtonElement, ButtonVariant};
 
 /// shadcn's base classes of a group.
@@ -197,8 +197,9 @@ const TEXT: &str = "flex items-center gap-2 rounded-md border border-border bg-m
 /// The props of [`ButtonGroupText`].
 #[derive(Debug, Clone, PartialEq, Props)]
 pub struct ButtonGroupTextProps {
-    /// A Lucide icon before the text.
-    pub icon: Prop<Option<IconName>>,
+    /// An icon before the text.
+    #[prop(default)]
+    pub icon: Prop<IconSource>,
     /// The text.
     pub label: Prop<Option<SharedString>>,
     /// Content after the text.

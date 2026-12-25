@@ -34,7 +34,7 @@ use nsh_base::{MenuEvent, menu};
 use nsh_core::prelude::*;
 
 use super::menu_common::{self as common, Kind, MenuItemVariant};
-use crate::icon::{IconName, icon};
+use crate::icon::{IconSource, icon};
 use crate::ui::button::{ButtonSize, ButtonVariant, button_classes};
 
 /// The props of [`DropdownMenu`].
@@ -106,8 +106,9 @@ pub struct DropdownMenuTriggerProps {
     /// Button's `size`.
     #[prop(default)]
     pub size: Prop<ButtonSize>,
-    /// A Lucide icon before the label.
-    pub icon: Prop<Option<IconName>>,
+    /// An icon before the label.
+    #[prop(default)]
+    pub icon: Prop<IconSource>,
     /// Content after the label.
     pub children: Prop<Children>,
 }
@@ -166,8 +167,9 @@ impl DropdownMenuElement {
 pub struct DropdownMenuItemProps {
     /// The text of the item.
     pub label: Prop<Option<SharedString>>,
-    /// A Lucide icon before the label.
-    pub icon: Prop<Option<IconName>>,
+    /// An icon before the label.
+    #[prop(default)]
+    pub icon: Prop<IconSource>,
     /// Lined up with the checkable items' labels.
     #[prop(default)]
     pub inset: Prop<bool>,

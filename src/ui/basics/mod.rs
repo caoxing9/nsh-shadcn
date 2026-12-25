@@ -36,7 +36,7 @@ pub use avatar::{
     Avatar, AvatarBadge, AvatarBadgeElement, AvatarElement, AvatarGroup, AvatarGroupCount,
     AvatarGroupCountElement, AvatarGroupElement, AvatarSize,
 };
-pub use badge::{Badge, BadgeElement, BadgeVariant};
+pub use badge::{Badge, BadgeElement, BadgeVariant, badge_variants};
 pub use breadcrumb::{
     Breadcrumb, BreadcrumbElement, BreadcrumbEllipsis, BreadcrumbEllipsisElement, BreadcrumbItem,
     BreadcrumbItemElement, BreadcrumbLink, BreadcrumbLinkElement, BreadcrumbLinkEvent,

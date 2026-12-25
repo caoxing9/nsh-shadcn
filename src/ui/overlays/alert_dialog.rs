@@ -31,7 +31,7 @@ use nsh_core::prelude::*;
 use super::dialog::modal;
 use super::open::{OpenContext, trigger};
 use crate::cn::cn;
-use crate::icon::{IconName, icon};
+use crate::icon::{IconSource, icon};
 use crate::{ButtonSize, ButtonVariant};
 
 const CONTENT: &str = "group/alert-dialog-content relative z-50 grid w-full \
@@ -247,8 +247,9 @@ pub fn AlertDialogDescription(props: AlertDialogTitleProps) -> impl IntoElement 
 /// The props of [`AlertDialogMedia`].
 #[derive(Debug, Clone, PartialEq, Props)]
 pub struct AlertDialogMediaProps {
-    /// A Lucide icon in it, `size-8`.
-    pub icon: Prop<Option<IconName>>,
+    /// An icon in it, `size-8`.
+    #[prop(default)]
+    pub icon: Prop<IconSource>,
     /// Other content (an image).
     pub children: Prop<Children>,
 }

@@ -39,7 +39,9 @@ pub use native_select::{
     NativeSelect, NativeSelectElement, NativeSelectEvent, NativeSelectProps, NativeSelectSize,
 };
 pub use slider::{Slider, SliderElement, SliderEvent, SliderOrientation, SliderProps};
-pub use toggle::{Toggle, ToggleElement, ToggleEvent, ToggleProps, ToggleSize, ToggleVariant};
+pub use toggle::{
+    Toggle, ToggleElement, ToggleEvent, ToggleProps, ToggleSize, ToggleVariant, toggle_variants,
+};
 pub use toggle_group::{
     ToggleGroup, ToggleGroupElement, ToggleGroupEvent, ToggleGroupItem, ToggleGroupItemElement,
     ToggleGroupItemProps, ToggleGroupProps, ToggleGroupType,

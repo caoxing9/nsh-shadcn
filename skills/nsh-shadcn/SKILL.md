@@ -41,7 +41,7 @@ use nsh_shadcn::{self as ui, IconName};
 fn Profile() -> impl IntoElement {
     let saved = signal(0);
     ui::card()
-        .app_class(Some(SharedString::from("max-w-sm")))
+        .app_class("max-w-sm")
         .child(ui::card_header().child(ui::card_title("Profile")))
         .child(
             ui::card_content()
@@ -49,7 +49,7 @@ fn Profile() -> impl IntoElement {
         )
         .child(
             ui::card_footer()
-                .app_class(Some(SharedString::from("gap-2")))
+                .app_class("gap-2")
                 .child(ui::button("Save").on_press(move || saved.update(|n| *n += 1)))
                 .child(ui::button("Cancel").outline())
                 .child(ui::icon_button(IconName::Plus, "Add").ghost()),
@@ -60,7 +60,9 @@ fn Profile() -> impl IntoElement {
 - A constructor per part takes what the part must have (`badge("New")`, `card_title("Profile")`); the rest are setters
   named as shadcn's props (`.variant(ButtonVariant::Outline)`), with shorthands for enums (`.outline()`, `.sm()`).
 - A prop that changes takes a closure reading signals: `.disabled(move || busy.get())`.
-- Restyle with `.app_class(..)`, shadcn's `className`: its classes come last and win.
+- Restyle with `.app_class("…")`, shadcn's `className`: its classes come last and win.
+- A view of the app's own with a component's look: `button_variants(ButtonVariant::Outline, ButtonSize::Sm)`,
+  `badge_variants(..)`, `toggle_variants(..)`, `NAVIGATION_MENU_TRIGGER_STYLE`.
 
 ## TSX
 
@@ -94,7 +96,24 @@ export function Rename() {
 - Events carry an object: `onChange={(e) => …e.value}`, `onCheckedChange={(e) => …e.checked}`,
   `onOpenChange={(e) => …e.open}`. A press is `onPress`.
 - `asChild` triggers are props: `<Dialog trigger={<Button … />}>`.
+- `buttonVariants({ variant, size })`, `badgeVariants(..)`, `toggleVariants(..)` and `navigationMenuTriggerStyle()` give
+  the app's own `<View class={…}>` a component's look.
 - Signals, not React state: `const open = signal(false)`, read `open()`, write `open.set(true)`.
+
+## Icons
+
+`IconName` (`"plus"` in TSX) holds only the icons shadcn's own components use. For any other, add a set
+(`nsh add nsh-icon-lucide`, or `cargo add`) and give its icon to the same `icon` prop: `.icon(Some(Lucide::Rocket))`,
+`icon={Rocket}`. `.icon(None::<IconName>)` / `icon={null}` is no icon. `leading` on Button is for content that is not an
+icon (a picture, a spinner). Never draw an icon with an emoji or a character.
+
+## Items and long lists
+
+- Select, Combobox and Command take `items` as data. Draw a row with `.render_item(|entry: &SelectEntry| ..)`
+  (`renderItem={(entry) => …}`): the row keeps its check and states, Select's trigger shows the chosen item so too.
+  Command's entry is `CommandEntry`.
+- A table of hundreds of rows or more: NSH's `list(count, |at| table_row()..)` (TSX `<List>`) in `table_body`'s place,
+  `.app_class("flex-1")`, in a table with a height (`h-[400px]`). `table_body` makes every row at once.
 
 ## Classes
 

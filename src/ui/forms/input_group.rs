@@ -31,7 +31,7 @@ use nsh_core::prelude::*;
 
 use super::input::{INPUT, InputEvent, InputProps, TEXTAREA, text_field, textarea_field};
 use crate::cn::cn;
-use crate::icon::{IconName, icon};
+use crate::icon::{IconSource, icon};
 use crate::ui::button::{ButtonVariant, button as base_button};
 
 /// shadcn's InputGroup classes.
@@ -162,8 +162,9 @@ pub struct InputGroupAddonProps {
     /// `inline-start`, `inline-end`, `block-start` or `block-end`.
     #[prop(default)]
     pub align: Prop<InputGroupAddonAlign>,
-    /// A Lucide icon first.
-    pub icon: Prop<Option<IconName>>,
+    /// An icon first.
+    #[prop(default)]
+    pub icon: Prop<IconSource>,
     /// Text after the icon.
     pub label: Prop<Option<SharedString>>,
     /// Content after the text: [`InputGroupText`], [`InputGroupButton`].
@@ -289,8 +290,9 @@ pub struct InputGroupButtonProps {
     /// `xs`, `sm`, `icon-xs` or `icon-sm`.
     #[prop(default)]
     pub size: Prop<InputGroupButtonSize>,
-    /// A Lucide icon after the label (alone in the `icon-*` sizes).
-    pub icon: Prop<Option<IconName>>,
+    /// An icon after the label (alone in the `icon-*` sizes).
+    #[prop(default)]
+    pub icon: Prop<IconSource>,
     /// No presses, half opacity.
     #[prop(default)]
     pub disabled: Prop<bool>,
@@ -333,8 +335,9 @@ pub fn InputGroupButton(
 /// The props of [`InputGroupText`].
 #[derive(Debug, Clone, PartialEq, Props)]
 pub struct InputGroupTextProps {
-    /// A Lucide icon before the text.
-    pub icon: Prop<Option<IconName>>,
+    /// An icon before the text.
+    #[prop(default)]
+    pub icon: Prop<IconSource>,
     /// The text.
     pub label: Prop<Option<SharedString>>,
 }

@@ -8,6 +8,24 @@
 //! column by its widest cell. A cell that spans columns (`colSpan`) is as
 //! wide as those columns together.
 //!
+//! Every row a [`TableBody`] holds is made at once. A table of hundreds of
+//! rows or more takes NSH's virtualized `list` in the body's place, which
+//! makes only the rows near the viewport, and gives the table a height:
+//!
+//! ```ignore
+//! ui::table()
+//!     .app_class("h-[400px]")
+//!     .child(ui::table_header().child(..))
+//!     .child(
+//!         list(move || rows.with(Vec::len), move |at| {
+//!             ui::table_row().child(
+//!                 ui::table_cell("").text(move || rows.with(|r| Some(r[at.index()].name.clone()))),
+//!             )
+//!         })
+//!         .app_class("flex-1"),
+//!     )
+//! ```
+//!
 //! The classes are shadcn's, word for word, except:
 //!
 //! - `border-b` / `border-t` are `border-b border-border` /
@@ -185,7 +203,31 @@ pub(crate) fn register(registry: &mut Registry) {
 
 #[cfg(test)]
 mod tests {
+    use nsh_testing::{Headless, windowed_root};
+
     use super::*;
+
+    /// 100,000 rows under a header: the body is NSH's virtualized list.
+    #[component]
+    fn Long() -> impl IntoElement {
+        crate::table()
+            .app_class("h-[400px]")
+            .child(crate::table_header().child(crate::table_row().child(crate::table_head("Row"))))
+            .child(
+                list(100_000, |at| {
+                    crate::table_row()
+                        .child(crate::table_cell("").text(move || Some(format!("Row {}", at.index()).into())))
+                })
+                .app_class("flex-1"),
+            )
+    }
+
+    #[test]
+    fn a_long_table_makes_only_the_rows_in_view() {
+        let mut app = Headless::start(nsh_engine::EngineConfig::new(windowed_root::<Long>())).unwrap();
+        app.wait_for("Row 0").unwrap();
+        assert!(!app.shows("Row 500"));
+    }
 
     #[test]
     fn every_class_is_known_to_nsh() {

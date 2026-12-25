@@ -13,11 +13,12 @@
 //!   `aria-hidden` in shadcn, so no screen reader hears it.
 //! - The list and its items are a list for screen readers (`<ol>`, `<li>`).
 
+use nsh_core::element::ImageSrc;
 use nsh_core::prelude::*;
 use nsh_core::{AccessibilityCurrent, AccessibilityState};
 
 use super::cls;
-use crate::icon::{IconName, icon};
+use crate::icon::{IconName, IconSource, icon};
 
 const LIST: &str = "flex flex-wrap items-center gap-1.5 text-sm text-muted-foreground sm:gap-2.5";
 const ITEM: &str = "inline-flex items-center gap-1.5";
@@ -122,7 +123,8 @@ pub fn BreadcrumbPage(props: BreadcrumbPageProps, _cx: Scope<NoEvent>) -> impl I
 #[derive(Debug, Clone, PartialEq, Props)]
 pub struct BreadcrumbSeparatorProps {
     /// The Lucide icon between the steps (default `chevron-right`).
-    pub icon: Prop<Option<IconName>>,
+    #[prop(default)]
+    pub icon: Prop<IconSource>,
     /// Other content in place of the icon.
     pub children: Prop<Children>,
 }
@@ -138,19 +140,20 @@ pub fn BreadcrumbSeparator(
     view()
         .accessibility_elements_hidden(true)
         .child(dynamic(move || {
-            let name = props
+            let src = props
                 .icon
                 .get()
-                .or((!custom).then_some(IconName::ChevronRight))?;
-            Some(icon(name).app_class(cls(SEPARATOR_ICON)).into_element())
+                .src()
+                .or_else(|| (!custom).then(|| IconName::ChevronRight.into()))?;
+            Some(icon(src).app_class(cls(SEPARATOR_ICON)).into_element())
         }))
         .child(props.children)
 }
 
 impl BreadcrumbSeparatorElement {
-    /// `.icon(Some(name))`: another icon than the chevron.
-    pub fn with_icon(self, name: IconName) -> Self {
-        self.icon(Some(name))
+    /// `.icon(Some(icon))`: another icon than the chevron.
+    pub fn with_icon(self, icon: impl Into<ImageSrc>) -> Self {
+        self.icon(Some(icon))
     }
 }
 

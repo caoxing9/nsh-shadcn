@@ -30,7 +30,7 @@ use nsh_core::prelude::*;
 use super::cls;
 use super::separator::{SeparatorOrientation, separator_classes};
 use crate::cn::cn;
-use crate::icon::{IconName, icon};
+use crate::icon::{IconSource, icon};
 
 const ITEM: &str = "group/item flex flex-wrap items-center rounded-md border border-transparent \
     text-sm transition-colors duration-100 outline-none focus-visible:border-ring \
@@ -261,8 +261,9 @@ pub struct ItemMediaProps {
     /// `default`, `icon` (a tile) or `image`.
     #[prop(default)]
     pub variant: Prop<ItemMediaVariant>,
-    /// A Lucide icon.
-    pub icon: Prop<Option<IconName>>,
+    /// An icon.
+    #[prop(default)]
+    pub icon: Prop<IconSource>,
     /// The app's classes of the icon (`size-5`).
     pub icon_class: Prop<Option<SharedString>>,
     /// An image, filling the media (the `image` variant's).
