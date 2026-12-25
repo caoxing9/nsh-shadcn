@@ -248,4 +248,6 @@ tells Bing and the other IndexNow engines about every page.
 
 ## License
 
-MIT. The components' class strings come from shadcn/ui (MIT, © shadcn); see [LICENSE](https://github.com/caoxing9/nsh-shadcn/blob/main/LICENSE).
+[MIT](https://github.com/caoxing9/nsh-shadcn/blob/main/LICENSE). The components' class strings come from shadcn/ui (MIT) and the built-in
+icons from Lucide (ISC); see
+[THIRD-PARTY-NOTICES.md](https://github.com/caoxing9/nsh-shadcn/blob/main/THIRD-PARTY-NOTICES.md).

@@ -10,7 +10,7 @@ readme = "README.md"
 keywords = ["nsh", "shadcn", "shadcn-ui", "ui-components", "nshm"]
 categories = ["gui"]
 # The crate is the library: the gallery, tools, renders and screenshots stay in the repository.
-include = ["/src/**/*.rs", "/Cargo.toml", "/README.md", "/LICENSE", "/DESIGN.md"]
+include = ["/src/**/*.rs", "/Cargo.toml", "/README.md", "/LICENSE", "/THIRD-PARTY-NOTICES.md", "/DESIGN.md"]
 
 [workspace]
 
