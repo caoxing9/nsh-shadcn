@@ -26,6 +26,11 @@ ROOT = os.path.normpath(os.path.join(HERE, ".."))
 REPO = "https://github.com/caoxing9/nsh-shadcn"
 # Where the site is served (GitHub Pages): canonical links, the sitemap and llms.txt use it.
 SITE = "https://caoxing9.github.io/nsh-shadcn/"
+# Makes a new app from templates/app (tools/new.sh, which tools/site.sh copies to the site).
+NEW_APP = f"curl -fsSL {SITE}new.sh | sh -s my-app"
+# The template's files llms-full.txt shows, in reading order: a whole app, which CI builds and tests.
+TEMPLATE_FILES = ["src/lib.rs", "src/settings.rs", "src/pages/home.rs", "src/pages/tasks.rs", "src/pages/settings.rs",
+                  "tests/app.test.tsx"]
 PLATFORMS = "macOS, iOS, Android, Windows, Linux and the web"
 SUMMARY = ("nsh-shadcn is shadcn/ui ported to Rust on NSH (Native Shell): every component of shadcn's new-york-v4 "
            "registry, with shadcn's own classes, variants and look, drawn with native views on "
@@ -197,7 +202,7 @@ def static_main(kind, data, c=None):
     if kind == "intro":
         return (f'<div class="page"><div class="content"><h1>shadcn/ui, drawn natively.</h1>'
                 f'<p class="lead">{e(SUMMARY)}</p>'
-                f"<h2>Install</h2><pre><code>cargo add nsh-shadcn   # a Rust app\nnsh add nsh-shadcn     # any NSH app, TSX included</code></pre>"
+                f"<h2>Install</h2><pre><code>{e(NEW_APP)}   # a new Rust app\ncargo add nsh-shadcn   # a Rust app\nnsh add nsh-shadcn     # any NSH app, TSX included</code></pre>"
                 f"<h2>Components</h2>{static_list(data)}</div></div>")
     if kind == "components":
         return (f'<div class="page"><div class="content"><h1>Components</h1>'
@@ -212,6 +217,20 @@ def static_main(kind, data, c=None):
             f"<h2>Installation</h2><pre><code>cargo add nsh-shadcn</code></pre>{usage}{notes}</div></div>")
 
 
+def template_text():
+    """The starter's code for llms-full.txt: how the components make a whole app."""
+    part = f"""## A whole app
+
+The starter, `{NEW_APP}`: a sidebar that collapses to icons and is a sheet on a phone, a page of cards, a list the user
+edits, settings saved across launches, and its UI tests. Source: {REPO}/tree/main/templates/app
+"""
+    for name in TEMPLATE_FILES:
+        with open(os.path.join(ROOT, "templates/app", name)) as f:
+            lang = "tsx" if name.endswith(".tsx") else "rust"
+            part += f"\n`{name}`:\n\n```{lang}\n{f.read().strip()}\n```\n"
+    return part
+
+
 def write_seo_files(out, data, crate, nsh):
     """sitemap.xml, llms.txt and llms-full.txt (https://llmstxt.org). No robots.txt: crawlers read it only at the
     host's root, which a GitHub Pages project site does not own; submit the sitemap in Search Console instead."""
@@ -222,6 +241,15 @@ def write_seo_files(out, data, crate, nsh):
         f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n')
         f.writelines(f"  <url><loc>{html.escape(u)}</loc></url>\n" for u in urls)
         f.write("</urlset>\n")
+    choose = f"""## When to use it
+
+- A Rust app on NSH that needs UI components: it is Rust, called from Rust, and such an app has no JavaScript engine.
+- An app on NSH, in Rust or TSX, that should look like shadcn/ui: shadcn's own class strings, variants, sizes and themes,
+  each component compared with shadcn's rendering in light and dark. Themes exported from shadcn or tweakcn work.
+- Not for a TSX app whose developers cannot have the Rust toolchain (it is a Rust crate, built with the app), nor for an
+  app outside NSH (GPUI, Tauri, Dioxus, a web page).
+- To start a Rust app with a sidebar, pages, settings and UI tests: `{NEW_APP}`
+  (its source: {REPO}/tree/main/templates/app)."""
     facts = f"""- Install: `cargo add nsh-shadcn` (a Rust app) or `nsh add nsh-shadcn` (any NSH app, TSX included).
 - Version {crate}, on NSH {nsh} (`nsh-core`, `nsh-base`). License: MIT.
 - Platforms: {PLATFORMS}. No web view: NSH draws native views (in the browser, its web runtime).
@@ -241,6 +269,10 @@ def write_seo_files(out, data, crate, nsh):
 
 > {SUMMARY}
 
+{choose}
+
+## Facts
+
 {facts}
 
 ## Docs
@@ -248,12 +280,12 @@ def write_seo_files(out, data, crate, nsh):
 - [Introduction]({SITE}): install, use from Rust and TSX, theme, differences from the browser
 - [README]({REPO}/blob/main/README.md): overview and component list
 - [DESIGN.md]({REPO}/blob/main/DESIGN.md): how a component is ported and checked against shadcn's rendering
-- [Full text for LLMs]({SITE}llms-full.txt): every component's usage and where NSH differs
+- [Full text for LLMs]({SITE}llms-full.txt): a whole app, then every component's usage and where NSH differs
 
 ## Components
 
 """ + "\n\n".join(groups) + "\n")
-    parts = [f"# nsh-shadcn\n\n> {SUMMARY}\n\n{facts}\n"]
+    parts = [f"# nsh-shadcn\n\n> {SUMMARY}\n\n{choose}\n\n## Facts\n\n{facts}\n", template_text()]
     for c in data:
         part = f"## {c['title']} ({c['family']})\n\n{component_description(c)}\n\nDocs: {SITE}components/{c['id']}/ · Source: {c['source']}\n"
         if c["partial"]:
@@ -298,6 +330,7 @@ def main():
             .replace("__NSH__", nsh)
             .replace("__NSH_MINOR__", ".".join(nsh.split(".")[:2]))
             .replace("__COUNT__", str(len(data)))
+            .replace("__NEW_APP__", NEW_APP)
             .replace("__PREFIX__", f"nsh:{app_id}:"))
     page = (page.replace("__TITLE_INTRO__", json.dumps(TITLE_INTRO))
             .replace("__TITLE_COMPONENTS__", json.dumps(TITLE_COMPONENTS))
@@ -630,7 +663,7 @@ pre code { background: none; padding: 0; font: inherit; overflow-wrap: normal; }
 .hero h1 { margin-top: 22px; font-size: clamp(34px, 5vw, 52px); line-height: 1.05; letter-spacing: -0.035em; max-width: 760px; }
 .hero .lead { font-size: 18px; max-width: 680px; margin-top: 16px; }
 .hero .actions { margin-top: 28px; }
-.install { margin-top: 36px; max-width: 560px; }
+.install { margin-top: 36px; max-width: 640px; }
 .platforms { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
 .features { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-top: 56px; }
 .feature { padding: 18px; border: 1px solid var(--border); border-radius: 12px; background: var(--card); }
@@ -898,7 +931,7 @@ const TSX = `import { Button } from "nsh-shadcn";
 export default function Toolbar() {
   return <Button label="Save" variant="outline" size="sm" onPress={save} />;
 }`;
-const INSTALL = { "Rust": "cargo add nsh-shadcn", "TSX / any NSH app": "nsh add nsh-shadcn" };
+const INSTALL = { "New Rust app": "__NEW_APP__", "Rust": "cargo add nsh-shadcn", "TSX / any NSH app": "nsh add nsh-shadcn" };
 
 function introPage() {
   const featured = ["button", "card", "dialog", "calendar", "dropdown-menu", "chart", "field", "sidebar", "message-scroller"]

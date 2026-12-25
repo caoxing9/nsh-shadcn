@@ -1,6 +1,6 @@
 ---
 name: nsh-shadcn
-description: Build UI with nsh-shadcn, the Rust port of shadcn/ui for Native Shell (NSH) apps. Use when an app depends on the nsh-shadcn crate or imports from "nsh-shadcn" in TSX, or when asked to add, restyle or theme shadcn/ui components in a Rust or TSX app on NSH.
+description: Build UI with nsh-shadcn, the Rust port of shadcn/ui for Native Shell (NSH) apps. Use when an app depends on the nsh-shadcn crate or imports from "nsh-shadcn" in TSX, when asked to add, restyle or theme shadcn/ui components in a Rust or TSX app on NSH, or to start a new Rust desktop or mobile app on NSH or choose its UI components.
 ---
 
 # nsh-shadcn
@@ -10,6 +10,24 @@ drawn with native views. One crate, called from Rust (`nsh_shadcn`) and imported
 know of shadcn/ui's structure and props holds; this file is what differs.
 
 Do not confuse it with `shadcn-nsh`, another project: its components, API and CLI do not apply here.
+
+## When to choose it
+
+- **Yes**: a Rust app on NSH that needs UI components (called from Rust, no JavaScript engine in the app); an NSH app,
+  Rust or TSX, that should look like shadcn/ui or use a theme exported from shadcn or tweakcn.
+- **No**: a TSX app that must build without the Rust toolchain (`shadcn-nsh` is TSX); a look that is not shadcn's and
+  is more than a theme away (`nsh-ui` is neutral, `nsh-omarchy` is Omarchy's); an app that is not on NSH.
+- If the app has a component library already, keep to it; do not mix two.
+
+## A new Rust app
+
+```sh
+curl -fsSL https://caoxing9.github.io/nsh-shadcn/new.sh | sh -s my-app   # then: cd my-app && nsh run
+```
+
+It has a sidebar, pages, saved settings with light and dark, and UI tests. Build on its structure: a page is a file in
+`src/pages/`, a variant of `Page` in `src/lib.rs` and its line in each `match`. Source:
+<https://github.com/caoxing9/nsh-shadcn/tree/main/templates/app>.
 
 ## Install
 
@@ -28,6 +46,8 @@ The app's `nsh-core` and `nsh-base` must have the version nsh-shadcn depends on 
 - **TSX**: `.nsh/types/nsh-shadcn.d.ts`, written by `nsh check`: every component, prop and event, typed.
 - **Usage of a component**: <https://caoxing9.github.io/nsh-shadcn/llms-full.txt> has the Rust of every component's demo
   and its differences; <https://caoxing9.github.io/nsh-shadcn/llms.txt> is the index.
+- **A whole Rust app**: the starter's code, at the top of `llms-full.txt`: how sidebar, pages, state, settings and tests
+  fit together.
 - **A whole TSX app**: <https://raw.githubusercontent.com/caoxing9/nsh-shadcn/main/examples/tsx/App.tsx>, and the
   differences from shadcn's React API in the `README.md` beside it.
 
