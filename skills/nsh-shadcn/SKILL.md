@@ -44,10 +44,14 @@ The app's `nsh-core` and `nsh-base` must have the version nsh-shadcn depends on 
 - **Rust**: the crate's source, `~/.cargo/registry/src/*/nsh-shadcn-<version>/src/ui/<family>/`. `mod.rs` has the
   constructors; each component's file has its props, events and, at the top, where it differs from shadcn.
 - **TSX**: `.nsh/types/nsh-shadcn.d.ts`, written by `nsh check`: every component, prop and event, typed.
-- **Usage of a component**: <https://caoxing9.github.io/nsh-shadcn/llms-full.txt> has the Rust of every component's demo
-  and its differences; <https://caoxing9.github.io/nsh-shadcn/llms.txt> is the index.
-- **A whole Rust app**: the starter's code, at the top of `llms-full.txt`: how sidebar, pages, state, settings and tests
-  fit together.
+- **A component**: `https://caoxing9.github.io/nsh-shadcn/components/<id>.md` (`<id>` is shadcn's file name:
+  `button`, `dropdown-menu`): a Rust and a TSX example, the constructors, every prop and event with its types and
+  default, and where it differs from shadcn. Read the page before the first use of a component. The index is
+  <https://caoxing9.github.io/nsh-shadcn/llms.txt>; the built-in icons' names are in
+  <https://caoxing9.github.io/nsh-shadcn/icons.md>.
+- **A whole Rust app**: the starter's code, at the top of
+  <https://caoxing9.github.io/nsh-shadcn/llms-full.txt> (long: every page above in one file): how sidebar, pages, state,
+  settings and tests fit together.
 - **A whole TSX app**: <https://raw.githubusercontent.com/caoxing9/nsh-shadcn/main/examples/tsx/App.tsx>, and the
   differences from shadcn's React API in the `README.md` beside it.
 

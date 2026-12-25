@@ -23,6 +23,7 @@ shadcn/ui (new-york-v4) ported 1:1 to NSH 0.11.0, in Rust. Read [DESIGN.md](DESI
 |---|---|
 | The finished example to copy the pattern from | `src/ui/button.rs`, `examples/gallery/src/pages/button.rs`, `examples/gallery/tests/button.test.tsx`, `tools/reference/button.html` |
 | A family of components | `src/ui/<family>/` (`mod.rs` declares the files, re-exports the public API, registers them) |
+| A component's TSX example, which its docs page shows | `examples/tsx/components/<id>.tsx`, listed in `examples/tsx/Components.tsx` and its test |
 | Gallery pages of a family | `examples/gallery/src/pages/<family>.rs` (helpers `section`, `row` in `pages/mod.rs`) |
 | The skill for agents that use the crate in an app | `skills/nsh-shadcn/SKILL.md`; a change to the public API or to how it is used updates it |
 | The starter app users make with `tools/new.sh` (it uses the published crate) | `templates/app/` |
@@ -52,6 +53,9 @@ shadcn/ui (new-york-v4) ported 1:1 to NSH 0.11.0, in Rust. Read [DESIGN.md](DESI
 7. `examples/gallery/tests/<family>.test.tsx`: behavior through the UI (press, type, check what shows), and a light
    and a dark screenshot of every page to `../../screenshots/<id>-{light,dark}.png` (paths relative to
    `examples/gallery`), as `tests/button.test.tsx` does.
+
+8. `examples/tsx/components/<id>.tsx`: a short TSX example (the docs show it);
+   `cd examples/tsx && nsh check && nsh test` must pass.
 
 ## Verify
 

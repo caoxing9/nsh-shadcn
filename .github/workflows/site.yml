@@ -12,6 +12,7 @@ on:
     paths:
       - .github/workflows/site.yml
       - tools/**
+      - examples/tsx/components/**
       - Cargo.toml
   workflow_dispatch:
 
@@ -114,7 +115,7 @@ jobs:
           version=$(sed -n 's/^version *= *"\(.*\)"/\1/p' Cargo.toml | head -1)
           for _ in $(seq 1 30); do
             if curl -fsS "https://caoxing9.github.io/nsh-shadcn/" | grep -q "v$version"; then
-              python3 -I tools/indexnow.py
+              python3 tools/indexnow.py  # not -I: it imports preview.py beside it
               exit 0
             fi
             sleep 20

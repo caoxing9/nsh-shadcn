@@ -3,7 +3,8 @@
 components/<id>/index.html, one page per component, each with its own title,
 description, canonical link and structured data, and its text in the HTML for
 readers without the script (search engines, AI crawlers); then sitemap.xml,
-llms.txt and llms-full.txt. Every component runs live in its page: the
+llms.txt, llms-full.txt and a Markdown page per component, components/<id>.md
+(tools/markdown.py). Every component runs live in its page: the
 gallery's web build (`nsh package --target web`, in site/demo/) opens at the
 component in an iframe, with how to use it and where NSH differs from the
 browser beside it. Its landing page and component index show a card
@@ -13,6 +14,7 @@ The components and their order come from the gallery's pages
 (examples/gallery/src/pages/<family>.rs). `tools/site.sh` builds the whole
 site; serve site/ (GitHub Pages, or `python3 -m http.server -d site`).
 
+    (cd examples/tsx && nsh check)   # writes the TSX types the Markdown pages show
     python3 tools/preview.py
 """
 
@@ -20,6 +22,8 @@ import html
 import json
 import os
 import re
+
+import markdown
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.normpath(os.path.join(HERE, ".."))
@@ -153,7 +157,7 @@ def component_description(c):
             f"drawn with native views on {PLATFORMS}.").strip()
 
 
-def head(*, base, url, title, description, image, ld):
+def head(*, base, url, title, description, image, ld, md=None):
     """The page's <head> lines that differ per page: <base> first, so every relative URL is from the site's root."""
     e = lambda v: html.escape(v, quote=True)
     lines = [
@@ -173,6 +177,8 @@ def head(*, base, url, title, description, image, ld):
         f'<meta name="twitter:description" content="{e(description)}">',
         f'<link rel="alternate" type="text/plain" title="llms.txt" href="{SITE}llms.txt">',
     ]
+    if md:
+        lines.append(f'<link rel="alternate" type="text/markdown" title="This page as Markdown" href="{md}">')
     if image:
         lines += [f'<meta property="og:image" content="{e(image)}">', f'<meta name="twitter:image" content="{e(image)}">']
     # `</` cannot end the script early: JSON escapes it.
@@ -196,7 +202,7 @@ def static_list(data):
         for c in data) + "</ul>"
 
 
-def static_main(kind, data, c=None):
+def static_main(kind, data, c=None, props=""):
     """The page's text for readers without the script (search engines, AI crawlers); the script replaces it."""
     e = html.escape
     if kind == "intro":
@@ -209,12 +215,15 @@ def static_main(kind, data, c=None):
                 f'<p class="lead">{len(data)} components of shadcn/ui\'s new-york-v4 in Rust, each running live on its page.</p>'
                 f"{static_list(data)}</div></div>")
     notes = ("<h2>Where NSH differs</h2><ul>" + "".join(f"<li>{e(n)}</li>" for n in c["notes"]) + "</ul>") if c["notes"] else ""
-    usage = f"<h2>Usage</h2><pre><code>{e(c['usage'])}</code></pre>" if c["usage"] else ""
+    usage = f"<h2>Rust</h2><pre><code>{e(c['usage'])}</code></pre>" if c["usage"] else ""
     partial = f"<p>{e(c['partial'])}</p>" if c["partial"] else ""
+    tsx = f"<h2>TSX</h2><pre><code>{e(c['tsx'])}</code></pre>"
+    props = f"<h2>Props and events</h2>{props}" if props else ""
     return (f'<div class="page"><div class="content"><p><a href="components/">Components</a> / {e(c["family"])}</p>'
             f'<h1>{e(c["title"])}</h1><p class="lead">{e(component_description(c))}</p>{partial}'
-            f'<p><a href="{e(c["source"])}">Source</a> · <a href="{e(c["shadcn"])}">shadcn/ui docs</a></p>'
-            f"<h2>Installation</h2><pre><code>cargo add nsh-shadcn</code></pre>{usage}{notes}</div></div>")
+            f'<p><a href="{e(c["source"])}">Source</a> · <a href="{e(c["shadcn"])}">shadcn/ui docs</a> · '
+            f'<a href="components/{c["id"]}.md">Markdown</a></p>'
+            f"<h2>Installation</h2><pre><code>cargo add nsh-shadcn</code></pre>{usage}{tsx}{props}{notes}</div></div>")
 
 
 def template_text():
@@ -231,7 +240,25 @@ edits, settings saved across launches, and its UI tests. Source: {REPO}/tree/mai
     return part
 
 
-def write_seo_files(out, data, crate, nsh):
+def icons_text():
+    """The built-in icons' names, and how to use others."""
+    src = open(os.path.join(ROOT, "src/icon.rs")).read()
+    names = re.findall(r'^\s*(\w+) => "([a-z0-9-]+)"', src, re.M)
+    listed = ", ".join(f"`{name}`" for _, name in names)
+    return f"""## Icons
+
+Every `icon` prop takes a built-in icon by name or any other image. The built-in ones are Lucide's, {len(names)} of them:
+`icon="git-branch"` in TSX, `.icon(Some(IconName::GitBranch))` in Rust.
+
+{listed}
+
+For any other, add a set: `nsh add nsh-icon-lucide` (all of Lucide; Heroicons, Tabler, Phosphor and others exist too:
+https://github.com/native-shell/nsh-icon). In TSX `import {{ Rocket }} from "nsh-icon-lucide"` and `icon={{Rocket}}`; in Rust
+`.icon(Some(Lucide::Rocket))`. An app's own SVG drawn with `currentColor` works too.
+"""
+
+
+def write_seo_files(out, data, crate, nsh, md):
     """sitemap.xml, llms.txt and llms-full.txt (https://llmstxt.org). No robots.txt: crawlers read it only at the
     host's root, which a GitHub Pages project site does not own; submit the sitemap in Search Console instead."""
     urls = [SITE, SITE + "components/"] + [f"{SITE}components/{c['id']}/" for c in data]
@@ -263,7 +290,7 @@ def write_seo_files(out, data, crate, nsh):
     for _, label in FAMILIES:
         items = [c for c in data if c["family"] == label]
         groups.append(f"### {label}\n\n" + "\n".join(
-            f"- [{c['title']}]({SITE}components/{c['id']}/): {c['description']}" for c in items))
+            f"- [{c['title']}]({SITE}components/{c['id']}.md): {c['description']}" for c in items))
     with open(os.path.join(out, "llms.txt"), "w") as f:
         f.write(f"""# nsh-shadcn
 
@@ -280,21 +307,26 @@ def write_seo_files(out, data, crate, nsh):
 - [Introduction]({SITE}): install, use from Rust and TSX, theme, differences from the browser
 - [README]({REPO}/blob/main/README.md): overview and component list
 - [DESIGN.md]({REPO}/blob/main/DESIGN.md): how a component is ported and checked against shadcn's rendering
-- [Full text for LLMs]({SITE}llms-full.txt): a whole app, then every component's usage and where NSH differs
+- [Built-in icons]({SITE}icons.md): their names, and how to use other icons
+- [Full text for LLMs]({SITE}llms-full.txt): a whole app, then every page below in one file; long, so prefer the pages
 
 ## Components
 
+A page has the Rust and TSX examples, the constructors, every prop and event with its types and default, and where NSH
+differs from the browser. The same page live: its address without `.md`.
+
 """ + "\n\n".join(groups) + "\n")
     parts = [f"# nsh-shadcn\n\n> {SUMMARY}\n\n{choose}\n\n## Facts\n\n{facts}\n", template_text()]
+    parts.append(icons_text())
     for c in data:
-        part = f"## {c['title']} ({c['family']})\n\n{component_description(c)}\n\nDocs: {SITE}components/{c['id']}/ · Source: {c['source']}\n"
-        if c["partial"]:
-            part += f"\n{c['partial']}\n"
-        if c["usage"]:
-            part += f"\n```rust\n{c['usage']}\n```\n"
-        if c["notes"]:
-            part += "\nWhere NSH differs from the browser:\n\n" + "\n".join(f"- {n}" for n in c["notes"]) + "\n"
-        parts.append(part)
+        text = markdown.component(md, c, SITE, crate, nsh)
+        with open(os.path.join(out, "components", f"{c['id']}.md"), "w") as f:
+            f.write(text)
+        # One document: each page's headings go a level down.
+        fences = re.split(r"(?ms)(^```.*?^```$)", text)
+        parts.append("".join(t if t.startswith("```") else re.sub(r"(?m)^#", "##", t) for t in fences))
+    with open(os.path.join(out, "icons.md"), "w") as f:
+        f.write(icons_text().replace("## ", "# ", 1))
     with open(os.path.join(out, "llms-full.txt"), "w") as f:
         f.write("\n".join(parts))
 
@@ -317,9 +349,12 @@ def main():
                 "source": f"{REPO}/blob/main/{path}",
                 "shadcn": f"https://ui.shadcn.com/docs/components/{page_id}",
                 "notes": adaptations(path),
+                "tsx": markdown.tsx_example(page_id),
                 "usage": page_function(gallery, page_id),
                 "gallery": f"{REPO}/blob/main/examples/gallery/src/pages/{family}.rs",
             })
+    paths = {c["id"]: c["source"].removeprefix(f"{REPO}/blob/main/") for c in data}
+    md = markdown.load()
     os.makedirs(out, exist_ok=True)
     app_id = json.load(open(os.path.join(ROOT, "examples/gallery/nsh.json")))["id"]
     crate, nsh = versions()
@@ -343,14 +378,14 @@ def main():
         "keywords": "shadcn/ui, shadcn, Rust, native UI, UI components, NSH, cross-platform, macOS, iOS, Android, Windows, Linux",
     }
 
-    def write(rel, base, kind, title, description, ld, c=None, img=None):
+    def write(rel, base, kind, title, description, ld, c=None, img=None, md=None, props=""):
         path = os.path.join(out, rel, "index.html")
         os.makedirs(os.path.dirname(path), exist_ok=True)
         url = SITE + rel + ("/" if rel else "")
         meta = head(base=base, url=url, title=title, description=description, image=img,
-                    ld={"@context": "https://schema.org", **ld})
+                    ld={"@context": "https://schema.org", **ld}, md=md)
         with open(path, "w") as f:
-            f.write(page.replace("__HEAD__", meta).replace("__MAIN__", static_main(kind, data, c)))
+            f.write(page.replace("__HEAD__", meta).replace("__MAIN__", static_main(kind, data, c, props)))
 
     og = SITE + "og.png" if os.path.exists(os.path.join(out, "og.png")) else None
     write("", "./", "intro", TITLE_INTRO, SUMMARY,
@@ -362,6 +397,8 @@ def main():
           img=og)
     for c in data:
         url = f"{SITE}components/{c['id']}/"
+        c["path"] = paths[c["id"]]
+        props = markdown.props_html(md, c)
         write(f"components/{c['id']}", "../../", "component", component_title(c), component_description(c), {
             "@graph": [
                 {"@type": "TechArticle", "headline": f"{c['title']} (shadcn/ui in Rust)", "description": component_description(c),
@@ -371,9 +408,12 @@ def main():
                     {"@type": "ListItem", "position": 1, "name": "Docs", "item": SITE},
                     {"@type": "ListItem", "position": 2, "name": "Components", "item": SITE + "components/"},
                     {"@type": "ListItem", "position": 3, "name": c["title"], "item": url}]},
-            ]}, c=c, img=image(c))
-    write_seo_files(out, data, crate, nsh)
-    print(f"{out}: index, components/ and {len(data)} component pages, sitemap.xml, llms.txt, llms-full.txt")
+            ]}, c=c, img=image(c), md=f"{SITE}components/{c['id']}.md", props=props)
+        # The script puts it in the page it draws.
+        with open(os.path.join(out, "components", c["id"], "props.html"), "w") as f:
+            f.write(props)
+    write_seo_files(out, data, crate, nsh, md)
+    print(f"{out}: index, components/ and {len(data)} component pages, their Markdown, sitemap.xml, llms.txt, llms-full.txt")
 
 
 ICONS = {
@@ -628,6 +668,16 @@ pre code { background: none; padding: 0; font: inherit; overflow-wrap: normal; }
 }
 .callout svg { margin-top: 3px; color: var(--muted-foreground); }
 .callout p { margin: 0; color: var(--muted-foreground); }
+.props h3 { margin: 32px 0 4px; font-size: 16px; font-weight: 600; }
+.props p { margin: 0 0 12px; color: var(--muted-foreground); font-size: 14px; }
+.props .table { overflow-x: auto; border: 1px solid var(--border); border-radius: 12px; margin-bottom: 12px; }
+.props table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.props th, .props td { padding: 8px 12px; text-align: left; vertical-align: top; }
+.props th { font-weight: 500; color: var(--muted-foreground); white-space: nowrap; }
+.props td { border-top: 1px solid var(--border); }
+.props td:last-child { min-width: 260px; }
+.props td code { font-size: 12px; word-break: normal; overflow-wrap: normal; }
+.props td:first-child { white-space: nowrap; }
 .notes { margin: 0; padding: 0; list-style: none; border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
 .notes li {
   position: relative; padding: 12px 16px 12px 36px; color: var(--muted-foreground); border-top: 1px solid var(--border);
@@ -1020,11 +1070,14 @@ function componentPage(c) {
     <div class="actions">
       <a class="btn sm" href="${c.source}">${ICON.github} Source</a>
       <a class="btn sm" href="${c.shadcn}">shadcn/ui docs ${ICON.external}</a>
+      <button class="btn sm" id="copy-page" title="Copy this page as Markdown, for a coding agent">${ICON.copy} Copy page</button>
+      <a class="btn sm" href="components/${c.id}.md">Markdown</a>
       ${c.partial ? `<span class="badge warn" title="${esc(c.partial)}">${esc(c.partial)}</span>` : ""}
     </div>
     <div class="tabs" role="tablist" id="preview">
       <button class="tab" role="tab" data-tab="preview" aria-selected="${state.tab === "preview"}">Preview</button>
-      <button class="tab" role="tab" data-tab="code" aria-selected="${state.tab === "code"}">Code</button>
+      <button class="tab" role="tab" data-tab="code" aria-selected="${state.tab === "code"}">Rust</button>
+      <button class="tab" role="tab" data-tab="tsx" aria-selected="${state.tab === "tsx"}">TSX</button>
     </div>
     <div class="panel" id="panel-preview" ${state.tab === "preview" ? "" : "hidden"}>
       <div class="preview">
@@ -1036,15 +1089,17 @@ function componentPage(c) {
       </div>
     </div>
     <div class="panel" id="panel-code" ${state.tab === "code" ? "" : "hidden"}>${code}</div>
+    <div class="panel" id="panel-tsx" ${state.tab === "tsx" ? "" : "hidden"}>${codeblock(c.tsx)}</div>
     <h2 id="install">Installation</h2>
-    ${codeblock("cargo add nsh-shadcn", { lang: "sh" })}
+    ${codeblock("cargo add nsh-shadcn   # a Rust app\nnsh add nsh-shadcn     # any NSH app, TSX included", { lang: "sh" })}
+    <div id="props" class="props" data-for="${c.id}"></div>
     ${notes}
     <nav class="pager">
       ${prev ? `<a href="${link(prev.id)}"><small>${ICON.left} Previous</small><span>${esc(prev.title)}</span></a>` : ""}
       ${next ? `<a class="next" href="${link(next.id)}"><small>Next ${ICON.right}</small><span>${esc(next.title)}</span></a>` : ""}
     </nav>
   </div>
-  <aside class="toc"><p>On this page</p><a data-to="preview">Preview</a><a data-to="install">Installation</a>
+  <aside class="toc"><p>On this page</p><a data-to="preview">Preview</a><a data-to="install">Installation</a><a data-to="props">Props and events</a>
     ${c.notes.length ? `<a data-to="differs">Where NSH differs</a>` : ""}</aside>
   </div>`;
 }
@@ -1093,7 +1148,17 @@ function showInDemo(id) {
   $("#demo").contentWindow.postMessage({ type: "nsh-shadcn:show", page: id, scheme }, location.origin);
 }
 
+// The parts' props and events, which the crate's sources give (tools/markdown.py): a file per component.
+async function loadProps(id) {
+  const res = await fetch(`components/${id}/props.html`).catch(() => null);
+  const box = $(`#props[data-for="${id}"]`), html = res?.ok ? await res.text() : "";
+  if (!box) return;
+  if (html) box.innerHTML = `<h2>Props and events</h2><p>In Rust a prop is a setter in snake_case (<code>.default_value(..)</code>); it takes a value, or a closure or signal that follows state.</p>${html}`;
+  else $('.toc [data-to="props"]')?.remove();
+}
+
 function showComponent(c) {
+  loadProps(c.id);
   const page = $("#component"), next = document.createElement("template");
   next.innerHTML = componentPage(c);
   if (!page.firstElementChild) {
@@ -1145,6 +1210,16 @@ function render() {
 
 // ---- Events -----------------------------------------------------------
 document.addEventListener("click", (e) => {
+  const copy = e.target.closest("#copy-page");
+  if (copy) {
+    const text = fetch(`components/${state.route}.md`).then((r) => r.blob());
+    navigator.clipboard.write([new ClipboardItem({ "text/plain": text.then((b) => new Blob([b], { type: "text/plain" })) })])
+      .then(() => {
+        copy.innerHTML = `${ICON.check} Copied`;
+        setTimeout(() => (copy.innerHTML = `${ICON.copy} Copy page`), 1400);
+      });
+    return;
+  }
   const t = e.target.closest("[data-tab],[data-filter],[data-install],[data-to],#reload");
   if (!t) return;
   if (t.dataset.tab) {
@@ -1152,6 +1227,7 @@ document.addEventListener("click", (e) => {
     for (const b of document.querySelectorAll("[data-tab]")) b.setAttribute("aria-selected", b.dataset.tab === state.tab);
     $("#panel-preview").hidden = state.tab !== "preview";
     $("#panel-code").hidden = state.tab !== "code";
+    $("#panel-tsx").hidden = state.tab !== "tsx";
   } else if (t.dataset.filter) {
     state.filter = t.dataset.filter;
     $("#view").innerHTML = componentsPage();
