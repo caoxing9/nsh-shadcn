@@ -104,7 +104,7 @@ pub(crate) fn group_classes(
 #[component]
 pub fn ButtonGroup(props: ButtonGroupProps, _cx: Scope<NoEvent>) -> impl IntoElement {
     if let Some(outer) = use_context::<GroupContext>() {
-        outer.holds_group.set(true);
+        crate::report::report(outer.holds_group, || true);
     }
     let holds_group = signal(false);
     provide_context(GroupContext {

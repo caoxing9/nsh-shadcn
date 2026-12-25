@@ -350,8 +350,7 @@ pub struct ItemDescriptionProps {
 #[component]
 pub fn ItemDescription(props: ItemDescriptionProps, _cx: Scope<NoEvent>) -> impl IntoElement {
     if let Some(item) = use_context::<ItemContext>() {
-        item.descriptions.update(|n| *n += 1);
-        cleanup(move || item.descriptions.update(|n| *n = n.saturating_sub(1)));
+        crate::report::report_presence(item.descriptions);
     }
     text(move || props.description.get().unwrap_or_default())
         .app_class(cls(DESCRIPTION))

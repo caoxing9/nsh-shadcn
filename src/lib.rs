@@ -23,6 +23,7 @@
 
 mod cn;
 pub mod icon;
+mod report;
 pub mod theme;
 mod ui;
 

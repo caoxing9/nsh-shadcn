@@ -260,7 +260,7 @@ pub struct AlertDialogMediaProps {
 pub fn AlertDialogMedia(props: AlertDialogMediaProps) -> impl IntoElement {
     let layout = Layout::of();
     if let Some(layout) = layout {
-        layout.media.set(true);
+        crate::report::report(layout.media, || true);
         let media = layout.media;
         // `try_set`: the page around an open dialog can go first.
         cleanup(move || {

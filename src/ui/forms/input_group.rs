@@ -209,7 +209,10 @@ pub fn InputGroupAddon(props: InputGroupAddonProps, _cx: Scope<NoEvent>) -> impl
     let group = use_context::<GroupContext>();
     if let Some(group) = group {
         let align = props.align;
-        effect(move || group.align(align.get()).set(true));
+        effect(move || {
+            let present = group.align(align.get());
+            untracked(|| present.set(true));
+        });
     }
     let addon = AddonContext {
         has_button: signal(false),
@@ -314,7 +317,7 @@ pub fn InputGroupButton(
     cx: Scope<InputGroupButtonEvent>,
 ) -> impl IntoElement {
     if let Some(addon) = use_context::<AddonContext>() {
-        addon.has_button.set(true);
+        crate::report::report(addon.has_button, || true);
     }
     base_button()
         .label(props.label)
@@ -378,7 +381,7 @@ pub fn InputGroupInput(props: InputProps, cx: Scope<InputEvent>) -> impl IntoEle
     let group = use_context::<GroupContext>();
     let field_ref = element_ref();
     if let Some(group) = group {
-        group.input.set(true);
+        crate::report::report(group.input, || true);
         group.control.replace(Some(field_ref));
     }
     text_field(&props, cx, false, field_ref, move || match group {
@@ -401,7 +404,7 @@ pub fn InputGroupTextarea(props: InputProps, cx: Scope<InputEvent>) -> impl Into
     let group = use_context::<GroupContext>();
     let field_ref = element_ref();
     if let Some(group) = group {
-        group.textarea.set(true);
+        crate::report::report(group.textarea, || true);
         group.control.replace(Some(field_ref));
     }
     textarea_field(&props, cx, field_ref, CONTROL_TEXTAREA_CHROME, || {

@@ -95,6 +95,7 @@ use nsh_core::prelude::*;
 use crate::cn::cn;
 use crate::icon::{IconName, IconSource, icon};
 use crate::ui::button::{ButtonSize, ButtonVariant};
+use crate::report::report;
 
 /// Which edge the sidebar is on: shadcn's `side`.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, PropEnum)]
@@ -700,12 +701,9 @@ pub struct SidebarProps {
 pub fn Sidebar(props: SidebarProps, _cx: Scope<NoEvent>) -> impl IntoElement {
     let ctx = SidebarContext::find();
     if let Some(c) = &ctx {
-        let c = c.clone();
-        effect(move || {
-            c.side.set(props.side.get());
-            c.variant.set(props.variant.get());
-            c.collapsible.set(props.collapsible.get());
-        });
+        report(c.side, move || props.side.get());
+        report(c.variant, move || props.variant.get());
+        report(c.collapsible, move || props.collapsible.get());
     }
     if props.collapsible.get_untracked() == SidebarCollapsible::None {
         return view()
@@ -903,10 +901,8 @@ pub fn SidebarMenuButton(props: SidebarMenuButtonProps, cx: Scope<SidebarMenuBut
     let ctx = SidebarContext::find();
     let item = use_context::<MenuItemContext>();
     if let Some(item) = item {
-        effect(move || {
-            item.size.set(props.size.get());
-            item.active.set(props.is_active.get());
-        });
+        report(item.size, move || props.size.get());
+        report(item.active, move || props.is_active.get());
     }
     let label = props.label;
     let tips = ctx.clone();
@@ -1040,8 +1036,7 @@ pub fn SidebarMenuAction(props: SidebarMenuActionProps, cx: Scope<SidebarMenuAct
     let ctx = SidebarContext::find();
     let item = use_context::<MenuItemContext>();
     if let Some(item) = item {
-        item.actions.update(|n| *n += 1);
-        cleanup(move || item.actions.update(|n| *n = n.saturating_sub(1)));
+        crate::report::report_presence(item.actions);
     }
     view()
         .role(AccessibilityRole::Button)

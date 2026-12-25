@@ -6,6 +6,7 @@
 use std::rc::Rc;
 
 use nsh_core::prelude::*;
+use crate::report::report;
 
 /// What the parts of a dialog, alert dialog, sheet or drawer find through
 /// context: [`OpenContext::get`] and [`OpenContext::set`].
@@ -76,7 +77,7 @@ impl OpenContext {
     /// cleanups write it only while it is there.
     pub fn register_title(&self, title: impl Fn() -> Option<SharedString> + 'static) {
         let slot = self.title;
-        effect(move || slot.set(title()));
+        report(slot, title);
         cleanup(move || {
             slot.try_set(None);
         });
@@ -85,7 +86,7 @@ impl OpenContext {
     /// A `*Description` part shows `description`.
     pub fn register_description(&self, description: impl Fn() -> Option<SharedString> + 'static) {
         let slot = self.description;
-        effect(move || slot.set(description()));
+        report(slot, description);
         cleanup(move || {
             slot.try_set(None);
         });
