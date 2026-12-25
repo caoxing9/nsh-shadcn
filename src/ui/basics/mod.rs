@@ -78,8 +78,6 @@ pub use table::{
     TableHeader, TableHeaderElement, TableRow, TableRowElement,
 };
 
-// ---- Constructors ---------------------------------------------------------
-
 /// A badge: `badge("New")`, `badge("Failed").destructive()`.
 pub fn badge(label: impl Into<SharedString>) -> BadgeElement {
     badge::badge().label(Some(label.into()))
@@ -390,7 +388,6 @@ pub fn table_caption(caption: impl Into<SharedString>) -> TableCaptionElement {
     table::table_caption().caption(Some(caption.into()))
 }
 
-/// Registers this family's components for TSX (`nsh-shadcn`).
 pub(crate) fn register(registry: &mut Registry) {
     alert::register(registry);
     aspect_ratio::register(registry);
@@ -410,8 +407,6 @@ pub(crate) fn register(registry: &mut Registry) {
     table::register(registry);
 }
 
-/// Asserts that NSH knows every class of `strings`: an unknown one would be
-/// dropped at run time with only a log line.
 #[cfg(test)]
 pub(crate) fn assert_known<'a>(strings: impl IntoIterator<Item = &'a str>) {
     let mut unknown = Vec::new();
@@ -425,7 +420,6 @@ pub(crate) fn assert_known<'a>(strings: impl IntoIterator<Item = &'a str>) {
     assert!(unknown.is_empty(), "classes NSH does not know: {unknown:?}");
 }
 
-/// A class string as an `app_class` value.
 pub(crate) fn cls(classes: impl Into<SharedString>) -> Option<SharedString> {
     Some(classes.into())
 }

@@ -40,23 +40,17 @@ pub enum MarkerVariant {
     Border,
 }
 
-/// shadcn's `markerVariants` base classes.
 const MARKER: &str = "group/marker relative flex min-h-4 w-full items-center gap-2 text-left text-sm \
     text-muted-foreground";
 
-/// shadcn's `[a]:…` classes, of a marker that is a link.
 const LINK: &str = "underline underline-offset-3 hover:text-foreground";
 
-/// The rule before the content (shadcn's `before:…`).
 const RULE_BEFORE: &str = "mr-1 h-px min-w-0 flex-1 bg-border";
 
-/// The rule after the content (shadcn's `after:…`).
 const RULE_AFTER: &str = "ml-1 h-px min-w-0 flex-1 bg-border";
 
-/// shadcn's `MarkerIcon` classes.
 const ICON: &str = "size-4 shrink-0";
 
-/// shadcn's `MarkerContent` classes (`wrap-break-word` left out).
 const CONTENT: &str = "min-w-0 group-data-variant-separator/marker:flex-none \
     group-data-variant-separator/marker:text-center";
 
@@ -69,7 +63,6 @@ impl MarkerVariant {
     }
 }
 
-/// Every class a marker of `variant` draws with, before the app's.
 fn marker_classes(variant: MarkerVariant, link: bool) -> SharedString {
     cn([MARKER, variant.classes(), if link { LINK } else { "" }])
 }

@@ -51,7 +51,6 @@ class Upstream:
         return get(f"https://api.github.com/repos/{self.repo}/commits/{ref}", "application/vnd.github.sha").strip()
 
     def listing(self, sha):
-        """{name: blob sha} of the .tsx files in the registry's ui directory at commit `sha`."""
         if sha not in self._listings:
             items = json.loads(get(f"https://api.github.com/repos/{self.repo}/contents/{self.path}?ref={sha}"))
             self._listings[sha] = {
@@ -70,8 +69,6 @@ LITERAL = re.compile(r'"(?:[^"\\\n]|\\.)*"|\'(?:[^\'\\\n]|\\.)*\'|`(?:[^`\\]|\\.
 
 
 def strings(source):
-    """The string literals of a .tsx source, whitespace normalized, in order: its class strings, variant names,
-    `data-slot`s. Imports' module names and comments are left out."""
     out = []
     for line in source.splitlines():
         code = line.strip()
@@ -85,7 +82,6 @@ def strings(source):
 
 
 def diff_strings(old, new):
-    """Markdown lines: the strings removed and added, a changed class string as the classes it lost and gained."""
     lines = []
     matcher = difflib.SequenceMatcher(a=old, b=new, autojunk=False)
     for op, a1, a2, b1, b2 in matcher.get_opcodes():
@@ -114,7 +110,6 @@ def short(text, limit=160):
 
 
 def ported_names():
-    """{shadcn file name: [the src/ files whose module doc names it]}."""
     found = {}
     for dirpath, _, files in os.walk(SRC):
         for f in sorted(files):
@@ -127,7 +122,7 @@ def ported_names():
                     if not line.startswith("//!"):
                         break
                     if not line[3:].strip() and doc:
-                        break  # the doc's first paragraph names the shadcn file(s)
+                        break
                     doc.append(line[3:])
             for name in re.findall(r"`([a-z0-9-]+)\.tsx`", " ".join(doc)):
                 found.setdefault(name, []).append(os.path.relpath(path, ROOT))

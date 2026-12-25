@@ -31,18 +31,12 @@ use nsh_core::prelude::*;
 #[cfg(test)]
 use crate::cn::cn;
 
-/// What a message knows of the parts inside it, for the classes shadcn
-/// writes with `has-*`.
 #[derive(Clone, Copy)]
 pub(crate) struct MessageContext {
-    /// How many [`MessageFooter`]s it holds.
     pub(crate) footers: Counter,
-    /// How many ghost bubbles it holds.
     pub(crate) ghosts: Counter,
 }
 
-/// A count of parts inside a part, which shadcn's `has-*` variants ask
-/// about.
 #[derive(Clone, Copy)]
 pub(crate) struct Counter(Signal<u32>);
 
@@ -51,12 +45,10 @@ impl Counter {
         Counter(signal(0))
     }
 
-    /// At least one part is counted.
     pub(crate) fn any(self) -> bool {
         self.0.get() > 0
     }
 
-    /// Counts the component being made while `on` holds, until it goes.
     pub(crate) fn count_while(self, on: impl Fn() -> bool + 'static) {
         let counted = Rc::new(Cell::new(false));
         {
@@ -88,24 +80,18 @@ pub enum MessageAlign {
     End,
 }
 
-/// shadcn's `MessageGroup` classes.
 const GROUP: &str = "flex min-w-0 flex-col gap-2";
 
-/// shadcn's `Message` classes.
 const MESSAGE: &str = "group/message relative flex w-full min-w-0 gap-2 text-sm data-align-end:flex-row-reverse";
 
-/// shadcn's `MessageAvatar` classes.
 const AVATAR: &str = "flex w-fit min-w-8 shrink-0 items-center justify-center self-end overflow-hidden \
     rounded-full bg-muted group-data-has-footer/message:-translate-y-8";
 
-/// shadcn's `MessageContent` classes.
 const CONTENT: &str = "flex w-full min-w-0 flex-col gap-2.5 group-data-align-end/message:items-end";
 
-/// shadcn's `MessageHeader` classes.
 const HEADER: &str = "flex max-w-full min-w-0 items-center px-3 text-xs font-medium text-muted-foreground \
     group-data-has-ghost/message:px-0";
 
-/// shadcn's `MessageFooter` classes.
 const FOOTER: &str = "flex max-w-full min-w-0 items-center px-3 text-xs font-medium text-muted-foreground \
     group-data-has-ghost/message:px-0 group-data-align-end/message:justify-end";
 
@@ -219,7 +205,6 @@ pub fn MessageFooter(props: MessageFooterProps) -> impl IntoElement {
         .child(props.children)
 }
 
-/// Every class string of this file, for the test.
 #[cfg(test)]
 pub(crate) fn all_classes() -> SharedString {
     cn([GROUP, MESSAGE, AVATAR, CONTENT, HEADER, FOOTER])

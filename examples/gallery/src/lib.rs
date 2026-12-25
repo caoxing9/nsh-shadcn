@@ -1,16 +1,3 @@
-//! The nsh-shadcn gallery: a page per component, laid out as shadcn's docs
-//! show it, with a light / dark switch.
-//!
-//! Storage keys pick what it opens (the screenshot tests set them with
-//! `open(".", { storage })`, the docs site in `localStorage` before it loads
-//! the web build): `page`, a page's id (`"button"`); `bare` (`"1"`): the
-//! page's content area alone, without the sidebar, as
-//! `tools/reference/<page>.html` draws shadcn's; `scheme` (`"light"` or
-//! `"dark"`): the appearance to start in.
-//!
-//! On the web the page around it (`host.js`) can turn the running gallery to
-//! another page or appearance: the `show` event, `{ page, scheme }`.
-
 pub mod pages;
 mod theme_picker;
 
@@ -26,8 +13,6 @@ fn native(registry: &mut Registry) {
     registry.register::<App>();
 }
 
-/// The content area: the page's title and the theme switch (and, but on a
-/// bare page, the theme picker), then its body.
 fn content(page: &pages::Page, bare: bool) -> View {
     let toggle = ui::button("Toggle theme").outline().sm().on_press(move || {
         set_color_scheme(if dark() { Appearance::Light } else { Appearance::Dark });
@@ -52,7 +37,6 @@ fn content(page: &pages::Page, bare: bool) -> View {
         .child((page.body)())
 }
 
-/// The sidebar: every page by title.
 fn sidebar(selected: Signal<usize>) -> View {
     let mut list = view().gap_1().p_3();
     for (index, page) in pages::all().into_iter().enumerate() {
@@ -77,7 +61,6 @@ fn sidebar(selected: Signal<usize>) -> View {
         .child(scroll().flex_1().child(list))
 }
 
-/// Draws in the appearance `scheme` names (`"light"` or `"dark"`), if any.
 fn set_scheme(scheme: Option<&str>) {
     match scheme {
         Some("dark") => set_color_scheme(Appearance::Dark),
@@ -86,8 +69,6 @@ fn set_scheme(scheme: Option<&str>) {
     }
 }
 
-/// The gallery's root: a sidebar of every page beside the selected page, or
-/// the page alone (`bare`).
 #[component]
 pub fn App() -> impl IntoElement {
     let all = pages::all();
@@ -111,8 +92,6 @@ pub fn App() -> impl IntoElement {
         content(&all[index], bare)
     };
     let body = move || {
-        // `text-base`: a browser page's body text (16px, line height 1.5),
-        // which shadcn's text without a size class inherits.
         let root = view()
             .flex_1()
             .flex_row()

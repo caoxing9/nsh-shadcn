@@ -12,7 +12,6 @@ import {
 } from "nsh-shadcn";
 
 export function DialogExample() {
-  // Leave `open` out when nothing but the trigger and the close buttons moves it.
   const open = signal(false);
   return (
     <Dialog

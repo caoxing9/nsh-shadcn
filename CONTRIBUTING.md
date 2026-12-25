@@ -7,6 +7,9 @@ through a pull request; CI runs on each.
 
 `.github/workflows/ci.yml`, on pull requests and `main`:
 
+- **No comments** (Linux): `python3 -I tools/no_comments.py` and [oxlint](https://oxc.rs) with `.oxlintrc.json` (the
+  rule `tools/oxlint/no-comments.js`, and file names in kebab-case or PascalCase). Neither needs an install in the
+  repository; `--fix` on either removes the comments (oxlint takes a run per line of a block).
 - **Library** (macOS, Linux, Windows): `cargo test --lib` (every class string known to NSH's parser, every unit test)
   and `cargo clippy --all-targets -- -D warnings`, on a pinned Rust (`RUST_VERSION`); and
   `python3 -I tools/version.py`, which fails when the crate's version differs between `Cargo.toml`, the three
@@ -24,6 +27,13 @@ through a pull request; CI runs on each.
 **Docs site** (`.github/workflows/site.yml`): on every push to `main`, `tools/site.sh` builds the site and the result
 is committed to the `gh-pages` branch, so the site shows main's components and `Cargo.toml`'s version without a manual
 step; it then tells the IndexNow engines. On a pull request that touches `tools/` or the workflow it only builds.
+
+`tools/site.sh` needs the NSH CLI, [uv](https://docs.astral.sh/uv/) (for Pillow) and an LLVM with wasm32 support on
+`PATH` for the C dependencies (macOS: `brew install llvm`, then `PATH="$(brew --prefix llvm)/bin:$PATH"`).
+
+The workflows pin `RUST_VERSION`, so that a new Rust's lints break nothing on their own, and `NSH_VERSION`, the version
+of the `nsh-*` crates in `Cargo.toml`: keep both the same in `ci.yml` and `site.yml`. `NSH_SHADCN_TEMPLATE` makes
+`tools/new.sh` use a local template directory in place of GitHub's.
 
 Two scheduled workflows open issues instead of changing code:
 

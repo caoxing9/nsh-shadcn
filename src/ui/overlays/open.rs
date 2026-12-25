@@ -8,15 +8,11 @@ use std::rc::Rc;
 use nsh_core::prelude::*;
 use crate::report::report;
 
-/// What the parts of a dialog, alert dialog, sheet or drawer find through
-/// context: [`OpenContext::get`] and [`OpenContext::set`].
 #[derive(Clone)]
 pub(crate) struct OpenContext {
     get: Rc<dyn Fn() -> bool>,
     set: Rc<dyn Fn(bool)>,
-    /// The title the `*Title` part shows: the modal's name.
     pub title: Signal<Option<SharedString>>,
-    /// The text the `*Description` part shows: the modal's description.
     pub description: Signal<Option<SharedString>>,
 }
 
@@ -93,9 +89,6 @@ impl OpenContext {
     }
 }
 
-/// A root's trigger: the app's element in the slot, pressed to toggle the
-/// root, with the expanded state screen readers hear (Radix's
-/// `*.Trigger`, `asChild`).
 pub(crate) fn trigger(slot: Prop<Option<Slot>>, state: OpenContext) -> AnyElement {
     slot.place(move |trigger| {
         let expanded = state.clone();
@@ -110,8 +103,6 @@ pub(crate) fn trigger(slot: Prop<Option<Slot>>, state: OpenContext) -> AnyElemen
     })
 }
 
-/// A part that closes its root when the app's element in `slot` is
-/// pressed (Radix's `*.Close`, `asChild`).
 pub(crate) fn close(slot: Prop<Option<Slot>>, part: &str) -> AnyElement {
     let state = OpenContext::of(part);
     slot.place(move |button| {
@@ -131,16 +122,11 @@ mod tests {
 
     use crate as ui;
 
-    /// The test saw the modal: its page can go. A page that went after a
-    /// while instead could be gone before a slow machine saw the modal.
     static SEEN: AtomicBool = AtomicBool::new(false);
 
-    /// An open modal of each kind in turn, its page replaced while it is
-    /// open.
     #[component]
     fn Leaving() -> impl IntoElement {
         let page = signal(0);
-        // Once a modal opened and was seen, the page goes.
         let leave = move |open: bool| {
             if open {
                 spawn(async move {
@@ -193,8 +179,6 @@ mod tests {
         }))
     }
 
-    // A panic in a cleanup is caught and logged natively, but ends a web
-    // app: count those of this crate's overlays.
     #[test]
     fn a_page_with_an_open_modal_can_go() {
         static PANICS: AtomicUsize = AtomicUsize::new(0);

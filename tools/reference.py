@@ -67,7 +67,6 @@ DARK = {
     "sidebar-border": "oklch(1 0 0 / 10%)", "sidebar-ring": "oklch(0.556 0 0)",
 }
 
-# The "Toggle theme" button of the header: shadcn's outline, sm.
 TOGGLE = (
     '<button class="inline-flex shrink-0 items-center justify-center gap-2 rounded-md text-sm '
     "font-medium whitespace-nowrap transition-all outline-none border bg-background shadow-xs "
@@ -76,7 +75,6 @@ TOGGLE = (
 
 
 def icons():
-    """Lucide bodies by name, from src/icon.rs (the glyphs the crate draws)."""
     src = open(os.path.join(ROOT, "src", "icon.rs")).read()
     return dict(re.findall(r'=> "([a-z0-9-]+)", r#"(.*?)"#;', src))
 

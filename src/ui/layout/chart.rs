@@ -120,8 +120,6 @@ pub enum ChartLegendAlign {
     Bottom,
 }
 
-/// The class `prefix-color` for a series' color (`bg-chart-1`,
-/// `bg-[#2563eb]`).
 pub(crate) fn color_class(prefix: &str, color: &str) -> String {
     if color.starts_with('#') {
         format!("{prefix}-[{color}]")
@@ -130,21 +128,15 @@ pub(crate) fn color_class(prefix: &str, color: &str) -> String {
     }
 }
 
-/// shadcn's `ChartContainer` classes (a column: see the module doc).
 pub(crate) const CONTAINER: &str = "flex aspect-video justify-center text-xs flex-col";
-/// The tick labels of the x axis: `fill-muted-foreground`, `tickMargin`.
 pub(crate) const TICK: &str = "pt-4 text-xs text-muted-foreground";
-/// `CartesianGrid`'s lines.
 pub(crate) const GRID: &str = "stroke-border/50";
-/// The tooltip cursor over a band, and over a point.
 pub(crate) const CURSOR_BAND: &str = "bg-muted";
 pub(crate) const CURSOR_LINE: &str = "w-px h-full bg-border";
 
-/// shadcn's `ChartTooltipContent` box.
 pub(crate) const TOOLTIP: &str = "grid min-w-[8rem] items-start gap-1.5 rounded-lg border \
     border-border/50 bg-background px-2.5 py-1.5 text-xs shadow-xl";
 
-/// A tooltip row's classes.
 pub(crate) fn tooltip_row_classes(indicator: ChartTooltipIndicator) -> SharedString {
     cn([
         "flex w-full flex-wrap items-stretch gap-2",
@@ -152,7 +144,6 @@ pub(crate) fn tooltip_row_classes(indicator: ChartTooltipIndicator) -> SharedStr
     ])
 }
 
-/// A tooltip row's indicator, in `color`.
 pub(crate) fn indicator_classes(indicator: ChartTooltipIndicator, nest: bool, color: &str) -> SharedString {
     let colors = format!("{} {}", color_class("border", color), color_class("bg", color));
     cn([
@@ -167,7 +158,6 @@ pub(crate) fn indicator_classes(indicator: ChartTooltipIndicator, nest: bool, co
     ])
 }
 
-/// The label and value of a tooltip row.
 pub(crate) fn tooltip_text_classes(nest: bool) -> SharedString {
     cn([
         "flex flex-1 justify-between leading-none",
@@ -175,7 +165,6 @@ pub(crate) fn tooltip_text_classes(nest: bool) -> SharedString {
     ])
 }
 
-/// shadcn's `ChartLegendContent` classes.
 pub(crate) fn legend_classes(align: ChartLegendAlign) -> SharedString {
     cn([
         "flex items-center justify-center gap-4",
@@ -188,7 +177,6 @@ pub(crate) fn legend_classes(align: ChartLegendAlign) -> SharedString {
 pub(crate) const LEGEND_ITEM: &str = "flex items-center gap-1.5";
 pub(crate) const LEGEND_SWATCH: &str = "h-2 w-2 shrink-0 rounded-[2px]";
 
-/// A number as `toLocaleString` writes it in English: thousands grouped.
 pub(crate) fn format_value(value: f64) -> String {
     if !value.is_finite() {
         return String::new();
@@ -296,7 +284,6 @@ pub struct ChartLegendContentProps {
     pub vertical_align: Prop<ChartLegendAlign>,
 }
 
-/// What a chart's parts find of it.
 #[derive(Clone)]
 struct ChartContext {
     config: Prop<Vec<ChartConfigItem>>,
@@ -416,8 +403,6 @@ pub fn ChartContainer(props: ChartContainerProps, cx: Scope<ChartContainerEvent>
         .x_scale(props.x_scale)
         .y_scale(props.y_scale)
         .accessibility_label(props.accessibility_label)
-        // A line over the marks at a point; a band's cursor is drawn
-        // behind the bars (below), as recharts draws it.
         .cross_line_class(move || {
             (props.cursor.get() && !band()).then(|| SharedString::from(CURSOR_LINE))
         })
@@ -463,8 +448,6 @@ pub fn ChartContainer(props: ChartContainerProps, cx: Scope<ChartContainerEvent>
         }))
 }
 
-/// The cursor of a band scale, behind the marks: the hovered row's band,
-/// placed as the scale places it (d3's `scaleBand`, centered).
 fn band_cursor(
     scale: Prop<Option<Scale>>,
     cursor: Prop<bool>,

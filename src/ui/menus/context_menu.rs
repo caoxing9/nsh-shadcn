@@ -80,9 +80,6 @@ pub fn ContextMenu(props: ContextMenuProps, cx: Scope<ContextMenuEvent>) -> impl
         .child(common::items_view(content_class, props.children))
 }
 
-// ---- parts (as dropdown_menu.rs's, by name) ----
-
-
 /// The props of [`ContextMenuItem`].
 #[derive(Debug, Clone, PartialEq, Props)]
 pub struct ContextMenuItemProps {

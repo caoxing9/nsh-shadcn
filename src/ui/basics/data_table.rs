@@ -60,7 +60,6 @@ pub enum SortDirection {
     Desc,
 }
 
-/// TanStack Table's default page size.
 const PAGE_SIZE: usize = 10;
 
 /// The state of a data table: sort, filters, hidden columns, selected rows
@@ -104,8 +103,6 @@ impl DataTableState {
         self
     }
 
-    // ---- sorting ----
-
     /// The direction `column` is sorted in, if the table is sorted by it
     /// (`column.getIsSorted()`).
     pub fn sorted(&self, column: &str) -> Option<SortDirection> {
@@ -134,8 +131,6 @@ impl DataTableState {
         self.page_index = 0;
     }
 
-    // ---- filtering ----
-
     /// `column`'s filter text, empty when it has none
     /// (`column.getFilterValue()`).
     pub fn filter_value(&self, column: &str) -> &str {
@@ -157,8 +152,6 @@ impl DataTableState {
         self.page_index = 0;
     }
 
-    // ---- column visibility ----
-
     /// Whether `column` shows (`column.getIsVisible()`): every column does
     /// until hidden.
     pub fn is_visible(&self, column: &str) -> bool {
@@ -172,8 +165,6 @@ impl DataTableState {
             self.hidden.push(SharedString::from(column.to_owned()));
         }
     }
-
-    // ---- row selection ----
 
     /// Whether the row `id` is selected (`row.getIsSelected()`).
     pub fn is_selected(&self, id: &str) -> bool {
@@ -225,8 +216,6 @@ impl DataTableState {
             .count()
     }
 
-    // ---- row models ----
-
     /// The rows the filters keep, sorted (TanStack's sorted row model of
     /// the filtered rows; `getFilteredRowModel().rows.length` is its
     /// length).
@@ -240,7 +229,6 @@ impl DataTableState {
             })
             .collect();
         if let Some((column, direction)) = &self.sorting {
-            // A stable sort: equal values keep the rows' order.
             kept.sort_by(|a, b| {
                 let order = compare(a.value(column), b.value(column));
                 match direction {
@@ -260,8 +248,6 @@ impl DataTableState {
             .take(self.page_size)
             .collect()
     }
-
-    // ---- pagination ----
 
     /// The current page, from 0.
     pub fn page_index(&self) -> usize {
@@ -305,8 +291,6 @@ impl DataTableState {
     }
 }
 
-/// TanStack's `includesString`: the value's text holds `query`, ignoring
-/// case.
 fn includes_string(value: DataTableValue<'_>, query: &str) -> bool {
     let query = query.to_lowercase();
     match value {
@@ -316,8 +300,6 @@ fn includes_string(value: DataTableValue<'_>, query: &str) -> bool {
     }
 }
 
-/// The order of two values: numbers by value, text alphanumerically,
-/// missing values last.
 fn compare(a: DataTableValue<'_>, b: DataTableValue<'_>) -> Ordering {
     use DataTableValue::*;
     match (a, b) {
@@ -331,8 +313,6 @@ fn compare(a: DataTableValue<'_>, b: DataTableValue<'_>) -> Ordering {
     }
 }
 
-/// TanStack's `alphanumeric`: lowercase text in runs of digits and of
-/// other characters, digit runs compared by value.
 fn alphanumeric(a: &str, b: &str) -> Ordering {
     let (a, b) = (a.to_lowercase(), b.to_lowercase());
     let (mut a, mut b) = (chunks(&a), chunks(&b));
@@ -354,7 +334,6 @@ fn alphanumeric(a: &str, b: &str) -> Ordering {
     }
 }
 
-/// `text` in runs of ASCII digits and of other characters.
 fn chunks(text: &str) -> impl Iterator<Item = &str> {
     let mut rest = text;
     std::iter::from_fn(move || {
@@ -374,7 +353,6 @@ fn chunks(text: &str) -> impl Iterator<Item = &str> {
 mod tests {
     use super::*;
 
-    /// shadcn's demo payments.
     struct Payment(&'static str, f64, &'static str, &'static str);
 
     impl DataTableRow for Payment {
@@ -480,10 +458,8 @@ mod tests {
         assert_eq!(s.page_index(), 2);
         assert_eq!(ids(s.page_rows(&DATA)), ["bhqecj4p"]);
         assert!(s.can_previous_page() && !s.can_next_page(&DATA));
-        // Select-all takes the page only.
         s.toggle_all_page_rows_selected(&DATA, true);
         assert_eq!(s.filtered_selected_count(&DATA), 1);
-        // A filter goes back to the first page.
         s.set_filter_value("status", "success");
         assert_eq!(s.page_index(), 0);
         s.previous_page();

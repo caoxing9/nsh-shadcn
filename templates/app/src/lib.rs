@@ -1,8 +1,3 @@
-//! The app: a sidebar beside the page it chooses.
-//!
-//! A page is a function in `src/pages/`. To add one, write it there, then
-//! add a variant to [`Page`] and its line in each `match` below.
-
 mod pages;
 mod settings;
 
@@ -17,7 +12,6 @@ fn native(registry: &mut Registry) {
     registry.register::<App>();
 }
 
-/// The pages of the sidebar.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 enum Page {
     Home,
@@ -45,13 +39,11 @@ impl Page {
     }
 }
 
-/// The root component (`nsh.json` `"root"`).
 #[component]
 pub fn App() -> impl IntoElement {
     let settings = Settings::load();
     settings.apply();
     let settings = signal(settings);
-    // State that outlives a page lives here, above the pages.
     let tasks = signal(pages::tasks::sample());
     let page = signal(Page::Home);
     provide_context(page);
@@ -59,7 +51,6 @@ pub fn App() -> impl IntoElement {
     let content = move || {
         view()
             .app_class("flex-1 bg-background text-base text-foreground")
-            // Clear of a phone's status bar and home indicator.
             .p_safe_area()
             .child(
                 ui::sidebar_provider()
@@ -87,8 +78,6 @@ pub fn App() -> impl IntoElement {
         .content(content)
 }
 
-/// The sidebar: a button per page. It collapses to icons (`mod+b`); on a
-/// phone it is a sheet, which goes once a page is chosen.
 #[component]
 fn Navigation() -> impl IntoElement {
     let page = use_context::<Signal<Page>>().expect("App provides the page");
@@ -118,7 +107,6 @@ fn Navigation() -> impl IntoElement {
         .child(ui::sidebar_rail())
 }
 
-/// The bar over the page: the sidebar's button and the page's title.
 fn header(page: Signal<Page>) -> View {
     view()
         .app_class("h-14 shrink-0 flex-row items-center gap-2 border-b border-border px-4")

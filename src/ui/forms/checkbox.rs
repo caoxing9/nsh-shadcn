@@ -26,7 +26,6 @@ use super::state::Controllable;
 use crate::cn::cn;
 use crate::icon::{IconName, icon};
 
-/// shadcn's root classes.
 const ROOT: &str = "size-4 shrink-0 rounded-[4px] border border-input shadow-xs transition-shadow \
     outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 \
     disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:border-destructive \
@@ -34,15 +33,10 @@ const ROOT: &str = "size-4 shrink-0 rounded-[4px] border border-input shadow-xs 
     checked:text-primary-foreground dark:bg-input/30 dark:aria-invalid:ring-destructive/40 \
     dark:checked:bg-primary focus-visible:checked:border-primary flex items-center justify-center";
 
-/// shadcn's indicator classes.
 const INDICATOR: &str = "grid place-content-center text-current transition-none";
 
-/// shadcn's check icon class.
 const CHECK: &str = "size-3.5";
 
-/// shadcn's `has-[>[data-slot=field-content]]:[&>[role=checkbox]]:mt-px`
-/// of a horizontal Field around it: it lines up with the content's first
-/// line.
 const IN_FIELD_WITH_CONTENT: &str = "mt-px";
 
 /// The props of [`Checkbox`].
@@ -75,7 +69,6 @@ pub enum CheckboxEvent {
     CheckedChange(bool),
 }
 
-/// Every class the root draws with, before the app's.
 pub(crate) fn root_classes(in_field_with_content: bool) -> SharedString {
     cn([
         ROOT,

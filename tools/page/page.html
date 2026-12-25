@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+__HEAD__
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23171717' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='3' width='18' height='18' rx='4'/%3E%3Cpath d='m8 9 3 3-3 3'/%3E%3Cpath d='M13 15h3'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script>
+__SCRIPT_THEME__</script>
+<style>
+__STYLES__</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="container header-inner">
+    <button class="icon-btn menu-btn" id="menu" aria-label="Open the menu">__ICON_menu__</button>
+    <a class="logo" href="./">__ICON_logo__<span>nsh-shadcn</span></a>
+    <nav class="top-nav" aria-label="Site">
+      <a href="./" data-nav="docs">Docs</a>
+      <a href="components/" data-nav="components">Components</a>
+      <a href="__REPO__/releases">Changelog</a>
+    </nav>
+    <div class="spacer"></div>
+    <button class="search-btn" id="open-search" aria-label="Search components">__ICON_search__<span>Search components…</span><kbd>⌘K</kbd></button>
+    <a class="version" href="__REPO__/releases/tag/v__VERSION__" title="nsh-shadcn __VERSION__ on NSH __NSH__">v__VERSION__</a>
+    <a class="icon-btn" href="__REPO__" aria-label="GitHub">__ICON_github__</a>
+    <button class="icon-btn" id="theme" aria-label="Toggle the theme"><span class="sun-icon">__ICON_sun__</span><span class="moon-icon">__ICON_moon__</span></button>
+  </div>
+</header>
+<div class="container layout">
+  <aside class="sidebar" id="sidebar" aria-label="Components">__SIDEBAR__</aside>
+  <div class="scrim" id="scrim"></div>
+  <main id="main">__MAIN__</main>
+</div>
+<footer>
+  <div class="container">
+    <span>nsh-shadcn __VERSION__ on <a href="https://nsh.dev">NSH</a> __NSH__ · MIT · Components after <a href="https://ui.shadcn.com">shadcn/ui</a>; not affiliated with it.</span>
+    <span><a href="__REPO__">Source on GitHub</a> · <a href="https://crates.io/crates/nsh-shadcn">crates.io</a></span>
+  </div>
+</footer>
+<div class="cmdk" id="cmdk" hidden>
+  <div class="cmdk-backdrop" id="cmdk-backdrop"></div>
+  <div class="cmdk-panel" role="dialog" aria-modal="true" aria-label="Search components">
+    <div class="cmdk-input">__ICON_search__<input id="cmdk-q" placeholder="Search components…" autocomplete="off" spellcheck="false"><kbd>Esc</kbd></div>
+    <div class="cmdk-list" id="cmdk-list" role="listbox"></div>
+    <div class="cmdk-foot"><span><kbd>↑</kbd><kbd>↓</kbd> to move</span><span><kbd>↵</kbd> to open</span></div>
+  </div>
+</div>
+<script>
+__SCRIPTS__</script>
+</body>
+</html>

@@ -12,9 +12,7 @@ use super::cls;
 use crate::cn::cn;
 
 const BASE: &str = "shrink-0 bg-border";
-/// `data-[orientation=horizontal]:h-px data-[orientation=horizontal]:w-full`.
 const HORIZONTAL: &str = "h-px w-full";
-/// `data-[orientation=vertical]:h-full data-[orientation=vertical]:w-px`.
 const VERTICAL: &str = "h-full w-px";
 
 /// Which way a separator runs: shadcn's `orientation`.

@@ -16,7 +16,6 @@ use super::cls;
 use crate::cn::cn;
 
 const BASE: &str = "flex items-center gap-2 text-sm leading-none font-medium select-none";
-/// `peer-disabled:…` / `group-data-[disabled=true]:…`.
 const DISABLED: &str = "cursor-not-allowed opacity-50";
 
 fn label_classes(disabled: bool) -> SharedString {

@@ -108,8 +108,6 @@ impl AlertDialogSize {
 
 const DESCRIPTION: &str = "text-sm text-muted-foreground";
 
-/// What the parts inside the content read: its size, and whether the
-/// header holds a media.
 #[derive(Clone, Copy)]
 struct Layout {
     size: Prop<AlertDialogSize>,
@@ -262,7 +260,6 @@ pub fn AlertDialogMedia(props: AlertDialogMediaProps) -> impl IntoElement {
     if let Some(layout) = layout {
         crate::report::report(layout.media, || true);
         let media = layout.media;
-        // `try_set`: the page around an open dialog can go first.
         cleanup(move || {
             media.try_set(false);
         });
@@ -358,7 +355,6 @@ pub(crate) fn register(registry: &mut Registry) {
 mod tests {
     use super::*;
 
-    /// Every class an alert dialog can draw with is one NSH knows.
     #[test]
     fn every_class_is_known_to_nsh() {
         let mut unknown = Vec::new();

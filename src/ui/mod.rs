@@ -14,7 +14,6 @@ mod variants;
 
 use nsh_core::prelude::*;
 
-/// Registers every component TSX imports from `nsh-shadcn`.
 pub(crate) fn register(registry: &mut Registry) {
     button::register(registry);
     basics::register(registry);

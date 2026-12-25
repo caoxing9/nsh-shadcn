@@ -1,39 +1,3 @@
-//! sidebar-07, "A sidebar that collapses to icons": shadcn's
-//! `blocks/sidebar-07/page.tsx` and its `components/` (`AppSidebar`,
-//! `TeamSwitcher`, `NavMain`, `NavProjects`, `NavUser`), with Sidebar,
-//! Collapsible, Dropdown Menu, Avatar, Breadcrumb and Separator.
-//!
-//! The classes are the block's, except:
-//!
-//! - `<…Trigger asChild><SidebarMenuButton>` is a `SidebarMenuButton`
-//!   with `in_trigger` in the trigger (the trigger takes the presses);
-//!   its `data-[state=open]:bg-sidebar-accent
-//!   data-[state=open]:text-sidebar-accent-foreground` apply while its
-//!   menu is open, from the menu's `onOpenChange`, and so does the
-//!   chevron's `group-data-[state=open]/collapsible:rotate-90` while its
-//!   collapsible is.
-//! - `<DropdownMenuTrigger asChild><SidebarMenuAction>` is the action
-//!   around the menu, whose trigger is the icon; the action's
-//!   `data-[state=open]:opacity-100` applies while the menu is open.
-//! - `group-data-[collapsible=icon]:hidden` (NavProjects) and
-//!   `group-has-data-[collapsible=icon]/sidebar-wrapper:h-12` (the header)
-//!   read `use_sidebar()`.
-//! - The menus' `w-(--radix-dropdown-menu-trigger-width) min-w-56` and
-//!   `w-48` are the widths they come to, on the view around the items
-//!   inside the popup's 1-point border: 237 points while the sidebar is
-//!   open (the trigger's 239 less the border), 222 (`min-w-56` less the
-//!   border) while collapsed, 190 (`w-48`). `rounded-lg` on the menus is
-//!   left out: the popup's radius is the menu's own (`rounded-md`).
-//! - `transition-[width,height]` is `transition` (NSH does not animate
-//!   layout); `min-h-[100vh] … md:min-h-min` (a phone's full screen, the
-//!   content's height from `md` up) are left out: NSH has no viewport
-//!   units nor `min-h-min`, and at this width the box's height is its
-//!   `flex-1`'s, as in the browser; `data-[orientation=vertical]:h-4` is
-//!   `h-4` (the separator is vertical).
-//! - The avatar shows its fallback ("CN"): the block's
-//!   `/avatars/shadcn.jpg` is not part of it. Its `border` is
-//!   `border-border` (NSH has no global border color).
-
 use nsh_core::prelude::*;
 use nsh_shadcn as ui;
 use ui::IconName as I;
@@ -90,7 +54,6 @@ const PROJECTS: [(&str, I); 3] = [
 const USER_NAME: &str = "shadcn";
 const USER_EMAIL: &str = "m@example.com";
 
-/// The page: the sidebar beside the inset with its header and content.
 pub fn page() -> View {
     view().flex_1().child(
         ui::sidebar_provider()
@@ -110,7 +73,6 @@ pub fn page() -> View {
     )
 }
 
-/// The page's `<header>`, lower while the sidebar is collapsed to icons.
 #[component]
 fn SiteHeader() -> impl IntoElement {
     let sidebar = ui::use_sidebar();
@@ -144,7 +106,6 @@ fn SiteHeader() -> impl IntoElement {
         )
 }
 
-/// shadcn's `AppSidebar`.
 fn app_sidebar() -> ui::SidebarElement {
     ui::sidebar()
         .collapsible(ui::SidebarCollapsible::Icon)
@@ -154,9 +115,6 @@ fn app_sidebar() -> ui::SidebarElement {
         .child(ui::sidebar_rail())
 }
 
-/// A menu's `w-(--radix-dropdown-menu-trigger-width) min-w-56`, inside its
-/// border: the trigger's width while the sidebar is open, `min-w-56`'s
-/// while it is collapsed to icons.
 fn trigger_width(sidebar: &Option<ui::UseSidebar>) -> Option<SharedString> {
     cls(if sidebar.as_ref().is_none_or(|s| s.open()) {
         "w-[237px]"
@@ -165,7 +123,6 @@ fn trigger_width(sidebar: &Option<ui::UseSidebar>) -> Option<SharedString> {
     })
 }
 
-/// `data-[state=open]:bg-sidebar-accent data-[state=open]:text-sidebar-accent-foreground`.
 fn open_look(open: bool) -> Option<SharedString> {
     cls(if open {
         "bg-sidebar-accent text-sidebar-accent-foreground"
@@ -174,7 +131,6 @@ fn open_look(open: bool) -> Option<SharedString> {
     })
 }
 
-/// shadcn's `TeamSwitcher`: the active team, and a menu to switch it.
 #[component]
 fn TeamSwitcher() -> impl IntoElement {
     let sidebar = ui::use_sidebar();
@@ -236,7 +192,6 @@ fn TeamSwitcher() -> impl IntoElement {
     ui::sidebar_menu().child(ui::sidebar_menu_item().child(menu))
 }
 
-/// shadcn's `NavMain`: the platform's sections, each opening its pages.
 fn nav_main() -> ui::SidebarGroupElement {
     let mut menu = ui::sidebar_menu();
     for item in &NAV_MAIN {
@@ -272,8 +227,6 @@ fn nav_main() -> ui::SidebarGroupElement {
     ui::sidebar_group().child(ui::sidebar_group_label("Platform")).child(menu)
 }
 
-/// shadcn's `NavProjects`: the projects, each with a menu of actions;
-/// hidden while the sidebar is collapsed to icons.
 #[component]
 fn NavProjects() -> impl IntoElement {
     let sidebar = ui::use_sidebar();
@@ -321,7 +274,6 @@ fn NavProjects() -> impl IntoElement {
         .child(menu)
 }
 
-/// The user's avatar and name, in the footer's button and its menu's label.
 fn user_row(row: &'static str) -> View {
     div(row)
         .child(
@@ -337,7 +289,6 @@ fn user_row(row: &'static str) -> View {
         )
 }
 
-/// shadcn's `NavUser`: the user, and a menu of their account.
 #[component]
 fn NavUser() -> impl IntoElement {
     let sidebar = ui::use_sidebar();

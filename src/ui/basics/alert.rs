@@ -27,18 +27,13 @@ use crate::icon::{IconSource, icon};
 
 const BASE: &str = "relative grid w-full grid-cols-[0_1fr] items-start gap-y-0.5 rounded-lg border \
     border-border px-4 py-3 text-sm";
-/// `has-[>svg]:grid-cols-[calc(var(--spacing)*4)_1fr] has-[>svg]:gap-x-3`.
 const WITH_ICON: &str = "grid-cols-[1rem_1fr] gap-x-3";
-/// `[&>svg]:size-4 [&>svg]:translate-y-0.5 [&>svg]:text-current`.
 const ICON: &str = "size-4 translate-y-0.5 text-current";
 const TITLE: &str = "col-start-2 line-clamp-1 min-h-4 font-medium tracking-tight";
 const DESCRIPTION: &str =
     "col-start-2 grid justify-items-start gap-1 text-sm text-muted-foreground";
-/// `[&_p]:leading-relaxed`: what a paragraph the app puts in a description
-/// takes.
 #[cfg(test)]
 const PARAGRAPH: &str = "leading-relaxed";
-/// `*:data-[slot=alert-description]:text-destructive/90`.
 const DESTRUCTIVE_DESCRIPTION: &str = "text-destructive/90";
 
 /// How an alert looks: shadcn's `variant`.
@@ -69,7 +64,6 @@ fn alert_classes(variant: AlertVariant, has_icon: bool) -> SharedString {
     ])
 }
 
-/// The alert's variant, for its description.
 #[derive(Clone, Copy)]
 struct AlertContext(Prop<AlertVariant>);
 

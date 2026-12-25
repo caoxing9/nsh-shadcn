@@ -38,7 +38,6 @@ def version(text):
 
 
 def current():
-    """The version of `nsh-core` in Cargo.toml (`nsh-core = "0.9.0"` or `nsh-core = { version = "0.9.0", … }`)."""
     with open(os.path.join(ROOT, "Cargo.toml"), encoding="utf-8") as fh:
         text = fh.read()
     m = re.search(rf'^{CRATE}\s*=\s*(?:"([^"]+)"|\{{[^}}]*version\s*=\s*"([^"]+)")', text, re.M)

@@ -56,7 +56,6 @@ pub enum TabsListVariant {
     Line,
 }
 
-/// What a tab list's parts find of their [`Tabs`].
 #[derive(Clone)]
 struct TabsContext {
     value: Memo<SharedString>,
@@ -64,11 +63,9 @@ struct TabsContext {
     orientation: TabsOrientation,
 }
 
-/// What a [`TabsTrigger`] finds of its [`TabsList`].
 #[derive(Clone, Copy)]
 struct ListContext(TabsListVariant);
 
-/// shadcn's `Tabs` classes.
 pub(crate) fn tabs_classes(orientation: TabsOrientation) -> &'static str {
     match orientation {
         TabsOrientation::Horizontal => "flex gap-2 flex-col",
@@ -76,7 +73,6 @@ pub(crate) fn tabs_classes(orientation: TabsOrientation) -> &'static str {
     }
 }
 
-/// shadcn's `tabsListVariants`.
 pub(crate) fn list_classes(variant: TabsListVariant, orientation: TabsOrientation) -> SharedString {
     cn([
         "inline-flex w-fit items-center justify-center rounded-lg p-[3px] text-muted-foreground",
@@ -91,7 +87,6 @@ pub(crate) fn list_classes(variant: TabsListVariant, orientation: TabsOrientatio
     ])
 }
 
-/// shadcn's `TabsTrigger` classes.
 pub(crate) fn trigger_classes(variant: TabsListVariant, orientation: TabsOrientation) -> SharedString {
     cn([
         "relative inline-flex flex-auto items-center justify-center gap-1.5 \
@@ -113,12 +108,10 @@ pub(crate) fn trigger_classes(variant: TabsListVariant, orientation: TabsOrienta
                  dark:selected:border-transparent dark:selected:bg-transparent"
             }
         },
-        // `group` for the underline's `group-selected:`.
         "group",
     ])
 }
 
-/// The line variant's underline: shadcn's `after:` classes.
 pub(crate) fn underline_classes(orientation: TabsOrientation) -> &'static str {
     match orientation {
         TabsOrientation::Horizontal => {

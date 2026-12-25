@@ -74,26 +74,14 @@ const MONTHS: [&str; 12] = [
 ];
 const WEEKDAYS: [&str; 7] = ["Su", "Mo", "Tu", "We", "Th", "Fr", "Sa"];
 
-/// shadcn's root classes (`root`, the calendar's own).
 pub(crate) const ROOT: &str = "bg-background p-3 w-fit flex flex-col gap-4";
-/// shadcn's `month_caption` (with the `nav` at its ends).
 pub(crate) const HEADER: &str = "flex h-8 w-full items-center justify-center";
-/// shadcn's `dropdowns`, around the caption in the dropdown layout.
 pub(crate) const HEADER_DROPDOWN: &str =
     "flex h-8 w-full items-center justify-center text-sm font-medium";
-/// shadcn's `months`.
 pub(crate) const BODY: &str = "relative flex flex-col gap-4 md:flex-row";
-/// shadcn's `month` (and `month_grid`): a column of the weekdays and
-/// weeks, `-mt-2` taking back the weekdays' `mt-2`.
 pub(crate) const MONTH: &str = "flex w-full flex-col -mt-2";
-/// shadcn's `week` (`nsh_base` gives the weekdays the same row class),
-/// without `flex`: the row is `nsh_base`'s, and a `display` of the app's
-/// would show the sixth week it hides in a month of five.
 pub(crate) const ROW: &str = "mt-2 w-full";
 
-/// Every item's classes: react-day-picker's day cell (`day`, `today`,
-/// `outside`, `range_start`, `range_middle`, `range_end`, `disabled`), and
-/// the `group` its content reads.
 pub(crate) fn item_classes(show_outside_days: bool) -> SharedString {
     cn([
         "group relative flex items-center justify-center p-0 text-center select-none \
@@ -104,26 +92,20 @@ pub(crate) fn item_classes(show_outside_days: bool) -> SharedString {
         "data-range-start:rounded-l-md data-range-start:bg-accent",
         "data-range-middle:rounded-none",
         "data-range-end:rounded-r-md data-range-end:bg-accent",
-        // `[&:first-child[data-selected=true]_button]:rounded-l-md` and
-        // `last-child`'s: a range's band is rounded at the week's ends.
         "overflow-hidden first:rounded-l-md last:rounded-r-md",
         "focus-visible:z-10 focus-visible:rounded-md focus-visible:ring-[3px] focus-visible:ring-ring/50",
         if show_outside_days { "" } else { "data-outside:invisible" },
     ])
 }
 
-/// The ghost button's classes (`buttonVariants({ variant: "ghost" })`),
-/// following the item's states.
 const GHOST: &str = "inline-flex shrink-0 items-center justify-center gap-2 rounded-md text-sm \
     font-medium whitespace-nowrap transition-all outline-none group-hover:bg-accent \
     group-hover:text-accent-foreground dark:group-hover:bg-accent/50";
 
-/// shadcn's `button_previous` / `button_next`.
 pub(crate) fn nav_classes() -> SharedString {
     cn([GHOST, "size-8 p-0 select-none group-disabled:opacity-50"])
 }
 
-/// shadcn's `CalendarDayButton`.
 pub(crate) fn day_classes() -> SharedString {
     cn([
         GHOST,
@@ -139,29 +121,22 @@ pub(crate) fn day_classes() -> SharedString {
     ])
 }
 
-/// shadcn's `weekday`.
 pub(crate) const WEEKDAY: &str =
     "flex-1 rounded-md text-[0.8rem] leading-normal font-normal text-muted-foreground select-none";
-/// shadcn's `caption_label` in the label layout.
 pub(crate) const CAPTION_LABEL: &str = "font-medium select-none text-sm";
-/// shadcn's `dropdown_root` and `caption_label` in the dropdown layout.
 pub(crate) const DROPDOWN_ROOT: &str = "relative rounded-md border border-input shadow-xs";
 pub(crate) const DROPDOWN_LABEL: &str =
     "font-medium select-none flex h-8 items-center gap-1 rounded-md pr-1 pl-2 text-sm";
 pub(crate) const DROPDOWN_CHEVRON: &str = "size-3.5 text-muted-foreground";
-/// A month or a year of `nsh_base`'s month and year views.
 pub(crate) fn picker_classes() -> SharedString {
     cn([GHOST, "h-8 w-full px-2 group-selected:bg-primary group-selected:text-primary-foreground"])
 }
 
-/// The width of each month's title with `months` months: the months
-/// (`size-8` days, `gap-4` between) less the two arrows, shared.
 fn title_width(months: u32) -> f32 {
     let months = months.max(1) as f32;
     (months * 7.0 * 32.0 + (months - 1.0) * 16.0 - 2.0 * 32.0) / months
 }
 
-/// What an item shows, by kind.
 fn render(entry: &CalendarEntry, layout: CalendarCaptionLayout, months: u32) -> AnyElement {
     let class = |c: &str| Some(SharedString::from(c.to_owned()));
     let month_name = |m: i32| MONTHS[((m - 1).clamp(0, 11)) as usize];
@@ -176,7 +151,6 @@ fn render(entry: &CalendarEntry, layout: CalendarCaptionLayout, months: u32) -> 
                 .child(icon(name).app_class(class("size-4")))
                 .into_element()
         }
-        // With several months, each month's title: "January 2022".
         CalendarItemKind::MonthToggle if months > 1 && layout == CalendarCaptionLayout::Label => {
             view()
                 .w(px(title_width(months)))
@@ -192,7 +166,6 @@ fn render(entry: &CalendarEntry, layout: CalendarCaptionLayout, months: u32) -> 
             let gap = if month { "" } else { "ml-1.5" };
             match layout {
                 CalendarCaptionLayout::Label => {
-                    // A space between the month and the year.
                     let (label, space) = if month {
                         (month_name(entry.value).to_owned(), "")
                     } else {
@@ -348,7 +321,6 @@ mod tests {
 
     #[test]
     fn month_titles_share_the_row_between_the_arrows() {
-        // Two months: 2 × 224 + 16 between, less the two 32-point arrows.
         assert_eq!(title_width(2), 200.0);
         assert_eq!(title_width(3), (3.0 * 224.0 + 32.0 - 64.0) / 3.0);
     }

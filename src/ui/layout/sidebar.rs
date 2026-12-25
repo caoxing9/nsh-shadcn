@@ -169,7 +169,6 @@ pub enum SidebarMenuSubButtonSize {
     Md,
 }
 
-/// The sidebar's state, which every part reads: shadcn's `useSidebar()`.
 #[derive(Clone)]
 struct SidebarContext {
     open: Memo<bool>,
@@ -177,13 +176,10 @@ struct SidebarContext {
     side: Signal<SidebarSide>,
     variant: Signal<SidebarVariant>,
     collapsible: Signal<SidebarCollapsible>,
-    /// The window is narrower than [`MOBILE_BREAKPOINT`].
     is_mobile: Memo<bool>,
-    /// The mobile sheet is open.
     open_mobile: Signal<bool>,
 }
 
-/// `useIsMobile()`'s `MOBILE_BREAKPOINT`: narrower windows show the sheet.
 const MOBILE_BREAKPOINT: f32 = 768.0;
 
 impl SidebarContext {
@@ -266,19 +262,13 @@ pub fn use_sidebar() -> Option<UseSidebar> {
     SidebarContext::find().map(|ctx| UseSidebar { ctx })
 }
 
-/// What a [`SidebarMenuItem`]'s button and action know of each other
-/// (shadcn's `group-has-*` and `peer-data-*` selectors).
 #[derive(Clone, Copy)]
 struct MenuItemContext {
-    /// Actions in the item.
     actions: Signal<u32>,
-    /// The button's size.
     size: Signal<SidebarMenuButtonSize>,
-    /// The button is active.
     active: Signal<bool>,
 }
 
-/// The sidebar's state as a part reads it.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
 pub(crate) struct State {
     pub(crate) open: bool,
@@ -288,7 +278,6 @@ pub(crate) struct State {
 }
 
 impl State {
-    /// `data-collapsible`: how it collapsed, while collapsed.
     fn collapsed(self) -> Option<SidebarCollapsible> {
         (!self.open && self.collapsible != SidebarCollapsible::None).then_some(self.collapsible)
     }
@@ -324,7 +313,6 @@ fn state(ctx: &Option<SidebarContext>) -> State {
     })
 }
 
-/// shadcn's `SidebarProvider` wrapper.
 pub(crate) fn wrapper_classes(state: State) -> SharedString {
     cn([
         "flex min-h-svh w-full overflow-hidden",
@@ -332,13 +320,9 @@ pub(crate) fn wrapper_classes(state: State) -> SharedString {
     ])
 }
 
-/// shadcn's `Sidebar` with `collapsible="none"`.
 pub(crate) const STATIC: &str = "flex h-full w-[256px] flex-col bg-sidebar text-sidebar-foreground";
-/// shadcn's outer `Sidebar` element (`md:block`).
 pub(crate) const OUTER: &str = "group block text-sidebar-foreground relative";
 
-/// The mobile sheet: `SheetContent`'s classes on its side, then the
-/// sidebar's (`w-(--sidebar-width)`, 18rem there, and no padding).
 pub(crate) fn sheet_classes(side: SidebarSide) -> SharedString {
     cn([
         "fixed z-50 flex flex-col gap-4 shadow-lg transition ease-in-out text-base",
@@ -349,11 +333,8 @@ pub(crate) fn sheet_classes(side: SidebarSide) -> SharedString {
         "w-[288px] bg-sidebar p-0 text-sidebar-foreground",
     ])
 }
-/// The sheet's overlay (`SheetOverlay`).
 pub(crate) const SHEET_OVERLAY: &str = "fixed inset-0 z-50 bg-black/50";
 
-/// A button's tooltip: `TooltipContent`'s classes and its arrow's, on the
-/// right, and its entrance and exit.
 const TOOLTIP: &str = "relative z-50 w-fit rounded-md bg-foreground px-3 py-1.5 text-xs text-balance \
     text-background";
 const TOOLTIP_ARROW: &str = "z-50 size-2.5 rotate-45 rounded-[2px] bg-foreground absolute top-1/2 \
@@ -368,7 +349,6 @@ pub(crate) const MENU_SKELETON: &str = "flex h-8 items-center gap-2 rounded-md p
 pub(crate) const MENU_SKELETON_ICON: &str = "animate-pulse bg-accent size-4 rounded-md";
 pub(crate) const MENU_SKELETON_TEXT: &str = "animate-pulse rounded-md bg-accent h-4 flex-1";
 
-/// shadcn's `SidebarGroupAction`.
 pub(crate) fn group_action_classes(state: State) -> SharedString {
     cn([
         "absolute top-3.5 right-3 flex aspect-square w-5 items-center justify-center rounded-md p-0 \
@@ -378,7 +358,6 @@ pub(crate) fn group_action_classes(state: State) -> SharedString {
     ])
 }
 
-/// shadcn's `SidebarMenuBadge`, beside a button of `size`, active or not.
 pub(crate) fn menu_badge_classes(
     size: SidebarMenuButtonSize,
     button_active: bool,
@@ -401,7 +380,6 @@ pub(crate) fn menu_badge_classes(
     ])
 }
 
-/// shadcn's `sidebar-gap`: the room the sidebar takes in the layout.
 pub(crate) fn gap_classes(state: State) -> SharedString {
     cn([
         "relative w-[256px] bg-transparent duration-200 ease-linear",
@@ -414,7 +392,6 @@ pub(crate) fn gap_classes(state: State) -> SharedString {
     ])
 }
 
-/// shadcn's `sidebar-container`.
 pub(crate) fn container_classes(state: State) -> SharedString {
     cn([
         "absolute inset-y-0 z-10 h-full w-[256px] duration-200 ease-linear flex",
@@ -437,7 +414,6 @@ pub(crate) fn container_classes(state: State) -> SharedString {
     ])
 }
 
-/// shadcn's `sidebar-inner`.
 pub(crate) fn inner_classes(state: State) -> SharedString {
     cn([
         "flex h-full w-full flex-col bg-sidebar",
@@ -449,7 +425,6 @@ pub(crate) fn inner_classes(state: State) -> SharedString {
     ])
 }
 
-/// shadcn's `SidebarInset`.
 pub(crate) fn inset_classes(state: State) -> SharedString {
     cn([
         "relative flex w-full flex-1 flex-col bg-background",
@@ -469,7 +444,6 @@ pub(crate) const GROUP_CONTENT: &str = "w-full text-sm";
 pub(crate) const MENU: &str = "flex w-full min-w-0 flex-col gap-1";
 pub(crate) const MENU_ITEM: &str = "group/menu-item relative";
 
-/// shadcn's `SidebarContent`.
 pub(crate) fn content_classes(state: State) -> SharedString {
     cn([
         "flex min-h-0 flex-1 flex-col gap-2",
@@ -477,7 +451,6 @@ pub(crate) fn content_classes(state: State) -> SharedString {
     ])
 }
 
-/// shadcn's `SidebarGroupLabel`.
 pub(crate) fn group_label_classes(state: State) -> SharedString {
     cn([
         "flex h-8 shrink-0 items-center rounded-md px-2 text-xs font-medium \
@@ -487,8 +460,6 @@ pub(crate) fn group_label_classes(state: State) -> SharedString {
     ])
 }
 
-/// shadcn's `sidebarMenuButtonVariants`, active or not, with an action
-/// beside it in its item or not.
 pub(crate) fn menu_button_classes(
     variant: SidebarMenuButtonVariant,
     size: SidebarMenuButtonSize,
@@ -532,7 +503,6 @@ pub(crate) fn menu_button_classes(
     ])
 }
 
-/// shadcn's `SidebarMenuAction`, beside a button of `size`, active or not.
 pub(crate) fn menu_action_classes(
     show_on_hover: bool,
     size: SidebarMenuButtonSize,
@@ -562,7 +532,6 @@ pub(crate) fn menu_action_classes(
     ])
 }
 
-/// shadcn's `SidebarMenuSub`.
 pub(crate) fn menu_sub_classes(state: State) -> SharedString {
     cn([
         "mx-3.5 flex min-w-0 translate-x-px flex-col gap-1 border-l border-sidebar-border px-2.5 \
@@ -573,7 +542,6 @@ pub(crate) fn menu_sub_classes(state: State) -> SharedString {
 
 pub(crate) const MENU_SUB_ITEM: &str = "group/menu-sub-item relative";
 
-/// shadcn's `SidebarMenuSubButton`.
 pub(crate) fn menu_sub_button_classes(size: SidebarMenuSubButtonSize, active: bool, state: State) -> SharedString {
     cn([
         "flex h-7 min-w-0 -translate-x-px items-center gap-2 overflow-hidden rounded-md px-2 \
@@ -593,10 +561,8 @@ pub(crate) fn menu_sub_button_classes(size: SidebarMenuSubButtonSize, active: bo
     ])
 }
 
-/// The sub button's `[&>svg]:size-4 [&>svg]:shrink-0 [&>svg]:text-sidebar-accent-foreground`.
 pub(crate) const MENU_SUB_ICON: &str = "size-4 shrink-0 text-sidebar-accent-foreground";
 
-/// shadcn's `SidebarRail`.
 pub(crate) fn rail_classes(state: State) -> SharedString {
     cn([
         "group/rail absolute inset-y-0 z-20 w-4 -translate-x-1/2 transition-all ease-linear flex",
@@ -621,7 +587,6 @@ pub(crate) fn rail_classes(state: State) -> SharedString {
     ])
 }
 
-/// The rail's `after:` line.
 pub(crate) fn rail_line_classes(state: State) -> SharedString {
     cn([
         "absolute inset-y-0 left-1/2 w-[2px] group-hover/rail:bg-sidebar-border",
@@ -740,14 +705,11 @@ pub fn Sidebar(props: SidebarProps, _cx: Scope<NoEvent>) -> impl IntoElement {
         .into_element()
 }
 
-/// The sidebar of a narrow window: shadcn's `Sheet` and `SheetContent` on
-/// the sidebar's side, without its close button.
 fn sheet(ctx: Option<SidebarContext>, children: Prop<Children>) -> AnyElement {
     let Some(ctx) = ctx else {
         return children.into_element();
     };
     let (open, side) = (ctx.open_mobile, ctx.side);
-    // Gone with the narrow window: it does not come back open.
     cleanup(move || {
         open.try_set(false);
     });
@@ -1437,9 +1399,6 @@ mod tests {
         assert!(unknown.is_empty(), "classes NSH does not know: {unknown:?}");
     }
 
-    /// An action in the item makes room for itself (`pr-8`), which the
-    /// collapsed sidebar's `p-2!` overrides; the action and the sub-menu
-    /// hide while collapsed to icons; the action sits by the button's size.
     #[test]
     fn parts_follow_the_item_and_the_sidebar() {
         let open = State { open: true, collapsible: SidebarCollapsible::Icon, ..State::default() };

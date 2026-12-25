@@ -1,5 +1,3 @@
-//! Settings: light and dark, and the theme's color.
-
 use nsh_core::prelude::*;
 use nsh_shadcn::theme::ThemeColor;
 use nsh_shadcn::{self as ui, SelectItem, SelectValue};

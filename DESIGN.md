@@ -54,6 +54,30 @@ own parser (`nsh_core::tailwind::parse`, on the default theme) and fails on
 any class NSH does not know: an unknown class would otherwise be dropped at
 run time with a log line.
 
+## Reasons behind the code
+
+The code has no comments. These are the choices a name cannot explain; do not undo them without reading why.
+
+- **A dialog is centered by a flex box** (`CENTER` in `overlays/dialog.rs`), not shadcn's `translate-[-50%]`: NSH's
+  translate moves what is drawn, not the box that takes presses, so the lower half of a tall dialog could not be pressed.
+- **A part tells its parent about itself through `report`** (`src/report.rs`), an untracked write in an effect: NSH's
+  debug builds warn about a write in a component's body, untracked or not, in every app that has the part.
+- **A tooltip is on the trigger's wrapper**: a slot's holder hands listeners and props to the app's element, but not a
+  tooltip.
+- **The week row of a calendar has no `flex`**: a `display` of ours would show the sixth week `nsh_base` hides.
+- **Resizable panels take their percentages as flex bases**: when each has one, `nsh_base` grows them in proportion.
+- **An alert dialog sets its state with `try_set`**: the page around an open dialog can go before the dialog does.
+- **A toast from JS is shown in a task of the core**: a JS call runs outside the reactive runtime. Its id returns at once.
+- **Toasts advance only while they are mounted**, and pause while the stack is expanded.
+- **A message scroller with `auto_scroll` stops holding the anchored turn once the reply fills the viewport**, and
+  follows the end instead, as shadcn's hand-off does.
+- **A panic in a cleanup ends a web app**, where natively it is only logged: `overlays/open.rs` tests that a page with an
+  open modal can go. The test waits until the modal was seen, not for a time, which a slow machine outlasts.
+- **A chart's band cursor is behind the bars and its line cursor over them**, as recharts draws them.
+- **Spinners and skeletons move in screenshots**: NSH on macOS animates them under reduced motion too, so they differ
+  from the reference from run to run.
+- **Gallery and example roots set `text-base`**, a browser page's body text.
+
 ## API
 
 - `src/ui/<family>/<name>.rs`: one `#[component]` per shadcn part, its props named

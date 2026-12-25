@@ -1,5 +1,3 @@
-// Every example of components/ draws. With `--target macos` (or another platform) each is also drawn to
-// examples/tsx/shots/<id>.png, to look at (not committed).
 import { open, test } from "nsh/test";
 
 const ids = [
@@ -73,11 +71,9 @@ test("every example draws", async () => {
   for (const id of ids) {
     await ui.waitFor(`Example: ${id}`);
     await ui.screenshot(`shots/${id}.png`).catch((error) => {
-      // Headless draws nothing: there the examples only have to run.
       if (!`${error}`.includes("needs a real platform")) throw error;
     });
     await ui.press("Next");
   }
-  // Past the last one it starts again: the list above has them all.
   await ui.waitFor(`Example: ${ids[0]}`);
 });

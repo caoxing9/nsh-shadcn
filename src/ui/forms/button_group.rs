@@ -26,9 +26,7 @@ use crate::cn::cn;
 use crate::icon::{IconSource, icon};
 use crate::ui::button::{ButtonElement, ButtonVariant};
 
-/// shadcn's base classes of a group.
 const ROOT: &str = "flex w-fit items-stretch";
-/// `has-[>[data-slot=button-group]]:gap-2`.
 const NESTED: &str = "gap-2";
 
 /// How a group runs: shadcn's `orientation`.
@@ -42,8 +40,6 @@ pub enum ButtonGroupOrientation {
     Vertical,
 }
 
-/// The classes the group's selectors give a child: `bordered` children
-/// get their first edge's border back at the start.
 pub(crate) fn item_classes(orientation: ButtonGroupOrientation, bordered: bool) -> &'static str {
     match (orientation, bordered) {
         (ButtonGroupOrientation::Horizontal, true) => {
@@ -65,7 +61,6 @@ pub(crate) fn item_classes(orientation: ButtonGroupOrientation, bordered: bool) 
     }
 }
 
-/// What a [`ButtonGroup`] inside another tells it.
 #[derive(Clone, Copy)]
 struct GroupContext {
     holds_group: Signal<bool>,
@@ -84,7 +79,6 @@ pub struct ButtonGroupProps {
     pub children: Prop<Children>,
 }
 
-/// Every class a group draws with, before the app's.
 pub(crate) fn group_classes(
     orientation: ButtonGroupOrientation,
     holds_group: bool,
@@ -190,7 +184,6 @@ impl ButtonGroupElement {
     }
 }
 
-/// shadcn's ButtonGroupText classes.
 const TEXT: &str = "flex items-center gap-2 rounded-md border border-border bg-muted px-4 text-sm \
     font-medium shadow-xs";
 
@@ -225,7 +218,6 @@ pub fn ButtonGroupText(props: ButtonGroupTextProps, _cx: Scope<NoEvent>) -> impl
         .child(props.children)
 }
 
-/// `separator.tsx`'s classes, then ButtonGroupSeparator's, by orientation.
 const SEPARATOR_VERTICAL: &str =
     "shrink-0 bg-border h-full w-px relative m-0! self-stretch bg-input h-auto";
 const SEPARATOR_HORIZONTAL: &str =
@@ -242,8 +234,6 @@ pub fn ButtonGroupSeparator(
     _props: ButtonGroupSeparatorProps,
     _cx: Scope<NoEvent>,
 ) -> impl IntoElement {
-    // shadcn's default `orientation="vertical"` is the line across a
-    // horizontal group: the group's other way.
     let vertical_group = use_context::<GroupContext>()
         .is_some_and(|g| g.orientation.get_untracked() == ButtonGroupOrientation::Vertical);
     view()

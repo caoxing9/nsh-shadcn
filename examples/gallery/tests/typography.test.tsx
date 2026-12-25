@@ -1,9 +1,3 @@
-// Typography (shadcn's `typography-*.tsx` classes on the page's own
-// elements, on the basics family's page): every example shows, and
-// screenshots in light and dark, drawn by macOS (`nsh test --target macos`),
-// to compare with shadcn/ui's own (`reference/typography-{light,dark}.png`,
-// `reference/compare.html?c=typography`). Paths are relative to
-// examples/gallery.
 import { expect, open, test } from "nsh/test";
 
 const page = (colorScheme: "light" | "dark") =>

@@ -3,7 +3,6 @@
 
 use nsh_core::prelude::*;
 
-/// The classes of `parts` in order, empty parts left out.
 pub(crate) fn cn<'a>(parts: impl IntoIterator<Item = &'a str>) -> SharedString {
     let mut out = String::new();
     for part in parts {
@@ -19,10 +18,6 @@ pub(crate) fn cn<'a>(parts: impl IntoIterator<Item = &'a str>) -> SharedString {
     SharedString::from(out)
 }
 
-/// The classes of `classes` NSH does not know, parsed as an app with NSH's
-/// default theme (shadcn's neutral tokens) parses them. Every component's
-/// tests assert that this is empty for every class string it can draw with:
-/// an unknown class is dropped at run time with only a log line.
 #[cfg(test)]
 pub(crate) fn unknown_classes(classes: &str) -> Vec<String> {
     let mut theme = nsh_core::tailwind::Theme::default();

@@ -1,6 +1,3 @@
-// A settings screen built from nsh-shadcn's components in TSX: tabs, a card
-// with a form (fields, inputs, a select, switches), a dialog, a dropdown
-// menu, toasts and a light / dark switch.
 import { colorScheme, mount, Scroll, setColorScheme, signal, Text, View } from "nsh";
 import {
   Avatar,
@@ -129,7 +126,6 @@ function AccountTab() {
               onChange={(e) => email.set(e.value)}
               accessibilityLabel="Email"
             />
-            {/* Mounted only while invalid: an empty FieldError still takes a gap of the Field. */}
             <If when={emailInvalid()}>
               <FieldError errors={["Enter a valid email address."]} />
             </If>
@@ -242,8 +238,6 @@ function TeamTab() {
 
 function App() {
   return (
-    // shadcn's globals.css gives the body `bg-background text-foreground`: text the components
-    // leave uncolored (an outline or ghost button's label) inherits the foreground from here.
     <View class="flex-1 bg-background text-foreground">
       <Header />
       <Scroll class="flex-1" contentClass="items-center px-6 py-6">

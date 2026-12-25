@@ -17,11 +17,8 @@ ROOT = os.path.normpath(os.path.join(HERE, ".."))
 SHOTS = os.path.join(ROOT, "screenshots")
 OUT = os.path.join(ROOT, "site", "thumbs")
 
-# A screenshot is the 880 x 640 window at device scale 2: its title bar and
-# the page's header (title, theme switch) end at about y = 170; the window's
-# border and rounded corners take the outer pixels.
 CONTENT = (12, 172, 1748, 1268)
-SIZE = (800, 500)  # the card's image, at device scale 2 for a 400 x 250 card
+SIZE = (800, 500)
 PAD = 56
 THRESHOLD = 10
 

@@ -1,9 +1,3 @@
-//! The forms family's pages: the examples shadcn's docs show for each
-//! component, laid out with the classes `tools/reference/<id>.html` lays
-//! shadcn's own markup out with. Labels and separators, which another
-//! family ports, are drawn here with `label.tsx`'s and `separator.tsx`'s
-//! classes.
-
 use nsh_base::theme;
 use nsh_core::element::{ImageSrc, svg};
 use nsh_core::prelude::*;
@@ -81,35 +75,28 @@ pub fn pages() -> Vec<Page> {
     ]
 }
 
-/// A view drawing with `classes` (the reference's `<div class="…">`).
 fn div(classes: &'static str) -> View {
     view().app_class(Some(SharedString::from(classes)))
 }
 
-/// A text drawing with `classes`.
 fn p(content: &'static str, classes: &'static str) -> Text {
     text(content).app_class(Some(SharedString::from(classes)))
 }
 
-/// shadcn's `Label` (`label.tsx`'s classes).
 const LABEL: &str = "flex items-center gap-2 text-sm leading-none font-medium select-none";
 
-/// shadcn's `Label`.
 fn label(content: &'static str) -> View {
     div(LABEL).child(text(content))
 }
 
-/// Two columns of sections.
 fn columns(left: View, right: View) -> View {
     div("flex flex-row gap-8").child(left).child(right)
 }
 
-/// A column of sections.
 fn column() -> View {
     div("flex flex-1 flex-col gap-8")
 }
 
-/// A muted line of text the tests read.
 fn status(content: impl Fn() -> String + 'static) -> Text {
     text(content)
         .text_sm()
@@ -463,7 +450,6 @@ fn field() -> View {
     )
 }
 
-/// A radio option drawn as a card: a FieldLabel around a horizontal Field.
 fn choice_card(
     value: &'static str,
     title: &'static str,
@@ -532,8 +518,6 @@ fn slider() -> View {
     )
 }
 
-/// Lucide's bookmark filled and stroked blue, as shadcn's demo draws it
-/// while on (`*:[svg]:fill-blue-500 *:[svg]:stroke-blue-500`).
 fn blue_bookmark() -> AnyElement {
     let markup = IconName::Bookmark.svg_markup().replace(
         r#"fill="none" stroke="currentColor""#,
@@ -644,7 +628,6 @@ fn toggle() -> View {
     )
 }
 
-/// Bold, italic and underline in a toggle group.
 fn formatting(group: ui::ToggleGroupElement) -> View {
     div("flex flex-row").child(
         group

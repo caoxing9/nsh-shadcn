@@ -14,10 +14,8 @@ import re
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.normpath(os.path.join(HERE, ".."))
 
-# Pages whose parts are in a file of another name, or that are made of other components.
 SOURCES = {"textarea": ["src/ui/forms/input.rs"], "chart": ["src/ui/layout/chart.rs"]}
 ONLY = {"textarea": ["Textarea"], "input": ["Input"]}
-# What a page has besides components: the methods of these types and these functions, from this file.
 API = {
     "data-table": ("src/ui/basics/data_table.rs", ["DataTableState"], []),
     "sonner": ("src/ui/overlays/sonner.rs", ["SonnerToast"], ["toast", "dismiss", "dismiss_all"]),
@@ -25,7 +23,6 @@ API = {
     "sidebar": ("src/ui/layout/sidebar.rs", ["UseSidebar"], ["use_sidebar"]),
     "message-scroller": ("src/ui/chat/message_scroller.rs", ["MessageScrollerHandle"], ["use_message_scroller"]),
 }
-# TSX's declarations of the crate, which `nsh check` writes: the types the props name.
 TYPES = "examples/tsx/.nsh/types/nsh-shadcn.d.ts"
 COMPOSED = {
     "date-picker": ["popover", "calendar"],
@@ -47,7 +44,6 @@ def read(path):
 
 
 def docs(comment):
-    """A `///` comment as one line of Markdown, its intra-doc links as code."""
     text = " ".join(line.strip()[3:].strip() for line in comment.strip().split("\n") if line.strip())
     text = re.sub(r"\[(`[^`\]]+`)\](?:\([^)]*\))?", r"\1", text)
     return re.sub(r"\s+", " ", text).strip()
@@ -67,7 +63,6 @@ def kebab(name):
 
 
 def block(src, at):
-    """The text between the brace at or after `at` and the one that closes it."""
     start = src.index("{", at)
     depth = 0
     for i in range(start, len(src)):
@@ -78,7 +73,6 @@ def block(src, at):
 
 
 def split_args(text):
-    """`a, B<c, d>` at its top-level commas."""
     out, depth, current = [], 0, ""
     for ch in text:
         depth += {"<": 1, "(": 1, "[": 1, ">": -1, ")": -1, "]": -1}.get(ch, 0)
@@ -101,7 +95,6 @@ def rust_sources():
 
 
 def load():
-    """Every enum, props struct, event enum, component and constructor of the crate."""
     crate = {"enums": {}, "props": {}, "events": {}, "components": {}, "functions": [], "methods": {}}
     for path, src in rust_sources().items():
         src = re.split(r"#\[cfg\(test\)\]\nmod ", src)[0]
@@ -130,7 +123,6 @@ def load():
 
 
 def enum_values(body):
-    """[(the Rust variant, its TSX value, whether it is the default)]"""
     out, rename, default = [], None, False
     for line in body.split("\n"):
         line = line.strip()
@@ -166,7 +158,6 @@ def events(body):
 
 
 def ts_type(crate, kind):
-    """What TSX takes for the Rust type `kind`."""
     if m := re.match(r"Option<(.*)>$", kind):
         inner = ts_type(crate, m.group(1))
         return inner if inner.endswith("| null") or "JSX" in inner else f"{inner} | null"
@@ -181,7 +172,6 @@ def ts_type(crate, kind):
 
 
 def rust_type(crate, kind):
-    """The Rust side of a prop, in words of one line: an enum with its variants."""
     if kind == "Children":
         return ".child(..)"
     return kind
@@ -211,7 +201,6 @@ def table(rows, header):
 
 
 def tables(crate, name):
-    """A component's props and events: [(header, rows)], the cells in Markdown."""
     c = crate["components"][name]
     out = []
     props = crate["props"].get(c["props"], [])
@@ -237,23 +226,19 @@ def tables(crate, name):
 
 
 def part(crate, name):
-    """A component's section."""
     return "\n\n".join([f"### {name}", crate["components"][name]["docs"]]
                        + [table(rows, header) for header, rows in tables(crate, name)])
 
 
 def inline_html(text):
-    """A line of the Markdown above as HTML: only code spans are marked up."""
     return re.sub(r"`([^`]+)`", r"<code>\1</code>", html.escape(text, quote=False)).replace("\n", "<br>")
 
 
 def props_html(crate, c):
-    """The page's "Props and events" as HTML, for the docs site."""
     out = []
     for name in parts_of(crate, c["id"], c["path"]):
         out.append(f"<h3>{name}</h3><p>{inline_html(crate['components'][name]['docs'])}</p>")
         for header, rows in tables(crate, name):
-            # TSX's type over Rust's, in one column: the page is narrower than a Markdown reader.
             header = [header[0], "Type: TSX, Rust", *header[3:]]
             rows = [[row[0], f"{row[1]}\n{row[2]}", *row[3:]] for row in rows]
             head = "".join(f"<th>{h}</th>" for h in header)
@@ -263,7 +248,6 @@ def props_html(crate, c):
 
 
 def parts_of(crate, page_id, path):
-    """The components of a page, in the order of its file, the root first."""
     if page_id in COMPOSED:
         return []
     paths = SOURCES.get(page_id, [path])
@@ -272,7 +256,6 @@ def parts_of(crate, page_id, path):
 
 
 def constructors(crate, names):
-    """The functions that make `names`, and the shorthands their elements have."""
     lines = []
     for name in names:
         made = [f for f in crate["functions"] if re.search(r"-> (?:\w+::)*%sElement$" % name, f["sig"])]
@@ -286,7 +269,6 @@ def constructors(crate, names):
 
 
 def other_api(page_id):
-    """The signatures of what a page has besides components (`API`), each with its doc comment."""
     if page_id not in API:
         return ""
     path, types, functions = API[page_id]
@@ -311,10 +293,9 @@ def other_api(page_id):
 
 
 def named_types(crate, names):
-    """TSX's declarations of the types the props and events of `names` name, and of those they name in turn."""
     declared = dict((m.group(2), m.group(0).strip()) for m in re.finditer(
         r"(?ms)^(?:/\*\*(?:(?!\*/).)*\*/\n)?export (type|interface) (\w+)(?:.*?;$|[^\n]*\{.*?^\})", read(TYPES)))
-    declared.pop("IconName", None)  # every built-in icon's name: llms-full.txt lists them once
+    declared.pop("IconName", None)
     text = " ".join(ts_type(crate, f["type"]) for n in names for f in crate["props"][crate["components"][n]["props"]])
     text += " ".join(ts_type(crate, t) for n in names for e in crate["events"].get(crate["components"][n]["event"], [])
                      for t in e["types"])
@@ -335,7 +316,6 @@ def tsx_example(page_id):
 
 
 def component(crate, c, site, version, nsh):
-    """The page of the component `c` (an entry of preview.py's data)."""
     page_id, path = c["id"], c["path"]
     names = parts_of(crate, page_id, path)
     out = [

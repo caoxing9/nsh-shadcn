@@ -34,22 +34,15 @@ use crate::cn::cn;
 use crate::icon::{IconSource, icon};
 use crate::ui::button::{ButtonVariant, button as base_button};
 
-/// shadcn's InputGroup classes.
 const GROUP: &str = "group/input-group relative flex w-full items-center rounded-md border \
     border-input shadow-xs transition outline-none dark:bg-input/30 h-9 min-w-0 shrink \
     focus-within:border-ring focus-within:ring-[3px] focus-within:ring-ring/50";
-/// shadcn's error classes, while invalid.
 const GROUP_INVALID: &str = "border-destructive ring-destructive/20 dark:ring-destructive/40";
-/// shadcn's addon base classes.
 const ADDON: &str = "flex h-auto cursor-text items-center justify-center gap-2 py-1.5 text-sm \
     font-medium text-muted-foreground select-none";
-/// shadcn's InputGroupText classes.
 const TEXT: &str = "flex items-center gap-2 text-sm text-muted-foreground";
-/// shadcn's InputGroupButton base classes.
 const BUTTON: &str = "flex items-center gap-2 text-sm shadow-none";
-/// shadcn's InputGroupInput classes after Input's.
 const CONTROL_INPUT: &str = "flex-1 rounded-none border-0 bg-transparent shadow-none focus-visible:ring-0 dark:bg-transparent";
-/// shadcn's InputGroupTextarea classes after Textarea's.
 const CONTROL_TEXTAREA: &str = "flex-1 rounded-none border-0 bg-transparent py-3 shadow-none \
     focus-visible:ring-0 dark:bg-transparent";
 
@@ -72,7 +65,6 @@ pub enum InputGroupAddonAlign {
     BlockEnd,
 }
 
-/// What the parts of a group tell it.
 #[derive(Clone, Copy)]
 struct GroupContext {
     inline_start: Signal<bool>,
@@ -100,7 +92,6 @@ impl GroupContext {
     }
 }
 
-/// Every class the group draws with, before the app's.
 pub(crate) fn group_classes(textarea: bool, blocks: bool, invalid: bool) -> SharedString {
     cn([
         GROUP,
@@ -150,7 +141,6 @@ pub fn InputGroup(props: InputGroupProps, _cx: Scope<NoEvent>) -> impl IntoEleme
         .child(props.children)
 }
 
-/// What an addon's button tells it.
 #[derive(Clone, Copy)]
 struct AddonContext {
     has_button: Signal<bool>,
@@ -171,7 +161,6 @@ pub struct InputGroupAddonProps {
     pub children: Prop<Children>,
 }
 
-/// Every class an addon draws with, before the app's.
 pub(crate) fn addon_classes(
     align: InputGroupAddonAlign,
     has_button: bool,
@@ -277,7 +266,6 @@ impl InputGroupButtonSize {
     }
 }
 
-/// Every class a button draws with, after Button's.
 pub(crate) fn button_classes(size: InputGroupButtonSize) -> SharedString {
     cn([BUTTON, size.classes()])
 }
@@ -358,7 +346,6 @@ pub fn InputGroupText(props: InputGroupTextProps, _cx: Scope<NoEvent>) -> impl I
         }))
 }
 
-/// Every class the group's input draws with, before the app's.
 pub(crate) fn input_classes(
     start: bool,
     end: bool,
@@ -395,7 +382,6 @@ pub fn InputGroupInput(props: InputProps, cx: Scope<InputEvent>) -> impl IntoEle
     })
 }
 
-/// How much taller than its text the group's textarea is: its `py-3`.
 const CONTROL_TEXTAREA_CHROME: f32 = 2.0 * 12.0;
 
 /// shadcn's InputGroupTextarea: the group's field of several lines.
@@ -456,8 +442,6 @@ mod tests {
         assert!(unknown.is_empty(), "classes NSH does not know: {unknown:?}");
     }
 
-    /// TSX takes shadcn's values for `align` and `size` (`"inline-end"`,
-    /// `"icon-xs"`); the camel-case names of earlier versions are read too.
     #[test]
     fn values_are_shadcns() {
         let aligns: Vec<_> = [

@@ -34,9 +34,7 @@ const PAGINATION: &str = "mx-auto flex w-full justify-center";
 const CONTENT: &str = "flex flex-row items-center gap-1";
 const PREVIOUS: &str = "gap-1 px-2.5 sm:pl-2.5";
 const NEXT: &str = "gap-1 px-2.5 sm:pr-2.5";
-/// The button's `has-[>svg]:px-3`, which outranks `px-2.5` in CSS.
 const WITH_ICON: &str = "px-3";
-/// `hidden sm:block` of the words "Previous" and "Next".
 const WORD: &str = "hidden sm:block";
 const ICON: &str = "size-4";
 const ELLIPSIS: &str = "flex size-9 items-center justify-center";

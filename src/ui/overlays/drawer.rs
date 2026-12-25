@@ -76,8 +76,6 @@ impl DrawerDirection {
 
     fn header(self) -> &'static str {
         match self {
-            // Tailwind sorts `group-data-*` after the breakpoints, so the
-            // centered text wins over `md:text-left` at every width.
             DrawerDirection::Top | DrawerDirection::Bottom => {
                 "flex flex-col gap-0.5 p-4 text-center md:gap-1.5"
             }
@@ -87,13 +85,11 @@ impl DrawerDirection {
 }
 
 const CONTENT: &str = "group/drawer-content fixed z-50 flex h-auto flex-col bg-background text-base";
-/// The handle: `hidden` but at the bottom, where it is `block`.
 const HANDLE: &str = "mx-auto mt-4 h-2 w-[100px] shrink-0 rounded-full bg-muted";
 const FOOTER: &str = "mt-auto flex flex-col gap-2 p-4";
 const TITLE: &str = "font-semibold text-foreground";
 const DESCRIPTION: &str = "text-sm text-muted-foreground";
 
-/// The content's direction, which its header reads.
 #[derive(Clone, Copy)]
 struct Direction(Prop<DrawerDirection>);
 
@@ -263,7 +259,6 @@ pub(crate) fn register(registry: &mut Registry) {
 mod tests {
     use super::*;
 
-    /// Every class a drawer can draw with is one NSH knows.
     #[test]
     fn every_class_is_known_to_nsh() {
         let mut unknown = Vec::new();

@@ -54,7 +54,6 @@ use nsh_core::time::now;
 use crate::cn::cn;
 use crate::icon::{IconName, icon};
 
-/// How long a toast shows: sonner's `TOAST_LIFETIME`.
 const LIFETIME: Duration = Duration::from_millis(4000);
 
 const TOAST: &str = "flex w-full items-center gap-1.5 rounded-lg border border-border bg-popover \
@@ -67,8 +66,6 @@ const TITLE: &str = "font-medium leading-[1.5]";
 const DESCRIPTION: &str = "font-normal leading-[1.4] text-[#3f3f3f] dark:text-[#e8e8e8]";
 const BUTTON: &str = "ml-auto flex h-6 shrink-0 cursor-pointer items-center rounded-[4px] \
     bg-popover-foreground px-2 text-xs font-medium text-popover";
-/// Sonner's enter and exit: a toast at the bottom comes up from below its
-/// place, transparent, and goes back down.
 const STARTING: &str = "opacity-0 translate-y-full";
 const ENDING_BOTTOM: &str = "opacity-0 translate-y-full";
 const ENDING_TOP: &str = "opacity-0 -translate-y-full";
@@ -150,9 +147,6 @@ impl ToasterPosition {
         )
     }
 
-    /// Sonner's `[data-sonner-toaster]`: fixed `--offset` (24px) from its
-    /// corner, `--width` (356px) wide; below 600 points, 16 from the edges
-    /// and as wide as they leave.
     fn classes(self) -> &'static str {
         match self {
             ToasterPosition::TopLeft => {
@@ -187,12 +181,9 @@ impl ToasterPosition {
 pub type ToastId = u64;
 
 thread_local! {
-    /// The last toast id given out. Not a signal: TSX's `toast(..)` takes
-    /// its id in the JS call, outside the reactive runtime.
     static LAST_ID: std::cell::Cell<ToastId> = const { std::cell::Cell::new(0) };
 }
 
-/// A new toast id.
 fn next_id() -> ToastId {
     LAST_ID.with(|last| {
         last.set(last.get() + 1);
@@ -200,7 +191,6 @@ fn next_id() -> ToastId {
     })
 }
 
-/// What a toast shows.
 #[derive(Clone, Debug, PartialEq)]
 struct Shown {
     title: SharedString,
@@ -209,16 +199,12 @@ struct Shown {
     action: Option<SharedString>,
 }
 
-/// The toasts there are: one store per surface, as sonner's one store per
-/// page; the [`Toaster`] shows them.
-/// What the actions of the toasts run, by toast.
 type Actions = HashMap<ToastId, Rc<dyn Fn()>>;
 
 #[derive(Clone, Default)]
 struct Store {
     manager: Rc<RefCell<Option<ToastManager<ToastId, Shown>>>>,
     actions: Rc<RefCell<Actions>>,
-    /// Counts the changes the toaster shows.
     version: u64,
 }
 
@@ -226,7 +212,6 @@ fn store() -> Signal<Store> {
     global::<Store>()
 }
 
-/// Runs `f` on the manager, then shows what it changed.
 fn change<R>(f: impl FnOnce(&mut ToastManager<ToastId, Shown>) -> R) -> R {
     let store = store();
     let result = store.with_untracked(|s| {
@@ -380,8 +365,6 @@ pub fn Toaster(props: ToasterProps) -> impl IntoElement {
                 .unwrap_or_default()
         })
     });
-    // The lifecycle advances while toasts are mounted, paused while the
-    // stack is expanded.
     set_interval(Duration::from_millis(50), move || {
         let paused = untracked(|| state.is_expanded());
         let advanced = store.with_untracked(|s| {
@@ -427,7 +410,6 @@ pub fn Toaster(props: ToasterProps) -> impl IntoElement {
         )
 }
 
-/// One toast of the stack: sonner's `[data-sonner-toast]`.
 fn toast_item(
     item: ReadSignal<(ToastId, Shown, ToastTransitionStatus)>,
     position: Prop<ToasterPosition>,
@@ -498,21 +480,16 @@ fn toast_item(
         }))
 }
 
-// ---- The TSX functions -----------------------------------------------------
-
 /// What `toast(message, data)` takes in TSX after the message: sonner's
 /// `ExternalToast`, the options shadcn's examples use.
 #[derive(Clone, Default)]
 pub struct ToastData {
     description: Option<SharedString>,
-    /// The button's label and what it runs.
     action: Option<(SharedString, Callback<()>)>,
-    /// `None`: the type's default; `Some(None)`: until dismissed.
     duration: Option<Option<Duration>>,
     id: Option<ToastId>,
 }
 
-/// Field `key` of `value`: `None` when it is `undefined` or `null`.
 fn field<T: JsValue>(value: JsIn<'_>, key: &str) -> Result<Option<T>, PropError> {
     let owned = value.field(key)?;
     let field = owned.get();
@@ -580,8 +557,6 @@ impl JsValue for ToastData {
     }
 }
 
-/// The toast sonner's `toast(message, data)` (or `toast.success(..)`, …)
-/// makes in TSX, with its id.
 fn js_toast(kind: ToastType, message: String, data: Option<ToastData>) -> (ToastId, SonnerToast) {
     let data = data.unwrap_or_default();
     let mut toast = toast(message);
@@ -602,9 +577,6 @@ fn js_toast(kind: ToastType, message: String, data: Option<ToastData>) -> (Toast
     (id, toast.id(id))
 }
 
-/// Shows a toast from a JS call: its id at once, the toast in a task of
-/// the core (a JS call runs outside the reactive runtime), in order with
-/// what JS did before.
 fn show_from_js(kind: ToastType, message: String, data: Option<ToastData>, cx: CallCx) -> ToastId {
     let (id, toast) = js_toast(kind, message, data);
     cx.start(async move {
@@ -678,7 +650,6 @@ pub(crate) fn register(registry: &mut Registry) {
     registry.module::<ToastMembers>();
 }
 
-/// Every class a toast draws with, for the unit tests.
 #[cfg(test)]
 fn all_classes() -> SharedString {
     cn([
@@ -717,8 +688,6 @@ mod tests {
         assert!(unknown.is_empty(), "classes NSH does not know: {unknown:?}");
     }
 
-    /// TSX takes sonner's values for `position` (`"top-center"`); the
-    /// camel-case names of earlier versions are read too.
     #[test]
     fn positions_are_sonners_values() {
         let names: Vec<_> = [
@@ -738,8 +707,6 @@ mod tests {
         );
     }
 
-    /// TSX's `toast(message, data)` makes the toast Rust's builder does:
-    /// a new id each time (or the one asked for), the type, the options.
     #[test]
     fn js_toast_takes_sonners_options() {
         let (first, plain) = js_toast(ToastType::Default, "Saved".into(), None);

@@ -1,11 +1,4 @@
 #!/bin/sh
-# Makes a Rust app from templates/app: a sidebar, pages, settings with light,
-# dark and shadcn's themes, and UI tests.
-#
-#   curl -fsSL https://caoxing9.github.io/nsh-shadcn/new.sh | sh -s my-app
-#
-# The site serves this file (tools/site.sh). NSH_SHADCN_TEMPLATE names a local
-# template directory to use in place of GitHub's.
 set -eu
 
 die() {
@@ -39,7 +32,6 @@ main() {
     tar xzf "$archive" -C "$dir" --strip-components 3 "$root/templates/app"
   fi
 
-  # The template's own names, for the app's.
   id=$(printf %s "$slug" | tr -d -- -)
   for file in Cargo.toml nsh.json README.md src/main.rs src/lib.rs; do
     sed -e "s/com\.example\.myapp/com.example.$id/g" -e "s/my-app/$slug/g" -e "s/My App/$name/g" \
@@ -53,5 +45,4 @@ main() {
   echo "Run it:  cd \"$dir\" && nsh run"
 }
 
-# Last, so a download cut short runs nothing.
 main "$@"

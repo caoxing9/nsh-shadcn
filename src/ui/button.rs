@@ -16,7 +16,6 @@ use nsh_core::prelude::*;
 use crate::cn::cn;
 use crate::icon::{IconSource, icon};
 
-/// shadcn's base classes of every button.
 const BASE: &str = "inline-flex shrink-0 items-center justify-center gap-2 \
     rounded-md text-sm font-medium whitespace-nowrap transition-all outline-none \
     focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 \
@@ -92,7 +91,6 @@ pub enum ButtonSize {
 }
 
 impl ButtonSize {
-    /// shadcn's size classes; `has_icon` adds its `has-[>svg]:` padding.
     fn classes(self, has_icon: bool) -> &'static str {
         match (self, has_icon) {
             (ButtonSize::Default, false) => "h-9 px-4 py-2",
@@ -110,8 +108,6 @@ impl ButtonSize {
         }
     }
 
-    /// shadcn's `[&_svg:not([class*='size-'])]:size-*`: 12 points in the
-    /// extra small sizes, 16 elsewhere.
     fn icon_class(self) -> &'static str {
         match self {
             ButtonSize::Xs | ButtonSize::IconXs => "size-3",
@@ -128,8 +124,6 @@ pub fn button_variants(variant: ButtonVariant, size: ButtonSize) -> SharedString
     button_classes(variant, size, false)
 }
 
-/// Every class a button of `variant` and `size` draws with, before the
-/// app's.
 pub(crate) fn button_classes(variant: ButtonVariant, size: ButtonSize, has_icon: bool) -> SharedString {
     cn([BASE, variant.classes(), size.classes(has_icon)])
 }
@@ -250,8 +244,6 @@ pub(crate) fn register(registry: &mut Registry) {
 mod tests {
     use super::*;
 
-    /// Every class a button can draw with is one NSH knows: an unknown one
-    /// would be dropped at run time with only a log line.
     #[test]
     fn every_class_is_known_to_nsh() {
         let variants = [
@@ -287,8 +279,6 @@ mod tests {
         assert!(unknown.is_empty(), "classes NSH does not know: {unknown:?}");
     }
 
-    /// TSX takes shadcn's values for `size` (`"icon-sm"`); the camel-case
-    /// names of earlier versions (`"iconSm"`) are read too.
     #[test]
     fn sizes_are_shadcns_values() {
         let names: Vec<_> = [

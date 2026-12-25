@@ -1,12 +1,5 @@
 name: CI
 
-# The crate's unit tests and lints, and the gallery's UI tests in real
-# windows (`nsh test --target <platform>`), on macOS, Linux and Windows; and
-# an app made from the starter (templates/app) and the docs' TSX examples
-# (examples/tsx), on Linux.
-# The gallery's screenshots are uploaded as an artifact per platform; the
-# committed ones stay the macOS run's (CONTRIBUTING.md, "Screenshots").
-
 on:
   pull_request:
   push:
@@ -21,16 +14,26 @@ concurrency:
   cancel-in-progress: true
 
 env:
-  # Pinned: a new Rust's lints must not break CI on their own. Bump on purpose.
   RUST_VERSION: "1.100.1"
-  # The NSH CLI; keep it at the version of the `nsh-*` crates in Cargo.toml.
   NSH_VERSION: v0.11.0
-  # CI builds each crate once: no incremental state, no debug info.
   CARGO_INCREMENTAL: "0"
   CARGO_PROFILE_DEV_DEBUG: "0"
   CARGO_TERM_COLOR: always
 
 jobs:
+  comments:
+    name: No comments
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Rust, Python, shell, YAML, TOML and CSS
+        run: python3 -I tools/no_comments.py
+
+      - name: TypeScript, JavaScript and file names (oxlint)
+        run: npx --yes oxlint@1.99.0
+
   lib:
     name: Library (${{ matrix.os }})
     strategy:
@@ -82,8 +85,6 @@ jobs:
       run:
         shell: bash
     env:
-      # Windows: QuickJS is C, and bindgen needs libclang (the image's LLVM);
-      # rustc can overflow its default stack on the `windows` crate.
       LIBCLANG_PATH: ${{ matrix.target == 'windows' && 'C:\Program Files\LLVM\bin' || '' }}
       RUST_MIN_STACK: ${{ matrix.target == 'windows' && '268435456' || '' }}
     steps:
@@ -110,8 +111,6 @@ jobs:
           workspaces: examples/gallery -> target
           save-if: ${{ github.ref == 'refs/heads/main' }}
 
-      # The official installers (https://nsh.dev/docs/installation), pinned
-      # to a release.
       - name: Install the NSH CLI ${{ env.NSH_VERSION }} (macOS, Linux)
         if: matrix.target != 'windows'
         run: |
@@ -134,8 +133,6 @@ jobs:
         working-directory: examples/gallery
         run: cargo build --locked
 
-      # Every test file runs, then the job fails if any did. On Linux the
-      # windows open on a virtual X11 display, with a session bus for GTK.
       - name: Run the gallery's tests in ${{ matrix.target }} windows
         working-directory: examples/gallery
         run: |
@@ -205,7 +202,6 @@ jobs:
           nsh check
           nsh test tests/components.test.tsx
 
-      # Outside the repository, as a user's app is.
       - name: Make an app from the template
         run: |
           NSH_SHADCN_TEMPLATE="$PWD/templates/app" sh tools/new.sh "$RUNNER_TEMP/Starter App"

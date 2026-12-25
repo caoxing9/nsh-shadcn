@@ -1,7 +1,3 @@
-// The menus family: behavior, and screenshots of each page in light and
-// dark, drawn by macOS (`nsh test --target macos`), with its popup open, to
-// compare with shadcn/ui's own (`reference/<id>-{light,dark}.png`,
-// `reference/compare.html?c=<id>`). Paths are relative to examples/gallery.
 import { expect, open, test } from "nsh/test";
 
 const page = (id: string, colorScheme: "light" | "dark") =>
@@ -118,8 +114,6 @@ test("combobox: typing filters the list; a choice fills the input", async () => 
 for (const scheme of ["light", "dark"] as const) {
   test(`combobox: screenshot (${scheme})`, async () => {
     const app = await page("combobox", scheme);
-    // The trigger button at the input group's end (macOS reports no press
-    // on the input itself yet: nsh-base's combobox opens on it elsewhere).
     await app.press("id:framework", { position: { x: 240, y: 18 } });
     await app.waitFor("Astro");
     await app.wait(300);
@@ -165,15 +159,12 @@ test("navigation-menu: the pointer opens a content, moves it along and closes it
   const app = await page("navigation-menu", "light");
   await app.hover("text:Home");
   await app.waitFor("Introduction");
-  // Another content is open: the next opens at once, in its place.
   await app.hover("text:List");
   await app.waitFor("Learn how to use the library.");
   await app.waitUntil(() => !app.texts().includes("Introduction"));
-  // The pointer on the content keeps it open.
   await app.hover("text:Blog");
   await app.wait(400);
   expect(app.texts()).toContain("Blog");
-  // Away from the menu, it closes.
   await app.hover("text:Chosen: none");
   await app.waitUntil(() => !app.texts().includes("Blog"));
 });

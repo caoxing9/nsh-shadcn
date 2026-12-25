@@ -24,7 +24,6 @@ const LIST: &str = "flex flex-wrap items-center gap-1.5 text-sm text-muted-foreg
 const ITEM: &str = "inline-flex items-center gap-1.5";
 const LINK: &str = "transition-colors hover:text-foreground";
 const PAGE: &str = "font-normal text-foreground";
-/// `[&>svg]:size-3.5`.
 const SEPARATOR_ICON: &str = "size-3.5";
 const ELLIPSIS: &str = "flex size-9 items-center justify-center";
 const ELLIPSIS_ICON: &str = "size-4";

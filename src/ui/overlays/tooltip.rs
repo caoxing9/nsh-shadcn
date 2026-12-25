@@ -36,9 +36,6 @@ const CONTENT: &str = "relative z-50 w-fit rounded-md bg-foreground px-3 py-1.5 
     text-balance text-background";
 const ARROW: &str = "z-50 size-2.5 rotate-45 rounded-[2px] bg-foreground";
 
-/// Where the arrow sits on the content's edge facing the trigger: the
-/// middle of that edge, 7 points of its 10 inside the content (Radix's
-/// span outside the edge, moved back by `translate-y-[calc(-50%_-_2px)]`).
 fn arrow_place(side: Placement) -> &'static str {
     match side {
         Placement::Top => "absolute left-1/2 -ml-[5px] -bottom-[3px]",
@@ -48,7 +45,6 @@ fn arrow_place(side: Placement) -> &'static str {
     }
 }
 
-/// The side a tooltip is on, which its content's arrow reads.
 #[derive(Clone, Copy)]
 struct Side(Prop<Placement>);
 
@@ -94,9 +90,6 @@ pub enum TooltipEvent {
 #[component]
 pub fn Tooltip(props: TooltipProps, cx: Scope<TooltipEvent>) -> impl IntoElement {
     provide_context(Side(props.side));
-    // The tooltip is the wrapper's, around the app's element: a slot's
-    // holder hands its listeners and props to the app's element, but not
-    // an element's tooltip (the core's hint overlay).
     view()
         .tooltip(
             nsh_base::tooltip()
@@ -105,7 +98,6 @@ pub fn Tooltip(props: TooltipProps, cx: Scope<TooltipEvent>) -> impl IntoElement
                 .delay(props.delay_duration)
                 .placement(props.side)
                 .align(props.align)
-                // Radix's offset is the side offset and the arrow's height.
                 .offset(move || Points(props.side_offset.get() + 5.0))
                 .app_class(move || Some(SharedString::from(motion::transition(props.side.get()))))
                 .starting_class(move || Some(SharedString::from(motion::starting(props.side.get()))))

@@ -53,15 +53,11 @@ pub enum ScrollAreaType {
     Hover,
 }
 
-/// shadcn's root classes, and the clip Radix's inline style sets.
 pub(crate) const ROOT: &str = "relative overflow-hidden";
-/// shadcn's viewport classes.
 pub(crate) const VIEWPORT: &str = "size-full transition outline-none \
     focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-1";
-/// shadcn's thumb classes.
 pub(crate) const THUMB: &str = "relative flex-1 rounded-full bg-border";
 
-/// shadcn's `ScrollBar` classes, and the place Radix's inline style sets.
 pub(crate) fn bar_classes(orientation: ScrollAreaOrientation) -> SharedString {
     cn([
         "flex p-px transition-colors select-none",
@@ -76,7 +72,6 @@ pub(crate) fn bar_classes(orientation: ScrollAreaOrientation) -> SharedString {
     ])
 }
 
-/// What a [`ScrollBar`] finds of its [`ScrollArea`].
 #[derive(Clone, Copy)]
 struct AreaContext {
     target: ElementRef,

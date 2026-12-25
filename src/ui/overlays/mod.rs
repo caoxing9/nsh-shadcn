@@ -60,8 +60,6 @@ pub use sonner::{
 };
 pub use tooltip::{Tooltip, TooltipContent, TooltipContentElement, TooltipElement, TooltipEvent};
 
-// ---- Dialog ----------------------------------------------------------------
-
 /// A dialog: `dialog().trigger(button("Open").outline()).child(dialog_content()…)`.
 pub fn dialog() -> DialogElement {
     dialog::dialog()
@@ -97,8 +95,6 @@ pub fn dialog_description(text: impl Into<SharedString>) -> DialogDescriptionEle
 pub fn dialog_close(button: impl IntoElement) -> DialogCloseElement {
     dialog::dialog_close().button(button)
 }
-
-// ---- Alert dialog ----------------------------------------------------------
 
 /// An alert dialog: `alert_dialog().trigger(button("Delete")).child(alert_dialog_content()…)`.
 pub fn alert_dialog() -> AlertDialogElement {
@@ -145,8 +141,6 @@ pub fn alert_dialog_cancel(label: impl Into<SharedString>) -> AlertDialogCancelE
     alert_dialog::alert_dialog_cancel().label(label.into())
 }
 
-// ---- Sheet -----------------------------------------------------------------
-
 /// A sheet: `sheet().trigger(button("Open").outline()).child(sheet_content()…)`.
 pub fn sheet() -> SheetElement {
     sheet::sheet()
@@ -181,8 +175,6 @@ pub fn sheet_description(text: impl Into<SharedString>) -> SheetDescriptionEleme
 pub fn sheet_close(button: impl IntoElement) -> SheetCloseElement {
     sheet::sheet_close().button(button)
 }
-
-// ---- Drawer ----------------------------------------------------------------
 
 /// A drawer: `drawer().trigger(button("Open Drawer").outline()).child(drawer_content()…)`.
 pub fn drawer() -> DrawerElement {
@@ -219,8 +211,6 @@ pub fn drawer_close(button: impl IntoElement) -> DrawerCloseElement {
     drawer::drawer_close().button(button)
 }
 
-// ---- Popover ---------------------------------------------------------------
-
 /// A popover: `popover().trigger(button("Open").outline()).child(popover_content()…)`.
 pub fn popover() -> PopoverElement {
     popover::popover()
@@ -246,8 +236,6 @@ pub fn popover_description(text: impl Into<SharedString>) -> PopoverDescriptionE
     popover::popover_description().text(text.into())
 }
 
-// ---- Hover card ------------------------------------------------------------
-
 /// A hover card: `hover_card().trigger(button("@nextjs").link()).child(hover_card_content()…)`.
 pub fn hover_card() -> HoverCardElement {
     hover_card::hover_card()
@@ -257,8 +245,6 @@ pub fn hover_card() -> HoverCardElement {
 pub fn hover_card_content() -> HoverCardContentElement {
     hover_card::hover_card_content()
 }
-
-// ---- Tooltip ---------------------------------------------------------------
 
 /// A tooltip: `tooltip().trigger(button("Hover").outline()).child(tooltip_content("Add to library"))`.
 pub fn tooltip() -> TooltipElement {
@@ -270,14 +256,11 @@ pub fn tooltip_content(text: impl Into<SharedString>) -> TooltipContentElement {
     tooltip::tooltip_content().text(Some(text.into()))
 }
 
-// ---- Sonner ----------------------------------------------------------------
-
 /// Where the page's toasts show (sonner's `<Toaster />`); [`toast`] shows one.
 pub fn toaster() -> ToasterElement {
     sonner::toaster()
 }
 
-/// Registers this family's components for TSX (`nsh-shadcn`).
 pub(crate) fn register(registry: &mut Registry) {
     dialog::register(registry);
     alert_dialog::register(registry);

@@ -57,7 +57,6 @@ use nsh_core::prelude::*;
 use crate::cn::cn;
 use crate::report::report;
 
-/// `label.tsx`'s classes (FieldLabel is a `Label`).
 pub(crate) const LABEL: &str =
     "flex items-center gap-2 text-sm leading-none font-medium select-none";
 
@@ -68,34 +67,24 @@ pub struct FieldSetProps {
     pub children: Prop<Children>,
 }
 
-/// What a part placed directly in a [`FieldSet`] or [`FieldGroup`] tells
-/// it, and learns of it: CSS's child and sibling selectors.
 #[derive(Clone, Copy)]
 pub(crate) enum FieldParent {
-    /// Directly in a FieldSet.
     Set(SetSignals),
-    /// Directly in a FieldGroup.
     Group,
-    /// Anywhere else.
     Other,
 }
 
-/// What a FieldSet knows of its children.
 #[derive(Clone, Copy)]
 pub(crate) struct SetSignals {
-    /// The variant of its legend, when it has one.
     legend: Signal<Option<FieldLegendVariant>>,
-    /// It holds a radio group (`has-[>[data-slot=radio-group]]:gap-3`).
     choice_group: Signal<bool>,
 }
 
 impl FieldParent {
-    /// The parent around the current part.
     pub(crate) fn current() -> Self {
         use_context::<FieldParent>().unwrap_or(FieldParent::Other)
     }
 
-    /// A radio group was placed here.
     pub(crate) fn holds_choice_group(self) {
         if let FieldParent::Set(set) = self {
             crate::report::report(set.choice_group, || true);
@@ -143,8 +132,6 @@ pub struct FieldLegendProps {
     pub variant: Prop<FieldLegendVariant>,
 }
 
-/// Every class a legend draws with, before the app's; `set_gap` is its
-/// set's gap in points (its `mb-3` is outside that gap in a browser).
 pub(crate) fn legend_classes(variant: FieldLegendVariant, set_gap_3: bool) -> SharedString {
     cn([
         "mb-3 font-medium",
@@ -220,8 +207,6 @@ impl FieldOrientation {
     }
 }
 
-/// What the parts of a [`Field`] share: its props, whether it has a
-/// [`FieldContent`], and its control (what a press on its label does).
 #[derive(Clone, Copy)]
 pub(crate) struct FieldContext {
     orientation: Prop<FieldOrientation>,
@@ -232,23 +217,18 @@ pub(crate) struct FieldContext {
 }
 
 impl FieldContext {
-    /// A [`FieldContent`] is in the field.
     pub(crate) fn has_content(self) -> bool {
         self.has_content.get()
     }
 
-    /// The field is laid out horizontally.
     pub(crate) fn horizontal(self) -> bool {
         self.orientation.get() == FieldOrientation::Horizontal
     }
 
-    /// The field is disabled.
     pub(crate) fn disabled(self) -> bool {
         self.disabled.get()
     }
 
-    /// The field's control: `activate` is what a press on its label does,
-    /// `checked` its checked state (a choice card's border follows it).
     pub(crate) fn control(
         self,
         activate: impl Fn() + 'static,
@@ -258,8 +238,6 @@ impl FieldContext {
         report(self.checked, checked);
     }
 
-    /// The field's control, given only what a press on the label does (an
-    /// input's focus).
     pub(crate) fn control_press(self, activate: impl Fn() + 'static) {
         self.activate.replace(Some(Rc::new(activate)));
     }
@@ -271,13 +249,11 @@ impl FieldContext {
     }
 }
 
-/// What a [`FieldLabel`] tells a [`Field`] inside it (a choice card).
 #[derive(Clone, Copy)]
 struct ChoiceCard {
     field: Signal<Option<FieldContextCell>>,
 }
 
-/// A [`FieldContext`] in a signal (it holds no `PartialEq`).
 #[derive(Clone, Copy)]
 struct FieldContextCell(FieldContext);
 
@@ -305,7 +281,6 @@ pub struct FieldProps {
     pub children: Prop<Children>,
 }
 
-/// Every class a field draws with, before the app's.
 pub(crate) fn field_classes(
     orientation: FieldOrientation,
     has_content: bool,
@@ -379,7 +354,6 @@ pub struct FieldLabelProps {
     pub children: Prop<Children>,
 }
 
-/// Every class a label draws with, before the app's.
 pub(crate) fn label_classes(
     vertical: bool,
     horizontal: bool,
@@ -480,7 +454,6 @@ pub struct FieldDescriptionProps {
     pub children: Prop<Children>,
 }
 
-/// Every class a description draws with, before the app's.
 pub(crate) fn description_classes(after_legend: bool) -> SharedString {
     cn([
         "text-sm leading-normal font-normal text-muted-foreground",
@@ -515,8 +488,6 @@ pub struct FieldSeparatorProps {
     pub label: Prop<Option<SharedString>>,
 }
 
-/// shadcn's FieldSeparator classes, then the line's (`separator.tsx`'s
-/// horizontal Separator and FieldSeparator's), then the label's.
 const SEPARATOR: &str = "relative -my-2 h-5 text-sm";
 const SEPARATOR_LINE: &str = "shrink-0 bg-border h-px w-full absolute inset-0 top-1/2";
 const SEPARATOR_LABEL: &str =

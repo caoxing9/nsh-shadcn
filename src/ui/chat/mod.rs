@@ -234,7 +234,6 @@ pub fn direction_provider(direction: Direction) -> DirectionProviderElement {
     direction::direction_provider().direction(direction)
 }
 
-/// Registers this family's components for TSX (`nsh-shadcn`).
 pub(crate) fn register(registry: &mut Registry) {
     message::register(registry);
     bubble::register(registry);

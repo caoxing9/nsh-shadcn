@@ -1,8 +1,3 @@
-// The blocks: behavior, and screenshots of each in light and dark, drawn
-// by macOS (`nsh test --target macos`), to compare with shadcn/ui's own
-// (`reference/blocks/<id>-{light,dark}.png`,
-// `reference/compare.html?c=blocks/<id>`). Paths are relative to
-// examples/blocks, where `nsh test` runs.
 import { expect, open, test } from "nsh/test";
 
 const block = (id: string, colorScheme: "light" | "dark") =>
@@ -20,20 +15,15 @@ test("login-01: the fields take what is typed", async () => {
   expect(app.shows("role:link[Forgot your password?]")).toBe(true);
 });
 
-// The sidebar's trigger in the header (the rail, along the sidebar's edge,
-// says "Toggle Sidebar" too, and comes first).
 const trigger = "role:button[Toggle Sidebar] >> nth=1";
 
 test("sidebar-07: the trigger collapses the sidebar to its icons and opens it again", async () => {
   const app = await block("sidebar-07", "light");
-  // Open: the header starts at the 256-point sidebar's edge, 64 high.
   expect(app.layout("text:Build Your Application")!.x).toBeGreaterThan(300);
   expect(app.layout(trigger)!.y).toBe(18);
   expect(app.shows("text:Design Engineering")).toBe(true);
   expect(app.shows("text:Platform")).toBe(true);
   await app.press(trigger);
-  // Collapsed to its 48-point icons: the labels, projects and sub-pages
-  // are gone and the header is 48 points high.
   expect(app.layout("text:Build Your Application")!.x).toBeLessThan(150);
   expect(app.layout(trigger)!.y).toBe(10);
   expect(app.shows("text:Design Engineering")).toBe(false);
@@ -75,8 +65,6 @@ test("sidebar-07: the team switcher switches the team", async () => {
 
 test("sidebar-07: a project's action opens its menu", async () => {
   const app = await block("sidebar-07", "light");
-  // The first "More" is the first project's action (the last, the
-  // "More" button under the projects).
   const action = "label:More >> nth=0";
   expect(app.viewStyle(action)!.opacity).toBe(0);
   await app.hover("text:Design Engineering");

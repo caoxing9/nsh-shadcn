@@ -1,0 +1,11 @@
+.pager { display: flex; justify-content: space-between; gap: 12px; margin-top: 56px; }
+.pager a {
+  display: flex; flex-direction: column; gap: 2px; min-width: 0; max-width: 48%; padding: 12px 16px;
+  border: 1px solid var(--border); border-radius: 10px; text-decoration: none; transition: background .15s;
+}
+.pager a:hover { background: var(--accent); }
+.pager a.next { margin-left: auto; text-align: right; }
+.pager small { color: var(--muted-foreground); font-size: 12.5px; display: flex; align-items: center; gap: 4px; }
+.pager a.next small { justify-content: flex-end; }
+.pager small svg { width: 14px; height: 14px; }
+.pager span { font-weight: 500; }

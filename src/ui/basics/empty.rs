@@ -26,11 +26,9 @@ const EMPTY: &str = "flex min-w-0 flex-1 flex-col items-center justify-center ga
     border-dashed p-6 text-center text-balance md:p-12 text-base";
 const HEADER: &str = "flex max-w-sm flex-col items-center gap-2 text-center";
 const MEDIA: &str = "mb-2 flex shrink-0 items-center justify-center";
-/// `[&_svg]:pointer-events-none [&_svg]:shrink-0`.
 const MEDIA_ICON: &str = "pointer-events-none shrink-0";
 const TITLE: &str = "text-lg font-medium tracking-tight";
 const DESCRIPTION: &str = "text-sm/relaxed text-muted-foreground";
-/// `[&>a]:underline [&>a]:underline-offset-4 [&>a:hover]:text-primary`.
 #[cfg(test)]
 const DESCRIPTION_LINK: &str = "underline underline-offset-4 hover:text-primary";
 const CONTENT: &str =
@@ -57,7 +55,6 @@ impl EmptyMediaVariant {
         }
     }
 
-    /// `[&_svg:not([class*='size-'])]:size-6` (the icon's 16 points elsewhere).
     fn icon(self) -> &'static str {
         match self {
             EmptyMediaVariant::Default => "",
@@ -182,7 +179,6 @@ mod tests {
             DESCRIPTION,
             DESCRIPTION_LINK,
             CONTENT,
-            // What shadcn's outlined example adds.
             "border border-dashed border-border",
         ]));
     }

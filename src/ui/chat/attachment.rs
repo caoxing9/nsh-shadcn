@@ -97,47 +97,35 @@ pub enum AttachmentMediaVariant {
     Image,
 }
 
-/// shadcn's `attachmentVariants` base classes.
 const ATTACHMENT: &str = "group/attachment relative flex w-fit max-w-full min-w-0 shrink-0 flex-wrap rounded-xl \
     border border-border bg-card text-card-foreground transition-colors focus-within:ring-1 \
     focus-within:ring-ring/50 data-has-trigger:hover:bg-muted/50 data-state-error:border-destructive/30 \
     data-state-idle:border-dashed";
 
-/// shadcn's `attachmentMediaVariants` base classes.
 const MEDIA: &str = "relative flex aspect-square w-10 shrink-0 items-center justify-center overflow-hidden \
     rounded-lg bg-muted text-foreground group-data-orientation-vertical/attachment:w-full \
     group-data-size-sm/attachment:w-8 group-data-size-xs/attachment:w-7 \
     group-data-size-xs/attachment:rounded-md group-data-state-error/attachment:bg-destructive/10 \
     group-data-state-error/attachment:text-destructive";
 
-/// shadcn's `[&_svg:not([class*='size-'])]:…` classes of the media, on its
-/// icon.
 const MEDIA_ICON: &str = "pointer-events-none size-4 group-data-orientation-vertical/attachment:size-6 \
     group-data-size-xs/attachment:size-3.5";
 
-/// shadcn's `*:[img]:…` classes of the media, on its image.
 const MEDIA_IMAGE: &str = "aspect-square w-full object-cover";
 
-/// shadcn's `AttachmentContent` classes.
 const CONTENT: &str = "max-w-full min-w-0 flex-auto leading-tight group-data-orientation-vertical/attachment:px-1";
 
-/// shadcn's `AttachmentTitle` classes (`shimmer` left out).
 const TITLE: &str = "block max-w-full min-w-0 truncate font-medium";
 
-/// shadcn's `AttachmentDescription` classes.
 const DESCRIPTION: &str = "mt-0.5 block min-w-0 truncate text-xs text-muted-foreground \
     group-data-state-error/attachment:text-destructive/80 max-w-full";
 
-/// shadcn's `AttachmentActions` classes.
 const ACTIONS: &str = "relative z-20 flex shrink-0 items-center \
     group-data-orientation-vertical/attachment:absolute group-data-orientation-vertical/attachment:top-3 \
     group-data-orientation-vertical/attachment:right-3 group-data-orientation-vertical/attachment:gap-1";
 
-/// shadcn's `AttachmentTrigger` classes.
 const TRIGGER: &str = "absolute inset-0 z-10 outline-none";
 
-/// shadcn's `AttachmentGroup` classes that NSH draws: the scroll view's
-/// and its row's.
 const GROUP: &str = "flex min-w-0";
 const GROUP_ROW: &str = "flex gap-3 py-1";
 
@@ -178,14 +166,10 @@ impl AttachmentMediaVariant {
     }
 }
 
-/// Every class an attachment of `size` and `orientation` draws with,
-/// before the app's.
 fn attachment_classes(size: AttachmentSize, orientation: AttachmentOrientation) -> SharedString {
     cn([ATTACHMENT, size.classes(), orientation.classes()])
 }
 
-/// What an attachment knows of the parts inside it, for the classes
-/// shadcn writes with `has-*`.
 #[derive(Clone, Copy)]
 struct AttachmentContext {
     content: Counter,

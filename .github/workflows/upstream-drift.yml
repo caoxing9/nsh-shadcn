@@ -1,12 +1,8 @@
 name: Upstream drift
 
-# Weekly: which shadcn/ui new-york-v4 sources changed since their component
-# was ported (tools/upstream.py). Opens an issue labelled `upstream-drift`, or
-# updates the open one; closes it once nothing has drifted.
-
 on:
   schedule:
-    - cron: "17 3 * * 1" # Mondays, 03:17 UTC
+    - cron: "17 3 * * 1"
   workflow_dispatch:
   pull_request:
     paths:
@@ -41,8 +37,6 @@ jobs:
           if [ "$code" -ge 2 ]; then exit "$code"; fi
           echo "drift=$([ "$code" = 1 ] && echo true || echo false)" >> "$GITHUB_OUTPUT"
 
-      # A pull request only checks that the script runs; the issue is the
-      # scheduled run's.
       - name: Open or update the issue
         if: github.event_name != 'pull_request' && steps.drift.outputs.drift == 'true'
         env:

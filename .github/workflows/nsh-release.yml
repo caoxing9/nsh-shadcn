@@ -1,10 +1,5 @@
 name: NSH release watch
 
-# Daily: a stable NSH release newer than the one Cargo.toml depends on
-# (tools/nsh_release.py; nightlies and pre-releases are ignored) opens an
-# issue labelled `nsh-release` with its links, once per release. Upgrading is
-# a pull request of its own; nothing here changes the code.
-
 on:
   schedule:
     - cron: "41 2 * * *"
@@ -51,7 +46,6 @@ jobs:
           CRATE: ${{ fromJSON(steps.watch.outputs.result).crate }}
         run: |
           title="NSH v$LATEST is released"
-          # Once per release: an issue with this title, open or closed, is it.
           seen=$(gh issue list --state all --label nsh-release --limit 200 --json title \
             --jq "map(select(.title == \"$title\")) | length")
           if [ "$seen" != 0 ]; then

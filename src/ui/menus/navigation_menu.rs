@@ -65,32 +65,24 @@ pub const NAVIGATION_MENU_TRIGGER_STYLE: &str = "group inline-flex h-9 w-max ite
     focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:pointer-events-none \
     disabled:opacity-50";
 
-/// `data-[state=open]:…` of the trigger.
 const TRIGGER_OPEN: &str = "bg-accent/50 text-accent-foreground hover:bg-accent focus:bg-accent";
 
 const CHEVRON: &str = "relative top-[1px] ml-1 size-3 transition duration-300";
-/// `group-data-[state=open]:rotate-180`.
 const CHEVRON_OPEN: &str = "rotate-180";
 
 const CONTENT: &str = "p-2 pr-2.5 overflow-hidden rounded-md border border-border bg-popover \
     text-popover-foreground shadow";
 
-/// The content's `duration-200`, over the popup transition's 150 ms.
 const DURATION: &str = "duration-200";
 
 const LINK: &str = "flex flex-col gap-1 rounded-sm p-2 text-sm transition-all outline-none \
     hover:bg-accent hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground \
     focus-visible:ring-[3px] focus-visible:ring-ring/50";
 
-/// `data-[active=true]:…` of a link.
 const LINK_ACTIVE: &str = "bg-accent/50 text-accent-foreground hover:bg-accent focus:bg-accent";
 
-/// Over the popup's own padding (`p-2 pr-2.5`), so the pointer on it is on
-/// the content.
 const HOVER: &str = "-m-2 -mr-2.5 p-2 pr-2.5";
 
-/// The first content's entrance in the shared viewport (`zoom-in-90`), and
-/// that of one that takes another's place.
 const VIEWPORT_STARTING: &str = "opacity-0 scale-90";
 const VIEWPORT_NEXT: &str = "opacity-0";
 
@@ -99,36 +91,24 @@ const INDICATOR: &str = "absolute top-full z-[1] flex h-1.5 items-end justify-ce
 const INDICATOR_ARROW: &str =
     "relative top-[60%] h-2 w-2 rotate-45 rounded-tl-sm bg-border shadow-md";
 
-/// Radix's `delayDuration`: the pointer's rest on a trigger before its
-/// content opens.
 const OPEN_DELAY: Duration = Duration::from_millis(200);
-/// How long after the pointer left the trigger and the content it closes.
 const CLOSE_DELAY: Duration = Duration::from_millis(150);
-/// Radix's `skipDelayDuration`: how long after a content closed the next
-/// one opens at once.
 const SKIP_DELAY: Duration = Duration::from_millis(300);
 
-/// What a menu's items share: which one is open, and the pointer's timers.
 #[derive(Clone, Copy)]
 struct MenuContext {
-    /// The item whose content is open.
     active: Signal<Option<u32>>,
-    /// The content that opens takes another's place.
     switching: Signal<bool>,
-    /// Where each item is in the list: its left edge and its width.
     frames: Signal<Vec<(Points, Points)>>,
     viewport: Memo<bool>,
     root: ElementRef,
     ids: Stored<u32>,
-    /// A content is open or was a moment ago: the next opens at once.
     warm: Stored<bool>,
-    /// The pending open or close.
     pending: Stored<Option<Spawned<()>>>,
     cooling: Stored<Option<Spawned<()>>>,
 }
 
 impl MenuContext {
-    /// The menu around a part; one of its own for a part outside any.
     fn of() -> Self {
         use_context::<MenuContext>().unwrap_or_else(|| MenuContext::new(|| false))
     }
@@ -147,7 +127,6 @@ impl MenuContext {
         }
     }
 
-    /// A new item's id, its place in `frames`.
     fn id(self) -> u32 {
         self.ids.with(|n| {
             *n += 1;
@@ -155,7 +134,6 @@ impl MenuContext {
         })
     }
 
-    /// Item `id` was laid out at `at`.
     fn place(self, id: u32, at: Bounds<Points>) {
         self.frames.update(|frames| {
             let id = id as usize;
@@ -172,7 +150,6 @@ impl MenuContext {
         }
     }
 
-    /// Opens `next`'s content (none: closes the open one) now.
     fn set(self, next: Option<u32>) {
         Self::stop(self.pending);
         let now = self.active.get_untracked();
@@ -193,7 +170,6 @@ impl MenuContext {
         self.active.set(next);
     }
 
-    /// The pointer came on item `id`'s trigger.
     fn enter_trigger(self, id: u32) {
         Self::stop(self.pending);
         if self.active.get_untracked() == Some(id) {
@@ -207,12 +183,10 @@ impl MenuContext {
         }
     }
 
-    /// The pointer came on the open content.
     fn enter_content(self) {
         Self::stop(self.pending);
     }
 
-    /// The pointer left a trigger or the content.
     fn leave(self) {
         Self::stop(self.pending);
         if self.active.get_untracked().is_some() {
@@ -301,7 +275,6 @@ pub fn NavigationMenuItem(
     let id = menu.id();
     let active = computed(move || menu.active.get() == Some(id));
     let open = move || props.open.get().unwrap_or_else(|| active.get());
-    // The menu opened or closed it.
     let reported = stored(false);
     effect(move || {
         let now = active.get();
@@ -359,7 +332,6 @@ pub fn NavigationMenuItem(
                         if active.get_untracked() != now {
                             menu.set(now.then_some(id));
                         } else {
-                            // The app holds it otherwise (`open`).
                             cx.emit(NavigationMenuItemEvent::OpenChange(now));
                         }
                     }
@@ -403,7 +375,6 @@ pub fn NavigationMenuIndicator(
         let id = menu.active.get()?;
         menu.frames.with(|frames| frames.get(id as usize).copied())
     };
-    // It stays where it was as it fades.
     let last = stored((Points(0.0), Points(0.0)));
     let place = computed(move || {
         if let Some(now) = frame() {
@@ -420,12 +391,10 @@ pub fn NavigationMenuIndicator(
         .child(view().app_class(Some(SharedString::from(INDICATOR_ARROW))))
 }
 
-/// The indicator's classes (`data-[state=visible|hidden]`).
 fn indicator_classes(visible: bool) -> SharedString {
     cn([INDICATOR, if visible { "" } else { "opacity-0" }])
 }
 
-/// A trigger's classes, open or not.
 fn trigger_classes(open: bool) -> SharedString {
     cn([
         NAVIGATION_MENU_TRIGGER_STYLE,
@@ -434,7 +403,6 @@ fn trigger_classes(open: bool) -> SharedString {
     ])
 }
 
-/// The trigger's chevron's classes, open or not.
 fn chevron_classes(open: bool) -> SharedString {
     cn([CHEVRON, if open { CHEVRON_OPEN } else { "" }])
 }
@@ -476,7 +444,6 @@ pub fn NavigationMenuLink(
         })
         .on_press(move || {
             cx.emit(NavigationMenuLinkEvent::Select);
-            // As in Radix, a link chosen closes the menu.
             if let Some(menu) = menu {
                 menu.set(None);
             }
@@ -521,7 +488,6 @@ mod tests {
         menu_common::assert_known(all);
     }
 
-    /// Two contents, a link and the indicator, in the shared viewport.
     #[component]
     fn Menu() -> impl IntoElement {
         use crate as ui;
@@ -547,11 +513,9 @@ mod tests {
         use nsh_testing::{Headless, windowed_root};
         let gone = Duration::from_secs(2);
         let mut config = nsh_engine::EngineConfig::new(windowed_root::<Menu>());
-        // A mouse to hover with.
         config.environment.os = nsh_core::platform::Os::MacOs;
         let mut app = Headless::start(config).unwrap();
         app.wait_for("First").unwrap();
-        // Not before the pointer rested on the trigger.
         app.hover("First").unwrap();
         app.wait(Duration::from_millis(100)).unwrap();
         assert!(app.wait_for_gone("First content", Duration::ZERO).is_ok());
@@ -561,7 +525,6 @@ mod tests {
         app.wait_for_gone("First content", gone).unwrap();
         app.hover("Elsewhere").unwrap();
         app.wait_for_gone("Second content", gone).unwrap();
-        // A press opens it, and a link chosen closes it.
         app.press("First").unwrap();
         app.wait_for("First content").unwrap();
         app.press("First content").unwrap();

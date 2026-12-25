@@ -48,7 +48,6 @@ def show(repo, path):
 
 
 def themes_ts(source):
-    """`themes.ts`'s entries: name -> {"light": {..}, "dark": {..}}."""
     themes, name, section = {}, None, None
     for line in source.splitlines():
         line = line.strip()
@@ -78,11 +77,8 @@ def main():
         "//! `apps/v4/public/r/colors/<name>.json`; the accent themes are",
         "//! `apps/v4/registry/themes.ts`'s.",
         "",
-        "/// A theme's CSS variables, as shadcn's `cssVars` has them, without `--`.",
         "pub(super) struct Vars {",
-        "    /// `:root`'s.",
         "    pub light: &'static [(&'static str, &'static str)],",
-        "    /// `.dark`'s.",
         "    pub dark: &'static [(&'static str, &'static str)],",
         "}",
         "",
@@ -91,14 +87,12 @@ def main():
         vars = json.loads(show(repo, f"apps/v4/public/r/colors/{name}.json"))["cssVarsV4"]
         if name in picker and picker[name] != {k: vars[k] for k in ("light", "dark")}:
             sys.exit(f"{name}: themes.ts and public/r/colors/{name}.json differ")
-        out.append(f"/// `{name}`.")
         out.append(f"pub(super) const {name.upper()}: Vars = Vars {{")
         out.append(f"    light: {rust_vars(vars['light'])},")
         out.append(f"    dark: {rust_vars(vars['dark'])},")
         out.append("};")
     for name in ACCENTS:
         vars = picker[name]
-        out.append(f"/// `{name}` (over a base color).")
         out.append(f"pub(super) const {name.upper()}: Vars = Vars {{")
         out.append(f"    light: {rust_vars(vars['light'])},")
         out.append(f"    dark: {rust_vars(vars['dark'])},")

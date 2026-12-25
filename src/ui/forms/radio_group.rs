@@ -23,27 +23,20 @@ use super::field::{FieldContext, FieldParent};
 use super::state::Controllable;
 use crate::cn::cn;
 
-/// shadcn's RadioGroup classes.
 const GROUP: &str = "grid gap-3";
 
-/// shadcn's RadioGroupItem classes.
 const ITEM: &str = "aspect-square size-4 shrink-0 rounded-full border border-input text-primary \
     shadow-xs transition-all outline-none focus-visible:border-ring focus-visible:ring-[3px] \
     focus-visible:ring-ring/50 disabled:cursor-not-allowed disabled:opacity-50 \
     aria-invalid:border-destructive aria-invalid:ring-destructive/20 dark:bg-input/30 \
     dark:aria-invalid:ring-destructive/40";
 
-/// shadcn's indicator icon classes.
 const DOT: &str = "absolute top-1/2 left-1/2 size-2 -translate-x-1/2 -translate-y-1/2";
 
-/// Lucide's `circle`, filled (`fill-primary` over the stroke's
-/// `currentColor`, which `text-primary` makes the primary color).
 const DOT_SVG: &str = r#"<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/></svg>"#;
 
-/// shadcn's `aria-invalid:` classes, while the item is invalid.
 const INVALID: &str = "border-destructive ring-destructive/20 dark:ring-destructive/40";
 
-/// Every class an item draws with, before the app's.
 pub(crate) fn item_classes(invalid: bool, beside_content: bool) -> SharedString {
     cn([
         ITEM,
@@ -52,7 +45,6 @@ pub(crate) fn item_classes(invalid: bool, beside_content: bool) -> SharedString 
     ])
 }
 
-/// What a [`RadioGroupItem`] finds of its group.
 #[derive(Clone, Copy)]
 struct GroupContext {
     value: Controllable<SharedString>,

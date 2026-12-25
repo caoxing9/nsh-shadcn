@@ -1,5 +1,3 @@
-// Every example of components/, one at a time: `nsh run Components.tsx`. The docs site shows their code
-// (components/<id>.md, tools/markdown.py); tests/components.test.tsx draws each.
 import { mount, signal, Text, View } from "nsh";
 import { Button } from "nsh-shadcn";
 import { AccordionExample } from "./components/accordion";

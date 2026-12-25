@@ -16,7 +16,6 @@ use nsh_core::prelude::*;
 use super::cls;
 
 const ROOT: &str = "relative h-2 w-full overflow-hidden rounded-full bg-primary/20";
-/// `nsh_base`'s track, filling the bar.
 const TRACK: &str = "h-full w-full";
 const INDICATOR: &str = "h-full bg-primary transition-all";
 

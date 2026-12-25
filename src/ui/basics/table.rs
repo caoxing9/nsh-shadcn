@@ -56,20 +56,15 @@ use super::cls;
 use crate::cn::cn;
 
 const TABLE: &str = "relative w-full text-sm";
-/// `[&_tr:last-child]:border-0`, `[&>tr]:last:border-b-0`: the group clips
-/// its last row's border.
 const CLIP: &str = "overflow-hidden";
 const CLIPPED: &str = "-mb-px";
 const FOOTER: &str = "border-t border-border bg-muted/50 font-medium";
 const ROW: &str = "border-b border-border transition-colors hover:bg-muted/50";
-/// `data-[state=selected]:bg-muted`.
 const ROW_SELECTED: &str = "bg-muted";
 const HEAD: &str = "h-10 px-2 text-left align-middle font-medium whitespace-nowrap text-foreground";
 const CELL: &str = "p-2 align-middle whitespace-nowrap";
-/// `align-middle` in a view that lays out its content in a column.
 const MIDDLE: &str = "justify-center";
 const CAPTION: &str = "mt-4 text-sm text-muted-foreground";
-/// A `<caption>`'s own centering.
 const CAPTION_CENTER: &str = "text-center";
 
 /// The props of the parts that hold only children: [`Table`],
@@ -207,7 +202,6 @@ mod tests {
 
     use super::*;
 
-    /// 100,000 rows under a header: the body is NSH's virtualized list.
     #[component]
     fn Long() -> impl IntoElement {
         crate::table()
@@ -243,7 +237,6 @@ mod tests {
             MIDDLE,
             CAPTION,
             CAPTION_CENTER,
-            // What an app adds: a checkbox's cell and the checkbox in it.
             "pr-0 translate-y-[2px]",
         ]);
     }

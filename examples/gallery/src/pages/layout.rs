@@ -1,15 +1,8 @@
-//! The layout family's pages: Tabs, Accordion, Collapsible, Scroll Area,
-//! Resizable, Sidebar, Carousel, Calendar, Date Picker and Chart, as
-//! shadcn's docs show them. Parts of other families the examples compose
-//! (Card, Input, Label, Separator) are drawn here with their shadcn classes;
-//! the Date Picker composes Popover, Calendar and Select, as shadcn's does.
-
 use nsh_core::prelude::*;
 use nsh_shadcn::{self as ui};
 
 use super::{Page, section};
 
-/// A titled example: `section` around any element.
 fn example(title: &'static str, content: impl IntoElement) -> View {
     section(title, view().items_start().child(content))
 }
@@ -29,29 +22,24 @@ pub fn pages() -> Vec<Page> {
     ]
 }
 
-/// A view with shadcn classes.
 fn div(class: &'static str) -> View {
     view().app_class(Some(SharedString::from(class)))
 }
 
-/// A text with shadcn classes.
 fn span(content: impl Into<SharedString>, class: &'static str) -> Text {
     text(content.into()).app_class(Some(SharedString::from(class)))
 }
 
-/// shadcn's Card.
 fn card() -> View {
     div("flex flex-col gap-6 rounded-xl border border-border bg-card py-6 text-card-foreground shadow-sm")
 }
 
-/// shadcn's CardHeader with a CardTitle and a CardDescription.
 fn card_header(title: &'static str, description: &'static str) -> View {
     div("grid auto-rows-min items-start gap-2 px-6")
         .child(span(title, "leading-none font-semibold"))
         .child(span(description, "text-sm text-muted-foreground"))
 }
 
-/// shadcn's Label over an Input, in a `grid gap-3`.
 fn field(label: &'static str, value: &'static str, masked: bool) -> View {
     div("grid gap-3")
         .child(span(label, "flex items-center gap-2 text-sm leading-none font-medium select-none"))
@@ -177,7 +165,6 @@ fn accordion_demo() -> impl IntoElement {
         ))
 }
 
-/// The demo's mono rows.
 fn repo(name: &'static str) -> View {
     div("rounded-md border border-border px-4 py-2 font-mono text-sm").child(text(name))
 }
@@ -254,7 +241,6 @@ fn scroll_area_page() -> View {
         )
 }
 
-/// A panel's centered label.
 fn pane(label: &'static str, class: &'static str) -> View {
     div(class).child(span(label, "font-semibold"))
 }
@@ -288,7 +274,6 @@ fn resizable_page() -> View {
         .child(example("With handle", handle))
 }
 
-/// A slide of the carousel demos: a card with its number.
 fn slide(index: usize, content: &'static str, number: &'static str) -> impl IntoElement {
     div("p-1").child(card().child(div(content).child(span(format!("{}", index + 1), number))))
 }
@@ -330,15 +315,11 @@ fn carousel_page() -> View {
         .child(div("flex w-[400px] flex-col items-center py-12").child(vertical))
 }
 
-/// June 2025, `day`: far from today, so the pictures do not change with the
-/// day they are taken.
 fn june(day: u32) -> Option<ui::NaiveDate> {
     ui::NaiveDate::from_ymd_opt(2025, 6, day)
 }
 
 fn calendar_page() -> View {
-    // June 12, 2025, and June 9 to 26: a month far from today, so the
-    // pictures do not change with the day they are taken.
     let single = ui::calendar()
         .default_selected(ui::Date::Single(june(12)))
         .caption_layout(ui::CalendarCaptionLayout::Dropdown)
@@ -355,14 +336,6 @@ fn calendar_page() -> View {
         .child(example("Range", range))
 }
 
-// ---- Date Picker -------------------------------------------------------------
-//
-// shadcn has no DatePicker component: its examples compose Popover and
-// Calendar (and Select for the presets), as these do:
-// `date-picker-demo.tsx`, `date-picker-with-range.tsx` and
-// `date-picker-with-presets.tsx`.
-
-/// date-fns' `PPP`: "January 20th, 2022".
 fn long_date(date: ui::NaiveDate) -> String {
     let day: u32 = date.format("%-d").to_string().parse().unwrap_or(0);
     let suffix = match (day % 10, day % 100) {
@@ -375,26 +348,20 @@ fn long_date(date: ui::NaiveDate) -> String {
     format!("{} {day}{suffix}, {}", date.format("%B"), date.format("%Y"))
 }
 
-/// date-fns' `LLL dd, y`: "Jan 20, 2022".
 fn short_date(date: ui::NaiveDate) -> String {
     date.format("%b %d, %Y").to_string()
 }
 
-/// `n` days after `date` (date-fns' `addDays`).
 fn add_days(date: ui::NaiveDate, n: u32) -> ui::NaiveDate {
     (0..n).fold(date, |d, _| d.succ_opt().unwrap_or(d))
 }
 
-/// Today for the presets: the engine's clock, in UTC (the gallery has no
-/// time zone database).
 fn today() -> ui::NaiveDate {
     const UNIX_EPOCH_FROM_CE: i64 = 719_163;
     let days = nsh_core::time::unix_ms() as i64 / 86_400_000;
     ui::NaiveDate::from_num_days_from_ce_opt((UNIX_EPOCH_FROM_CE + days) as i32).unwrap_or_default()
 }
 
-/// The examples' trigger: an outline Button with the calendar icon and the
-/// date, muted while there is none (`!date && "text-muted-foreground"`).
 fn date_trigger(
     width: &'static str,
     label: impl Fn() -> Option<String> + Clone + 'static,
@@ -412,13 +379,8 @@ fn date_trigger(
         })
 }
 
-/// shadcn's Calendar root has `[[data-slot=popover-content]_&]:bg-transparent`:
-/// in a popover it shows the popover's color. NSH has no ancestor
-/// selectors, so the calendars here say it.
 const IN_POPOVER: &str = "bg-transparent";
 
-/// A single date's calendar, held by `date` (`selected={date}
-/// onSelect={setDate}`).
 fn single_calendar(date: Signal<Option<ui::NaiveDate>>) -> ui::CalendarElement {
     ui::calendar()
         .app_class(Some(IN_POPOVER.into()))
@@ -430,7 +392,6 @@ fn single_calendar(date: Signal<Option<ui::NaiveDate>>) -> ui::CalendarElement {
         })
 }
 
-/// `date-picker-demo.tsx`: a date from a calendar in a popover.
 fn date_picker_demo() -> impl IntoElement {
     let date = signal(None::<ui::NaiveDate>);
     ui::popover()
@@ -439,8 +400,6 @@ fn date_picker_demo() -> impl IntoElement {
         .child(ui::popover_content().app_class(Some("w-auto p-0".into())).child(single_calendar(date)))
 }
 
-/// `date-picker-with-range.tsx`: a range over two months, January 20 to
-/// February 9, 2022 at first.
 fn date_picker_with_range() -> impl IntoElement {
     let from = ui::NaiveDate::from_ymd_opt(2022, 1, 20);
     let range = signal((from, from.map(|d| add_days(d, 20))));
@@ -471,8 +430,6 @@ fn date_picker_with_range() -> impl IntoElement {
     )
 }
 
-/// `date-picker-with-presets.tsx`: a Select of days from today over the
-/// calendar.
 fn date_picker_with_presets() -> impl IntoElement {
     let date = signal(None::<ui::NaiveDate>);
     let presets = [("0", "Today"), ("1", "Tomorrow"), ("3", "In 3 days"), ("7", "In a week")];
@@ -513,7 +470,6 @@ fn date_picker_page() -> View {
 
 const MONTH_NAMES: [&str; 6] =["January", "February", "March", "April", "May", "June"];
 
-/// shadcn's chart examples' rows: visitors per month on desktop and mobile.
 fn chart_rows() -> nsh_core::element::Rows {
     nsh_core::element::Rows::from_columns(
         6,

@@ -1,12 +1,3 @@
-//! This family's pages: Dialog, Alert Dialog, Sheet, Drawer, Popover,
-//! Hover Card, Tooltip and Sonner, each as shadcn's docs demo it (the
-//! `*-demo.tsx` examples, and `sheet-side.tsx`, `sonner-types.tsx`), the
-//! triggers at the top of the page, centered.
-//!
-//! The demos compose components of other families (Label, Input, Avatar);
-//! they are drawn here with those components' shadcn classes, so this
-//! family depends on no other.
-
 use std::time::Duration;
 
 use nsh_core::prelude::*;
@@ -27,26 +18,20 @@ pub fn pages() -> Vec<Page> {
     ]
 }
 
-/// Classes as an `app_class` value.
 fn cls(classes: &'static str) -> Option<SharedString> {
     Some(SharedString::from(classes))
 }
 
-/// A page's body: its examples centered across the page.
 fn centered() -> View {
     view().items_center().gap_4()
 }
 
-/// shadcn's `Label`, drawn with its classes (and the demo's `extra`).
 fn label(name: &'static str, extra: &'static str) -> impl IntoElement {
     text(name).app_class(Some(SharedString::from(format!(
         "flex items-center gap-2 text-sm leading-none font-medium select-none {extra}"
     ))))
 }
 
-/// shadcn's `Input` holding `value`, drawn with its classes (and the demo's
-/// `extra`). Its `transition-[color,box-shadow]` is `transition-colors`
-/// (NSH has no arbitrary transition properties).
 fn input(value: &'static str, extra: &'static str) -> impl IntoElement {
     nsh_core::element::input()
         .default_value(value.to_owned())
@@ -58,7 +43,6 @@ fn input(value: &'static str, extra: &'static str) -> impl IntoElement {
         ))))
 }
 
-/// A labeled field of the demos: `grid gap-3`.
 fn field(name: &'static str, value: &'static str) -> impl IntoElement {
     view().app_class(cls("grid gap-3")).child(label(name, "")).child(input(value, ""))
 }
@@ -111,7 +95,6 @@ fn alert_dialog() -> View {
     )
 }
 
-/// The profile form of the sheet demos.
 fn sheet_content(side: ui::SheetSide) -> ui::SheetContentElement {
     ui::sheet_content()
         .side(side)
@@ -135,8 +118,6 @@ fn sheet_content(side: ui::SheetSide) -> ui::SheetContentElement {
         )
 }
 
-/// A row of `sheet-side.tsx`: the label right-aligned, the input over three
-/// of four columns.
 fn side_field(name: &'static str, value: &'static str) -> impl IntoElement {
     view()
         .app_class(cls("grid grid-cols-4 items-center gap-4"))
@@ -182,12 +163,8 @@ fn sheet() -> View {
         )
 }
 
-/// The goals of `drawer-demo.tsx`'s bar chart.
 const GOALS: [u32; 13] = [400, 300, 200, 300, 200, 278, 189, 239, 300, 200, 278, 189, 349];
 
-/// `drawer-demo.tsx`'s recharts `BarChart` in its 120-point box: 5 points
-/// of margin, 13 bands, each bar 80% of its band (`barCategoryGap` 10%),
-/// on a 0–400 axis, in the foreground at 90% opacity.
 fn bars() -> impl IntoElement {
     let mut chart = view().app_class(cls("mt-3 h-[120px] flex-row items-end p-[5px]"));
     for goal in GOALS {
@@ -262,7 +239,6 @@ fn drawer() -> View {
     )
 }
 
-/// A row of `popover-demo.tsx`'s form.
 fn dimension(name: &'static str, value: &'static str) -> impl IntoElement {
     view()
         .app_class(cls("grid grid-cols-3 items-center gap-4"))
@@ -304,8 +280,6 @@ fn hover_card() -> View {
             ui::hover_card_content().app_class(cls("w-80")).child(
                 view()
                     .app_class(cls("flex justify-between gap-4"))
-                    // shadcn's Avatar with its fallback (the image is not
-                    // loaded: it would come from the network).
                     .child(
                         view()
                             .app_class(cls(
@@ -321,9 +295,6 @@ fn hover_card() -> View {
                             ),
                     )
                     .child(
-                        // `shrink`: NSH's views do not shrink by default (CSS's
-                        // do), so the column would keep its text on one line
-                        // past the card.
                         view()
                             .app_class(cls("space-y-1 shrink"))
                             .child(text("@nextjs").app_class(cls("text-sm font-semibold")))
@@ -379,8 +350,6 @@ fn sonner() -> View {
                 }))
                 .child(outline("Promise").on_press(|| {
                     let id = ui::toast("Loading...").loading().show();
-                    // The timer runs on its own: dropping its handle does
-                    // not cancel it.
                     drop(set_timeout(Duration::from_secs(2), move || {
                         ui::toast("Event has been created").success().id(id).show();
                     }));

@@ -1,4 +1,2 @@
-# shadcn's markup rendered in a browser, which the components are compared
-# with: not what the repository is written in (GitHub's language bar).
 reference/** linguist-generated
 tools/reference/** linguist-documentation

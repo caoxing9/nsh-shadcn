@@ -1,8 +1,3 @@
-// The chat family (Message, Message Scroller, Bubble, Attachment, Marker,
-// Direction): behavior, and screenshots of each page in light and dark,
-// drawn by macOS (`nsh test --target macos`), to compare with shadcn/ui's
-// own (`reference/<page>-{light,dark}.png`, `reference/compare.html?c=<page>`).
-// Paths are relative to examples/gallery, where `nsh test` runs.
 import { expect, open, test } from "nsh/test";
 
 const page = (id: string, colorScheme: "light" | "dark") =>
@@ -16,7 +11,6 @@ test("message: a conversation with a footer, reactions and a marker", async () =
   expect(app.texts()).toContain("Delivered");
   expect(app.texts()).toContain("sales-dashboard.pdf");
   expect(app.shows("label:Reactions: thumbs up")).toBe(true);
-  // The user's message is on the end side, its avatar after the bubble.
   const mine = app.layout("text:Deploying to prod real quick.")!;
   const yours = app.layout("text:It's 4:55 PM. On a Friday.")!;
   expect(mine.x + mine.width).toBeGreaterThan(yours.x + yours.width + 100);
@@ -28,13 +22,10 @@ test("message-scroller: opens at the end, anchors a new turn, scrolls back to th
   await app.wait(300);
   const viewport = app.layout("label:Messages")!;
   const bottom = viewport.y + viewport.height;
-  // Opened at its end: the last message shows, and nothing is below.
   const last = app.layout("text:MessageScrollerItem fixes that with turn anchoring. Set scrollAnchor on the turn that should settle near the top instead of blindly snapping to the document bottom.")!;
   expect(last.y + last.height).toBeLessThanOrEqual(bottom + 1);
   expect(app.enabled("label:Scroll to end")).toBe(false);
 
-  // The user's next message anchors near the top: 64 points of the turn
-  // before it peek above it.
   await app.press("label:Send");
   await app.wait(300);
   const question = "text:And if they've scrolled up to re-read an older answer? I don't want to yank them back down.";
@@ -43,13 +34,11 @@ test("message-scroller: opens at the end, anchors a new turn, scrolls back to th
   expect(asked.y - viewport.y).toBeLessThan(64 + 40);
   expect(app.enabled("label:Scroll to end")).toBe(false);
 
-  // The reply streams in below it; the question stays where it is.
   await app.press("label:Send");
   await app.wait(1500);
   expect(Math.abs(app.layout(question)!.y - asked.y)).toBeLessThan(1);
   expect(app.texts().some((t) => t.startsWith("You won't."))).toBe(true);
 
-  // Scrolled up, the button shows; it brings the reader back to the end.
   await app.scroll("label:Messages", -400);
   await app.wait(300);
   expect(app.enabled("label:Scroll to end")).toBe(true);
@@ -59,13 +48,9 @@ test("message-scroller: opens at the end, anchors a new turn, scrolls back to th
   const reply = app.layout("text:You won't. Auto-scroll only runs when the viewport is already pinned to the bottom, so scrolling up is a deliberate opt-out. When there is content they haven't seen yet, MessageScrollerButton appears at the bottom of the viewport.")!;
   expect(reply.y + reply.height).toBeLessThanOrEqual(bottom + 1);
 
-  // A long reply: it fills the room under its question, then auto-scroll
-  // follows its last line.
   await app.press("label:Send");
   await app.wait(300);
   await app.press("label:Send");
-  // Until it has streamed far enough to reach the view's end: 3 s on a fast
-  // machine, longer on a CI runner.
   const longReply = () => {
     const text = app.texts().find((t) => t.startsWith("MessageScrollerContent is a live region"));
     return text === undefined ? null : app.layout("text:" + text);
@@ -78,8 +63,6 @@ test("message-scroller: opens at the end, anchors a new turn, scrolls back to th
     { timeout: 15000 },
   );
   await app.wait(300);
-  // The reply may still be streaming: when its text grows between reading it
-  // and looking it up, there is no such view any more, so read it again.
   let reading = longReply();
   await app.waitUntil(() => reading !== null || (reading = longReply()) !== null);
   const long = reading!;
@@ -106,7 +89,6 @@ test("direction: the provider lays its content out right to left", async () => {
   const app = await page("direction", "light");
   const ltr = app.layout("text:Can you summarize the release notes?")!;
   const rtl = app.layout("text:هل يمكنك تلخيص ملاحظات الإصدار؟")!;
-  // The user's bubble is at the end: the right in one, the left in the other.
   const ltrAvatar = app.layout("text:Sure. Three fixes and one new feature.")!;
   expect(ltr.x).toBeGreaterThan(ltrAvatar.x);
   const rtlReply = app.layout("text:بالتأكيد. ثلاثة إصلاحات وميزة جديدة.")!;

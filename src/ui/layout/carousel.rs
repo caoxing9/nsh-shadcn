@@ -38,16 +38,12 @@ pub enum CarouselOrientation {
     Vertical,
 }
 
-/// What a carousel's parts find of it.
 #[derive(Clone, Copy)]
 struct CarouselContext(CarouselOrientation);
 
-/// shadcn's root classes.
 pub(crate) const ROOT: &str = "relative";
-/// shadcn's viewport around the track.
 pub(crate) const VIEWPORT: &str = "overflow-hidden";
 
-/// shadcn's track classes.
 pub(crate) fn track_classes(orientation: CarouselOrientation) -> &'static str {
     match orientation {
         CarouselOrientation::Horizontal => "flex -ml-4",
@@ -55,7 +51,6 @@ pub(crate) fn track_classes(orientation: CarouselOrientation) -> &'static str {
     }
 }
 
-/// shadcn's `CarouselItem` classes.
 pub(crate) fn item_classes(orientation: CarouselOrientation) -> &'static str {
     match orientation {
         CarouselOrientation::Horizontal => "min-w-0 shrink-0 grow-0 basis-full pl-4",
@@ -63,8 +58,6 @@ pub(crate) fn item_classes(orientation: CarouselOrientation) -> &'static str {
     }
 }
 
-/// shadcn's `CarouselPrevious` / `CarouselNext` classes, after the outline
-/// icon button's.
 pub(crate) fn control_classes(orientation: CarouselOrientation, next: bool) -> SharedString {
     let button = button_classes(ButtonVariant::Outline, ButtonSize::Icon, true);
     cn([

@@ -86,7 +86,6 @@ pub enum SelectSize {
     Sm,
 }
 
-/// The trigger's classes.
 fn trigger_classes(size: SelectSize, placeholder: bool, invalid: bool) -> SharedString {
     cn([
         TRIGGER,
@@ -164,7 +163,6 @@ pub fn Select(props: SelectProps, cx: Scope<SelectEvents>) -> impl IntoElement {
                 .map(|item| item.title.clone())
         })
     });
-    // The chosen item as the app's `renderItem` takes it, if there is one.
     let custom = computed(move || {
         let renderer = props.render_item.get()?;
         let value = value.get()?;
@@ -276,7 +274,6 @@ mod tests {
             )
     }
 
-    /// The app draws the rows, and the trigger shows the chosen one so.
     #[test]
     fn the_app_draws_the_rows_and_the_chosen_item() {
         let gone = std::time::Duration::from_secs(2);
