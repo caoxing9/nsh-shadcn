@@ -1,6 +1,6 @@
 # Card
 
-> Displays a card with header, content, and footer. shadcn/ui's Card for native apps: nsh-shadcn 0.1.5, on NSH 0.11.0.
+> Displays a card with header, content, and footer. shadcn/ui's Card for native apps: nsh-shadcn 0.1.6, on NSH 0.11.0.
 
 Live: https://caoxing9.github.io/nsh-shadcn/components/card/ · Source: https://github.com/caoxing9/nsh-shadcn/blob/main/src/ui/basics/card.rs · shadcn/ui: https://ui.shadcn.com/docs/components/card · All components: https://caoxing9.github.io/nsh-shadcn/llms.txt
 

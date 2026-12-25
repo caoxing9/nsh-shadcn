@@ -1,6 +1,6 @@
 # Calendar
 
-> A calendar component that allows users to select a date or a range of dates. shadcn/ui's Calendar for native apps: nsh-shadcn 0.1.5, on NSH 0.11.0.
+> A calendar component that allows users to select a date or a range of dates. shadcn/ui's Calendar for native apps: nsh-shadcn 0.1.6, on NSH 0.11.0.
 
 Live: https://caoxing9.github.io/nsh-shadcn/components/calendar/ · Source: https://github.com/caoxing9/nsh-shadcn/blob/main/src/ui/layout/calendar.rs · shadcn/ui: https://ui.shadcn.com/docs/components/calendar · All components: https://caoxing9.github.io/nsh-shadcn/llms.txt
 

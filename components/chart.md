@@ -1,6 +1,6 @@
 # Chart
 
-> Beautiful charts. Built using Recharts. Copy and paste into your apps. shadcn/ui's Chart for native apps: nsh-shadcn 0.1.5, on NSH 0.11.0.
+> Beautiful charts. Built using Recharts. Copy and paste into your apps. shadcn/ui's Chart for native apps: nsh-shadcn 0.1.6, on NSH 0.11.0.
 
 Live: https://caoxing9.github.io/nsh-shadcn/components/chart/ · Source: https://github.com/caoxing9/nsh-shadcn/blob/main/src/ui/layout/chart.rs · shadcn/ui: https://ui.shadcn.com/docs/components/chart · All components: https://caoxing9.github.io/nsh-shadcn/llms.txt
 

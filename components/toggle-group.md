@@ -1,6 +1,6 @@
 # Toggle Group
 
-> A set of two-state buttons that can be toggled on or off. shadcn/ui's Toggle Group for native apps: nsh-shadcn 0.1.5, on NSH 0.11.0.
+> A set of two-state buttons that can be toggled on or off. shadcn/ui's Toggle Group for native apps: nsh-shadcn 0.1.6, on NSH 0.11.0.
 
 Live: https://caoxing9.github.io/nsh-shadcn/components/toggle-group/ · Source: https://github.com/caoxing9/nsh-shadcn/blob/main/src/ui/forms/toggle_group.rs · shadcn/ui: https://ui.shadcn.com/docs/components/toggle-group · All components: https://caoxing9.github.io/nsh-shadcn/llms.txt
 

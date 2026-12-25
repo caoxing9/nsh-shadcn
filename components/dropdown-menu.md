@@ -1,6 +1,6 @@
 # Dropdown Menu
 
-> Displays a menu to the user — such as a set of actions or functions — triggered by a button. shadcn/ui's Dropdown Menu for native apps: nsh-shadcn 0.1.5, on NSH 0.11.0.
+> Displays a menu to the user — such as a set of actions or functions — triggered by a button. shadcn/ui's Dropdown Menu for native apps: nsh-shadcn 0.1.6, on NSH 0.11.0.
 
 Live: https://caoxing9.github.io/nsh-shadcn/components/dropdown-menu/ · Source: https://github.com/caoxing9/nsh-shadcn/blob/main/src/ui/menus/dropdown_menu.rs · shadcn/ui: https://ui.shadcn.com/docs/components/dropdown-menu · All components: https://caoxing9.github.io/nsh-shadcn/llms.txt
 

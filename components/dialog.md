@@ -1,6 +1,6 @@
 # Dialog
 
-> A window overlaid on either the primary window or another dialog window, rendering the content underneath inert. shadcn/ui's Dialog for native apps: nsh-shadcn 0.1.5, on NSH 0.11.0.
+> A window overlaid on either the primary window or another dialog window, rendering the content underneath inert. shadcn/ui's Dialog for native apps: nsh-shadcn 0.1.6, on NSH 0.11.0.
 
 Live: https://caoxing9.github.io/nsh-shadcn/components/dialog/ · Source: https://github.com/caoxing9/nsh-shadcn/blob/main/src/ui/overlays/dialog.rs · shadcn/ui: https://ui.shadcn.com/docs/components/dialog · All components: https://caoxing9.github.io/nsh-shadcn/llms.txt
 

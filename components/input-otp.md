@@ -1,6 +1,6 @@
 # Input OTP
 
-> Accessible one-time password component with copy-paste functionality. shadcn/ui's Input OTP for native apps: nsh-shadcn 0.1.5, on NSH 0.11.0.
+> Accessible one-time password component with copy-paste functionality. shadcn/ui's Input OTP for native apps: nsh-shadcn 0.1.6, on NSH 0.11.0.
 
 Live: https://caoxing9.github.io/nsh-shadcn/components/input-otp/ · Source: https://github.com/caoxing9/nsh-shadcn/blob/main/src/ui/forms/input_otp.rs · shadcn/ui: https://ui.shadcn.com/docs/components/input-otp · All components: https://caoxing9.github.io/nsh-shadcn/llms.txt
 

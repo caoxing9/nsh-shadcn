@@ -1,6 +1,6 @@
 # Message Scroller
 
-> A chat scroll container that anchors turns, opens saved transcripts, follows streamed responses, loads history without jumping, and jumps to any message. shadcn/ui's Message Scroller for native apps: nsh-shadcn 0.1.5, on NSH 0.11.0.
+> A chat scroll container that anchors turns, opens saved transcripts, follows streamed responses, loads history without jumping, and jumps to any message. shadcn/ui's Message Scroller for native apps: nsh-shadcn 0.1.6, on NSH 0.11.0.
 
 Live: https://caoxing9.github.io/nsh-shadcn/components/message-scroller/ · Source: https://github.com/caoxing9/nsh-shadcn/blob/main/src/ui/chat/message_scroller.rs · shadcn/ui: https://ui.shadcn.com/docs/components/message-scroller · All components: https://caoxing9.github.io/nsh-shadcn/llms.txt
 

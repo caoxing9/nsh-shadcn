@@ -1,6 +1,6 @@
 # Navigation Menu
 
-> A collection of links for navigating websites. shadcn/ui's Navigation Menu for native apps: nsh-shadcn 0.1.5, on NSH 0.11.0.
+> A collection of links for navigating websites. shadcn/ui's Navigation Menu for native apps: nsh-shadcn 0.1.6, on NSH 0.11.0.
 
 Live: https://caoxing9.github.io/nsh-shadcn/components/navigation-menu/ · Source: https://github.com/caoxing9/nsh-shadcn/blob/main/src/ui/menus/navigation_menu.rs · shadcn/ui: https://ui.shadcn.com/docs/components/navigation-menu · All components: https://caoxing9.github.io/nsh-shadcn/llms.txt
 
