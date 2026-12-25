@@ -14,6 +14,19 @@ runtime, with how to use it.
 > against shadcn's own rendering in light and dark. See [DESIGN.md](https://github.com/caoxing9/nsh-shadcn/blob/main/DESIGN.md) for how a component is ported and
 > verified, and each component's module doc for where NSH differs from the browser.
 
+## Start an app
+
+```sh
+curl -fsSL https://caoxing9.github.io/nsh-shadcn/new.sh | sh -s my-app
+cd my-app && nsh run
+```
+
+A Rust app to build on ([`templates/app`](https://github.com/caoxing9/nsh-shadcn/tree/main/templates/app)): a sidebar
+that collapses to icons and is a sheet on a phone, pages, settings (light, dark, shadcn's theme colors) kept across
+launches, UI tests, and an `AGENTS.md` for coding agents. It needs [Rust](https://rustup.rs) and the
+[NSH CLI](https://nsh.dev/docs/installation); on Windows, run it in Git Bash. To add nsh-shadcn to an app you have, see
+[Install](#install).
+
 ## In a Rust app
 
 ```rust
@@ -213,6 +226,11 @@ similar names. nsh-shadcn is a Rust crate, for Rust and TSX apps, that keeps to 
 shadcn-nsh is written in TypeScript, for TSX apps: a design system of its own with several themes (shadcn, Apple,
 Material, WinUI, …), components beyond shadcn's, and a CLI that copies the source into your app; it needs no Rust
 toolchain. Choose nsh-shadcn to write Rust or to match shadcn/ui, shadcn-nsh for TSX with several platform styles.
+
+**How is it different from [nsh-ui](https://github.com/native-shell/nsh-ui)?** Both are Rust crates for Rust and TSX
+apps. nsh-ui (the `nsh-longbridge` crate) has a neutral look of its own, changed through design tokens; nsh-shadcn has
+shadcn/ui's parts, class strings and themes, so what you, your design files or a coding agent know of shadcn/ui
+applies.
 
 **Can I theme it?** Yes, with shadcn's tokens: shadcn's base colors and accent themes from Rust while the app runs
 ([Theming](#theming)), a theme exported from shadcn's theme editor or tweakcn (CSS or JSON), or `"theme"` in `nsh.json`
