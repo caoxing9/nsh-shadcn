@@ -56,7 +56,9 @@ builds it, later runs reuse the build.
 
 With an AI coding agent, `npx skills add caoxing9/nsh-shadcn` adds a
 [skill](https://github.com/caoxing9/nsh-shadcn/blob/main/skills/nsh-shadcn/SKILL.md) that tells it how the components
-differ from shadcn's React ones.
+differ from shadcn's React ones. Every component also has a Markdown page with its examples, props and events, at its
+docs address with `.md` ([`components/button.md`](https://caoxing9.github.io/nsh-shadcn/components/button.md);
+[`llms.txt`](https://caoxing9.github.io/nsh-shadcn/llms.txt) is the index).
 
 ## In a TSX app
 
@@ -239,7 +241,7 @@ set to a file of shadcn `cssVars`.
 ## The docs site
 
 `tools/site.sh` builds it in `site/`: the gallery's web build (`nsh package --target web`) and a page per component
-(`components/<id>/`) that runs it live, with `sitemap.xml`, [`llms.txt`](https://caoxing9.github.io/nsh-shadcn/llms.txt)
+(`components/<id>/`) that runs it live and the same page as Markdown (`components/<id>.md`, `tools/markdown.py`), with `sitemap.xml`, [`llms.txt`](https://caoxing9.github.io/nsh-shadcn/llms.txt)
 and `llms-full.txt` for search engines and LLMs. It needs an LLVM with wasm32 support on `PATH` (macOS:
 `brew install llvm`).
 

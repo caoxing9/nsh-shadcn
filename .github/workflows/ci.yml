@@ -2,7 +2,8 @@ name: CI
 
 # The crate's unit tests and lints, and the gallery's UI tests in real
 # windows (`nsh test --target <platform>`), on macOS, Linux and Windows; and
-# an app made from the starter (templates/app), on Linux.
+# an app made from the starter (templates/app) and the docs' TSX examples
+# (examples/tsx), on Linux.
 # The gallery's screenshots are uploaded as an artifact per platform; the
 # committed ones stay the macOS run's (CONTRIBUTING.md, "Screenshots").
 
@@ -169,7 +170,7 @@ jobs:
           retention-days: 30
 
   starter:
-    name: Starter app
+    name: Starter app and TSX examples
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     defaults:
@@ -197,6 +198,12 @@ jobs:
           curl -fsSL https://nsh.dev/install.sh | sh
           echo "$HOME/.nsh/bin" >> "$GITHUB_PATH"
           echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+
+      - name: TSX examples
+        working-directory: examples/tsx
+        run: |
+          nsh check
+          nsh test tests/components.test.tsx
 
       # Outside the repository, as a user's app is.
       - name: Make an app from the template

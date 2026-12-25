@@ -4,6 +4,9 @@ A settings screen written in TSX on [NSH](https://nsh.dev), with nsh-shadcn's co
 Input, Select, Switch, Separator, Badge, Avatar, a Dialog, a DropdownMenu, sonner's toasts and a light / dark switch.
 `App.tsx` is the whole app.
 
+`components/` has a short example of every component, which the [docs](https://caoxing9.github.io/nsh-shadcn/) show;
+`nsh run Components.tsx` goes through them.
+
 ![The settings screen, light](screenshots/settings-light.png)
 
 ```sh
