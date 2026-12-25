@@ -2,6 +2,18 @@
 
 > nsh-shadcn is shadcn/ui ported to Rust on NSH (Native Shell): every component of shadcn's new-york-v4 registry, with shadcn's own classes, variants and look, drawn with native views on macOS, iOS, Android, Windows, Linux and the web. One crate that a Rust app calls and a TSX app imports.
 
+## When to use it
+
+- A Rust app on NSH that needs UI components: it is Rust, called from Rust, and such an app has no JavaScript engine.
+- An app on NSH, in Rust or TSX, that should look like shadcn/ui: shadcn's own class strings, variants, sizes and themes,
+  each component compared with shadcn's rendering in light and dark. Themes exported from shadcn or tweakcn work.
+- Not for a TSX app whose developers cannot have the Rust toolchain (it is a Rust crate, built with the app), nor for an
+  app outside NSH (GPUI, Tauri, Dioxus, a web page).
+- To start a Rust app with a sidebar, pages, settings and UI tests: `curl -fsSL https://caoxing9.github.io/nsh-shadcn/new.sh | sh -s my-app`
+  (its source: https://github.com/caoxing9/nsh-shadcn/tree/main/templates/app).
+
+## Facts
+
 - Install: `cargo add nsh-shadcn` (a Rust app) or `nsh add nsh-shadcn` (any NSH app, TSX included).
 - Version 0.1.5, on NSH 0.11.0 (`nsh-core`, `nsh-base`). License: MIT.
 - Platforms: macOS, iOS, Android, Windows, Linux and the web. No web view: NSH draws native views (in the browser, its web runtime).
@@ -11,6 +23,473 @@
 - Theme: shadcn's tokens (`background`, `primary`, `radius`…); `"theme"` in `nsh.json` takes shadcn `cssVars`.
 - Skill for coding agents: `npx skills add caoxing9/nsh-shadcn` (https://github.com/caoxing9/nsh-shadcn/blob/main/skills/nsh-shadcn/SKILL.md).
 - Not affiliated with shadcn/ui, nor with shadcn-nsh, another project. Source: https://github.com/caoxing9/nsh-shadcn. Crate: https://crates.io/crates/nsh-shadcn.
+
+## A whole app
+
+The starter, `curl -fsSL https://caoxing9.github.io/nsh-shadcn/new.sh | sh -s my-app`: a sidebar that collapses to icons and is a sheet on a phone, a page of cards, a list the user
+edits, settings saved across launches, and its UI tests. Source: https://github.com/caoxing9/nsh-shadcn/tree/main/templates/app
+
+`src/lib.rs`:
+
+```rust
+//! The app: a sidebar beside the page it chooses.
+//!
+//! A page is a function in `src/pages/`. To add one, write it there, then
+//! add a variant to [`Page`] and its line in each `match` below.
+
+mod pages;
+mod settings;
+
+use nsh_core::element::desktop::window as app_window;
+use nsh_core::prelude::*;
+use nsh_shadcn::{self as ui, IconName};
+
+use settings::Settings;
+
+#[native_module("my-app/native")]
+fn native(registry: &mut Registry) {
+    registry.register::<App>();
+}
+
+/// The pages of the sidebar.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+enum Page {
+    Home,
+    Tasks,
+    Settings,
+}
+
+impl Page {
+    const ALL: [Page; 3] = [Page::Home, Page::Tasks, Page::Settings];
+
+    fn title(self) -> &'static str {
+        match self {
+            Page::Home => "Home",
+            Page::Tasks => "Tasks",
+            Page::Settings => "Settings",
+        }
+    }
+
+    fn icon(self) -> IconName {
+        match self {
+            Page::Home => IconName::House,
+            Page::Tasks => IconName::Inbox,
+            Page::Settings => IconName::Settings,
+        }
+    }
+}
+
+/// The root component (`nsh.json` `"root"`).
+#[component]
+pub fn App() -> impl IntoElement {
+    let settings = Settings::load();
+    settings.apply();
+    let settings = signal(settings);
+    // State that outlives a page lives here, above the pages.
+    let tasks = signal(pages::tasks::sample());
+    let page = signal(Page::Home);
+    provide_context(page);
+
+    let content = move || {
+        view()
+            .app_class("flex-1 bg-background text-base text-foreground")
+            // Clear of a phone's status bar and home indicator.
+            .p_safe_area()
+            .child(
+                ui::sidebar_provider()
+                    .child(navigation())
+                    .child(
+                        ui::sidebar_inset()
+                            .child(header(page))
+                            .child(scroll().app_class("flex-1").child(
+                                view().app_class("w-full gap-6 p-6").child(dynamic(move || {
+                                    match page.get() {
+                                        Page::Home => pages::home::page(tasks, page).into_element(),
+                                        Page::Tasks => pages::tasks::page(tasks).into_element(),
+                                        Page::Settings => pages::settings::page(settings).into_element(),
+                                    }
+                                })),
+                            )),
+                    ),
+            )
+            .child(ui::toaster())
+    };
+    app_window()
+        .id("main")
+        .title("My App")
+        .default_size(size(px(1024.0), px(720.0)))
+        .content(content)
+}
+
+/// The sidebar: a button per page. It collapses to icons (`mod+b`); on a
+/// phone it is a sheet, which goes once a page is chosen.
+#[component]
+fn Navigation() -> impl IntoElement {
+    let page = use_context::<Signal<Page>>().expect("App provides the page");
+    let sidebar = ui::use_sidebar().expect("in a sidebar_provider");
+    let mut menu = ui::sidebar_menu();
+    for item in Page::ALL {
+        let sidebar = sidebar.clone();
+        menu = menu.child(
+            ui::sidebar_menu_item().child(
+                ui::sidebar_menu_button(item.title())
+                    .icon(Some(item.icon()))
+                    .tooltip(Some(item.title().into()))
+                    .is_active(move || page.get() == item)
+                    .on_press(move || {
+                        page.set(item);
+                        sidebar.set_open_mobile(false);
+                    }),
+            ),
+        );
+    }
+    ui::sidebar()
+        .collapsible(ui::SidebarCollapsible::Icon)
+        .child(
+            ui::sidebar_content()
+                .child(ui::sidebar_group().child(ui::sidebar_group_label("My App")).child(menu)),
+        )
+        .child(ui::sidebar_rail())
+}
+
+/// The bar over the page: the sidebar's button and the page's title.
+fn header(page: Signal<Page>) -> View {
+    view()
+        .app_class("h-14 shrink-0 flex-row items-center gap-2 border-b border-border px-4")
+        .child(ui::sidebar_trigger())
+        .child(ui::separator().vertical().app_class("mr-2 h-4"))
+        .child(text(move || page.get().title()).app_class("text-sm font-medium"))
+}
+```
+
+`src/settings.rs`:
+
+```rust
+//! What the user chose, kept across launches in NSH's storage.
+
+use nsh_core::platform::Appearance;
+use nsh_core::prelude::*;
+use nsh_core::storage::Storage;
+use nsh_shadcn::theme::{BaseColor, Radius, ThemeColor, ThemeConfig};
+
+/// The app's look: light, dark or the system's, and the accent color.
+#[derive(Clone, Debug, PartialEq)]
+pub struct Settings {
+    /// `system`, `light` or `dark`.
+    pub appearance: SharedString,
+    /// An accent of shadcn's theme picker; none is the neutral theme.
+    pub color: Option<ThemeColor>,
+}
+
+impl Settings {
+    /// The saved settings, or the defaults.
+    pub fn load() -> Self {
+        Self {
+            appearance: Storage::get_item("appearance").unwrap_or_else(|| "system".into()).into(),
+            color: Storage::get_item("color").and_then(|name| ThemeColor::from_name(&name)),
+        }
+    }
+
+    /// Shows the app in these settings.
+    pub fn apply(&self) {
+        set_color_scheme(match self.appearance.as_str() {
+            "light" => Appearance::Light,
+            "dark" => Appearance::Dark,
+            _ => Appearance::System,
+        });
+        let mut theme = ThemeConfig::new(BaseColor::Neutral).radius(Radius::Medium);
+        if let Some(color) = self.color {
+            theme = theme.color(color);
+        }
+        theme.apply();
+    }
+
+    /// Applies and saves them.
+    pub fn save(&self) {
+        self.apply();
+        // Storage can be full; the settings then last until the app quits.
+        let _ = Storage::set_item("appearance", self.appearance.as_str());
+        let _ = Storage::set_item("color", self.color.map_or("", ThemeColor::name));
+    }
+}
+```
+
+`src/pages/home.rs`:
+
+```rust
+//! Home: numbers that follow the tasks.
+
+use nsh_core::prelude::*;
+use nsh_shadcn as ui;
+
+use super::tasks::Task;
+use crate::Page;
+
+pub fn page(tasks: Signal<Vec<Task>>, page: Signal<Page>) -> View {
+    let done = move || tasks.with(|t| t.iter().filter(|t| t.done).count());
+    let open = move || tasks.with(|t| t.iter().filter(|t| !t.done).count());
+    view()
+        .app_class("gap-6")
+        .child(
+            view()
+                .app_class("flex-row flex-wrap gap-4")
+                .child(number("Open", "Tasks still to do", open))
+                .child(number("Done", "Tasks finished", done)),
+        )
+        .child(
+            view()
+                .app_class("flex-row")
+                .child(ui::button("Go to tasks").on_press(move || page.set(Page::Tasks))),
+        )
+}
+
+/// A card with one number, which follows what `value` reads.
+fn number(title: &'static str, description: &'static str, value: impl Fn() -> usize + 'static) -> ui::CardElement {
+    ui::card()
+        .app_class("min-w-[220px] flex-1")
+        .child(
+            ui::card_header()
+                .child(ui::card_title(title))
+                .child(ui::card_description(description)),
+        )
+        .child(
+            ui::card_content()
+                .child(text(move || value().to_string()).app_class("text-3xl font-semibold tabular-nums")),
+        )
+}
+```
+
+`src/pages/tasks.rs`:
+
+```rust
+//! Tasks: a list the user adds to, checks off and deletes from.
+
+use nsh_core::prelude::*;
+use nsh_shadcn::{self as ui, IconName};
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct Task {
+    pub id: u64,
+    pub title: SharedString,
+    pub done: bool,
+}
+
+/// What the app starts with.
+pub fn sample() -> Vec<Task> {
+    ["Read src/lib.rs", "Add a page", "Choose a theme in Settings"]
+        .into_iter()
+        .enumerate()
+        .map(|(id, title)| Task { id: id as u64, title: title.into(), done: false })
+        .collect()
+}
+
+pub fn page(tasks: Signal<Vec<Task>>) -> View {
+    let draft = signal(SharedString::default());
+    let add = move || {
+        let title = draft.get_untracked().trim().to_owned();
+        if title.is_empty() {
+            return;
+        }
+        tasks.update(|tasks| {
+            let id = tasks.iter().map(|t| t.id + 1).max().unwrap_or(0);
+            tasks.push(Task { id, title: title.into(), done: false });
+        });
+        draft.set(SharedString::default());
+    };
+    view()
+        .app_class("gap-4")
+        .child(
+            view()
+                .app_class("flex-row gap-2")
+                .child(
+                    ui::input()
+                        .app_class("flex-1")
+                        .placeholder(Some("What is next?".into()))
+                        .accessibility_label(Some("New task".into()))
+                        .value(move || Some(draft.get()))
+                        .on_change(move |value: &SharedString| draft.set(value.clone()))
+                        .on_submit(move |_: &SharedString| add()),
+                )
+                .child(
+                    ui::button("Add")
+                        .icon(Some(IconName::Plus))
+                        .disabled(move || draft.with(|d| d.trim().is_empty()))
+                        .on_press(add),
+                ),
+        )
+        .child(
+            when(move || tasks.with(Vec::is_empty), || {
+                ui::empty().child(
+                    ui::empty_header()
+                        .child(ui::empty_title("No tasks"))
+                        .child(ui::empty_description("Add one above.")),
+                )
+            })
+            .otherwise(move || {
+                view()
+                    .app_class("overflow-hidden rounded-lg border border-border")
+                    .child(each(tasks, |task| task.id, move |task, index| row(tasks, task, index)))
+            }),
+        )
+}
+
+/// A task's row. `each` makes it once: what changes is read in closures.
+fn row(tasks: Signal<Vec<Task>>, task: ReadSignal<Task>, index: ReadSignal<usize>) -> View {
+    let id = task.get_untracked().id;
+    view()
+        .app_class(move || {
+            Some(SharedString::from(if index.get() == 0 {
+                "flex-row items-center gap-3 px-4 py-2"
+            } else {
+                "flex-row items-center gap-3 border-t border-border px-4 py-2"
+            }))
+        })
+        .child(
+            ui::checkbox()
+                .accessibility_label(move || Some(task.get().title))
+                .checked(move || Some(task.get().done))
+                .on_checked_change(move |done: &bool| {
+                    tasks.update(|tasks| {
+                        if let Some(task) = tasks.iter_mut().find(|t| t.id == id) {
+                            task.done = *done;
+                        }
+                    })
+                }),
+        )
+        .child(text(move || task.get().title).app_class(move || {
+            Some(SharedString::from(if task.get().done {
+                "min-w-0 flex-1 text-sm text-muted-foreground line-through"
+            } else {
+                "min-w-0 flex-1 text-sm"
+            }))
+        }))
+        .child(
+            ui::icon_button(IconName::Trash2, format!("Delete {}", task.get_untracked().title))
+                .ghost()
+                .on_press(move || {
+                    tasks.update(|tasks| tasks.retain(|t| t.id != id));
+                    ui::toast("Task deleted").show();
+                }),
+        )
+}
+```
+
+`src/pages/settings.rs`:
+
+```rust
+//! Settings: light and dark, and the theme's color.
+
+use nsh_core::prelude::*;
+use nsh_shadcn::theme::ThemeColor;
+use nsh_shadcn::{self as ui, SelectItem, SelectValue};
+
+use crate::settings::Settings;
+
+pub fn page(settings: Signal<Settings>) -> View {
+    let change = move |f: &dyn Fn(&mut Settings)| {
+        settings.update(|s| f(s));
+        settings.with_untracked(Settings::save);
+    };
+    let colors = std::iter::once(SelectItem::new("", "Neutral"))
+        .chain(ThemeColor::ALL.map(|color| SelectItem::new(color.name(), color.title())))
+        .collect();
+    view().child(
+        ui::card()
+            .app_class("w-full max-w-lg")
+            .child(
+                ui::card_header()
+                    .child(ui::card_title("Appearance"))
+                    .child(ui::card_description("Every component follows at once.")),
+            )
+            .child(
+                ui::card_content().child(
+                    ui::field_group()
+                        .child(
+                            ui::field().child(ui::field_label("Mode")).child(
+                                ui::select(vec![
+                                    SelectItem::new("system", "System"),
+                                    SelectItem::new("light", "Light"),
+                                    SelectItem::new("dark", "Dark"),
+                                ])
+                                .app_class("w-full")
+                                .accessibility_label(Some("Mode".into()))
+                                .value(move || {
+                                    SelectValue::Controlled(Some(settings.get().appearance))
+                                })
+                                .on_value_change(move |value: &Option<SharedString>| {
+                                    if let Some(value) = value {
+                                        change(&|s| s.appearance = value.clone());
+                                    }
+                                }),
+                            ),
+                        )
+                        .child(
+                            ui::field().child(ui::field_label("Color")).child(
+                                ui::select(colors)
+                                    .app_class("w-full")
+                                    .accessibility_label(Some("Color".into()))
+                                    .value(move || {
+                                        let color = settings.get().color;
+                                        SelectValue::Controlled(Some(color.map_or("", ThemeColor::name).into()))
+                                    })
+                                    .on_value_change(move |value: &Option<SharedString>| {
+                                        let color = value.as_deref().and_then(ThemeColor::from_name);
+                                        change(&|s| s.color = color);
+                                    }),
+                            ),
+                        ),
+                ),
+            ),
+    )
+}
+```
+
+`tests/app.test.tsx`:
+
+```tsx
+// The app, driven through its UI. `nsh test` runs it headless.
+import { expect, open, test } from "nsh/test";
+
+const app = (width = 1024) => open("..", { width, height: 720 });
+
+test("a task added and checked shows in Home's numbers", async () => {
+  const ui = await app();
+  await ui.press("Go to tasks");
+  await ui.type("label:New task", "Ship it");
+  await ui.press("role:button[Add]");
+  await ui.waitFor("text:Ship it");
+  await ui.press("role:checkbox[Ship it]");
+  await ui.press("role:button[Home]");
+  await ui.waitFor("text:3");
+  expect(ui.shows("text:1")).toBe(true);
+});
+
+test("a deleted task goes, with a toast", async () => {
+  const ui = await app();
+  await ui.press("role:button[Tasks]");
+  await ui.press("role:button[Delete Add a page]");
+  await ui.waitFor("Task deleted");
+  expect(ui.shows("text:Add a page")).toBe(false);
+});
+
+test("the settings change the mode and the color", async () => {
+  const ui = await app();
+  await ui.press("role:button[Settings]");
+  await ui.press("text:Neutral");
+  await ui.press("text:Blue");
+  await ui.waitFor("text:Neutral", { state: "gone" });
+  expect(ui.shows("text:Blue")).toBe(true);
+});
+
+test("on a phone the sidebar is a sheet that goes once a page is chosen", async () => {
+  const ui = await app(390);
+  expect(ui.shows("role:button[Tasks]")).toBe(false);
+  await ui.press("role:button[Toggle Sidebar]");
+  await ui.press("role:button[Tasks]");
+  await ui.waitFor("text:Read src/lib.rs");
+  await ui.waitFor("role:button[Settings]", { state: "gone" });
+});
+```
 
 ## Button (Actions)
 

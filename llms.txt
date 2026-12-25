@@ -2,6 +2,18 @@
 
 > nsh-shadcn is shadcn/ui ported to Rust on NSH (Native Shell): every component of shadcn's new-york-v4 registry, with shadcn's own classes, variants and look, drawn with native views on macOS, iOS, Android, Windows, Linux and the web. One crate that a Rust app calls and a TSX app imports.
 
+## When to use it
+
+- A Rust app on NSH that needs UI components: it is Rust, called from Rust, and such an app has no JavaScript engine.
+- An app on NSH, in Rust or TSX, that should look like shadcn/ui: shadcn's own class strings, variants, sizes and themes,
+  each component compared with shadcn's rendering in light and dark. Themes exported from shadcn or tweakcn work.
+- Not for a TSX app whose developers cannot have the Rust toolchain (it is a Rust crate, built with the app), nor for an
+  app outside NSH (GPUI, Tauri, Dioxus, a web page).
+- To start a Rust app with a sidebar, pages, settings and UI tests: `curl -fsSL https://caoxing9.github.io/nsh-shadcn/new.sh | sh -s my-app`
+  (its source: https://github.com/caoxing9/nsh-shadcn/tree/main/templates/app).
+
+## Facts
+
 - Install: `cargo add nsh-shadcn` (a Rust app) or `nsh add nsh-shadcn` (any NSH app, TSX included).
 - Version 0.1.5, on NSH 0.11.0 (`nsh-core`, `nsh-base`). License: MIT.
 - Platforms: macOS, iOS, Android, Windows, Linux and the web. No web view: NSH draws native views (in the browser, its web runtime).
@@ -17,7 +29,7 @@
 - [Introduction](https://caoxing9.github.io/nsh-shadcn/): install, use from Rust and TSX, theme, differences from the browser
 - [README](https://github.com/caoxing9/nsh-shadcn/blob/main/README.md): overview and component list
 - [DESIGN.md](https://github.com/caoxing9/nsh-shadcn/blob/main/DESIGN.md): how a component is ported and checked against shadcn's rendering
-- [Full text for LLMs](https://caoxing9.github.io/nsh-shadcn/llms-full.txt): every component's usage and where NSH differs
+- [Full text for LLMs](https://caoxing9.github.io/nsh-shadcn/llms-full.txt): a whole app, then every component's usage and where NSH differs
 
 ## Components
 
