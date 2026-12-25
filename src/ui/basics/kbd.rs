@@ -15,7 +15,7 @@
 use nsh_core::prelude::*;
 
 use super::cls;
-use crate::icon::{IconName, icon};
+use crate::icon::{IconSource, icon};
 
 const KBD: &str = "pointer-events-none inline-flex h-5 w-fit min-w-5 items-center justify-center \
     gap-1 rounded-sm bg-muted px-1 font-sans text-xs font-medium text-muted-foreground select-none";
@@ -31,8 +31,9 @@ const GROUP: &str = "inline-flex items-center gap-1";
 pub struct KbdProps {
     /// The key: `⌘`, `Ctrl`, `B`.
     pub key: Prop<Option<SharedString>>,
-    /// A Lucide icon before the key's text, 12 points.
-    pub icon: Prop<Option<IconName>>,
+    /// An icon before the key's text, 12 points.
+    #[prop(default)]
+    pub icon: Prop<IconSource>,
     /// What screen readers say, over the key's text (`"Command"` for `⌘`).
     pub accessibility_label: Prop<Option<SharedString>>,
     /// Content after the key's text.

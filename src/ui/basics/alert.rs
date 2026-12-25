@@ -23,7 +23,7 @@ use nsh_core::prelude::*;
 
 use super::cls;
 use crate::cn::cn;
-use crate::icon::{IconName, icon};
+use crate::icon::{IconSource, icon};
 
 const BASE: &str = "relative grid w-full grid-cols-[0_1fr] items-start gap-y-0.5 rounded-lg border \
     border-border px-4 py-3 text-sm";
@@ -79,8 +79,9 @@ pub struct AlertProps {
     /// `default` or `destructive`.
     #[prop(default)]
     pub variant: Prop<AlertVariant>,
-    /// A Lucide icon at the alert's start, 16 points, beside the title.
-    pub icon: Prop<Option<IconName>>,
+    /// An icon at the alert's start, 16 points, beside the title.
+    #[prop(default)]
+    pub icon: Prop<IconSource>,
     /// The title and description.
     pub children: Prop<Children>,
 }

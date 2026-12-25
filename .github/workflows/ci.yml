@@ -1,7 +1,8 @@
 name: CI
 
 # The crate's unit tests and lints, and the gallery's UI tests in real
-# windows (`nsh test --target <platform>`), on macOS, Linux and Windows.
+# windows (`nsh test --target <platform>`), on macOS, Linux and Windows; and
+# an app made from the starter (templates/app), on Linux.
 # The gallery's screenshots are uploaded as an artifact per platform; the
 # committed ones stay the macOS run's (CONTRIBUTING.md, "Screenshots").
 
@@ -166,3 +167,45 @@ jobs:
             junit-*.xml
           if-no-files-found: warn
           retention-days: 30
+
+  starter:
+    name: Starter app
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Install GTK 4, Xvfb and D-Bus
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            clang libclang-dev pkg-config libgtk-4-dev \
+            libasound2-dev libgstreamer1.0-dev libgstreamer-plugins-base1.0-dev \
+            gstreamer1.0-plugins-base gstreamer1.0-plugins-good \
+            xvfb xauth dbus at-spi2-core libxtst6 fonts-noto-color-emoji
+
+      - name: Install Rust ${{ env.RUST_VERSION }}
+        run: |
+          rustup toolchain install "$RUST_VERSION" --profile minimal --component clippy
+          rustup default "$RUST_VERSION"
+
+      - name: Install the NSH CLI ${{ env.NSH_VERSION }}
+        run: |
+          curl -fsSL https://nsh.dev/install.sh | sh
+          echo "$HOME/.nsh/bin" >> "$GITHUB_PATH"
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+
+      # Outside the repository, as a user's app is.
+      - name: Make an app from the template
+        run: |
+          NSH_SHADCN_TEMPLATE="$PWD/templates/app" sh tools/new.sh "$RUNNER_TEMP/Starter App"
+          ! grep -rn "my-app\|My App\|myapp" "$RUNNER_TEMP/Starter App"
+
+      - name: Clippy
+        run: cd "$RUNNER_TEMP/Starter App" && cargo clippy --all-targets -- -D warnings
+
+      - name: UI tests
+        run: cd "$RUNNER_TEMP/Starter App" && nsh test

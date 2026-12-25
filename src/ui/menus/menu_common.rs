@@ -35,12 +35,12 @@
 //!   its `aria-expanded` and keyboard focus to a node around the trigger a
 //!   Rust component fills, so `focus:` cannot reach the trigger's own view.
 
-use nsh_base::{MenuItemElement, MenuSeparatorElement, menu_item, menu_separator};
+use nsh_base::{MenuItemElement, MenuSeparatorElement, SelectEntry, menu_item, menu_separator};
 use nsh_core::element::{ImageSrc, Svg};
 use nsh_core::prelude::*;
 
 use crate::cn::cn;
-use crate::icon::{IconName, icon};
+use crate::icon::{IconName, IconSource, icon};
 
 /// Which of shadcn's menus a part belongs to, where their classes differ.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -205,7 +205,7 @@ pub(crate) fn item(
     disabled: Prop<bool>,
     inset: Prop<bool>,
     variant: Prop<MenuItemVariant>,
-    icon_name: Prop<Option<IconName>>,
+    icon_name: Prop<IconSource>,
     label: Prop<Option<SharedString>>,
     children: Prop<Children>,
 ) -> MenuItemElement {
@@ -225,6 +225,25 @@ pub(crate) fn item(
         }))
         .child(dynamic(move || label.get().map(|label| text(label).into_element())))
         .child(children)
+}
+
+/// The view around what an app's `renderItem` made.
+pub(crate) const ITEM_RENDERED: &str = "min-w-0 flex-1";
+
+/// What a select's or combobox's row shows: the app's `renderItem` of it,
+/// else its title with `title_class`.
+pub(crate) fn item_content(
+    renderer: Prop<Option<Renderer<SelectEntry>>>,
+    entry: &SelectEntry,
+    title_class: &'static str,
+) -> AnyElement {
+    match renderer.get() {
+        Some(renderer) => renderer
+            .render(format!("item:{}", entry.index), entry.clone())
+            .app_class(ITEM_RENDERED)
+            .into_element(),
+        None => text(entry.title.clone()).app_class(title_class).into_element(),
+    }
 }
 
 /// A checkbox item: a check before the label while `checked`.

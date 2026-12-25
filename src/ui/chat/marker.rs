@@ -25,7 +25,7 @@
 use nsh_core::prelude::*;
 
 use crate::cn::cn;
-use crate::icon::{IconName, icon};
+use crate::icon::{IconSource, icon};
 
 /// How a marker looks: shadcn's `variant`.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, PropEnum)]
@@ -133,8 +133,9 @@ pub fn Marker(props: MarkerProps, cx: Scope<MarkerEvent>) -> impl IntoElement {
 /// The props of [`MarkerIcon`].
 #[derive(Debug, Clone, PartialEq, Props)]
 pub struct MarkerIconProps {
-    /// A Lucide icon, 16 points.
-    pub icon: Prop<Option<IconName>>,
+    /// An icon, 16 points.
+    #[prop(default)]
+    pub icon: Prop<IconSource>,
     /// Another 16-point glyph in place of `icon`: a spinner.
     pub children: Prop<Children>,
 }

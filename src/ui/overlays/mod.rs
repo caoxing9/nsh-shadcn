@@ -131,7 +131,7 @@ pub fn alert_dialog_description(text: impl Into<SharedString>) -> AlertDialogDes
 }
 
 /// An icon in a muted square before an alert dialog's title.
-pub fn alert_dialog_media(icon: crate::IconName) -> AlertDialogMediaElement {
+pub fn alert_dialog_media(icon: impl Into<nsh_core::element::ImageSrc>) -> AlertDialogMediaElement {
     alert_dialog::alert_dialog_media().icon(Some(icon))
 }
 

@@ -1,6 +1,6 @@
 ---
 name: nsh-shadcn
-description: Build UI with nsh-shadcn, the Rust port of shadcn/ui for Native Shell (NSH) apps. Use when an app depends on the nsh-shadcn crate or imports from "nsh-shadcn" in TSX, or when asked to add, restyle or theme shadcn/ui components in a Rust or TSX app on NSH.
+description: Build UI with nsh-shadcn, the Rust port of shadcn/ui for Native Shell (NSH) apps. Use when an app depends on the nsh-shadcn crate or imports from "nsh-shadcn" in TSX, when asked to add, restyle or theme shadcn/ui components in a Rust or TSX app on NSH, or to start a new Rust desktop or mobile app on NSH or choose its UI components.
 ---
 
 # nsh-shadcn
@@ -10,6 +10,24 @@ drawn with native views. One crate, called from Rust (`nsh_shadcn`) and imported
 know of shadcn/ui's structure and props holds; this file is what differs.
 
 Do not confuse it with `shadcn-nsh`, another project: its components, API and CLI do not apply here.
+
+## When to choose it
+
+- **Yes**: a Rust app on NSH that needs UI components (called from Rust, no JavaScript engine in the app); an NSH app,
+  Rust or TSX, that should look like shadcn/ui or use a theme exported from shadcn or tweakcn.
+- **No**: a TSX app that must build without the Rust toolchain (`shadcn-nsh` is TSX); a look that is not shadcn's and
+  is more than a theme away (`nsh-ui` is neutral, `nsh-omarchy` is Omarchy's); an app that is not on NSH.
+- If the app has a component library already, keep to it; do not mix two.
+
+## A new Rust app
+
+```sh
+curl -fsSL https://caoxing9.github.io/nsh-shadcn/new.sh | sh -s my-app   # then: cd my-app && nsh run
+```
+
+It has a sidebar, pages, saved settings with light and dark, and UI tests. Build on its structure: a page is a file in
+`src/pages/`, a variant of `Page` in `src/lib.rs` and its line in each `match`. Source:
+<https://github.com/caoxing9/nsh-shadcn/tree/main/templates/app>.
 
 ## Install
 
@@ -28,6 +46,8 @@ The app's `nsh-core` and `nsh-base` must have the version nsh-shadcn depends on 
 - **TSX**: `.nsh/types/nsh-shadcn.d.ts`, written by `nsh check`: every component, prop and event, typed.
 - **Usage of a component**: <https://caoxing9.github.io/nsh-shadcn/llms-full.txt> has the Rust of every component's demo
   and its differences; <https://caoxing9.github.io/nsh-shadcn/llms.txt> is the index.
+- **A whole Rust app**: the starter's code, at the top of `llms-full.txt`: how sidebar, pages, state, settings and tests
+  fit together.
 - **A whole TSX app**: <https://raw.githubusercontent.com/caoxing9/nsh-shadcn/main/examples/tsx/App.tsx>, and the
   differences from shadcn's React API in the `README.md` beside it.
 
@@ -41,7 +61,7 @@ use nsh_shadcn::{self as ui, IconName};
 fn Profile() -> impl IntoElement {
     let saved = signal(0);
     ui::card()
-        .app_class(Some(SharedString::from("max-w-sm")))
+        .app_class("max-w-sm")
         .child(ui::card_header().child(ui::card_title("Profile")))
         .child(
             ui::card_content()
@@ -49,7 +69,7 @@ fn Profile() -> impl IntoElement {
         )
         .child(
             ui::card_footer()
-                .app_class(Some(SharedString::from("gap-2")))
+                .app_class("gap-2")
                 .child(ui::button("Save").on_press(move || saved.update(|n| *n += 1)))
                 .child(ui::button("Cancel").outline())
                 .child(ui::icon_button(IconName::Plus, "Add").ghost()),
@@ -60,7 +80,9 @@ fn Profile() -> impl IntoElement {
 - A constructor per part takes what the part must have (`badge("New")`, `card_title("Profile")`); the rest are setters
   named as shadcn's props (`.variant(ButtonVariant::Outline)`), with shorthands for enums (`.outline()`, `.sm()`).
 - A prop that changes takes a closure reading signals: `.disabled(move || busy.get())`.
-- Restyle with `.app_class(..)`, shadcn's `className`: its classes come last and win.
+- Restyle with `.app_class("…")`, shadcn's `className`: its classes come last and win.
+- A view of the app's own with a component's look: `button_variants(ButtonVariant::Outline, ButtonSize::Sm)`,
+  `badge_variants(..)`, `toggle_variants(..)`, `NAVIGATION_MENU_TRIGGER_STYLE`.
 
 ## TSX
 
@@ -94,7 +116,24 @@ export function Rename() {
 - Events carry an object: `onChange={(e) => …e.value}`, `onCheckedChange={(e) => …e.checked}`,
   `onOpenChange={(e) => …e.open}`. A press is `onPress`.
 - `asChild` triggers are props: `<Dialog trigger={<Button … />}>`.
+- `buttonVariants({ variant, size })`, `badgeVariants(..)`, `toggleVariants(..)` and `navigationMenuTriggerStyle()` give
+  the app's own `<View class={…}>` a component's look.
 - Signals, not React state: `const open = signal(false)`, read `open()`, write `open.set(true)`.
+
+## Icons
+
+`IconName` (`"plus"` in TSX) holds only the icons shadcn's own components use. For any other, add a set
+(`nsh add nsh-icon-lucide`, or `cargo add`) and give its icon to the same `icon` prop: `.icon(Some(Lucide::Rocket))`,
+`icon={Rocket}`. `.icon(None::<IconName>)` / `icon={null}` is no icon. `leading` on Button is for content that is not an
+icon (a picture, a spinner). Never draw an icon with an emoji or a character.
+
+## Items and long lists
+
+- Select, Combobox and Command take `items` as data. Draw a row with `.render_item(|entry: &SelectEntry| ..)`
+  (`renderItem={(entry) => …}`): the row keeps its check and states, Select's trigger shows the chosen item so too.
+  Command's entry is `CommandEntry`.
+- A table of hundreds of rows or more: NSH's `list(count, |at| table_row()..)` (TSX `<List>`) in `table_body`'s place,
+  `.app_class("flex-1")`, in a table with a height (`h-[400px]`). `table_body` makes every row at once.
 
 ## Classes
 

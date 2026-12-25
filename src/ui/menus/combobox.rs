@@ -120,6 +120,11 @@ pub struct ComboboxProps {
     /// It does not open; half opacity.
     #[prop(default)]
     pub disabled: Prop<bool>,
+    /// What a row shows in place of its item's title, once per item: an
+    /// avatar and a name, a title over a description (the children of
+    /// shadcn's `ComboboxItem`). The row keeps its check and its states;
+    /// the title still names the item for the filter and screen readers.
+    pub render_item: Prop<Option<Renderer<SelectEntry>>>,
     /// `ComboboxContent`'s `className`.
     pub content_class: Prop<Option<SharedString>>,
     /// What screen readers call it.
@@ -168,10 +173,10 @@ pub fn Combobox(props: ComboboxProps, cx: Scope<ComboboxEvents>) -> impl IntoEle
         .list_class(LIST)
         .item_class(ITEM)
         .group_class(LABEL)
-        .render_item(|entry: &SelectEntry| {
+        .render_item(move |entry: &SelectEntry| {
             view()
                 .app_class(Some(SharedString::from(ITEM_CONTENT)))
-                .child(text(entry.title.clone()))
+                .child(menu_common::item_content(props.render_item, entry, ""))
                 .child(
                     view()
                         .app_class(Some(SharedString::from(INDICATOR)))

@@ -63,6 +63,10 @@ run time with a log line.
 - `src/lib.rs`: a constructor per component taking its required content
   (`button("Save")`), and the component's types.
 - Shorthands for enum props are inherent methods: `.outline()`, `.sm()`.
+- An icon prop is a `Prop<IconSource>`: a built-in `IconName`, an icon set's icon or any SVG source. A string from TSX
+  is a URI when it has a `:`, `/` or `.`, else a built-in name (a wrong one is NSH's prop error).
+- A component that takes its items as data has a `render_item`, which nsh-base's renderer draws a row's content with.
+- What shadcn exports as a class function (`buttonVariants`) is a `pub fn` here, and in TSX (`src/ui/variants.rs`).
 - The app restyles a component with `.app_class("…")`, as `className` in
   shadcn: its classes come after the component's, and in one class string the
   later class wins (no `tailwind-merge` needed).

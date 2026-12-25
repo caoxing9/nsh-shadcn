@@ -14,7 +14,7 @@
 use nsh_core::prelude::*;
 
 use crate::cn::cn;
-use crate::icon::{IconName, icon};
+use crate::icon::{IconSource, icon};
 
 /// shadcn's base classes of every button.
 const BASE: &str = "inline-flex shrink-0 items-center justify-center gap-2 \
@@ -120,6 +120,14 @@ impl ButtonSize {
     }
 }
 
+/// shadcn's `buttonVariants({ variant, size })`: the classes of a button, for
+/// a view of the app's own that looks like one (a link, a trigger):
+/// `view().app_class(button_variants(ButtonVariant::Outline, ButtonSize::Sm))`.
+/// The view gives its own role, label and press.
+pub fn button_variants(variant: ButtonVariant, size: ButtonSize) -> SharedString {
+    button_classes(variant, size, false)
+}
+
 /// Every class a button of `variant` and `size` draws with, before the
 /// app's.
 pub(crate) fn button_classes(variant: ButtonVariant, size: ButtonSize, has_icon: bool) -> SharedString {
@@ -137,16 +145,18 @@ pub struct ButtonProps {
     /// `default`, `xs`, `sm`, `lg`, `icon`, `icon-xs`, `icon-sm` or `icon-lg`.
     #[prop(default)]
     pub size: Prop<ButtonSize>,
-    /// A Lucide icon before the label (shadcn puts a `lucide-react` icon
+    /// An icon before the label: a built-in Lucide one, an icon set's or
+    /// any SVG ([`IconSource`]) (shadcn puts a `lucide-react` icon
     /// first among the children); alone in the `icon*` sizes.
-    pub icon: Prop<Option<IconName>>,
+    #[prop(default)]
+    pub icon: Prop<IconSource>,
     /// No presses, half opacity.
     #[prop(default)]
     pub disabled: Prop<bool>,
     /// What screen readers say in place of the label (an icon button's name).
     pub accessibility_label: Prop<Option<SharedString>>,
-    /// Content before the label in place of a Lucide `icon`: an app's own
-    /// icon (a brand's mark, a picture), which the app sizes (16 points
+    /// Content before the label in place of the `icon`: a picture, a
+    /// spinner, a mark in its own colors, which the app sizes (16 points
     /// as the icon is, 12 in the extra small sizes). The button takes the
     /// padding it takes with an icon.
     pub leading: Prop<Option<Slot>>,

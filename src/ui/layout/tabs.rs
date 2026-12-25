@@ -32,7 +32,7 @@ use nsh_core::geometry::Axis;
 use nsh_core::prelude::*;
 
 use crate::cn::cn;
-use crate::icon::{IconName, icon};
+use crate::icon::{IconSource, icon};
 
 /// The direction a tab list runs: shadcn's (Radix's) `orientation`.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, PropEnum)]
@@ -214,8 +214,9 @@ pub struct TabsTriggerProps {
     pub value: Prop<SharedString>,
     /// Its text.
     pub label: Prop<Option<SharedString>>,
-    /// A Lucide icon before the text.
-    pub icon: Prop<Option<IconName>>,
+    /// An icon before the text.
+    #[prop(default)]
+    pub icon: Prop<IconSource>,
     /// No presses, half opacity.
     #[prop(default)]
     pub disabled: Prop<bool>,

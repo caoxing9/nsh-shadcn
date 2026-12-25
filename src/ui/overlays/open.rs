@@ -6,6 +6,7 @@
 use std::rc::Rc;
 
 use nsh_core::prelude::*;
+use crate::report::report;
 
 /// What the parts of a dialog, alert dialog, sheet or drawer find through
 /// context: [`OpenContext::get`] and [`OpenContext::set`].
@@ -76,7 +77,7 @@ impl OpenContext {
     /// cleanups write it only while it is there.
     pub fn register_title(&self, title: impl Fn() -> Option<SharedString> + 'static) {
         let slot = self.title;
-        effect(move || slot.set(title()));
+        report(slot, title);
         cleanup(move || {
             slot.try_set(None);
         });
@@ -85,7 +86,7 @@ impl OpenContext {
     /// A `*Description` part shows `description`.
     pub fn register_description(&self, description: impl Fn() -> Option<SharedString> + 'static) {
         let slot = self.description;
-        effect(move || slot.set(description()));
+        report(slot, description);
         cleanup(move || {
             slot.try_set(None);
         });
@@ -121,7 +122,7 @@ pub(crate) fn close(slot: Prop<Option<Slot>>, part: &str) -> AnyElement {
 
 #[cfg(test)]
 mod tests {
-    use std::sync::atomic::{AtomicUsize, Ordering};
+    use std::sync::atomic::{AtomicBool, AtomicUsize, Ordering};
     use std::time::Duration;
 
     use nsh_core::prelude::*;
@@ -130,16 +131,22 @@ mod tests {
 
     use crate as ui;
 
+    /// The test saw the modal: its page can go. A page that went after a
+    /// while instead could be gone before a slow machine saw the modal.
+    static SEEN: AtomicBool = AtomicBool::new(false);
+
     /// An open modal of each kind in turn, its page replaced while it is
     /// open.
     #[component]
     fn Leaving() -> impl IntoElement {
         let page = signal(0);
-        // Once a modal opened, the page goes.
+        // Once a modal opened and was seen, the page goes.
         let leave = move |open: bool| {
             if open {
                 spawn(async move {
-                    timer(Duration::from_millis(400)).await;
+                    while !SEEN.swap(false, Ordering::Relaxed) {
+                        timer(Duration::from_millis(50)).await;
+                    }
                     page.update(|p| *p += 1);
                 });
             }
@@ -203,6 +210,7 @@ mod tests {
             app.wait_for("Open").unwrap();
             app.press("Open").unwrap();
             app.wait_for(title).unwrap();
+            SEEN.store(true, Ordering::Relaxed);
             app.wait_for_gone(title, Duration::from_secs(3)).unwrap();
         }
         app.wait_for("Another page").unwrap();

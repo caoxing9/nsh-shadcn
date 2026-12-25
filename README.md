@@ -14,6 +14,19 @@ runtime, with how to use it.
 > against shadcn's own rendering in light and dark. See [DESIGN.md](https://github.com/caoxing9/nsh-shadcn/blob/main/DESIGN.md) for how a component is ported and
 > verified, and each component's module doc for where NSH differs from the browser.
 
+## Start an app
+
+```sh
+curl -fsSL https://caoxing9.github.io/nsh-shadcn/new.sh | sh -s my-app
+cd my-app && nsh run
+```
+
+A Rust app to build on ([`templates/app`](https://github.com/caoxing9/nsh-shadcn/tree/main/templates/app)): a sidebar
+that collapses to icons and is a sheet on a phone, pages, settings (light, dark, shadcn's theme colors) kept across
+launches, UI tests, and an `AGENTS.md` for coding agents. It needs [Rust](https://rustup.rs) and the
+[NSH CLI](https://nsh.dev/docs/installation); on Windows, run it in Git Bash. To add nsh-shadcn to an app you have, see
+[Install](#install).
+
 ## In a Rust app
 
 ```rust
@@ -89,15 +102,63 @@ nsh init my-app --template ts && cd my-app && nsh add nsh-shadcn
 As in shadcn, pass Tailwind classes: they come after the component's own, so they win. No `tailwind-merge` needed.
 
 ```rust
-ui::button("Upgrade").app_class(Some("rounded-full bg-blue-600 px-6 hover:bg-blue-700".into()))
+ui::button("Upgrade").app_class("rounded-full bg-blue-600 px-6 hover:bg-blue-700")
 ```
 
 ```tsx
 <Button label="Upgrade" class="rounded-full bg-blue-600 px-6 hover:bg-blue-700" />
 ```
 
+For a view of your own that looks like a button, a badge or a toggle, shadcn's class functions are here too:
+`button_variants(ButtonVariant::Outline, ButtonSize::Sm)` in Rust, `buttonVariants({ variant: "outline", size: "sm" })`
+in TSX.
+
 To change every component at once, change the theme instead. For a look of your own from the ground up, build on
 [`nsh-base`](https://crates.io/crates/nsh-base), the unstyled behavior these components use.
+
+## Icons
+
+The icons shadcn's own components use are built in: `.icon(IconName::Plus)`, `icon="plus"`. Every `icon` prop also takes
+an icon of the [`nsh-icon`](https://github.com/native-shell/nsh-icon) sets (all of Lucide, Heroicons, Tabler, Phosphor,
+…) or any SVG drawn with `currentColor`, and sizes and colors it as its own:
+
+```rust
+use nsh_icon_lucide::Lucide; // cargo add nsh-icon-lucide
+
+ui::button("Launch").icon(Some(Lucide::Rocket))
+```
+
+```tsx
+import { Rocket } from "nsh-icon-lucide"; // nsh add nsh-icon-lucide
+
+<Button label="Launch" icon={Rocket} />
+```
+
+## Rows of your own, and long lists
+
+Select, Combobox and Command take their items as data. `render_item` (`renderItem`) draws a row your way, an avatar and a
+name or a title over a description; Select's trigger shows the chosen item the same way:
+
+```rust
+ui::select(people).render_item(|person: &ui::SelectEntry| {
+    view().flex_row().items_center().gap_2().child(ui::avatar("AL")).child(text(person.title.clone()))
+})
+```
+
+A `TableBody` makes every row it holds. For hundreds of rows or more, put NSH's virtualized `list` in its place: only the
+rows in view exist, so 100,000 rows open as fast as 2,000.
+
+```rust
+ui::table()
+    .app_class("h-[400px]")
+    .child(ui::table_header().child(ui::table_row().child(ui::table_head("Name"))))
+    .child(
+        list(move || rows.with(Vec::len), move |at| {
+            ui::table_row().child(ui::table_cell("").text(move || rows.with(|r| Some(r[at.index()].name.clone()))))
+        })
+        .app_class("flex-1"),
+    )
+```
 
 ## Theming
 
@@ -165,6 +226,11 @@ similar names. nsh-shadcn is a Rust crate, for Rust and TSX apps, that keeps to 
 shadcn-nsh is written in TypeScript, for TSX apps: a design system of its own with several themes (shadcn, Apple,
 Material, WinUI, …), components beyond shadcn's, and a CLI that copies the source into your app; it needs no Rust
 toolchain. Choose nsh-shadcn to write Rust or to match shadcn/ui, shadcn-nsh for TSX with several platform styles.
+
+**How is it different from [nsh-ui](https://github.com/native-shell/nsh-ui)?** Both are Rust crates for Rust and TSX
+apps. nsh-ui (the `nsh-longbridge` crate) has a neutral look of its own, changed through design tokens; nsh-shadcn has
+shadcn/ui's parts, class strings and themes, so what you, your design files or a coding agent know of shadcn/ui
+applies.
 
 **Can I theme it?** Yes, with shadcn's tokens: shadcn's base colors and accent themes from Rust while the app runs
 ([Theming](#theming)), a theme exported from shadcn's theme editor or tweakcn (CSS or JSON), or `"theme"` in `nsh.json`

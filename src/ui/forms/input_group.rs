@@ -31,7 +31,7 @@ use nsh_core::prelude::*;
 
 use super::input::{INPUT, InputEvent, InputProps, TEXTAREA, text_field, textarea_field};
 use crate::cn::cn;
-use crate::icon::{IconName, icon};
+use crate::icon::{IconSource, icon};
 use crate::ui::button::{ButtonVariant, button as base_button};
 
 /// shadcn's InputGroup classes.
@@ -162,8 +162,9 @@ pub struct InputGroupAddonProps {
     /// `inline-start`, `inline-end`, `block-start` or `block-end`.
     #[prop(default)]
     pub align: Prop<InputGroupAddonAlign>,
-    /// A Lucide icon first.
-    pub icon: Prop<Option<IconName>>,
+    /// An icon first.
+    #[prop(default)]
+    pub icon: Prop<IconSource>,
     /// Text after the icon.
     pub label: Prop<Option<SharedString>>,
     /// Content after the text: [`InputGroupText`], [`InputGroupButton`].
@@ -208,7 +209,10 @@ pub fn InputGroupAddon(props: InputGroupAddonProps, _cx: Scope<NoEvent>) -> impl
     let group = use_context::<GroupContext>();
     if let Some(group) = group {
         let align = props.align;
-        effect(move || group.align(align.get()).set(true));
+        effect(move || {
+            let present = group.align(align.get());
+            untracked(|| present.set(true));
+        });
     }
     let addon = AddonContext {
         has_button: signal(false),
@@ -289,8 +293,9 @@ pub struct InputGroupButtonProps {
     /// `xs`, `sm`, `icon-xs` or `icon-sm`.
     #[prop(default)]
     pub size: Prop<InputGroupButtonSize>,
-    /// A Lucide icon after the label (alone in the `icon-*` sizes).
-    pub icon: Prop<Option<IconName>>,
+    /// An icon after the label (alone in the `icon-*` sizes).
+    #[prop(default)]
+    pub icon: Prop<IconSource>,
     /// No presses, half opacity.
     #[prop(default)]
     pub disabled: Prop<bool>,
@@ -312,7 +317,7 @@ pub fn InputGroupButton(
     cx: Scope<InputGroupButtonEvent>,
 ) -> impl IntoElement {
     if let Some(addon) = use_context::<AddonContext>() {
-        addon.has_button.set(true);
+        crate::report::report(addon.has_button, || true);
     }
     base_button()
         .label(props.label)
@@ -333,8 +338,9 @@ pub fn InputGroupButton(
 /// The props of [`InputGroupText`].
 #[derive(Debug, Clone, PartialEq, Props)]
 pub struct InputGroupTextProps {
-    /// A Lucide icon before the text.
-    pub icon: Prop<Option<IconName>>,
+    /// An icon before the text.
+    #[prop(default)]
+    pub icon: Prop<IconSource>,
     /// The text.
     pub label: Prop<Option<SharedString>>,
 }
@@ -375,7 +381,7 @@ pub fn InputGroupInput(props: InputProps, cx: Scope<InputEvent>) -> impl IntoEle
     let group = use_context::<GroupContext>();
     let field_ref = element_ref();
     if let Some(group) = group {
-        group.input.set(true);
+        crate::report::report(group.input, || true);
         group.control.replace(Some(field_ref));
     }
     text_field(&props, cx, false, field_ref, move || match group {
@@ -398,7 +404,7 @@ pub fn InputGroupTextarea(props: InputProps, cx: Scope<InputEvent>) -> impl Into
     let group = use_context::<GroupContext>();
     let field_ref = element_ref();
     if let Some(group) = group {
-        group.textarea.set(true);
+        crate::report::report(group.textarea, || true);
         group.control.replace(Some(field_ref));
     }
     textarea_field(&props, cx, field_ref, CONTROL_TEXTAREA_CHROME, || {

@@ -27,7 +27,7 @@ use nsh_core::prelude::*;
 
 use super::menu_common::{self as common, Kind, MenuItemVariant};
 use crate::cn::cn;
-use crate::icon::IconName;
+use crate::icon::IconSource;
 
 const MENUBAR: &str = "flex h-9 items-center gap-1 rounded-md border border-border bg-background p-1 shadow-xs";
 
@@ -122,8 +122,9 @@ fn trigger_classes(open: bool) -> SharedString {
 pub struct MenubarItemProps {
     /// The text of the item.
     pub label: Prop<Option<SharedString>>,
-    /// A Lucide icon before the label.
-    pub icon: Prop<Option<IconName>>,
+    /// An icon before the label.
+    #[prop(default)]
+    pub icon: Prop<IconSource>,
     /// Lined up with the checkable items' labels.
     #[prop(default)]
     pub inset: Prop<bool>,

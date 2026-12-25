@@ -21,7 +21,7 @@ use nsh_core::prelude::*;
 use super::state::Controllable;
 use super::toggle::{ToggleSize, ToggleVariant, toggle_classes, toggle_content};
 use crate::cn::cn;
-use crate::icon::IconName;
+use crate::icon::IconSource;
 
 /// shadcn's root classes.
 const ROOT: &str = "group/toggle-group flex w-fit items-center rounded-md";
@@ -138,8 +138,9 @@ pub struct ToggleGroupItemProps {
     /// The value the group holds while this item is on.
     #[prop(default)]
     pub value: Prop<SharedString>,
-    /// A Lucide icon before the label.
-    pub icon: Prop<Option<IconName>>,
+    /// An icon before the label.
+    #[prop(default)]
+    pub icon: Prop<IconSource>,
     /// The text on the item.
     pub label: Prop<Option<SharedString>>,
     /// No presses, half opacity.

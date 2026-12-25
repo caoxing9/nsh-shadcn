@@ -20,7 +20,7 @@ use nsh_core::prelude::*;
 
 use super::cls;
 use crate::cn::cn;
-use crate::icon::{IconName, icon};
+use crate::icon::{IconSource, icon};
 
 const EMPTY: &str = "flex min-w-0 flex-1 flex-col items-center justify-center gap-6 rounded-lg \
     border-dashed p-6 text-center text-balance md:p-12 text-base";
@@ -93,8 +93,9 @@ pub struct EmptyMediaProps {
     /// `default` or `icon` (a tile).
     #[prop(default)]
     pub variant: Prop<EmptyMediaVariant>,
-    /// A Lucide icon: 24 points on the `icon` tile.
-    pub icon: Prop<Option<IconName>>,
+    /// An icon: 24 points on the `icon` tile.
+    #[prop(default)]
+    pub icon: Prop<IconSource>,
     /// Other media: an avatar, an image.
     pub children: Prop<Children>,
 }

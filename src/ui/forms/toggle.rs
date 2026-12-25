@@ -16,7 +16,7 @@ use nsh_core::prelude::*;
 
 use super::state::Controllable;
 use crate::cn::cn;
-use crate::icon::{IconName, icon};
+use crate::icon::{IconSource, icon};
 
 /// shadcn's base classes of every toggle.
 const BASE: &str = "inline-flex items-center justify-center gap-2 rounded-md text-sm font-medium \
@@ -76,7 +76,13 @@ impl ToggleSize {
     }
 }
 
-/// shadcn's `toggleVariants({ variant, size })`, and the invalid classes.
+/// shadcn's `toggleVariants({ variant, size })`: the classes of a toggle, for a
+/// view of the app's own that looks like one.
+pub fn toggle_variants(variant: ToggleVariant, size: ToggleSize) -> SharedString {
+    toggle_classes(variant, size, false)
+}
+
+/// [`toggle_variants`], and the invalid classes.
 pub(crate) fn toggle_classes(
     variant: ToggleVariant,
     size: ToggleSize,
@@ -106,8 +112,9 @@ pub struct ToggleProps {
     /// `default`, `sm` or `lg`.
     #[prop(default)]
     pub size: Prop<ToggleSize>,
-    /// A Lucide icon before the label.
-    pub icon: Prop<Option<IconName>>,
+    /// An icon before the label.
+    #[prop(default)]
+    pub icon: Prop<IconSource>,
     /// The text on the toggle.
     pub label: Prop<Option<SharedString>>,
     /// No presses, half opacity.
@@ -133,7 +140,7 @@ pub enum ToggleEvent {
 
 /// The icon, the label and the children of a toggle.
 pub(crate) fn toggle_content(
-    icon_name: Prop<Option<IconName>>,
+    icon_name: Prop<IconSource>,
     label: Prop<Option<SharedString>>,
     children: Prop<Children>,
 ) -> [AnyElement; 3] {

@@ -93,8 +93,9 @@ use std::rc::Rc;
 use nsh_core::prelude::*;
 
 use crate::cn::cn;
-use crate::icon::{IconName, icon};
+use crate::icon::{IconName, IconSource, icon};
 use crate::ui::button::{ButtonSize, ButtonVariant};
+use crate::report::report;
 
 /// Which edge the sidebar is on: shadcn's `side`.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, PropEnum)]
@@ -700,12 +701,9 @@ pub struct SidebarProps {
 pub fn Sidebar(props: SidebarProps, _cx: Scope<NoEvent>) -> impl IntoElement {
     let ctx = SidebarContext::find();
     if let Some(c) = &ctx {
-        let c = c.clone();
-        effect(move || {
-            c.side.set(props.side.get());
-            c.variant.set(props.variant.get());
-            c.collapsible.set(props.collapsible.get());
-        });
+        report(c.side, move || props.side.get());
+        report(c.variant, move || props.variant.get());
+        report(c.collapsible, move || props.collapsible.get());
     }
     if props.collapsible.get_untracked() == SidebarCollapsible::None {
         return view()
@@ -861,9 +859,10 @@ pub fn SidebarMenuItem(props: SidebarPartProps, _cx: Scope<NoEvent>) -> impl Int
 pub struct SidebarMenuButtonProps {
     /// Its text.
     pub label: Prop<Option<SharedString>>,
-    /// A Lucide icon before the text (all that shows while collapsed to
+    /// An icon before the text (all that shows while collapsed to
     /// icons).
-    pub icon: Prop<Option<IconName>>,
+    #[prop(default)]
+    pub icon: Prop<IconSource>,
     /// The page it leads to is the one shown (`isActive`).
     #[prop(default)]
     pub is_active: Prop<bool>,
@@ -902,10 +901,8 @@ pub fn SidebarMenuButton(props: SidebarMenuButtonProps, cx: Scope<SidebarMenuBut
     let ctx = SidebarContext::find();
     let item = use_context::<MenuItemContext>();
     if let Some(item) = item {
-        effect(move || {
-            item.size.set(props.size.get());
-            item.active.set(props.is_active.get());
-        });
+        report(item.size, move || props.size.get());
+        report(item.active, move || props.is_active.get());
     }
     let label = props.label;
     let tips = ctx.clone();
@@ -1016,8 +1013,9 @@ pub struct SidebarMenuActionProps {
     /// keyboard focus (`showOnHover`).
     #[prop(default)]
     pub show_on_hover: Prop<bool>,
-    /// A Lucide icon.
-    pub icon: Prop<Option<IconName>>,
+    /// An icon.
+    #[prop(default)]
+    pub icon: Prop<IconSource>,
     /// What screen readers say (shadcn's `sr-only` text).
     pub accessibility_label: Prop<Option<SharedString>>,
     /// Content after the icon: a menu whose trigger is the icon.
@@ -1038,8 +1036,7 @@ pub fn SidebarMenuAction(props: SidebarMenuActionProps, cx: Scope<SidebarMenuAct
     let ctx = SidebarContext::find();
     let item = use_context::<MenuItemContext>();
     if let Some(item) = item {
-        item.actions.update(|n| *n += 1);
-        cleanup(move || item.actions.update(|n| *n = n.saturating_sub(1)));
+        crate::report::report_presence(item.actions);
     }
     view()
         .role(AccessibilityRole::Button)
@@ -1132,8 +1129,9 @@ pub fn SidebarMenuSkeleton(
 /// The props of [`SidebarGroupAction`].
 #[derive(Debug, Clone, PartialEq, Props)]
 pub struct SidebarGroupActionProps {
-    /// A Lucide icon.
-    pub icon: Prop<Option<IconName>>,
+    /// An icon.
+    #[prop(default)]
+    pub icon: Prop<IconSource>,
     /// What screen readers say (shadcn's `sr-only` text).
     pub accessibility_label: Prop<Option<SharedString>>,
     /// Content after the icon.
@@ -1232,8 +1230,9 @@ pub fn SidebarMenuSubItem(props: SidebarPartProps, _cx: Scope<NoEvent>) -> impl 
 pub struct SidebarMenuSubButtonProps {
     /// Its text.
     pub label: Prop<Option<SharedString>>,
-    /// A Lucide icon before the text.
-    pub icon: Prop<Option<IconName>>,
+    /// An icon before the text.
+    #[prop(default)]
+    pub icon: Prop<IconSource>,
     /// `sm` or `md` (the default).
     #[prop(default)]
     pub size: Prop<SidebarMenuSubButtonSize>,
