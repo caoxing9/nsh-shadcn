@@ -17,10 +17,10 @@ include = ["/src/**/*.rs", "/Cargo.toml", "/README.md", "/LICENSE", "/THIRD-PART
 name = "nsh_shadcn"
 
 [dependencies]
-nsh-core = "0.11.0"
-nsh-base = { version = "0.11.0", default-features = false, features = ["plot"] }
+nsh-core = "0.11.1"
+nsh-base = { version = "0.11.1", default-features = false, features = ["plot"] }
 chrono = { version = "0.4.45", default-features = false, features = ["std"] }
 
 [dev-dependencies]
-nsh-engine = { version = "0.11.0", default-features = false }
-nsh-testing = { version = "0.11.0", default-features = false }
+nsh-engine = { version = "0.11.1", default-features = false }
+nsh-testing = { version = "0.11.1", default-features = false }
