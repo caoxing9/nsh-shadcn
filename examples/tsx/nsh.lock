@@ -3,7 +3,7 @@
   "packages": [
     {
       "name": "nsh-shadcn",
-      "version": "0.1.6",
+      "version": "0.1.7",
       "path": "../..",
       "module": "nsh-shadcn"
     }
