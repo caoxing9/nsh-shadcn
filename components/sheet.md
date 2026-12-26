@@ -1,6 +1,6 @@
 # Sheet
 
-> Extends the Dialog component to display content that complements the main content of the screen. shadcn/ui's Sheet for native apps: nsh-shadcn 0.1.6, on NSH 0.11.1.
+> Extends the Dialog component to display content that complements the main content of the screen. shadcn/ui's Sheet for native apps: nsh-shadcn 0.1.7, on NSH 0.11.1.
 
 Live: https://caoxing9.github.io/nsh-shadcn/components/sheet/ · Source: https://github.com/caoxing9/nsh-shadcn/blob/main/src/ui/overlays/sheet.rs · shadcn/ui: https://ui.shadcn.com/docs/components/sheet · All components: https://caoxing9.github.io/nsh-shadcn/llms.txt
 

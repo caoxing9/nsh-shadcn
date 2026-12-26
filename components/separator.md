@@ -1,6 +1,6 @@
 # Separator
 
-> Visually or semantically separates content. shadcn/ui's Separator for native apps: nsh-shadcn 0.1.6, on NSH 0.11.1.
+> Visually or semantically separates content. shadcn/ui's Separator for native apps: nsh-shadcn 0.1.7, on NSH 0.11.1.
 
 Live: https://caoxing9.github.io/nsh-shadcn/components/separator/ · Source: https://github.com/caoxing9/nsh-shadcn/blob/main/src/ui/basics/separator.rs · shadcn/ui: https://ui.shadcn.com/docs/components/separator · All components: https://caoxing9.github.io/nsh-shadcn/llms.txt
 

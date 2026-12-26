@@ -1,6 +1,6 @@
 # Tooltip
 
-> A popup that displays information related to an element when the element receives keyboard focus or the mouse hovers over it. shadcn/ui's Tooltip for native apps: nsh-shadcn 0.1.6, on NSH 0.11.1.
+> A popup that displays information related to an element when the element receives keyboard focus or the mouse hovers over it. shadcn/ui's Tooltip for native apps: nsh-shadcn 0.1.7, on NSH 0.11.1.
 
 Live: https://caoxing9.github.io/nsh-shadcn/components/tooltip/ · Source: https://github.com/caoxing9/nsh-shadcn/blob/main/src/ui/overlays/tooltip.rs · shadcn/ui: https://ui.shadcn.com/docs/components/tooltip · All components: https://caoxing9.github.io/nsh-shadcn/llms.txt
 

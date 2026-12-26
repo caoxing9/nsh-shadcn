@@ -1,6 +1,6 @@
 # Toggle
 
-> A two-state button that can be either on or off. shadcn/ui's Toggle for native apps: nsh-shadcn 0.1.6, on NSH 0.11.1.
+> A two-state button that can be either on or off. shadcn/ui's Toggle for native apps: nsh-shadcn 0.1.7, on NSH 0.11.1.
 
 Live: https://caoxing9.github.io/nsh-shadcn/components/toggle/ · Source: https://github.com/caoxing9/nsh-shadcn/blob/main/src/ui/forms/toggle.rs · shadcn/ui: https://ui.shadcn.com/docs/components/toggle · All components: https://caoxing9.github.io/nsh-shadcn/llms.txt
 

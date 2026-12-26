@@ -1,6 +1,6 @@
 # Direction
 
-> A provider component that sets the text direction for your application. shadcn/ui's Direction for native apps: nsh-shadcn 0.1.6, on NSH 0.11.1.
+> A provider component that sets the text direction for your application. shadcn/ui's Direction for native apps: nsh-shadcn 0.1.7, on NSH 0.11.1.
 
 Live: https://caoxing9.github.io/nsh-shadcn/components/direction/ · Source: https://github.com/caoxing9/nsh-shadcn/blob/main/src/ui/chat/direction.rs · shadcn/ui: https://ui.shadcn.com/docs/components/direction · All components: https://caoxing9.github.io/nsh-shadcn/llms.txt
 

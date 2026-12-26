@@ -1,6 +1,6 @@
 # Aspect Ratio
 
-> Displays content within a desired ratio. shadcn/ui's Aspect Ratio for native apps: nsh-shadcn 0.1.6, on NSH 0.11.1.
+> Displays content within a desired ratio. shadcn/ui's Aspect Ratio for native apps: nsh-shadcn 0.1.7, on NSH 0.11.1.
 
 Live: https://caoxing9.github.io/nsh-shadcn/components/aspect-ratio/ · Source: https://github.com/caoxing9/nsh-shadcn/blob/main/src/ui/basics/aspect_ratio.rs · shadcn/ui: https://ui.shadcn.com/docs/components/aspect-ratio · All components: https://caoxing9.github.io/nsh-shadcn/llms.txt
 

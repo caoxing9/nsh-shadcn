@@ -1,6 +1,6 @@
 # Marker
 
-> Displays an inline status, system note, bordered row, or labeled separator in a conversation. shadcn/ui's Marker for native apps: nsh-shadcn 0.1.6, on NSH 0.11.1.
+> Displays an inline status, system note, bordered row, or labeled separator in a conversation. shadcn/ui's Marker for native apps: nsh-shadcn 0.1.7, on NSH 0.11.1.
 
 Live: https://caoxing9.github.io/nsh-shadcn/components/marker/ · Source: https://github.com/caoxing9/nsh-shadcn/blob/main/src/ui/chat/marker.rs · shadcn/ui: https://ui.shadcn.com/docs/components/marker · All components: https://caoxing9.github.io/nsh-shadcn/llms.txt
 

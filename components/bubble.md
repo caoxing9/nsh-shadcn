@@ -1,6 +1,6 @@
 # Bubble
 
-> Displays conversational content in a message bubble. Supports variants, alignment, grouping, reactions, and collapsible content. shadcn/ui's Bubble for native apps: nsh-shadcn 0.1.6, on NSH 0.11.1.
+> Displays conversational content in a message bubble. Supports variants, alignment, grouping, reactions, and collapsible content. shadcn/ui's Bubble for native apps: nsh-shadcn 0.1.7, on NSH 0.11.1.
 
 Live: https://caoxing9.github.io/nsh-shadcn/components/bubble/ · Source: https://github.com/caoxing9/nsh-shadcn/blob/main/src/ui/chat/bubble.rs · shadcn/ui: https://ui.shadcn.com/docs/components/bubble · All components: https://caoxing9.github.io/nsh-shadcn/llms.txt
 

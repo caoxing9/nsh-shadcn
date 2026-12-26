@@ -1,6 +1,6 @@
 # Sidebar
 
-> A composable, themeable and customizable sidebar component. shadcn/ui's Sidebar for native apps: nsh-shadcn 0.1.6, on NSH 0.11.1.
+> A composable, themeable and customizable sidebar component. shadcn/ui's Sidebar for native apps: nsh-shadcn 0.1.7, on NSH 0.11.1.
 
 Live: https://caoxing9.github.io/nsh-shadcn/components/sidebar/ · Source: https://github.com/caoxing9/nsh-shadcn/blob/main/src/ui/layout/sidebar.rs · shadcn/ui: https://ui.shadcn.com/docs/components/sidebar · All components: https://caoxing9.github.io/nsh-shadcn/llms.txt
 

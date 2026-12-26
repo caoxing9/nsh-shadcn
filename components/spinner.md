@@ -1,6 +1,6 @@
 # Spinner
 
-> An indicator that can be used to show a loading state. shadcn/ui's Spinner for native apps: nsh-shadcn 0.1.6, on NSH 0.11.1.
+> An indicator that can be used to show a loading state. shadcn/ui's Spinner for native apps: nsh-shadcn 0.1.7, on NSH 0.11.1.
 
 Live: https://caoxing9.github.io/nsh-shadcn/components/spinner/ · Source: https://github.com/caoxing9/nsh-shadcn/blob/main/src/ui/basics/spinner.rs · shadcn/ui: https://ui.shadcn.com/docs/components/spinner · All components: https://caoxing9.github.io/nsh-shadcn/llms.txt
 

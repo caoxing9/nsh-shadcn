@@ -1,6 +1,6 @@
 # Attachment
 
-> Displays a file or image attachment with media, metadata, upload state, and actions. shadcn/ui's Attachment for native apps: nsh-shadcn 0.1.6, on NSH 0.11.1.
+> Displays a file or image attachment with media, metadata, upload state, and actions. shadcn/ui's Attachment for native apps: nsh-shadcn 0.1.7, on NSH 0.11.1.
 
 Live: https://caoxing9.github.io/nsh-shadcn/components/attachment/ · Source: https://github.com/caoxing9/nsh-shadcn/blob/main/src/ui/chat/attachment.rs · shadcn/ui: https://ui.shadcn.com/docs/components/attachment · All components: https://caoxing9.github.io/nsh-shadcn/llms.txt
 

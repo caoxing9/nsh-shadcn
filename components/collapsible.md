@@ -1,6 +1,6 @@
 # Collapsible
 
-> An interactive component which expands/collapses a panel. shadcn/ui's Collapsible for native apps: nsh-shadcn 0.1.6, on NSH 0.11.1.
+> An interactive component which expands/collapses a panel. shadcn/ui's Collapsible for native apps: nsh-shadcn 0.1.7, on NSH 0.11.1.
 
 Live: https://caoxing9.github.io/nsh-shadcn/components/collapsible/ · Source: https://github.com/caoxing9/nsh-shadcn/blob/main/src/ui/layout/collapsible.rs · shadcn/ui: https://ui.shadcn.com/docs/components/collapsible · All components: https://caoxing9.github.io/nsh-shadcn/llms.txt
 
