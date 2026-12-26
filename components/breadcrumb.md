@@ -1,6 +1,6 @@
 # Breadcrumb
 
-> Displays the path to the current resource using a hierarchy of links. shadcn/ui's Breadcrumb for native apps: nsh-shadcn 0.1.6, on NSH 0.11.0.
+> Displays the path to the current resource using a hierarchy of links. shadcn/ui's Breadcrumb for native apps: nsh-shadcn 0.1.6, on NSH 0.11.1.
 
 Live: https://caoxing9.github.io/nsh-shadcn/components/breadcrumb/ · Source: https://github.com/caoxing9/nsh-shadcn/blob/main/src/ui/basics/breadcrumb.rs · shadcn/ui: https://ui.shadcn.com/docs/components/breadcrumb · All components: https://caoxing9.github.io/nsh-shadcn/llms.txt
 

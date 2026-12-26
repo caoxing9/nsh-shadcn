@@ -1,6 +1,6 @@
 # Message
 
-> Displays a message in a conversation, with optional avatar, header, footer, and alignment. shadcn/ui's Message for native apps: nsh-shadcn 0.1.6, on NSH 0.11.0.
+> Displays a message in a conversation, with optional avatar, header, footer, and alignment. shadcn/ui's Message for native apps: nsh-shadcn 0.1.6, on NSH 0.11.1.
 
 Live: https://caoxing9.github.io/nsh-shadcn/components/message/ · Source: https://github.com/caoxing9/nsh-shadcn/blob/main/src/ui/chat/message.rs · shadcn/ui: https://ui.shadcn.com/docs/components/message · All components: https://caoxing9.github.io/nsh-shadcn/llms.txt
 

@@ -15,7 +15,7 @@
 ## Facts
 
 - Install: `cargo add nsh-shadcn` (a Rust app) or `nsh add nsh-shadcn` (any NSH app, TSX included).
-- Version 0.1.6, on NSH 0.11.0 (`nsh-core`, `nsh-base`). License: MIT.
+- Version 0.1.6, on NSH 0.11.1 (`nsh-core`, `nsh-base`). License: MIT.
 - Platforms: macOS, iOS, Android, Windows, Linux and the web. No web view: NSH draws native views (in the browser, its web runtime).
 - API: a constructor per component (`button("Save")`, `badge("New")`, `card()`), setters named as shadcn's props
   (`.variant(..)`, `.size(..)`), shorthands for variants (`.outline()`, `.sm()`), `.app_class("..")` like `className`.

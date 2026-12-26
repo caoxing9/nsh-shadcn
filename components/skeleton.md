@@ -1,6 +1,6 @@
 # Skeleton
 
-> Use to show a placeholder while content is loading. shadcn/ui's Skeleton for native apps: nsh-shadcn 0.1.6, on NSH 0.11.0.
+> Use to show a placeholder while content is loading. shadcn/ui's Skeleton for native apps: nsh-shadcn 0.1.6, on NSH 0.11.1.
 
 Live: https://caoxing9.github.io/nsh-shadcn/components/skeleton/ · Source: https://github.com/caoxing9/nsh-shadcn/blob/main/src/ui/basics/skeleton.rs · shadcn/ui: https://ui.shadcn.com/docs/components/skeleton · All components: https://caoxing9.github.io/nsh-shadcn/llms.txt
 

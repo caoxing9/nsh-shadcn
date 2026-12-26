@@ -15,7 +15,7 @@
 ## Facts
 
 - Install: `cargo add nsh-shadcn` (a Rust app) or `nsh add nsh-shadcn` (any NSH app, TSX included).
-- Version 0.1.6, on NSH 0.11.0 (`nsh-core`, `nsh-base`). License: MIT.
+- Version 0.1.6, on NSH 0.11.1 (`nsh-core`, `nsh-base`). License: MIT.
 - Platforms: macOS, iOS, Android, Windows, Linux and the web. No web view: NSH draws native views (in the browser, its web runtime).
 - API: a constructor per component (`button("Save")`, `badge("New")`, `card()`), setters named as shadcn's props
   (`.variant(..)`, `.size(..)`), shorthands for variants (`.outline()`, `.sm()`), `.app_class("..")` like `className`.
@@ -473,7 +473,7 @@ https://github.com/native-shell/nsh-icon). In TSX `import { Rocket } from "nsh-i
 
 ## Button
 
-> Displays a button or a component that looks like a button. shadcn/ui's Button for native apps: nsh-shadcn 0.1.6, on NSH 0.11.0.
+> Displays a button or a component that looks like a button. shadcn/ui's Button for native apps: nsh-shadcn 0.1.6, on NSH 0.11.1.
 
 Live: https://caoxing9.github.io/nsh-shadcn/components/button/ · Source: https://github.com/caoxing9/nsh-shadcn/blob/main/src/ui/button.rs · shadcn/ui: https://ui.shadcn.com/docs/components/button · All components: https://caoxing9.github.io/nsh-shadcn/llms.txt
 
@@ -594,7 +594,7 @@ shadcn's Button: `<Button label="Save" variant="outline" onPress={save} />`.
 
 ## Badge
 
-> Displays a badge or a component that looks like a badge. shadcn/ui's Badge for native apps: nsh-shadcn 0.1.6, on NSH 0.11.0.
+> Displays a badge or a component that looks like a badge. shadcn/ui's Badge for native apps: nsh-shadcn 0.1.6, on NSH 0.11.1.
 
 Live: https://caoxing9.github.io/nsh-shadcn/components/badge/ · Source: https://github.com/caoxing9/nsh-shadcn/blob/main/src/ui/basics/badge.rs · shadcn/ui: https://ui.shadcn.com/docs/components/badge · All components: https://caoxing9.github.io/nsh-shadcn/llms.txt
 
@@ -692,7 +692,7 @@ shadcn's Badge: `<Badge label="New" variant="secondary" />`.
 
 ## Card
 
-> Displays a card with header, content, and footer. shadcn/ui's Card for native apps: nsh-shadcn 0.1.6, on NSH 0.11.0.
+> Displays a card with header, content, and footer. shadcn/ui's Card for native apps: nsh-shadcn 0.1.6, on NSH 0.11.1.
 
 Live: https://caoxing9.github.io/nsh-shadcn/components/card/ · Source: https://github.com/caoxing9/nsh-shadcn/blob/main/src/ui/basics/card.rs · shadcn/ui: https://ui.shadcn.com/docs/components/card · All components: https://caoxing9.github.io/nsh-shadcn/llms.txt
 
@@ -877,7 +877,7 @@ shadcn's CardFooter: a row under the content.
 
 ## Separator
 
-> Visually or semantically separates content. shadcn/ui's Separator for native apps: nsh-shadcn 0.1.6, on NSH 0.11.0.
+> Visually or semantically separates content. shadcn/ui's Separator for native apps: nsh-shadcn 0.1.6, on NSH 0.11.1.
 
 Live: https://caoxing9.github.io/nsh-shadcn/components/separator/ · Source: https://github.com/caoxing9/nsh-shadcn/blob/main/src/ui/basics/separator.rs · shadcn/ui: https://ui.shadcn.com/docs/components/separator · All components: https://caoxing9.github.io/nsh-shadcn/llms.txt
 
@@ -956,7 +956,7 @@ shadcn's Separator: a one-point line in the border color.
 
 ## Label
 
-> Renders an accessible label associated with controls. shadcn/ui's Label for native apps: nsh-shadcn 0.1.6, on NSH 0.11.0.
+> Renders an accessible label associated with controls. shadcn/ui's Label for native apps: nsh-shadcn 0.1.6, on NSH 0.11.1.
 
 Live: https://caoxing9.github.io/nsh-shadcn/components/label/ · Source: https://github.com/caoxing9/nsh-shadcn/blob/main/src/ui/basics/label.rs · shadcn/ui: https://ui.shadcn.com/docs/components/label · All components: https://caoxing9.github.io/nsh-shadcn/llms.txt
 
@@ -1041,7 +1041,7 @@ shadcn's Label: the name of a control beside it.
 
 ## Kbd
 
-> Used to display textual user input from keyboard. shadcn/ui's Kbd for native apps: nsh-shadcn 0.1.6, on NSH 0.11.0.
+> Used to display textual user input from keyboard. shadcn/ui's Kbd for native apps: nsh-shadcn 0.1.6, on NSH 0.11.1.
 
 Live: https://caoxing9.github.io/nsh-shadcn/components/kbd/ · Source: https://github.com/caoxing9/nsh-shadcn/blob/main/src/ui/basics/kbd.rs · shadcn/ui: https://ui.shadcn.com/docs/components/kbd · All components: https://caoxing9.github.io/nsh-shadcn/llms.txt
 
@@ -1167,7 +1167,7 @@ shadcn's KbdGroup: keys side by side, a shortcut.
 
 ## Skeleton
 
-> Use to show a placeholder while content is loading. shadcn/ui's Skeleton for native apps: nsh-shadcn 0.1.6, on NSH 0.11.0.
+> Use to show a placeholder while content is loading. shadcn/ui's Skeleton for native apps: nsh-shadcn 0.1.6, on NSH 0.11.1.
 
 Live: https://caoxing9.github.io/nsh-shadcn/components/skeleton/ · Source: https://github.com/caoxing9/nsh-shadcn/blob/main/src/ui/basics/skeleton.rs · shadcn/ui: https://ui.shadcn.com/docs/components/skeleton · All components: https://caoxing9.github.io/nsh-shadcn/llms.txt
 
@@ -1248,7 +1248,7 @@ shadcn's Skeleton: a pulsing block standing for content that loads. The app size
 
 ## Spinner
 
-> An indicator that can be used to show a loading state. shadcn/ui's Spinner for native apps: nsh-shadcn 0.1.6, on NSH 0.11.0.
+> An indicator that can be used to show a loading state. shadcn/ui's Spinner for native apps: nsh-shadcn 0.1.6, on NSH 0.11.1.
 
 Live: https://caoxing9.github.io/nsh-shadcn/components/spinner/ · Source: https://github.com/caoxing9/nsh-shadcn/blob/main/src/ui/basics/spinner.rs · shadcn/ui: https://ui.shadcn.com/docs/components/spinner · All components: https://caoxing9.github.io/nsh-shadcn/llms.txt
 
@@ -1337,7 +1337,7 @@ shadcn's Spinner: a 16-point circle turning, in the text color around it. Size i
 
 ## Alert
 
-> Displays a callout for user attention. shadcn/ui's Alert for native apps: nsh-shadcn 0.1.6, on NSH 0.11.0.
+> Displays a callout for user attention. shadcn/ui's Alert for native apps: nsh-shadcn 0.1.6, on NSH 0.11.1.
 
 Live: https://caoxing9.github.io/nsh-shadcn/components/alert/ · Source: https://github.com/caoxing9/nsh-shadcn/blob/main/src/ui/basics/alert.rs · shadcn/ui: https://ui.shadcn.com/docs/components/alert · All components: https://caoxing9.github.io/nsh-shadcn/llms.txt
 
@@ -1463,7 +1463,7 @@ shadcn's AlertDescription: muted text under the title (destructive in a destruct
 
 ## Avatar
 
-> An image element with a fallback for representing the user. shadcn/ui's Avatar for native apps: nsh-shadcn 0.1.6, on NSH 0.11.0.
+> An image element with a fallback for representing the user. shadcn/ui's Avatar for native apps: nsh-shadcn 0.1.6, on NSH 0.11.1.
 
 Live: https://caoxing9.github.io/nsh-shadcn/components/avatar/ · Source: https://github.com/caoxing9/nsh-shadcn/blob/main/src/ui/basics/avatar.rs · shadcn/ui: https://ui.shadcn.com/docs/components/avatar · All components: https://caoxing9.github.io/nsh-shadcn/llms.txt
 
@@ -1631,7 +1631,7 @@ shadcn's AvatarGroupCount: a round count of the people a group leaves out, after
 
 ## Aspect Ratio
 
-> Displays content within a desired ratio. shadcn/ui's Aspect Ratio for native apps: nsh-shadcn 0.1.6, on NSH 0.11.0.
+> Displays content within a desired ratio. shadcn/ui's Aspect Ratio for native apps: nsh-shadcn 0.1.6, on NSH 0.11.1.
 
 Live: https://caoxing9.github.io/nsh-shadcn/components/aspect-ratio/ · Source: https://github.com/caoxing9/nsh-shadcn/blob/main/src/ui/basics/aspect_ratio.rs · shadcn/ui: https://ui.shadcn.com/docs/components/aspect-ratio · All components: https://caoxing9.github.io/nsh-shadcn/llms.txt
 
@@ -1698,7 +1698,7 @@ shadcn's AspectRatio: content at a width-to-height ratio.
 
 ## Empty
 
-> Use the Empty component to display an empty state. shadcn/ui's Empty for native apps: nsh-shadcn 0.1.6, on NSH 0.11.0.
+> Use the Empty component to display an empty state. shadcn/ui's Empty for native apps: nsh-shadcn 0.1.6, on NSH 0.11.1.
 
 Live: https://caoxing9.github.io/nsh-shadcn/components/empty/ · Source: https://github.com/caoxing9/nsh-shadcn/blob/main/src/ui/basics/empty.rs · shadcn/ui: https://ui.shadcn.com/docs/components/empty · All components: https://caoxing9.github.io/nsh-shadcn/llms.txt
 
@@ -1866,7 +1866,7 @@ shadcn's EmptyContent: the actions under the header.
 
 ## Item
 
-> A versatile component for displaying content with media, title, description, and actions. shadcn/ui's Item for native apps: nsh-shadcn 0.1.6, on NSH 0.11.0.
+> A versatile component for displaying content with media, title, description, and actions. shadcn/ui's Item for native apps: nsh-shadcn 0.1.6, on NSH 0.11.1.
 
 Live: https://caoxing9.github.io/nsh-shadcn/components/item/ · Source: https://github.com/caoxing9/nsh-shadcn/blob/main/src/ui/basics/item.rs · shadcn/ui: https://ui.shadcn.com/docs/components/item · All components: https://caoxing9.github.io/nsh-shadcn/llms.txt
 
@@ -2103,7 +2103,7 @@ shadcn's ItemFooter: a row across the item's bottom.
 
 ## Breadcrumb
 
-> Displays the path to the current resource using a hierarchy of links. shadcn/ui's Breadcrumb for native apps: nsh-shadcn 0.1.6, on NSH 0.11.0.
+> Displays the path to the current resource using a hierarchy of links. shadcn/ui's Breadcrumb for native apps: nsh-shadcn 0.1.6, on NSH 0.11.1.
 
 Live: https://caoxing9.github.io/nsh-shadcn/components/breadcrumb/ · Source: https://github.com/caoxing9/nsh-shadcn/blob/main/src/ui/basics/breadcrumb.rs · shadcn/ui: https://ui.shadcn.com/docs/components/breadcrumb · All components: https://caoxing9.github.io/nsh-shadcn/llms.txt
 
@@ -2293,7 +2293,7 @@ shadcn's BreadcrumbEllipsis: `…` for the steps left out, a 36-point square (th
 
 ## Pagination
 
-> Pagination with page navigation, next and previous links. shadcn/ui's Pagination for native apps: nsh-shadcn 0.1.6, on NSH 0.11.0.
+> Pagination with page navigation, next and previous links. shadcn/ui's Pagination for native apps: nsh-shadcn 0.1.6, on NSH 0.11.1.
 
 Live: https://caoxing9.github.io/nsh-shadcn/components/pagination/ · Source: https://github.com/caoxing9/nsh-shadcn/blob/main/src/ui/basics/pagination.rs · shadcn/ui: https://ui.shadcn.com/docs/components/pagination · All components: https://caoxing9.github.io/nsh-shadcn/llms.txt
 
@@ -2486,7 +2486,7 @@ shadcn's PaginationEllipsis: `…` for the pages left out, hidden from screen re
 
 ## Progress
 
-> Displays an indicator showing the completion progress of a task, typically displayed as a progress bar. shadcn/ui's Progress for native apps: nsh-shadcn 0.1.6, on NSH 0.11.0.
+> Displays an indicator showing the completion progress of a task, typically displayed as a progress bar. shadcn/ui's Progress for native apps: nsh-shadcn 0.1.6, on NSH 0.11.1.
 
 Live: https://caoxing9.github.io/nsh-shadcn/components/progress/ · Source: https://github.com/caoxing9/nsh-shadcn/blob/main/src/ui/basics/progress.rs · shadcn/ui: https://ui.shadcn.com/docs/components/progress · All components: https://caoxing9.github.io/nsh-shadcn/llms.txt
 
@@ -2540,7 +2540,7 @@ shadcn's Progress: an 8-point bar filling with the value.
 
 ## Table
 
-> A responsive table component. shadcn/ui's Table for native apps: nsh-shadcn 0.1.6, on NSH 0.11.0.
+> A responsive table component. shadcn/ui's Table for native apps: nsh-shadcn 0.1.6, on NSH 0.11.1.
 
 Live: https://caoxing9.github.io/nsh-shadcn/components/table/ · Source: https://github.com/caoxing9/nsh-shadcn/blob/main/src/ui/basics/table.rs · shadcn/ui: https://ui.shadcn.com/docs/components/table · All components: https://caoxing9.github.io/nsh-shadcn/llms.txt
 
@@ -2729,7 +2729,7 @@ shadcn's TableCaption: a muted, centered line under the table (place it last).
 
 ## Data Table
 
-> Powerful table and datagrids built using TanStack Table. shadcn/ui's Data Table for native apps: nsh-shadcn 0.1.6, on NSH 0.11.0.
+> Powerful table and datagrids built using TanStack Table. shadcn/ui's Data Table for native apps: nsh-shadcn 0.1.6, on NSH 0.11.1.
 
 Live: https://caoxing9.github.io/nsh-shadcn/components/data-table/ · Source: https://github.com/caoxing9/nsh-shadcn/blob/main/src/ui/basics/data_table.rs · shadcn/ui: https://ui.shadcn.com/docs/components/data-table · All components: https://caoxing9.github.io/nsh-shadcn/llms.txt
 
@@ -3063,7 +3063,7 @@ export function DataTableExample() {
 
 ## Typography
 
-> Styles for headings, paragraphs, lists, etc. shadcn/ui's Typography for native apps: nsh-shadcn 0.1.6, on NSH 0.11.0.
+> Styles for headings, paragraphs, lists, etc. shadcn/ui's Typography for native apps: nsh-shadcn 0.1.6, on NSH 0.11.1.
 
 Live: https://caoxing9.github.io/nsh-shadcn/components/typography/ · Source: https://github.com/caoxing9/nsh-shadcn/blob/main/src/ui/basics/mod.rs · shadcn/ui: https://ui.shadcn.com/docs/components/typography · All components: https://caoxing9.github.io/nsh-shadcn/llms.txt
 
@@ -3152,7 +3152,7 @@ export function TypographyExample() {
 
 ## Input
 
-> A text input component for forms and user data entry with built-in styling and accessibility features. shadcn/ui's Input for native apps: nsh-shadcn 0.1.6, on NSH 0.11.0.
+> A text input component for forms and user data entry with built-in styling and accessibility features. shadcn/ui's Input for native apps: nsh-shadcn 0.1.6, on NSH 0.11.1.
 
 Live: https://caoxing9.github.io/nsh-shadcn/components/input/ · Source: https://github.com/caoxing9/nsh-shadcn/blob/main/src/ui/forms/input.rs · shadcn/ui: https://ui.shadcn.com/docs/components/input · All components: https://caoxing9.github.io/nsh-shadcn/llms.txt
 
@@ -3282,7 +3282,7 @@ shadcn's Input: `<Input type="email" placeholder="Email" />`.
 
 ## Textarea
 
-> Displays a form textarea or a component that looks like a textarea. shadcn/ui's Textarea for native apps: nsh-shadcn 0.1.6, on NSH 0.11.0.
+> Displays a form textarea or a component that looks like a textarea. shadcn/ui's Textarea for native apps: nsh-shadcn 0.1.6, on NSH 0.11.1.
 
 Live: https://caoxing9.github.io/nsh-shadcn/components/textarea/ · Source: https://github.com/caoxing9/nsh-shadcn/blob/main/src/ui/forms/mod.rs · shadcn/ui: https://ui.shadcn.com/docs/components/textarea · All components: https://caoxing9.github.io/nsh-shadcn/llms.txt
 
@@ -3396,7 +3396,7 @@ shadcn's Textarea: `<Textarea placeholder="Type your message here." />`.
 
 ## Checkbox
 
-> A control that allows the user to toggle between checked and not checked. shadcn/ui's Checkbox for native apps: nsh-shadcn 0.1.6, on NSH 0.11.0.
+> A control that allows the user to toggle between checked and not checked. shadcn/ui's Checkbox for native apps: nsh-shadcn 0.1.6, on NSH 0.11.1.
 
 Live: https://caoxing9.github.io/nsh-shadcn/components/checkbox/ · Source: https://github.com/caoxing9/nsh-shadcn/blob/main/src/ui/forms/checkbox.rs · shadcn/ui: https://ui.shadcn.com/docs/components/checkbox · All components: https://caoxing9.github.io/nsh-shadcn/llms.txt
 
@@ -3540,7 +3540,7 @@ shadcn's Checkbox: `<Checkbox defaultChecked onCheckedChange={..} />`.
 
 ## Radio Group
 
-> A set of checkable buttons—known as radio buttons—where no more than one of the buttons can be checked at a time. shadcn/ui's Radio Group for native apps: nsh-shadcn 0.1.6, on NSH 0.11.0.
+> A set of checkable buttons—known as radio buttons—where no more than one of the buttons can be checked at a time. shadcn/ui's Radio Group for native apps: nsh-shadcn 0.1.6, on NSH 0.11.1.
 
 Live: https://caoxing9.github.io/nsh-shadcn/components/radio-group/ · Source: https://github.com/caoxing9/nsh-shadcn/blob/main/src/ui/forms/radio_group.rs · shadcn/ui: https://ui.shadcn.com/docs/components/radio-group · All components: https://caoxing9.github.io/nsh-shadcn/llms.txt
 
@@ -3652,7 +3652,7 @@ shadcn's RadioGroupItem: one option of a `RadioGroup`.
 
 ## Switch
 
-> A control that allows the user to toggle between checked and not checked. shadcn/ui's Switch for native apps: nsh-shadcn 0.1.6, on NSH 0.11.0.
+> A control that allows the user to toggle between checked and not checked. shadcn/ui's Switch for native apps: nsh-shadcn 0.1.6, on NSH 0.11.1.
 
 Live: https://caoxing9.github.io/nsh-shadcn/components/switch/ · Source: https://github.com/caoxing9/nsh-shadcn/blob/main/src/ui/forms/switch.rs · shadcn/ui: https://ui.shadcn.com/docs/components/switch · All components: https://caoxing9.github.io/nsh-shadcn/llms.txt
 
@@ -3755,7 +3755,7 @@ shadcn's Switch: `<Switch onCheckedChange={..} />`.
 
 ## Slider
 
-> An input where the user selects a value from within a given range. shadcn/ui's Slider for native apps: nsh-shadcn 0.1.6, on NSH 0.11.0.
+> An input where the user selects a value from within a given range. shadcn/ui's Slider for native apps: nsh-shadcn 0.1.6, on NSH 0.11.1.
 
 Live: https://caoxing9.github.io/nsh-shadcn/components/slider/ · Source: https://github.com/caoxing9/nsh-shadcn/blob/main/src/ui/forms/slider.rs · shadcn/ui: https://ui.shadcn.com/docs/components/slider · All components: https://caoxing9.github.io/nsh-shadcn/llms.txt
 
@@ -3877,7 +3877,7 @@ shadcn's Slider: `<Slider defaultValue={[50]} max={100} step={1} />`.
 
 ## Toggle
 
-> A two-state button that can be either on or off. shadcn/ui's Toggle for native apps: nsh-shadcn 0.1.6, on NSH 0.11.0.
+> A two-state button that can be either on or off. shadcn/ui's Toggle for native apps: nsh-shadcn 0.1.6, on NSH 0.11.1.
 
 Live: https://caoxing9.github.io/nsh-shadcn/components/toggle/ · Source: https://github.com/caoxing9/nsh-shadcn/blob/main/src/ui/forms/toggle.rs · shadcn/ui: https://ui.shadcn.com/docs/components/toggle · All components: https://caoxing9.github.io/nsh-shadcn/llms.txt
 
@@ -4048,7 +4048,7 @@ shadcn's Toggle: `<Toggle aria-label="Toggle italic"><Italic /></Toggle>`.
 
 ## Toggle Group
 
-> A set of two-state buttons that can be toggled on or off. shadcn/ui's Toggle Group for native apps: nsh-shadcn 0.1.6, on NSH 0.11.0.
+> A set of two-state buttons that can be toggled on or off. shadcn/ui's Toggle Group for native apps: nsh-shadcn 0.1.6, on NSH 0.11.1.
 
 Live: https://caoxing9.github.io/nsh-shadcn/components/toggle-group/ · Source: https://github.com/caoxing9/nsh-shadcn/blob/main/src/ui/forms/toggle_group.rs · shadcn/ui: https://ui.shadcn.com/docs/components/toggle-group · All components: https://caoxing9.github.io/nsh-shadcn/llms.txt
 
@@ -4208,7 +4208,7 @@ shadcn's ToggleGroupItem: one toggle of a `ToggleGroup`.
 
 ## Button Group
 
-> A container that groups related buttons together with consistent styling. shadcn/ui's Button Group for native apps: nsh-shadcn 0.1.6, on NSH 0.11.0.
+> A container that groups related buttons together with consistent styling. shadcn/ui's Button Group for native apps: nsh-shadcn 0.1.6, on NSH 0.11.1.
 
 Live: https://caoxing9.github.io/nsh-shadcn/components/button-group/ · Source: https://github.com/caoxing9/nsh-shadcn/blob/main/src/ui/forms/button_group.rs · shadcn/ui: https://ui.shadcn.com/docs/components/button-group · All components: https://caoxing9.github.io/nsh-shadcn/llms.txt
 
@@ -4411,7 +4411,7 @@ shadcn's ButtonGroupSeparator: a line between two buttons (that have no border o
 
 ## Native Select
 
-> A styled native HTML select element with consistent design system integration. shadcn/ui's Native Select for native apps: nsh-shadcn 0.1.6, on NSH 0.11.0.
+> A styled native HTML select element with consistent design system integration. shadcn/ui's Native Select for native apps: nsh-shadcn 0.1.6, on NSH 0.11.1.
 
 Live: https://caoxing9.github.io/nsh-shadcn/components/native-select/ · Source: https://github.com/caoxing9/nsh-shadcn/blob/main/src/ui/forms/native_select.rs · shadcn/ui: https://ui.shadcn.com/docs/components/native-select · All components: https://caoxing9.github.io/nsh-shadcn/llms.txt
 
@@ -4563,7 +4563,7 @@ export interface SelectItem {
 
 ## Input OTP
 
-> Accessible one-time password component with copy-paste functionality. shadcn/ui's Input OTP for native apps: nsh-shadcn 0.1.6, on NSH 0.11.0.
+> Accessible one-time password component with copy-paste functionality. shadcn/ui's Input OTP for native apps: nsh-shadcn 0.1.6, on NSH 0.11.1.
 
 Live: https://caoxing9.github.io/nsh-shadcn/components/input-otp/ · Source: https://github.com/caoxing9/nsh-shadcn/blob/main/src/ui/forms/input_otp.rs · shadcn/ui: https://ui.shadcn.com/docs/components/input-otp · All components: https://caoxing9.github.io/nsh-shadcn/llms.txt
 
@@ -4695,7 +4695,7 @@ shadcn's InputOTP: `<InputOTP maxLength={6}>` with its groups, slots and separat
 
 ## Input Group
 
-> Add addons, buttons, and helper content to inputs. shadcn/ui's Input Group for native apps: nsh-shadcn 0.1.6, on NSH 0.11.0.
+> Add addons, buttons, and helper content to inputs. shadcn/ui's Input Group for native apps: nsh-shadcn 0.1.6, on NSH 0.11.1.
 
 Live: https://caoxing9.github.io/nsh-shadcn/components/input-group/ · Source: https://github.com/caoxing9/nsh-shadcn/blob/main/src/ui/forms/input_group.rs · shadcn/ui: https://ui.shadcn.com/docs/components/input-group · All components: https://caoxing9.github.io/nsh-shadcn/llms.txt
 
@@ -4988,7 +4988,7 @@ shadcn's InputGroupTextarea: the group's field of several lines.
 
 ## Field
 
-> Combine labels, controls, and help text to compose accessible form fields and grouped inputs. shadcn/ui's Field for native apps: nsh-shadcn 0.1.6, on NSH 0.11.0.
+> Combine labels, controls, and help text to compose accessible form fields and grouped inputs. shadcn/ui's Field for native apps: nsh-shadcn 0.1.6, on NSH 0.11.1.
 
 Live: https://caoxing9.github.io/nsh-shadcn/components/field/ · Source: https://github.com/caoxing9/nsh-shadcn/blob/main/src/ui/forms/field.rs · shadcn/ui: https://ui.shadcn.com/docs/components/field · All components: https://caoxing9.github.io/nsh-shadcn/llms.txt
 
@@ -5259,7 +5259,7 @@ shadcn's FieldError: what is wrong with the field's value.
 
 ## Dialog
 
-> A window overlaid on either the primary window or another dialog window, rendering the content underneath inert. shadcn/ui's Dialog for native apps: nsh-shadcn 0.1.6, on NSH 0.11.0.
+> A window overlaid on either the primary window or another dialog window, rendering the content underneath inert. shadcn/ui's Dialog for native apps: nsh-shadcn 0.1.6, on NSH 0.11.1.
 
 Live: https://caoxing9.github.io/nsh-shadcn/components/dialog/ · Source: https://github.com/caoxing9/nsh-shadcn/blob/main/src/ui/overlays/dialog.rs · shadcn/ui: https://ui.shadcn.com/docs/components/dialog · All components: https://caoxing9.github.io/nsh-shadcn/llms.txt
 
@@ -5439,7 +5439,7 @@ shadcn's DialogClose: pressing its button closes the dialog.
 
 ## Alert Dialog
 
-> A modal dialog that interrupts the user with important content and expects a response. shadcn/ui's Alert Dialog for native apps: nsh-shadcn 0.1.6, on NSH 0.11.0.
+> A modal dialog that interrupts the user with important content and expects a response. shadcn/ui's Alert Dialog for native apps: nsh-shadcn 0.1.6, on NSH 0.11.1.
 
 Live: https://caoxing9.github.io/nsh-shadcn/components/alert-dialog/ · Source: https://github.com/caoxing9/nsh-shadcn/blob/main/src/ui/overlays/alert_dialog.rs · shadcn/ui: https://ui.shadcn.com/docs/components/alert-dialog · All components: https://caoxing9.github.io/nsh-shadcn/llms.txt
 
@@ -5639,7 +5639,7 @@ shadcn's AlertDialogCancel: an `outline` `crate::Button` that closes the alert d
 
 ## Sheet
 
-> Extends the Dialog component to display content that complements the main content of the screen. shadcn/ui's Sheet for native apps: nsh-shadcn 0.1.6, on NSH 0.11.0.
+> Extends the Dialog component to display content that complements the main content of the screen. shadcn/ui's Sheet for native apps: nsh-shadcn 0.1.6, on NSH 0.11.1.
 
 Live: https://caoxing9.github.io/nsh-shadcn/components/sheet/ · Source: https://github.com/caoxing9/nsh-shadcn/blob/main/src/ui/overlays/sheet.rs · shadcn/ui: https://ui.shadcn.com/docs/components/sheet · All components: https://caoxing9.github.io/nsh-shadcn/llms.txt
 
@@ -5799,7 +5799,7 @@ shadcn's SheetClose: pressing its button closes the sheet.
 
 ## Drawer
 
-> A drawer component for React. shadcn/ui's Drawer for native apps: nsh-shadcn 0.1.6, on NSH 0.11.0.
+> A drawer component for React. shadcn/ui's Drawer for native apps: nsh-shadcn 0.1.6, on NSH 0.11.1.
 
 Live: https://caoxing9.github.io/nsh-shadcn/components/drawer/ · Source: https://github.com/caoxing9/nsh-shadcn/blob/main/src/ui/overlays/drawer.rs · shadcn/ui: https://ui.shadcn.com/docs/components/drawer · All components: https://caoxing9.github.io/nsh-shadcn/llms.txt
 
@@ -6001,7 +6001,7 @@ shadcn's DrawerClose: pressing its button closes the drawer.
 
 ## Popover
 
-> Displays rich content in a portal, triggered by a button. shadcn/ui's Popover for native apps: nsh-shadcn 0.1.6, on NSH 0.11.0.
+> Displays rich content in a portal, triggered by a button. shadcn/ui's Popover for native apps: nsh-shadcn 0.1.6, on NSH 0.11.1.
 
 Live: https://caoxing9.github.io/nsh-shadcn/components/popover/ · Source: https://github.com/caoxing9/nsh-shadcn/blob/main/src/ui/overlays/popover.rs · shadcn/ui: https://ui.shadcn.com/docs/components/popover · All components: https://caoxing9.github.io/nsh-shadcn/llms.txt
 
@@ -6151,7 +6151,7 @@ export type Placement = "top" | "bottom" | "left" | "right";
 
 ## Hover Card
 
-> For sighted users to preview content available behind a link. shadcn/ui's Hover Card for native apps: nsh-shadcn 0.1.6, on NSH 0.11.0.
+> For sighted users to preview content available behind a link. shadcn/ui's Hover Card for native apps: nsh-shadcn 0.1.6, on NSH 0.11.1.
 
 Live: https://caoxing9.github.io/nsh-shadcn/components/hover-card/ · Source: https://github.com/caoxing9/nsh-shadcn/blob/main/src/ui/overlays/hover_card.rs · shadcn/ui: https://ui.shadcn.com/docs/components/hover-card · All components: https://caoxing9.github.io/nsh-shadcn/llms.txt
 
@@ -6281,7 +6281,7 @@ export type Placement = "top" | "bottom" | "left" | "right";
 
 ## Tooltip
 
-> A popup that displays information related to an element when the element receives keyboard focus or the mouse hovers over it. shadcn/ui's Tooltip for native apps: nsh-shadcn 0.1.6, on NSH 0.11.0.
+> A popup that displays information related to an element when the element receives keyboard focus or the mouse hovers over it. shadcn/ui's Tooltip for native apps: nsh-shadcn 0.1.6, on NSH 0.11.1.
 
 Live: https://caoxing9.github.io/nsh-shadcn/components/tooltip/ · Source: https://github.com/caoxing9/nsh-shadcn/blob/main/src/ui/overlays/tooltip.rs · shadcn/ui: https://ui.shadcn.com/docs/components/tooltip · All components: https://caoxing9.github.io/nsh-shadcn/llms.txt
 
@@ -6376,7 +6376,7 @@ export type Placement = "top" | "bottom" | "left" | "right";
 
 ## Sonner
 
-> An opinionated toast component for React. shadcn/ui's Sonner for native apps: nsh-shadcn 0.1.6, on NSH 0.11.0.
+> An opinionated toast component for React. shadcn/ui's Sonner for native apps: nsh-shadcn 0.1.6, on NSH 0.11.1.
 
 Live: https://caoxing9.github.io/nsh-shadcn/components/sonner/ · Source: https://github.com/caoxing9/nsh-shadcn/blob/main/src/ui/overlays/sonner.rs · shadcn/ui: https://ui.shadcn.com/docs/components/sonner · All components: https://caoxing9.github.io/nsh-shadcn/llms.txt
 
@@ -6516,7 +6516,7 @@ shadcn's Toaster: where the page's toasts show. Put one in the page; `toast` sho
 
 ## Dropdown Menu
 
-> Displays a menu to the user — such as a set of actions or functions — triggered by a button. shadcn/ui's Dropdown Menu for native apps: nsh-shadcn 0.1.6, on NSH 0.11.0.
+> Displays a menu to the user — such as a set of actions or functions — triggered by a button. shadcn/ui's Dropdown Menu for native apps: nsh-shadcn 0.1.6, on NSH 0.11.1.
 
 Live: https://caoxing9.github.io/nsh-shadcn/components/dropdown-menu/ · Source: https://github.com/caoxing9/nsh-shadcn/blob/main/src/ui/menus/dropdown_menu.rs · shadcn/ui: https://ui.shadcn.com/docs/components/dropdown-menu · All components: https://caoxing9.github.io/nsh-shadcn/llms.txt
 
@@ -6768,7 +6768,7 @@ export type Placement = "top" | "bottom" | "left" | "right";
 
 ## Context Menu
 
-> Displays a menu of actions triggered by a right click. shadcn/ui's Context Menu for native apps: nsh-shadcn 0.1.6, on NSH 0.11.0.
+> Displays a menu of actions triggered by a right click. shadcn/ui's Context Menu for native apps: nsh-shadcn 0.1.6, on NSH 0.11.1.
 
 Live: https://caoxing9.github.io/nsh-shadcn/components/context-menu/ · Source: https://github.com/caoxing9/nsh-shadcn/blob/main/src/ui/menus/context_menu.rs · shadcn/ui: https://ui.shadcn.com/docs/components/context-menu · All components: https://caoxing9.github.io/nsh-shadcn/llms.txt
 
@@ -7023,7 +7023,7 @@ shadcn's ContextMenuSub with its SubTrigger and SubContent.
 
 ## Menubar
 
-> A visually persistent menu common in desktop applications that provides quick access to a consistent set of commands. shadcn/ui's Menubar for native apps: nsh-shadcn 0.1.6, on NSH 0.11.0.
+> A visually persistent menu common in desktop applications that provides quick access to a consistent set of commands. shadcn/ui's Menubar for native apps: nsh-shadcn 0.1.6, on NSH 0.11.1.
 
 Live: https://caoxing9.github.io/nsh-shadcn/components/menubar/ · Source: https://github.com/caoxing9/nsh-shadcn/blob/main/src/ui/menus/menubar.rs · shadcn/ui: https://ui.shadcn.com/docs/components/menubar · All components: https://caoxing9.github.io/nsh-shadcn/llms.txt
 
@@ -7288,7 +7288,7 @@ shadcn's MenubarSub with its SubTrigger and SubContent.
 
 ## Select
 
-> Displays a list of options for the user to pick from—triggered by a button. shadcn/ui's Select for native apps: nsh-shadcn 0.1.6, on NSH 0.11.0.
+> Displays a list of options for the user to pick from—triggered by a button. shadcn/ui's Select for native apps: nsh-shadcn 0.1.6, on NSH 0.11.1.
 
 Live: https://caoxing9.github.io/nsh-shadcn/components/select/ · Source: https://github.com/caoxing9/nsh-shadcn/blob/main/src/ui/menus/select.rs · shadcn/ui: https://ui.shadcn.com/docs/components/select · All components: https://caoxing9.github.io/nsh-shadcn/llms.txt
 
@@ -7417,7 +7417,7 @@ export interface SelectItem {
 
 ## Combobox
 
-> Autocomplete input with a list of suggestions. shadcn/ui's Combobox for native apps: nsh-shadcn 0.1.6, on NSH 0.11.0.
+> Autocomplete input with a list of suggestions. shadcn/ui's Combobox for native apps: nsh-shadcn 0.1.6, on NSH 0.11.1.
 
 Live: https://caoxing9.github.io/nsh-shadcn/components/combobox/ · Source: https://github.com/caoxing9/nsh-shadcn/blob/main/src/ui/menus/combobox.rs · shadcn/ui: https://ui.shadcn.com/docs/components/combobox · All components: https://caoxing9.github.io/nsh-shadcn/llms.txt
 
@@ -7536,7 +7536,7 @@ export interface SelectItem {
 
 ## Command
 
-> Command menu for search and quick actions. shadcn/ui's Command for native apps: nsh-shadcn 0.1.6, on NSH 0.11.0.
+> Command menu for search and quick actions. shadcn/ui's Command for native apps: nsh-shadcn 0.1.6, on NSH 0.11.1.
 
 Live: https://caoxing9.github.io/nsh-shadcn/components/command/ · Source: https://github.com/caoxing9/nsh-shadcn/blob/main/src/ui/menus/command.rs · shadcn/ui: https://ui.shadcn.com/docs/components/command · All components: https://caoxing9.github.io/nsh-shadcn/llms.txt
 
@@ -7665,7 +7665,7 @@ export interface CommandItem {
 
 ## Navigation Menu
 
-> A collection of links for navigating websites. shadcn/ui's Navigation Menu for native apps: nsh-shadcn 0.1.6, on NSH 0.11.0.
+> A collection of links for navigating websites. shadcn/ui's Navigation Menu for native apps: nsh-shadcn 0.1.6, on NSH 0.11.1.
 
 Live: https://caoxing9.github.io/nsh-shadcn/components/navigation-menu/ · Source: https://github.com/caoxing9/nsh-shadcn/blob/main/src/ui/menus/navigation_menu.rs · shadcn/ui: https://ui.shadcn.com/docs/components/navigation-menu · All components: https://caoxing9.github.io/nsh-shadcn/llms.txt
 
@@ -7913,7 +7913,7 @@ shadcn's NavigationMenuLink.
 
 ## Tabs
 
-> A set of layered sections of content—known as tab panels—that are displayed one at a time. shadcn/ui's Tabs for native apps: nsh-shadcn 0.1.6, on NSH 0.11.0.
+> A set of layered sections of content—known as tab panels—that are displayed one at a time. shadcn/ui's Tabs for native apps: nsh-shadcn 0.1.6, on NSH 0.11.1.
 
 Live: https://caoxing9.github.io/nsh-shadcn/components/tabs/ · Source: https://github.com/caoxing9/nsh-shadcn/blob/main/src/ui/layout/tabs.rs · shadcn/ui: https://ui.shadcn.com/docs/components/tabs · All components: https://caoxing9.github.io/nsh-shadcn/llms.txt
 
@@ -8093,7 +8093,7 @@ shadcn's TabsContent: shown while its tab is selected.
 
 ## Accordion
 
-> A vertically stacked set of interactive headings that each reveal a section of content. shadcn/ui's Accordion for native apps: nsh-shadcn 0.1.6, on NSH 0.11.0.
+> A vertically stacked set of interactive headings that each reveal a section of content. shadcn/ui's Accordion for native apps: nsh-shadcn 0.1.6, on NSH 0.11.1.
 
 Live: https://caoxing9.github.io/nsh-shadcn/components/accordion/ · Source: https://github.com/caoxing9/nsh-shadcn/blob/main/src/ui/layout/accordion.rs · shadcn/ui: https://ui.shadcn.com/docs/components/accordion · All components: https://caoxing9.github.io/nsh-shadcn/llms.txt
 
@@ -8207,7 +8207,7 @@ shadcn's AccordionContent: shown while its item is open.
 
 ## Collapsible
 
-> An interactive component which expands/collapses a panel. shadcn/ui's Collapsible for native apps: nsh-shadcn 0.1.6, on NSH 0.11.0.
+> An interactive component which expands/collapses a panel. shadcn/ui's Collapsible for native apps: nsh-shadcn 0.1.6, on NSH 0.11.1.
 
 Live: https://caoxing9.github.io/nsh-shadcn/components/collapsible/ · Source: https://github.com/caoxing9/nsh-shadcn/blob/main/src/ui/layout/collapsible.rs · shadcn/ui: https://ui.shadcn.com/docs/components/collapsible · All components: https://caoxing9.github.io/nsh-shadcn/llms.txt
 
@@ -8330,7 +8330,7 @@ shadcn's CollapsibleContent: in the tree while its collapsible is open.
 
 ## Scroll Area
 
-> Augments native scroll functionality for custom, cross-browser styling. shadcn/ui's Scroll Area for native apps: nsh-shadcn 0.1.6, on NSH 0.11.0.
+> Augments native scroll functionality for custom, cross-browser styling. shadcn/ui's Scroll Area for native apps: nsh-shadcn 0.1.6, on NSH 0.11.1.
 
 Live: https://caoxing9.github.io/nsh-shadcn/components/scroll-area/ · Source: https://github.com/caoxing9/nsh-shadcn/blob/main/src/ui/layout/scroll_area.rs · shadcn/ui: https://ui.shadcn.com/docs/components/scroll-area · All components: https://caoxing9.github.io/nsh-shadcn/llms.txt
 
@@ -8446,7 +8446,7 @@ shadcn's ScrollBar: the bar of its `ScrollArea`, which draws it.
 
 ## Resizable
 
-> Accessible resizable panel groups and layouts with keyboard support. shadcn/ui's Resizable for native apps: nsh-shadcn 0.1.6, on NSH 0.11.0.
+> Accessible resizable panel groups and layouts with keyboard support. shadcn/ui's Resizable for native apps: nsh-shadcn 0.1.6, on NSH 0.11.1.
 
 Live: https://caoxing9.github.io/nsh-shadcn/components/resizable/ · Source: https://github.com/caoxing9/nsh-shadcn/blob/main/src/ui/layout/resizable.rs · shadcn/ui: https://ui.shadcn.com/docs/components/resizable · All components: https://caoxing9.github.io/nsh-shadcn/llms.txt
 
@@ -8558,7 +8558,7 @@ shadcn's ResizablePanel: a panel of a `ResizablePanelGroup`.
 
 ## Sidebar
 
-> A composable, themeable and customizable sidebar component. shadcn/ui's Sidebar for native apps: nsh-shadcn 0.1.6, on NSH 0.11.0.
+> A composable, themeable and customizable sidebar component. shadcn/ui's Sidebar for native apps: nsh-shadcn 0.1.6, on NSH 0.11.1.
 
 Live: https://caoxing9.github.io/nsh-shadcn/components/sidebar/ · Source: https://github.com/caoxing9/nsh-shadcn/blob/main/src/ui/layout/sidebar.rs · shadcn/ui: https://ui.shadcn.com/docs/components/sidebar · All components: https://caoxing9.github.io/nsh-shadcn/llms.txt
 
@@ -9062,7 +9062,7 @@ shadcn's SidebarInset: the content beside an `inset` sidebar (the page beside an
 
 ## Carousel
 
-> A carousel with motion and swipe built using Embla. shadcn/ui's Carousel for native apps: nsh-shadcn 0.1.6, on NSH 0.11.0.
+> A carousel with motion and swipe built using Embla. shadcn/ui's Carousel for native apps: nsh-shadcn 0.1.6, on NSH 0.11.1.
 
 Live: https://caoxing9.github.io/nsh-shadcn/components/carousel/ · Source: https://github.com/caoxing9/nsh-shadcn/blob/main/src/ui/layout/carousel.rs · shadcn/ui: https://ui.shadcn.com/docs/components/carousel · All components: https://caoxing9.github.io/nsh-shadcn/llms.txt
 
@@ -9220,7 +9220,7 @@ shadcn's CarouselNext: a round outline button after the slides; disabled on the 
 
 ## Calendar
 
-> A calendar component that allows users to select a date or a range of dates. shadcn/ui's Calendar for native apps: nsh-shadcn 0.1.6, on NSH 0.11.0.
+> A calendar component that allows users to select a date or a range of dates. shadcn/ui's Calendar for native apps: nsh-shadcn 0.1.6, on NSH 0.11.1.
 
 Live: https://caoxing9.github.io/nsh-shadcn/components/calendar/ · Source: https://github.com/caoxing9/nsh-shadcn/blob/main/src/ui/layout/calendar.rs · shadcn/ui: https://ui.shadcn.com/docs/components/calendar · All components: https://caoxing9.github.io/nsh-shadcn/llms.txt
 
@@ -9325,7 +9325,7 @@ export type DateMatcher = number[] | { before?: string | null; after?: string | 
 
 ## Date Picker
 
-> A date picker component with range and presets. shadcn/ui's Date Picker for native apps: nsh-shadcn 0.1.6, on NSH 0.11.0.
+> A date picker component with range and presets. shadcn/ui's Date Picker for native apps: nsh-shadcn 0.1.6, on NSH 0.11.1.
 
 Live: https://caoxing9.github.io/nsh-shadcn/components/date-picker/ · Source: https://github.com/caoxing9/nsh-shadcn/blob/main/src/ui/layout/mod.rs · shadcn/ui: https://ui.shadcn.com/docs/components/date-picker · All components: https://caoxing9.github.io/nsh-shadcn/llms.txt
 
@@ -9385,7 +9385,7 @@ export function DatePickerExample() {
 
 ## Chart
 
-> Beautiful charts. Built using Recharts. Copy and paste into your apps. shadcn/ui's Chart for native apps: nsh-shadcn 0.1.6, on NSH 0.11.0.
+> Beautiful charts. Built using Recharts. Copy and paste into your apps. shadcn/ui's Chart for native apps: nsh-shadcn 0.1.6, on NSH 0.11.1.
 
 Live: https://caoxing9.github.io/nsh-shadcn/components/chart/ · Source: https://github.com/caoxing9/nsh-shadcn/blob/main/src/ui/layout/chart.rs · shadcn/ui: https://ui.shadcn.com/docs/components/chart · All components: https://caoxing9.github.io/nsh-shadcn/llms.txt
 
@@ -9616,7 +9616,7 @@ export type Scale = { type: "point"; reverse?: boolean } | { type: "linear"; dom
 
 ## Message
 
-> Displays a message in a conversation, with optional avatar, header, footer, and alignment. shadcn/ui's Message for native apps: nsh-shadcn 0.1.6, on NSH 0.11.0.
+> Displays a message in a conversation, with optional avatar, header, footer, and alignment. shadcn/ui's Message for native apps: nsh-shadcn 0.1.6, on NSH 0.11.1.
 
 Live: https://caoxing9.github.io/nsh-shadcn/components/message/ · Source: https://github.com/caoxing9/nsh-shadcn/blob/main/src/ui/chat/message.rs · shadcn/ui: https://ui.shadcn.com/docs/components/message · All components: https://caoxing9.github.io/nsh-shadcn/llms.txt
 
@@ -9863,7 +9863,7 @@ A line under a message's bubbles: its status or its actions. The message's avata
 
 ## Message Scroller
 
-> A chat scroll container that anchors turns, opens saved transcripts, follows streamed responses, loads history without jumping, and jumps to any message. shadcn/ui's Message Scroller for native apps: nsh-shadcn 0.1.6, on NSH 0.11.0.
+> A chat scroll container that anchors turns, opens saved transcripts, follows streamed responses, loads history without jumping, and jumps to any message. shadcn/ui's Message Scroller for native apps: nsh-shadcn 0.1.6, on NSH 0.11.1.
 
 Live: https://caoxing9.github.io/nsh-shadcn/components/message-scroller/ · Source: https://github.com/caoxing9/nsh-shadcn/blob/main/src/ui/chat/message_scroller.rs · shadcn/ui: https://ui.shadcn.com/docs/components/message-scroller · All components: https://caoxing9.github.io/nsh-shadcn/llms.txt
 
@@ -10148,7 +10148,7 @@ A round button over the edge of the viewport that shows while there is content p
 
 ## Bubble
 
-> Displays conversational content in a message bubble. Supports variants, alignment, grouping, reactions, and collapsible content. shadcn/ui's Bubble for native apps: nsh-shadcn 0.1.6, on NSH 0.11.0.
+> Displays conversational content in a message bubble. Supports variants, alignment, grouping, reactions, and collapsible content. shadcn/ui's Bubble for native apps: nsh-shadcn 0.1.6, on NSH 0.11.1.
 
 Live: https://caoxing9.github.io/nsh-shadcn/components/bubble/ · Source: https://github.com/caoxing9/nsh-shadcn/blob/main/src/ui/chat/bubble.rs · shadcn/ui: https://ui.shadcn.com/docs/components/bubble · All components: https://caoxing9.github.io/nsh-shadcn/llms.txt
 
@@ -10329,7 +10329,7 @@ Reactions in a pill over the edge of their bubble.
 
 ## Attachment
 
-> Displays a file or image attachment with media, metadata, upload state, and actions. shadcn/ui's Attachment for native apps: nsh-shadcn 0.1.6, on NSH 0.11.0.
+> Displays a file or image attachment with media, metadata, upload state, and actions. shadcn/ui's Attachment for native apps: nsh-shadcn 0.1.6, on NSH 0.11.1.
 
 Live: https://caoxing9.github.io/nsh-shadcn/components/attachment/ · Source: https://github.com/caoxing9/nsh-shadcn/blob/main/src/ui/chat/attachment.rs · shadcn/ui: https://ui.shadcn.com/docs/components/attachment · All components: https://caoxing9.github.io/nsh-shadcn/llms.txt
 
@@ -10596,7 +10596,7 @@ Attachments side by side, scrolling sideways when they do not fit.
 
 ## Marker
 
-> Displays an inline status, system note, bordered row, or labeled separator in a conversation. shadcn/ui's Marker for native apps: nsh-shadcn 0.1.6, on NSH 0.11.0.
+> Displays an inline status, system note, bordered row, or labeled separator in a conversation. shadcn/ui's Marker for native apps: nsh-shadcn 0.1.6, on NSH 0.11.1.
 
 Live: https://caoxing9.github.io/nsh-shadcn/components/marker/ · Source: https://github.com/caoxing9/nsh-shadcn/blob/main/src/ui/chat/marker.rs · shadcn/ui: https://ui.shadcn.com/docs/components/marker · All components: https://caoxing9.github.io/nsh-shadcn/llms.txt
 
@@ -10753,7 +10753,7 @@ What the marker says; centered between the rules of a separator.
 
 ## Direction
 
-> A provider component that sets the text direction for your application. shadcn/ui's Direction for native apps: nsh-shadcn 0.1.6, on NSH 0.11.0.
+> A provider component that sets the text direction for your application. shadcn/ui's Direction for native apps: nsh-shadcn 0.1.6, on NSH 0.11.1.
 
 Live: https://caoxing9.github.io/nsh-shadcn/components/direction/ · Source: https://github.com/caoxing9/nsh-shadcn/blob/main/src/ui/chat/direction.rs · shadcn/ui: https://ui.shadcn.com/docs/components/direction · All components: https://caoxing9.github.io/nsh-shadcn/llms.txt
 

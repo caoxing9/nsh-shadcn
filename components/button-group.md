@@ -1,6 +1,6 @@
 # Button Group
 
-> A container that groups related buttons together with consistent styling. shadcn/ui's Button Group for native apps: nsh-shadcn 0.1.6, on NSH 0.11.0.
+> A container that groups related buttons together with consistent styling. shadcn/ui's Button Group for native apps: nsh-shadcn 0.1.6, on NSH 0.11.1.
 
 Live: https://caoxing9.github.io/nsh-shadcn/components/button-group/ · Source: https://github.com/caoxing9/nsh-shadcn/blob/main/src/ui/forms/button_group.rs · shadcn/ui: https://ui.shadcn.com/docs/components/button-group · All components: https://caoxing9.github.io/nsh-shadcn/llms.txt
 

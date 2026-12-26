@@ -1,6 +1,6 @@
 # Scroll Area
 
-> Augments native scroll functionality for custom, cross-browser styling. shadcn/ui's Scroll Area for native apps: nsh-shadcn 0.1.6, on NSH 0.11.0.
+> Augments native scroll functionality for custom, cross-browser styling. shadcn/ui's Scroll Area for native apps: nsh-shadcn 0.1.6, on NSH 0.11.1.
 
 Live: https://caoxing9.github.io/nsh-shadcn/components/scroll-area/ · Source: https://github.com/caoxing9/nsh-shadcn/blob/main/src/ui/layout/scroll_area.rs · shadcn/ui: https://ui.shadcn.com/docs/components/scroll-area · All components: https://caoxing9.github.io/nsh-shadcn/llms.txt
 

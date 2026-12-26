@@ -1,6 +1,6 @@
 # Radio Group
 
-> A set of checkable buttons—known as radio buttons—where no more than one of the buttons can be checked at a time. shadcn/ui's Radio Group for native apps: nsh-shadcn 0.1.6, on NSH 0.11.0.
+> A set of checkable buttons—known as radio buttons—where no more than one of the buttons can be checked at a time. shadcn/ui's Radio Group for native apps: nsh-shadcn 0.1.6, on NSH 0.11.1.
 
 Live: https://caoxing9.github.io/nsh-shadcn/components/radio-group/ · Source: https://github.com/caoxing9/nsh-shadcn/blob/main/src/ui/forms/radio_group.rs · shadcn/ui: https://ui.shadcn.com/docs/components/radio-group · All components: https://caoxing9.github.io/nsh-shadcn/llms.txt
 
