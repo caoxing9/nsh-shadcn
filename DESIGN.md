@@ -10,6 +10,10 @@ keyboard, popups, accessibility); this crate owns the presentation.
 
 A component draws with the Tailwind class strings of its shadcn source
 (`apps/v4/registry/new-york-v4/ui/<name>.tsx`), applied with `.app_class(..)`.
+The components shadcn has added since new-york-v4 stopped growing (Trace, Code
+Block, Questionnaire) are only in `apps/v4/registry/bases/radix/ui/<name>.tsx`,
+whose `cn-*` classes a style fills in: they take the ones of Vega
+(`apps/v4/registry/styles/style-vega.css`), which is new-york-v4's look.
 NSH parses Tailwind 4 natively and its default theme is shadcn's neutral
 tokens, so the same strings give the same look, and a shadcn update is a diff
 of strings. Typed style methods are used only where a class cannot say it.
@@ -73,6 +77,9 @@ The code has no comments. These are the choices a name cannot explain; do not un
   follows the end instead, as shadcn's hand-off does.
 - **A panic in a cleanup ends a web app**, where natively it is only logged: `overlays/open.rs` tests that a page with an
   open modal can go. The test waits until the modal was seen, not for a time, which a slow machine outlasts.
+- **A questionnaire moves the focus to another radio by way of none** (`move_focus`): in a radio group only the stop of
+  Tab takes the focus, and that is the focused radio until the focus has left it.
+- **A questionnaire's error is there and `hidden`** while there is none: the empty place of a `when` takes a `gap`.
 - **A chart's band cursor is behind the bars and its line cursor over them**, as recharts draws them.
 - **Spinners and skeletons move in screenshots**: NSH on macOS animates them under reduced motion too, so they differ
   from the reference from run to run.

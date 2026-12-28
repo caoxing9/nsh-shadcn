@@ -72,7 +72,11 @@
     {
       "path": "apps/v4/registry/bases/radix/ui",
       "style": "apps/v4/registry/styles/style-vega.css",
-      "components": {},
+      "components": {
+        "code-block": "42c55c5e1be513ae0229df1a328816b6bd116e62",
+        "questionnaire": "42c55c5e1be513ae0229df1a328816b6bd116e62",
+        "trace": "42c55c5e1be513ae0229df1a328816b6bd116e62"
+      },
       "not_ported": {}
     }
   ]
