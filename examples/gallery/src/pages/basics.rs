@@ -90,7 +90,7 @@ pub fn pages() -> Vec<Page> {
         Page {
             id: "data-table",
             title: "Data Table",
-            body: || body(data_table()),
+            body: || body(data_table()).child(body(scrolling_data_table())),
         },
         Page {
             id: "typography",
@@ -920,6 +920,7 @@ fn data_table() -> View {
             ui::checkbox()
                 .accessibility_label(Some("Select all".into()))
                 .checked(move || Some(state.with(|s| s.all_page_rows_selected(&PAYMENTS))))
+                .indeterminate(move || state.with(|s| s.some_page_rows_selected(&PAYMENTS)))
                 .on_checked_change(move |on: &bool| {
                     state.update(|s| s.toggle_all_page_rows_selected(&PAYMENTS, *on))
                 }),
@@ -1047,7 +1048,7 @@ fn data_table() -> View {
         );
 
     view()
-        .app_class(cls("w-full"))
+        .app_class(cls("min-h-[592px] w-full"))
         .child(toolbar)
         .child(
             view()
@@ -1055,6 +1056,100 @@ fn data_table() -> View {
                 .child(ui::table().child(header).child(body)),
         )
         .child(footer)
+}
+
+#[derive(PartialEq)]
+struct Invoice {
+    id: String,
+    customer: &'static str,
+    status: &'static str,
+    method: &'static str,
+    country: &'static str,
+    amount: f64,
+}
+
+impl ui::DataTableRow for Invoice {
+    fn id(&self) -> &str {
+        &self.id
+    }
+    fn value(&self, column: &str) -> ui::DataTableValue<'_> {
+        ui::DataTableValue::Text(match column {
+            "invoice" => &self.id,
+            "customer" => self.customer,
+            "status" => self.status,
+            "method" => self.method,
+            "country" => self.country,
+            "amount" => return ui::DataTableValue::Number(self.amount),
+            _ => return ui::DataTableValue::None,
+        })
+    }
+    fn text(&self, column: &str) -> SharedString {
+        match (column, self.value(column)) {
+            ("amount", _) => usd(self.amount).into(),
+            (_, ui::DataTableValue::Text(text)) => text.to_owned().into(),
+            _ => SharedString::default(),
+        }
+    }
+}
+
+fn invoices(count: usize) -> Vec<Invoice> {
+    let customers = ["Olivia Martin", "Jackson Lee", "Isabella Nguyen", "William Kim", "Sofia Davis"];
+    let countries = ["Canada", "Japan", "Portugal", "Brazil", "Kenya", "Norway", "India"];
+    (0..count)
+        .map(|n| Invoice {
+            id: format!("INV-{:05}", n + 1),
+            customer: customers[n * 7 % customers.len()],
+            status: ["Paid", "Pending", "Unpaid"][n * 5 % 3],
+            method: ["Credit Card", "PayPal", "Bank Transfer", "Apple Pay"][n * 3 % 4],
+            country: countries[n * 11 % countries.len()],
+            amount: ((n * 7919) % 90_000) as f64 / 100.0 + 20.0,
+        })
+        .collect()
+}
+
+fn scrolling_data_table() -> View {
+    let state = signal(ui::DataTableState::new().without_pages());
+    let rows = signal(invoices(10_000));
+    let columns = vec![
+        ui::DataTableColumn::new("invoice", "Invoice").size(120.0).pinned(ui::ColumnPin::Left),
+        ui::DataTableColumn::new("customer", "Customer").size(200.0).sortable(),
+        ui::DataTableColumn::new("status", "Status")
+            .size(130.0)
+            .sortable()
+            .render_cell(|cell: &ui::DataTableCell| {
+                view().flex_row().child(ui::badge(cell.text.clone()).variant(match cell.text.as_ref() {
+                    "Paid" => ui::BadgeVariant::Secondary,
+                    "Unpaid" => ui::BadgeVariant::Destructive,
+                    _ => ui::BadgeVariant::Outline,
+                }))
+            }),
+        ui::DataTableColumn::new("method", "Method").size(180.0),
+        ui::DataTableColumn::new("country", "Country").size(180.0).sortable(),
+        ui::DataTableColumn::new("amount", "Amount")
+            .size(130.0)
+            .align_end()
+            .sortable()
+            .cell_class("font-medium")
+            .pinned(ui::ColumnPin::Right),
+    ];
+    section(
+        "10,000 rows, sorted, resized and pinned",
+        view()
+            .gap_4()
+            .child(
+                ui::data_table(state, rows, columns)
+                    .selectable(true)
+                    .accessibility_label(Some("Invoices".into()))
+                    .app_class("h-[228px]"),
+            )
+            .child(
+                text(move || {
+                    let selected = rows.with(|rows| state.with(|s| s.filtered_selected_count(rows)));
+                    format!("{selected} of 10000 row(s) selected.")
+                })
+                .app_class("text-sm text-muted-foreground"),
+            ),
+    )
 }
 
 fn el(classes: &'static str) -> View {

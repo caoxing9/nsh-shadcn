@@ -1,23 +1,41 @@
 import { signal } from "nsh";
-import { Field, FieldContent, FieldDescription, FieldError, FieldGroup, FieldLabel, Input, Switch } from "nsh-shadcn";
+import {
+  Button,
+  Field,
+  FieldContent,
+  FieldDescription,
+  FieldError,
+  FieldGroup,
+  FieldLabel,
+  Input,
+  Switch,
+  validate,
+} from "nsh-shadcn";
 
 export function FieldExample() {
   const password = signal("");
-  const short = () => password() !== "" && password().length < 8;
+  const checked = signal(false);
+  const errors = () =>
+    checked()
+      ? validate(password(), {
+          required: "Choose a password.",
+          minLength: { length: 8, message: "Use at least 8 characters." },
+        })
+      : [];
   return (
     <FieldGroup>
-      <Field invalid={short()}>
+      <Field invalid={errors().length > 0}>
         <FieldLabel label="Password" />
         <Input
           type="password"
           value={password()}
-          invalid={short()}
+          invalid={errors().length > 0}
           onChange={(e) => password.set(e.value)}
           accessibilityLabel="Password"
         />
         <FieldDescription label="Must be at least 8 characters long." />
-        <If when={short()}>
-          <FieldError errors={["The password is too short."]} />
+        <If when={errors().length > 0}>
+          <FieldError errors={errors()} />
         </If>
       </Field>
       <Field orientation="horizontal">
@@ -27,6 +45,7 @@ export function FieldExample() {
         </FieldContent>
         <Switch defaultChecked accessibilityLabel="Multi-factor authentication" />
       </Field>
+      <Button label="Save" class="self-start" onPress={() => checked.set(true)} />
     </FieldGroup>
   );
 }

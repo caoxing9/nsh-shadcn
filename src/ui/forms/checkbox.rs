@@ -16,8 +16,9 @@
 //! - `flex items-center justify-center` is added: the root is a `<button>`
 //!   in shadcn, which centers its content.
 //! - `border` is `border border-input` already in shadcn.
-//! - Radix's `indeterminate` state is not ported: shadcn draws it as an
-//!   unchecked box holding the same check mark.
+//! - Radix's `checked="indeterminate"` is the `indeterminate` prop. It looks
+//!   as shadcn draws it, an unfilled box holding the same check mark, and
+//!   screen readers say it is mixed.
 
 use nsh_core::prelude::*;
 
@@ -49,6 +50,11 @@ pub struct CheckboxProps {
     /// Checked at first, while `checked` is not set.
     #[prop(default)]
     pub default_checked: Prop<bool>,
+    /// Neither checked nor unchecked, whatever `checked` is: a "select all"
+    /// over a partial selection (Radix's `checked="indeterminate"`). The app
+    /// keeps it; a press asks for checked.
+    #[prop(default)]
+    pub indeterminate: Prop<bool>,
     /// No presses, half opacity.
     #[prop(default)]
     pub disabled: Prop<bool>,
@@ -89,7 +95,7 @@ pub fn Checkbox(props: CheckboxProps, cx: Scope<CheckboxEvent>) -> impl IntoElem
         if props.disabled.get_untracked() {
             return;
         }
-        let next = !checked.get_untracked();
+        let next = props.indeterminate.get_untracked() || !checked.get_untracked();
         checked.set(next);
         cx.emit(CheckboxEvent::CheckedChange(next));
     };
@@ -98,17 +104,38 @@ pub fn Checkbox(props: CheckboxProps, cx: Scope<CheckboxEvent>) -> impl IntoElem
     }
     nsh_base::checkbox()
         .checked(move || checked.get())
+        .indeterminate(props.indeterminate)
         .disabled(props.disabled)
         .invalid(props.invalid)
         .accessibility_label(props.accessibility_label)
         .on_change(move |_: &bool| toggle())
         .app_class(move || Some(root_classes(field.is_some_and(|f| f.has_content()))))
         .indicator_class(Some(SharedString::from(INDICATOR)))
-        .indicator(dynamic(move || {
-            checked
-                .get()
-                .then(|| icon(IconName::Check).app_class(Some(SharedString::from(CHECK))))
-        }))
+        .indicator(mark(move || checked.get() || props.indeterminate.get()))
+}
+
+fn mark(shown: impl Fn() -> bool + 'static) -> impl IntoElement {
+    dynamic(move || {
+        shown().then(|| icon(IconName::Check).app_class(Some(SharedString::from(CHECK))))
+    })
+}
+
+pub(crate) fn select_checkbox(
+    label: &'static str,
+    checked: impl Fn() -> bool + Clone + 'static,
+    indeterminate: impl Fn() -> bool + Clone + 'static,
+    change: impl Fn(bool) + 'static,
+) -> AnyElement {
+    let (on, mixed) = (checked.clone(), indeterminate.clone());
+    nsh_base::checkbox()
+        .checked(checked)
+        .indeterminate(indeterminate)
+        .accessibility_label(Some(SharedString::from(label)))
+        .on_change(move |on: &bool| change(*on))
+        .app_class(Some(root_classes(false)))
+        .indicator_class(Some(SharedString::from(INDICATOR)))
+        .indicator(mark(move || on() || mixed()))
+        .into_element()
 }
 
 pub(crate) fn register(registry: &mut Registry) {

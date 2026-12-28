@@ -69,6 +69,8 @@ fn set_scheme(scheme: Option<&str>) {
     }
 }
 
+const TALLER_THAN_THE_WINDOW: [&str; 2] = ["data-table", "field"];
+
 #[component]
 pub fn App() -> impl IntoElement {
     let all = pages::all();
@@ -91,6 +93,15 @@ pub fn App() -> impl IntoElement {
         let index = selected.get().min(all.len().saturating_sub(1));
         content(&all[index], bare)
     };
+    let bare_page = move || {
+        let page = page();
+        let all = pages::all();
+        if all.get(selected.get()).is_some_and(|p| TALLER_THAN_THE_WINDOW.contains(&p.id)) {
+            scroll().flex_1().child(page).into_element()
+        } else {
+            page.into_element()
+        }
+    };
     let body = move || {
         let root = view()
             .flex_1()
@@ -99,7 +110,7 @@ pub fn App() -> impl IntoElement {
             .bg(move || theme().background)
             .text_color(move || theme().foreground);
         if bare {
-            root.child(dynamic(move || page().into_element()))
+            root.child(dynamic(bare_page))
         } else {
             root.child(sidebar(selected))
                 .child(scroll().flex_1().child(dynamic(move || page().into_element())))

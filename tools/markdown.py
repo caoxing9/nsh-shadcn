@@ -17,7 +17,9 @@ ROOT = os.path.normpath(os.path.join(HERE, ".."))
 SOURCES = {"textarea": ["src/ui/forms/input.rs"], "chart": ["src/ui/layout/chart.rs"]}
 ONLY = {"textarea": ["Textarea"], "input": ["Input"]}
 API = {
-    "data-table": ("src/ui/basics/data_table.rs", ["DataTableState"], []),
+    "data-table": ("src/ui/basics/data_table/state.rs", ["DataTableState"], []),
+    "field": ("src/ui/forms/form.rs src/ui/forms/validate.rs", ["Form"],
+              ["use_form", "required", "email", "min_length", "max_length"]),
     "sonner": ("src/ui/overlays/sonner.rs", ["SonnerToast"], ["toast", "dismiss", "dismiss_all"]),
     "chart": ("src/ui/layout/chart.rs", [], ["chart_bar", "chart_area", "chart_line", "chart_band_scale", "chart_linear_scale"]),
     "sidebar": ("src/ui/layout/sidebar.rs", ["UseSidebar"], ["use_sidebar"]),
@@ -217,7 +219,8 @@ def tables(crate, name):
         rows = []
         for e in heard:
             tsx = "{ " + ", ".join(f"{camel(a)}: {ts_type(crate, t)}" for a, t in zip(e["args"], e["types"])) + " }"
-            rust = ", ".join(f"{a}: &{t}" for a, t in zip(e["args"] or ["_"] * len(e["types"]), e["types"]))
+            rust = (f"event: &{c['event']}" if len(e["types"]) > 1 else
+                    ", ".join(f"{a}: &{t}" for a, t in zip(e["args"] or ["_"], e["types"])))
             rows.append([f"`on{e['name']}`", f"`(e: {tsx}) => void`" if e["types"] else "`() => void`",
                          f"`.on_{snake(e['name'])}(|{rust}| ..)`" if rust else f"`.on_{snake(e['name'])}(|| ..)`",
                          e["docs"]])
@@ -271,8 +274,8 @@ def constructors(crate, names):
 def other_api(page_id):
     if page_id not in API:
         return ""
-    path, types, functions = API[page_id]
-    src = re.split(r"#\[cfg\(test\)\]\nmod ", read(path))[0]
+    paths, types, functions = API[page_id]
+    src = "\n".join(re.split(r"#\[cfg\(test\)\]\nmod ", read(path))[0] for path in paths.split())
     lines = []
 
     def add(text, pattern, indent):
@@ -286,7 +289,7 @@ def other_api(page_id):
     add(src, r"(?m)^((?:///[^\n]*\n)*)(?:#\[[^\n]*\]\n)*pub fn (\w+)([^{]*?)\s*\{", "")
     for name in types:
         lines.append(f"impl {name} {{")
-        for m in re.finditer(r"(?m)^impl(?:<[^>]*>)? %s \{" % name, src):
+        for m in re.finditer(r"(?m)^impl(?:<[^>]*>)? %s(?:<[^>]*>)? \{" % name, src):
             add(block(src, m.start()), r"(?m)^((?: {4}///[^\n]*\n)*)(?: {4}#\[[^\n]*\]\n)* {4}pub fn (\w+)([^{]*?)\s*\{", "    ")
         lines.append("}")
     return "\n".join(line for line in lines if line)
