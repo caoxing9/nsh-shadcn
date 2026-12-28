@@ -28,7 +28,7 @@
 
 use nsh_core::prelude::*;
 
-use super::dialog::modal;
+use super::dialog::{OVERLAY, modal};
 use super::open::{OpenContext, trigger};
 use crate::cn::cn;
 use crate::icon::{IconSource, icon};
@@ -160,7 +160,7 @@ pub fn AlertDialog(props: AlertDialogProps, cx: Scope<AlertDialogEvent>) -> impl
     .provide();
     view()
         .child(trigger(props.trigger, state.clone()))
-        .child(modal(state, AccessibilityRole::AlertDialog, false, props.children))
+        .child(modal(state, AccessibilityRole::AlertDialog, false, || Some(OVERLAY.into()), props.children))
 }
 
 /// The props of [`AlertDialogContent`].
@@ -361,7 +361,7 @@ mod tests {
         for size in [AlertDialogSize::Default, AlertDialogSize::Sm] {
             for media in [false, true] {
                 let classes = cn([
-                    super::super::dialog::OVERLAY,
+                    OVERLAY,
                     CONTENT,
                     size.content(),
                     size.header(media),

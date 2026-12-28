@@ -7,6 +7,7 @@ pub mod forms;
 pub mod layout;
 pub mod menus;
 pub mod overlays;
+pub mod styles;
 
 pub struct Page {
     pub id: &'static str,
@@ -23,6 +24,7 @@ pub fn all() -> Vec<Page> {
     pages.extend(menus::pages());
     pages.extend(layout::pages());
     pages.extend(chat::pages());
+    pages.extend(styles::pages());
     pages
 }
 
