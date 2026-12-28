@@ -39,7 +39,9 @@ Two scheduled workflows open issues instead of changing code:
 
 - **Upstream drift** (weekly, `.github/workflows/upstream-drift.yml`): `python3 -I tools/upstream.py` compares each
   ported shadcn source, at the commit `tools/upstream.json` records for it, with the same file upstream now, and lists
-  the strings that changed. After porting a component's change, record it:
+  the strings that changed. It watches two directories: `new-york-v4`, and `bases/radix`, where shadcn adds the
+  components new-york-v4 does not get; the look of those is in a stylesheet per style, of which the port follows Vega's
+  (`style-vega.css`), compared too. A component new in either is reported. After porting a component's change, record it:
   `python3 -I tools/upstream.py --accept <name>`. A newly ported component gets its line in `tools/upstream.json`, and
   its module doc names its shadcn file ("after shadcn/ui's `<name>.tsx`"): the check fails when the two disagree.
 - **NSH release watch** (daily, `.github/workflows/nsh-release.yml`): `python3 -I tools/nsh_release.py` opens an issue
