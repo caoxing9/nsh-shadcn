@@ -1,6 +1,6 @@
 # Code Block
 
-> Displays code, terminal output and diffs with an optional header, line numbers and a copy button. shadcn/ui's Code Block for native apps: nsh-shadcn 0.1.7, on NSH 0.11.1.
+> Displays code, terminal output and diffs with an optional header, line numbers and a copy button. shadcn/ui's Code Block for native apps: nsh-shadcn 0.1.8, on NSH 0.11.1.
 
 Live: https://caoxing9.github.io/nsh-shadcn/components/code-block/ · Source: https://github.com/caoxing9/nsh-shadcn/blob/main/src/ui/chat/code_block.rs · shadcn/ui: https://ui.shadcn.com/docs/components/code-block · All components: https://caoxing9.github.io/nsh-shadcn/llms.txt
 
