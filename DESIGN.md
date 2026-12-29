@@ -85,6 +85,18 @@ The code has no comments. These are the choices a name cannot explain; do not un
 - **A chart's band cursor is behind the bars and its line cursor over them**, as recharts draws them.
 - **Spinners and skeletons move in screenshots**: NSH on macOS animates them under reduced motion too, so they differ
   from the reference from run to run.
+- **An indeterminate checkbox shows the check mark on an unfilled box**, not a dash: shadcn's indicator is a check for
+  Radix's `indeterminate` too, and only the checked state fills the box, in New York and in the eight styles.
+- **A data table is `nsh_base`'s `DataTable`, not NSH's `list`**: it makes only the columns in view too, and has the
+  resize handles and the pinned columns. Each column gives it the width it was first mounted with, and later widths go
+  through `set_column_width` (`basics/data_table/widths.rs`): changed columns draw the header anew, which would end the
+  drag that changed them at its first step.
+- **A form's `field_error` is mounted only while there is an error**: an empty view still takes a gap in its Field.
+- **The gallery scrolls two pages in a bare window** (`TALLER_THAN_THE_WINDOW`): what the reference shows comes first, and
+  what this library adds is under it, out of the screenshot.
+- **A style is set under a detached owner** (`Style::apply`): an app picks its style in `App`'s body, where NSH warns
+  about a write. No body reads the style, only the bindings do. The last style applied is kept in an atomic too:
+  `buttonVariants` from JS runs outside the reactive runtime, where there is no signal to read.
 - **Gallery and example roots set `text-base`**, a browser page's body text.
 
 ## API
@@ -135,6 +147,53 @@ What NSH 0.10 cannot do here:
   starts.
 - **Replacing, not layering.** `set_tokens` replaces the app's own `nsh.json` theme while the app runs; tokens of the
   app's own that the new theme does not have are gone until it sets them again.
+
+## Styles
+
+shadcn has eight styles beside new-york-v4 (Vega, Nova, Maia, Lyra, Mira, Luma, Rhea, Sera). In its repository a
+component of `apps/v4/registry/bases/radix/ui` holds the classes every style shares and names its parts
+(`cn-button-size-sm`); `apps/v4/registry/styles/style-<name>.css` gives each part's classes. shadcn's CLI joins the two
+into one class string when it adds a component. `src/style/` is that join, for all eight, picked while the app runs:
+
+- **`src/style/data.rs` is written by `tools/styles.py`** from shadcn's repository: a table per part, one string per
+  style, in shadcn's order (the style's classes, then the shared ones, which win). A shadcn update is a run of the
+  script. No class in it is edited by hand.
+- **`Style` is a signal of the app** (`global::<Style>()`), as the theme is. A component's class binding reads
+  `Style::current()` and takes the string of that style, so what is on screen follows `Style::apply()`.
+- **New York is not in the tables.** `Style::of(new_york, part)` gives the component's own constant, untouched, in the
+  default style: its look, its classes and the public API are what they were.
+- **A style is not a field of `ThemeConfig`.** Its fields are public and it is built as a struct literal, so a new
+  field breaks apps; and a theme is data NSH holds, which `setTheme` and `nsh.json` can replace, where a style is not.
+
+**Which components follow**: Button, Input, Textarea, Card, Badge, Checkbox, Switch, Radio Group, Select, Tabs, Dialog,
+Dropdown Menu, Popover, Tooltip, Alert; with Button's classes, Pagination, Carousel's arrows and the triggers of
+Dropdown Menu and Collapsible. **The others are New York's in every style.** Code two of them share follows for the one
+in the list only: Dialog's overlay but not Alert Dialog's or Sheet's, the dropdown's items but not Context Menu's or
+Menubar's, Input but not Input Group's. A component that joins the list is added here, in `src/style/mod.rs`'s doc, in
+the README and in the skill.
+
+The script adapts the classes as the ports do, by rules it holds as tables. **A modifier no rule names stops it**: NSH
+reads any `data-<name>:` as a state, so `data-checked:` would parse and never match. What NSH does not parse at all fails
+the crate's unknown-class tests, which draw every style × variant × size. The rules, and what each loses:
+
+| shadcn | Here | Lost |
+|---|---|---|
+| `data-checked:`, `data-active:`, `data-disabled:` | `checked:`, `selected:`, `disabled:` | nothing |
+| `rounded-lg`, … (`--radius` × 0.6, 0.8, 1, 1.4, 1.8, 2.2, 2.6) | `rounded-[calc(var(--radius)*1.4)]`, … | nothing; a theme's `radius-*` tokens are New York's steps, which differ |
+| `rounded-[min(var(--radius-md),12px)]` | the smaller of the two at the default `--radius` | the cap at a larger `--radius` |
+| `has-[>svg]:`, `has-data-[icon=inline-start]:`, `[&_svg]:size-*` | tables of their own (`*_WITH_ICON`, `*_GLYPH`), used while `icon` is set | an icon the app puts after the label changes no padding |
+| `active:not-aria-[haspopup]:translate-y-px` | `active:translate-y-px` | a trigger moves too when pressed |
+| `bg-clip-padding` on a transparent border | left out | a filled button is a point larger on each side: its fill reaches under its border |
+| `supports-backdrop-filter:backdrop-blur-*` | `backdrop-blur-*` | macOS draws its own blur, stronger than the browser's |
+| the switch's `translate-x-[calc(100%-2px)]`, a tab's `h-[calc(100%-1px)]` | the length each comes to | nothing |
+| `has-data-[slot=card-footer]:pb-0` on a card | a negative bottom margin on the footer with a background | nothing |
+| `after:` of a checkbox, radio and switch (a larger press area) | left out | the area that takes presses is the control |
+| a small Card (`size="sm"`), `AlertAction`, fields and button groups around a control | left out | parts this crate does not have, or that keep New York's look |
+| `animate-in …` | nsh-base's transitions, as in New York | as in New York |
+
+`tools/reference.py --styles <shadcn-ui>` draws the gallery's Styles page from shadcn's own style sheets, not from the
+tables, so the comparison checks the script too: `reference/compare.html?c=styles-nova` (each style), and
+`styles-nova-menu`, `styles-nova-dialog`, `styles-sera-menu` and `styles-sera-dialog` for what opens.
 
 ## Verifying a component: side by side with shadcn
 

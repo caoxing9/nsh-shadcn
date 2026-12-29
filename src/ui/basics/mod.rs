@@ -48,7 +48,11 @@ pub use card::{
     CardDescriptionElement, CardElement, CardFooter, CardFooterElement, CardHeader,
     CardHeaderElement, CardTitle, CardTitleElement,
 };
-pub use data_table::{DataTableRow, DataTableState, DataTableValue, SortDirection};
+pub use data_table::{
+    ColumnPin, DataTable, DataTableAlign, DataTableCell, DataTableColumn, DataTableElement,
+    DataTableEvent, DataTableProps, DataTableRow, DataTableRows, DataTableSorting, DataTableState,
+    DataTableValue, SortDirection,
+};
 pub use empty::{
     Empty, EmptyContent, EmptyContentElement, EmptyDescription, EmptyDescriptionElement,
     EmptyElement, EmptyHeader, EmptyHeaderElement, EmptyMedia, EmptyMediaElement,
@@ -388,6 +392,17 @@ pub fn table_caption(caption: impl Into<SharedString>) -> TableCaptionElement {
     table::table_caption().caption(Some(caption.into()))
 }
 
+/// A table of `rows` drawn from `state`, which its titles, column edges and
+/// checkboxes change: `data_table(state, payments, vec![DataTableColumn::new("email", "Email").sortable()])`.
+/// `.selectable(true)` adds the checkboxes, `.app_class("max-h-[400px]")` scrolls.
+pub fn data_table<T: DataTableRow + 'static>(
+    state: Signal<DataTableState>,
+    rows: Signal<Vec<T>>,
+    columns: Vec<DataTableColumn>,
+) -> DataTableElement {
+    data_table::of_state(state, rows, columns)
+}
+
 pub(crate) fn register(registry: &mut Registry) {
     alert::register(registry);
     aspect_ratio::register(registry);
@@ -395,6 +410,7 @@ pub(crate) fn register(registry: &mut Registry) {
     badge::register(registry);
     breadcrumb::register(registry);
     card::register(registry);
+    data_table::register(registry);
     empty::register(registry);
     item::register(registry);
     kbd::register(registry);

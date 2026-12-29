@@ -25,6 +25,7 @@
 use nsh_core::prelude::*;
 
 use super::field::FieldContext;
+use crate::style::{Style, data};
 
 pub(crate) const INPUT: &str = "shrink h-9 w-full min-w-0 rounded-md border border-input bg-transparent \
     px-3 py-1 text-base shadow-xs transition outline-none selection:bg-primary \
@@ -44,15 +45,15 @@ pub(crate) const TEXTAREA: &str = "shrink flex min-h-16 w-full rounded-md border
 /// shadcn's Input look for an app's own field (as shadcn exports
 /// `buttonVariants` for its button's): an `input()` the app builds itself
 /// (its font, its events) draws as [`Input`] with
-/// `.app_class(Some(input_classes().into()))`.
+/// `.app_class(|| Some(input_classes().into()))`, in the app's [`Style`].
 pub fn input_classes() -> &'static str {
-    INPUT
+    Style::current().of(INPUT, &data::INPUT)
 }
 
 /// shadcn's Textarea look for an app's own multiline field, as
 /// [`input_classes`] is the Input's.
 pub fn textarea_classes() -> &'static str {
-    TEXTAREA
+    Style::current().of(TEXTAREA, &data::TEXTAREA)
 }
 
 /// What an input holds: the HTML `type`s NSH's field can be.
@@ -203,17 +204,21 @@ pub(crate) fn text_field(
 #[component]
 pub fn Input(props: InputProps, cx: Scope<InputEvent>) -> impl IntoElement {
     text_field(&props, cx, false, element_ref(), || {
-        SharedString::from(INPUT)
+        SharedString::from(input_classes())
     })
 }
 
 pub(crate) const TEXTAREA_CHROME: f32 = 2.0 * 8.0 + 2.0;
 
+fn textarea_chrome() -> f32 {
+    Style::current().value_of(TEXTAREA_CHROME, &data::TEXTAREA_CHROME)
+}
+
 /// shadcn's Textarea: `<Textarea placeholder="Type your message here." />`.
 #[component]
 pub fn Textarea(props: InputProps, cx: Scope<InputEvent>) -> impl IntoElement {
-    textarea_field(&props, cx, element_ref(), TEXTAREA_CHROME, || {
-        SharedString::from(TEXTAREA)
+    textarea_field(&props, cx, element_ref(), textarea_chrome, || {
+        SharedString::from(textarea_classes())
     })
 }
 
@@ -221,13 +226,13 @@ pub(crate) fn textarea_field(
     props: &InputProps,
     cx: Scope<InputEvent>,
     field_ref: ElementRef,
-    chrome: f32,
+    chrome: impl Fn() -> f32 + 'static,
     classes: impl Fn() -> SharedString + 'static,
 ) -> nsh_core::element::Input {
     let height = signal(0.0_f32);
     text_field(props, cx, true, field_ref, classes)
         .on_content_size_change(move |size: &Size<Points>| height.set(size.height.0))
-        .h(move || px(height.get() + chrome))
+        .h(move || px(height.get() + chrome()))
 }
 
 impl InputElement {

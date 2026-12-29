@@ -1,4 +1,4 @@
-import { open, test } from "nsh/test";
+import { expect, open, test } from "nsh/test";
 
 const ids = [
   "accordion",
@@ -70,6 +70,17 @@ const ids = [
   "typography",
 ];
 
+test("setStyle redraws the components in a style and back", async () => {
+  const ui = await open("../Components.tsx", { width: 800, height: 600 });
+  const height = () => ui.layout("role:button[Next]")?.height;
+  await ui.waitFor("Next");
+  expect(height()).toBe(32);
+  await ui.press("Nova");
+  await ui.waitUntil(() => height() === 28);
+  await ui.press("New York");
+  await ui.waitUntil(() => height() === 32);
+});
+
 test("every example draws", async () => {
   const ui = await open("../Components.tsx", { width: 800, height: 600 });
   for (const id of ids) {
@@ -80,4 +91,45 @@ test("every example draws", async () => {
     await ui.press("Next >> nth=0");
   }
   await ui.waitFor(`Example: ${ids[0]}`);
+});
+
+const example = async (id: string) => {
+  const ui = await open("../Components.tsx", { width: 800, height: 600 });
+  for (let at = 0; at < ids.indexOf(id); at++) await ui.press("Next");
+  await ui.waitFor(`Example: ${id}`);
+  return ui;
+};
+
+test("checkbox: the one over the others is mixed until they agree", async () => {
+  const ui = await example("checkbox");
+  expect(ui.accessibility("label:All notifications >> nth=0")?.checked).toBe("mixed");
+  await ui.press("label:All notifications >> nth=0");
+  expect(ui.accessibility("label:Push >> nth=0")?.checked).toBe("true");
+  expect(ui.accessibility("label:All notifications >> nth=0")?.checked).toBe("true");
+});
+
+test("data-table: titles sort, by two columns with Shift, and rows are selected by id", async () => {
+  const ui = await example("data-table");
+  const emails = () => ui.texts().filter((t) => t.includes("@example.com"));
+  await ui.press("Status");
+  expect(emails()).toEqual(["monserrat44@example.com", "ken99@example.com", "abe45@example.com"]);
+  await ui.keyboard.down("shift");
+  await ui.press("Email");
+  await ui.keyboard.up("shift");
+  expect(emails()).toEqual(["monserrat44@example.com", "abe45@example.com", "ken99@example.com"]);
+  await ui.press("label:Select row >> nth=1");
+  await ui.waitFor("1 of 3 row(s) selected.");
+  await ui.type("Filter emails...", "abe");
+  await ui.waitFor("1 of 1 row(s) selected.");
+  expect(ui.accessibility("label:Select row")?.checked).toBe("true");
+});
+
+test("field: validate says what is wrong once asked, and follows the value", async () => {
+  const ui = await example("field");
+  await ui.press("Save");
+  await ui.waitFor("Choose a password.");
+  await ui.type("label:Password", "short");
+  await ui.waitFor("Use at least 8 characters.");
+  await ui.type("label:Password", "er-no-more");
+  await ui.waitFor("Use at least 8 characters.", { state: "gone" });
 });

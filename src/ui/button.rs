@@ -15,6 +15,7 @@ use nsh_core::prelude::*;
 
 use crate::cn::cn;
 use crate::icon::{IconSource, icon};
+use crate::style::{Part, Style, data};
 
 const BASE: &str = "inline-flex shrink-0 items-center justify-center gap-2 \
     rounded-md text-sm font-medium whitespace-nowrap transition-all outline-none \
@@ -41,7 +42,18 @@ pub enum ButtonVariant {
 }
 
 impl ButtonVariant {
-    fn classes(self) -> &'static str {
+    fn part(self) -> &'static Part {
+        match self {
+            ButtonVariant::Default => &data::BUTTON_VARIANT_DEFAULT,
+            ButtonVariant::Destructive => &data::BUTTON_VARIANT_DESTRUCTIVE,
+            ButtonVariant::Outline => &data::BUTTON_VARIANT_OUTLINE,
+            ButtonVariant::Secondary => &data::BUTTON_VARIANT_SECONDARY,
+            ButtonVariant::Ghost => &data::BUTTON_VARIANT_GHOST,
+            ButtonVariant::Link => &data::BUTTON_VARIANT_LINK,
+        }
+    }
+
+    fn new_york(self) -> &'static str {
         match self {
             ButtonVariant::Default => "bg-primary text-primary-foreground hover:bg-primary/90",
             ButtonVariant::Destructive => {
@@ -62,6 +74,12 @@ impl ButtonVariant {
             ButtonVariant::Link => "text-primary underline-offset-4 hover:underline",
         }
     }
+}
+
+struct SizeParts {
+    size: &'static Part,
+    with_icon: Option<&'static Part>,
+    glyph: &'static Part,
 }
 
 /// How big a button is: shadcn's `size`.
@@ -91,7 +109,31 @@ pub enum ButtonSize {
 }
 
 impl ButtonSize {
-    fn classes(self, has_icon: bool) -> &'static str {
+    fn parts(self) -> SizeParts {
+        let (size, with_icon, glyph) = match self {
+            ButtonSize::Default => (
+                &data::BUTTON_SIZE_DEFAULT,
+                Some(&data::BUTTON_SIZE_DEFAULT_WITH_ICON),
+                &data::BUTTON_SIZE_DEFAULT_GLYPH,
+            ),
+            ButtonSize::Xs => {
+                (&data::BUTTON_SIZE_XS, Some(&data::BUTTON_SIZE_XS_WITH_ICON), &data::BUTTON_SIZE_XS_GLYPH)
+            }
+            ButtonSize::Sm => {
+                (&data::BUTTON_SIZE_SM, Some(&data::BUTTON_SIZE_SM_WITH_ICON), &data::BUTTON_SIZE_SM_GLYPH)
+            }
+            ButtonSize::Lg => {
+                (&data::BUTTON_SIZE_LG, Some(&data::BUTTON_SIZE_LG_WITH_ICON), &data::BUTTON_SIZE_LG_GLYPH)
+            }
+            ButtonSize::Icon => (&data::BUTTON_SIZE_ICON, None, &data::BUTTON_SIZE_ICON_GLYPH),
+            ButtonSize::IconXs => (&data::BUTTON_SIZE_ICON_XS, None, &data::BUTTON_SIZE_ICON_XS_GLYPH),
+            ButtonSize::IconSm => (&data::BUTTON_SIZE_ICON_SM, None, &data::BUTTON_SIZE_ICON_SM_GLYPH),
+            ButtonSize::IconLg => (&data::BUTTON_SIZE_ICON_LG, None, &data::BUTTON_SIZE_ICON_LG_GLYPH),
+        };
+        SizeParts { size, with_icon, glyph }
+    }
+
+    fn new_york(self, has_icon: bool) -> &'static str {
         match (self, has_icon) {
             (ButtonSize::Default, false) => "h-9 px-4 py-2",
             (ButtonSize::Default, true) => "h-9 px-4 py-2 px-3",
@@ -108,24 +150,46 @@ impl ButtonSize {
         }
     }
 
-    fn icon_class(self) -> &'static str {
-        match self {
+    pub(crate) fn icon_class(self) -> SharedString {
+        self.icon_class_in(Style::current()).into()
+    }
+
+    fn icon_class_in(self, style: Style) -> &'static str {
+        let new_york = match self {
             ButtonSize::Xs | ButtonSize::IconXs => "size-3",
             _ => "size-4",
-        }
+        };
+        style.of(new_york, self.parts().glyph)
     }
 }
 
 /// shadcn's `buttonVariants({ variant, size })`: the classes of a button, for
 /// a view of the app's own that looks like one (a link, a trigger):
 /// `view().app_class(button_variants(ButtonVariant::Outline, ButtonSize::Sm))`.
-/// The view gives its own role, label and press.
+/// The view gives its own role, label and press. The classes are those of the
+/// app's [`Style`]: read them in a binding to follow it.
 pub fn button_variants(variant: ButtonVariant, size: ButtonSize) -> SharedString {
     button_classes(variant, size, false)
 }
 
 pub(crate) fn button_classes(variant: ButtonVariant, size: ButtonSize, has_icon: bool) -> SharedString {
-    cn([BASE, variant.classes(), size.classes(has_icon)])
+    button_classes_in(Style::current(), variant, size, has_icon)
+}
+
+pub(crate) fn button_classes_in(
+    style: Style,
+    variant: ButtonVariant,
+    size: ButtonSize,
+    has_icon: bool,
+) -> SharedString {
+    let parts = size.parts();
+    let with_icon = parts.with_icon.filter(|_| has_icon);
+    cn([
+        style.of(BASE, &data::BUTTON),
+        style.of(variant.new_york(), variant.part()),
+        style.of(size.new_york(has_icon), parts.size),
+        with_icon.map_or("", |part| style.of("", part)),
+    ])
 }
 
 /// The props of [`Button`].
@@ -188,7 +252,7 @@ pub fn Button(props: ButtonProps, cx: Scope<ButtonEvent>) -> impl IntoElement {
         .child(dynamic(move || {
             props.icon.get().map(|name| {
                 icon(name)
-                    .app_class(Some(SharedString::from(props.size.get().icon_class())))
+                    .app_class(Some(props.size.get().icon_class()))
                     .into_element()
             })
         }))
@@ -265,10 +329,10 @@ mod tests {
             ButtonSize::IconLg,
         ];
         let mut unknown = Vec::new();
-        for variant in variants {
+        for (style, variant) in Style::ALL.iter().flat_map(|&s| variants.map(|v| (s, v))) {
             for (size, has_icon) in sizes.iter().flat_map(|&s| [(s, false), (s, true)]) {
-                let classes = button_classes(variant, size, has_icon);
-                let classes = format!("{classes} {}", size.icon_class());
+                let classes = button_classes_in(style, variant, size, has_icon);
+                let classes = format!("{classes} {}", size.icon_class_in(style));
                 for class in crate::cn::unknown_classes(&classes) {
                     if !unknown.contains(&class) {
                         unknown.push(class);

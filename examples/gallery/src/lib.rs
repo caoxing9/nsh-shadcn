@@ -7,6 +7,7 @@ use nsh_core::platform::Appearance;
 use nsh_core::prelude::*;
 use nsh_core::storage::Storage;
 use nsh_shadcn as ui;
+use nsh_shadcn::style::Style;
 
 #[native_module("nsh-shadcn-gallery/native")]
 fn native(registry: &mut Registry) {
@@ -31,6 +32,8 @@ fn content(page: &pages::Page, bare: bool) -> View {
                 .flex_row()
                 .items_center()
                 .justify_between()
+                .flex_wrap()
+                .gap_y_4()
                 .child(text(page.title).text_2xl().font_weight(FontWeight::SEMIBOLD))
                 .child(controls),
         )
@@ -69,6 +72,8 @@ fn set_scheme(scheme: Option<&str>) {
     }
 }
 
+const TALLER_THAN_THE_WINDOW: [&str; 2] = ["data-table", "field"];
+
 #[component]
 pub fn App() -> impl IntoElement {
     let all = pages::all();
@@ -78,6 +83,9 @@ pub fn App() -> impl IntoElement {
     let bare = Storage::get_item("bare").as_deref() == Some("1");
     set_scheme(Storage::get_item("scheme").as_deref());
     theme_picker::apply_picked();
+    if let Some(style) = Storage::get_item("style").and_then(|name| Style::from_name(&name)) {
+        style.apply();
+    }
     let selected = signal(start);
     on_host_event("show", move |to| {
         set_scheme(to["scheme"].as_str());
@@ -91,6 +99,15 @@ pub fn App() -> impl IntoElement {
         let index = selected.get().min(all.len().saturating_sub(1));
         content(&all[index], bare)
     };
+    let bare_page = move || {
+        let page = page();
+        let all = pages::all();
+        if all.get(selected.get()).is_some_and(|p| TALLER_THAN_THE_WINDOW.contains(&p.id)) {
+            scroll().flex_1().child(page).into_element()
+        } else {
+            page.into_element()
+        }
+    };
     let body = move || {
         let root = view()
             .flex_1()
@@ -99,7 +116,7 @@ pub fn App() -> impl IntoElement {
             .bg(move || theme().background)
             .text_color(move || theme().foreground);
         if bare {
-            root.child(dynamic(move || page().into_element()))
+            root.child(dynamic(bare_page))
         } else {
             root.child(sidebar(selected))
                 .child(scroll().flex_1().child(dynamic(move || page().into_element())))

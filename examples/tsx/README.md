@@ -53,6 +53,10 @@ with what NSH does differently:
 - **Select takes its items**: `<Select items={[{ value: "en", title: "English" }]} value={…} onValueChange={…} />`
   in place of `SelectTrigger` / `SelectContent` / `SelectItem` children; a `group` on an item makes the groups.
 - **Invalid states are props**: `invalid` on `Input` and `Field` (shadcn's `aria-invalid` and `data-invalid`).
+- **A partly checked box is a prop**: `<Checkbox checked={all()} indeterminate={some() && !all()} />`, not
+  `checked="indeterminate"`.
+- **Validation is a function**: `validate(value, { required: "…", minLength: { length: 8, message: "…" } })` gives
+  `FieldError`'s `errors`, in place of react-hook-form's `FormMessage`.
 - **Toasts are sonner's**: put one `<Toaster />` in the app, then `toast("…", { description, action })`,
   `toast.success(..)`, `toast.error(..)`, `toast.dismiss(id)`.
 - **The root sets the body's colors**: shadcn's `globals.css` gives `body` `bg-background text-foreground`; on NSH,
