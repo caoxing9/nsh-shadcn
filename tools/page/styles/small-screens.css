@@ -15,6 +15,7 @@
 @media (max-width: 640px) {
   .container { padding: 0 16px; }
   .search-btn { width: auto; } .search-btn span, .search-btn kbd { display: none; }
+  .star-btn { width: 34px; padding: 0; border-color: transparent; } .star-btn span { display: none; }
   .features { grid-template-columns: minmax(0, 1fr); }
   .stage { height: 560px; }
   h1 { font-size: 28px; }
