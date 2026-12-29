@@ -1,0 +1,11 @@
+.compare-method { margin-top: 20px; }
+.comparison { content-visibility: auto; contain-intrinsic-size: auto 520px; }
+.comparison h2 a { text-decoration: none; }
+.comparison h2 a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.pair figure { margin: 0; }
+.pair img { display: block; width: 100%; height: auto; border: 1px solid var(--border); border-radius: 10px; }
+.pair figcaption { margin-top: 8px; font-size: 13px; color: var(--muted-foreground); }
+.comparison details { margin-top: 12px; font-size: 13.5px; color: var(--muted-foreground); }
+.comparison summary { cursor: pointer; }
+@media (max-width: 640px) { .pair { grid-template-columns: minmax(0, 1fr); } }

@@ -3,7 +3,8 @@ function renderSidebar() {
   let html = `<h4>Getting started</h4>
     <a href="./" class="${current === "intro" ? "active" : ""}">Introduction</a>
     <a href="components/" class="${current === "components" ? "active" : ""}">All components <small style="margin-left:auto;color:var(--muted-foreground)">${DATA.length}</small></a>
-    <a href="blocks/" class="${current === "blocks" ? "active" : ""}">Blocks <small style="margin-left:auto;color:var(--muted-foreground)">${BLOCKS.length}</small></a>`;
+    <a href="blocks/" class="${current === "blocks" ? "active" : ""}">Blocks <small style="margin-left:auto;color:var(--muted-foreground)">${BLOCKS.length}</small></a>
+    <a href="compare/" class="${current === "compare" ? "active" : ""}">Compared with shadcn/ui</a>`;
   html += `<h4>Guides</h4>${GUIDES.map((g) => `<a href="${link(g.id)}" class="${g.id === current ? "active" : ""}">${esc(g.title)}</a>`).join("")}`;
   for (const family of FAMILIES) {
     const items = DATA.filter((c) => c.family === family);
@@ -13,7 +14,7 @@ function renderSidebar() {
     }
   }
   $("#sidebar").innerHTML = html;
-  const section = { intro: "docs", blocks: "blocks" }[current] ?? (current.startsWith("guides/") ? "docs" : "components");
+  const section = { intro: "docs", blocks: "blocks", compare: "docs" }[current] ?? (current.startsWith("guides/") ? "docs" : "components");
   for (const a of document.querySelectorAll(".top-nav a[data-nav]")) {
     a.classList.toggle("active", a.dataset.nav === section);
   }

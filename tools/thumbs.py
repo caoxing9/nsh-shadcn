@@ -14,6 +14,8 @@ import os
 
 from PIL import Image, ImageChops
 
+from screenshot import in_srgb
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.normpath(os.path.join(HERE, ".."))
 SHOTS = os.path.join(ROOT, "screenshots")
@@ -27,7 +29,7 @@ BLOCK_SIZE = (1280, 800)
 
 
 def thumb(path):
-    shot = Image.open(path).convert("RGB")
+    shot = in_srgb(path).convert("RGB")
     content = shot.crop(CONTENT)
     background = content.getpixel((content.width - 4, content.height - 4))
     diff = ImageChops.difference(content, Image.new("RGB", content.size, background))
@@ -59,7 +61,7 @@ def main():
     blocks = os.path.join(SHOTS, "blocks")
     os.makedirs(os.path.join(OUT, "blocks"), exist_ok=True)
     for name in sorted(os.listdir(blocks)):
-        window = Image.open(os.path.join(blocks, name)).convert("RGBA").resize(BLOCK_SIZE, Image.LANCZOS)
+        window = in_srgb(os.path.join(blocks, name)).resize(BLOCK_SIZE, Image.LANCZOS)
         window.save(os.path.join(OUT, "blocks", name[:-4] + ".webp"), "WEBP", quality=82, method=6)
         count += 1
     print(f"{OUT}: {count} thumbnails")

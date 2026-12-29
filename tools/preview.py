@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Writes the docs site's pages in site/: index.html, blocks/index.html (a picture
-of each block of examples/blocks and its source), components/index.html and
+of each block of examples/blocks and its source), compare/index.html (each
+component beside shadcn/ui in a browser, from tools/comparisons.py), components/index.html and
 components/<id>/index.html, one page per component, and guides/<slug>/index.html
 from docs/guides (tools/guides.py), each with its own title,
 description, canonical link and structured data, and its text in the HTML for
@@ -46,6 +47,15 @@ BING_SITE_VERIFICATION = "462C260276890F8F309F82670EE64FF9"
 TITLE_INTRO = "nsh-shadcn: shadcn/ui for Rust and native apps"
 TITLE_COMPONENTS = "Components: every shadcn/ui component in Rust · nsh-shadcn"
 TITLE_BLOCKS = "Blocks: shadcn/ui's dashboard, login and sidebar blocks in Rust · nsh-shadcn"
+TITLE_COMPARE = "nsh-shadcn compared with shadcn/ui: every component side by side"
+COMPARE_LEAD = "Every component twice: shadcn/ui's own classes in a browser, and nsh-shadcn in a native window."
+COMPARE_METHOD = f"""<p>The first picture is a web page with shadcn/ui's markup and Tailwind classes, copied from its new-york-v4 source and drawn by
+a browser; it is not shadcn/ui's React code running. The second is the same page in Rust, drawn by NSH with native views in
+a macOS window. Both are 880 × 640 points. The theme button at the top shows them in light or dark.</p>
+<p>They are close, not identical: the platform draws the text, and focus rings and some sizes can differ. A component's known
+differences are listed under its pictures. The <a href="{REPO}/tree/main/tools/reference">web pages</a> and the
+<a href="{REPO}/tree/main/examples/gallery">gallery</a> are in the repository, so you can make the pictures
+yourself.</p>"""
 
 FAMILIES = [
     ("button", "Actions"),
@@ -200,7 +210,8 @@ def static_blocks():
 
 
 def static_sidebar(data, written):
-    out = ['<h4>Getting started</h4><a href="./">Introduction</a><a href="components/">All components</a><a href="blocks/">Blocks</a>',
+    out = ['<h4>Getting started</h4><a href="./">Introduction</a><a href="components/">All components</a><a href="blocks/">Blocks</a>'
+           '<a href="compare/">Compared with shadcn/ui</a>',
            "<h4>Guides</h4>"]
     out += [f'<a href="{g["id"]}/">{html.escape(g["title"])}</a>' for g in written]
     for _, label in FAMILIES:
@@ -213,6 +224,16 @@ def static_list(data):
     return "<ul>" + "".join(
         f'<li><a href="components/{c["id"]}/">{html.escape(c["title"])}</a>: {html.escape(c["description"])}</li>'
         for c in data) + "</ul>"
+
+
+def static_compare(data):
+    e = html.escape
+    drawn_by = {"browser": "shadcn/ui in a browser", "native": "nsh-shadcn in a macOS window"}
+    return "".join(
+        f'<section class="comparison"><h2><a href="components/{c["id"]}/">{e(c["title"])}</a></h2><div class="pair">'
+        + "".join(f'<figure><img src="compare/{c["id"]}-{by}-light.webp" alt="{e(c["title"])}, {label}, light" width="1100" height="800" loading="lazy">'
+                  f"<figcaption>{label}</figcaption></figure>" for by, label in drawn_by.items())
+        + "</div></section>" for c in data)
 
 
 def static_guide(g):
@@ -237,6 +258,10 @@ def static_main(kind, data, c=None, props=""):
         return (f'<div class="page"><div class="content"><h1>Blocks</h1>'
                 f'<p class="lead">shadcn/ui\'s blocks in Rust, built with nsh-shadcn\'s components.</p>'
                 f"{static_blocks()}</div></div>")
+    if kind == "compare":
+        return (f'<div class="page wide"><div class="content"><h1>Compared with shadcn/ui</h1>'
+                f'<p class="lead">{e(COMPARE_LEAD)}</p><div class="prose compare-method">{COMPARE_METHOD}</div>'
+                f"{static_compare(data)}</div></div>")
     notes = ("<h2>Where NSH differs</h2><ul>" + "".join(f"<li>{e(n)}</li>" for n in c["notes"]) + "</ul>") if c["notes"] else ""
     usage = f"<h2>Rust</h2><pre><code>{e(c['usage'])}</code></pre>" if c["usage"] else ""
     partial = f"<p>{e(c['partial'])}</p>" if c["partial"] else ""
@@ -280,7 +305,7 @@ https://github.com/native-shell/nsh-icon). In TSX `import {{ Rocket }} from "nsh
 
 
 def write_seo_files(out, data, written, crate, nsh, md):
-    urls = [SITE, SITE + "components/", SITE + "blocks/"] + [f"{SITE}{g['id']}/" for g in written] + [f"{SITE}components/{c['id']}/" for c in data]
+    urls = [SITE, SITE + "components/", SITE + "blocks/", SITE + "compare/"] + [f"{SITE}{g['id']}/" for g in written] + [f"{SITE}components/{c['id']}/" for c in data]
     with open(os.path.join(out, f"{INDEXNOW_KEY}.txt"), "w") as f:
         f.write(INDEXNOW_KEY)
     with open(os.path.join(out, "sitemap.xml"), "w") as f:
@@ -328,6 +353,7 @@ def write_seo_files(out, data, written, crate, nsh, md):
 - [Introduction]({SITE}): install, use from Rust and TSX, theme, differences from the browser
 - [README]({REPO}/blob/main/README.md): overview and component list
 - [DESIGN.md]({REPO}/blob/main/DESIGN.md): how a component is ported and checked against shadcn's rendering
+- [Compared with shadcn/ui]({SITE}compare/): every component beside shadcn/ui's own markup in a browser
 - [Blocks]({REPO}/tree/main/examples/blocks): whole windows to start from (a dashboard, logins, sign-ups, sidebars)
 - [Built-in icons]({SITE}icons.md): their names, and how to use other icons
 - [Full text for LLMs]({SITE}llms-full.txt): a whole app, then every page below in one file; long, so prefer the pages
@@ -403,6 +429,9 @@ def main():
     page = (page.replace("__TITLE_INTRO__", json.dumps(TITLE_INTRO))
             .replace("__TITLE_COMPONENTS__", json.dumps(TITLE_COMPONENTS))
             .replace("__TITLE_BLOCKS__", json.dumps(TITLE_BLOCKS))
+            .replace("__TITLE_COMPARE__", json.dumps(TITLE_COMPARE))
+            .replace("__COMPARE_LEAD__", html.escape(COMPARE_LEAD))
+            .replace("__COMPARE_METHOD__", COMPARE_METHOD)
             .replace("__SIDEBAR__", static_sidebar(data, written)))
     image = lambda c: f"{SITE}thumbs/{c['id']}-light.webp" if c["thumb"] else og
     software = {
@@ -432,6 +461,9 @@ def main():
     write("blocks", "../", "blocks", TITLE_BLOCKS,
           "shadcn/ui's blocks ported to Rust on NSH: a dashboard, login and sign-up pages and sidebars, with their source.",
           {"@type": "CollectionPage", "name": "Blocks", "url": SITE + "blocks/", "isPartOf": software},
+          img=og)
+    write("compare", "../", "compare", TITLE_COMPARE, COMPARE_LEAD,
+          {"@type": "CollectionPage", "name": "Compared with shadcn/ui", "url": SITE + "compare/", "isPartOf": software},
           img=og)
     for g in written:
         url = f"{SITE}{g['id']}/"
@@ -485,8 +517,8 @@ ICONS = {
 
 
 PAGE = os.path.join(HERE, "page")
-STYLES = ["tokens", "header", "layout", "type", "buttons", "preview", "notes", "pager", "landing", "star-mascot", "blocks", "command-palette", "small-screens"]
-SCRIPTS = ["shared", "routes", "highlight", "sidebar", "cards", "blocks", "star-mascot", "pages", "guides", "live-demo", "events", "command-palette", "star-count"]
+STYLES = ["tokens", "header", "layout", "type", "buttons", "preview", "notes", "pager", "landing", "star-mascot", "blocks", "compare", "command-palette", "small-screens"]
+SCRIPTS = ["shared", "routes", "highlight", "sidebar", "cards", "blocks", "compare", "star-mascot", "pages", "guides", "live-demo", "events", "command-palette", "star-count"]
 
 
 def page_part(*path):
