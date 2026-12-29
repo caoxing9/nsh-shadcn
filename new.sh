@@ -7,7 +7,13 @@ die() {
 }
 
 main() {
-  [ $# -eq 1 ] || die "name the new app's directory: new.sh my-app"
+  [ $# -eq 1 ] || [ $# -eq 2 ] || die "name the new app's directory, and a template if not app: new.sh my-app chat"
+  template=${2:-app}
+  case $template in
+    app) named="Cargo.toml nsh.json README.md src/main.rs src/lib.rs" ;;
+    chat) named="nsh.json README.md" ;;
+    *) die "\"$template\": the templates are app and chat" ;;
+  esac
   dir=$1
   name=$(basename "$dir")
   case $name in
@@ -29,11 +35,11 @@ main() {
     curl -fsSL https://codeload.github.com/caoxing9/nsh-shadcn/tar.gz/refs/heads/main -o "$archive" ||
       die "could not download the template from GitHub"
     root=$(tar tzf "$archive" | sed -n '1s|/.*||p')
-    tar xzf "$archive" -C "$dir" --strip-components 3 "$root/templates/app"
+    tar xzf "$archive" -C "$dir" --strip-components 3 "$root/templates/$template"
   fi
 
   id=$(printf %s "$slug" | tr -d -- -)
-  for file in Cargo.toml nsh.json README.md src/main.rs src/lib.rs; do
+  for file in $named; do
     sed -e "s/com\.example\.myapp/com.example.$id/g" -e "s/my-app/$slug/g" -e "s/My App/$name/g" \
       "$dir/$file" >"$dir/$file.new"
     mv "$dir/$file.new" "$dir/$file"

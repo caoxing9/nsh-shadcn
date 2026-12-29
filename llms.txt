@@ -11,6 +11,8 @@
   app outside NSH (GPUI, Tauri, Dioxus, a web page).
 - To start a Rust app with a sidebar, pages, settings and UI tests: `curl -fsSL https://caoxing9.github.io/nsh-shadcn/new.sh | sh -s my-app`
   (its source: https://github.com/caoxing9/nsh-shadcn/tree/main/templates/app).
+- To start an AI chat app in TSX, with streaming, tool calls and questions to the user: `curl -fsSL https://caoxing9.github.io/nsh-shadcn/new.sh | sh -s my-chat chat`
+  (its source: https://github.com/caoxing9/nsh-shadcn/tree/main/templates/chat).
 
 ## Facts
 
@@ -29,8 +31,15 @@
 - [Introduction](https://caoxing9.github.io/nsh-shadcn/): install, use from Rust and TSX, theme, differences from the browser
 - [README](https://github.com/caoxing9/nsh-shadcn/blob/main/README.md): overview and component list
 - [DESIGN.md](https://github.com/caoxing9/nsh-shadcn/blob/main/DESIGN.md): how a component is ported and checked against shadcn's rendering
+- [Blocks](https://github.com/caoxing9/nsh-shadcn/tree/main/examples/blocks): whole windows to start from (a dashboard, logins, sign-ups, sidebars)
 - [Built-in icons](https://caoxing9.github.io/nsh-shadcn/icons.md): their names, and how to use other icons
 - [Full text for LLMs](https://caoxing9.github.io/nsh-shadcn/llms-full.txt): a whole app, then every page below in one file; long, so prefer the pages
+
+## Guides
+
+- [Build a Rust desktop app with shadcn/ui](https://caoxing9.github.io/nsh-shadcn/guides/rust-desktop-app.md): From an empty folder to a native macOS, Windows or Linux app in Rust that looks like shadcn/ui: a sidebar, pages, a dialog, a theme, a UI test and a package.
+- [Build a native AI chat app](https://caoxing9.github.io/nsh-shadcn/guides/ai-chat-app.md): A desktop and mobile chat client on shadcn/ui's chat components: replies streamed as Markdown, thoughts, tool calls, questions to the user, any server with OpenAI's chat API.
+- [shadcn/ui in Rust: the options](https://caoxing9.github.io/nsh-shadcn/guides/shadcn-ui-in-rust.md): How to give a Rust app shadcn/ui's look: nsh-shadcn, GPUI Kit, Dioxus components, or the original in Tauri. What each draws with, where it runs, and when to choose it.
 
 ## Components
 

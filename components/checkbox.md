@@ -11,6 +11,7 @@ Live: https://caoxing9.github.io/nsh-shadcn/components/checkbox/ · Source: http
 ```rust
 fn checkbox() -> View {
     let terms = signal(false);
+    let all = signal(None::<bool>);
     let card = signal(true);
     columns(
         column().child(section(
@@ -82,6 +83,18 @@ fn checkbox() -> View {
                     .child(ui::checkbox().invalid(true))
                     .child(label("Accept terms and conditions")),
             ))
+            .child(section(
+                "Indeterminate",
+                div("flex items-center gap-2")
+                    .child(
+                        ui::checkbox()
+                            .checked(move || Some(all.get() == Some(true)))
+                            .indeterminate(move || all.get().is_none())
+                            .on_checked_change(move |on: &bool| all.set(Some(*on)))
+                            .accessibility_label(some("Select all")),
+                    )
+                    .child(label("Select all")),
+            ))
             .child(status(move || format!("Accepted: {}", if terms.get() { "yes" } else { "no" }))),
     )
 }
@@ -103,11 +116,32 @@ import { signal, View } from "nsh";
 import { Checkbox, Label } from "nsh-shadcn";
 
 export function CheckboxExample() {
-  const on = signal(true);
+  const email = signal(true);
+  const push = signal(false);
+  const all = () => email() && push();
+  const setAll = (on: boolean) => {
+    email.set(on);
+    push.set(on);
+  };
   return (
-    <View class="flex-row items-center gap-3">
-      <Checkbox checked={on()} onCheckedChange={(e) => on.set(e.checked)} accessibilityLabel="Notifications" />
-      <Label text="Enable notifications" onPress={() => on.update((v) => !v)} />
+    <View class="gap-3">
+      <View class="flex-row items-center gap-3">
+        <Checkbox
+          checked={all()}
+          indeterminate={email() !== push()}
+          onCheckedChange={(e) => setAll(e.checked)}
+          accessibilityLabel="All notifications"
+        />
+        <Label text="All notifications" onPress={() => setAll(!all())} />
+      </View>
+      <View class="flex-row items-center gap-3 pl-7">
+        <Checkbox checked={email()} onCheckedChange={(e) => email.set(e.checked)} accessibilityLabel="Email" />
+        <Label text="Email" onPress={() => email.update((v) => !v)} />
+      </View>
+      <View class="flex-row items-center gap-3 pl-7">
+        <Checkbox checked={push()} onCheckedChange={(e) => push.set(e.checked)} accessibilityLabel="Push" />
+        <Label text="Push" onPress={() => push.update((v) => !v)} />
+      </View>
     </View>
   );
 }
@@ -125,6 +159,7 @@ shadcn's Checkbox: `<Checkbox defaultChecked onCheckedChange={..} />`.
 |---|---|---|---|---|
 | `checked` | `boolean \| null` | `Option<bool>` |  | Checked or not (controlled): the app keeps the value and sets the one `onCheckedChange` asks for. Without it the checkbox keeps its own, from `defaultChecked`. |
 | `defaultChecked` | `boolean` | `bool` | `false` | Checked at first, while `checked` is not set. |
+| `indeterminate` | `boolean` | `bool` | `false` | Neither checked nor unchecked, whatever `checked` is: a "select all" over a partial selection (Radix's `checked="indeterminate"`). The app keeps it; a press asks for checked. |
 | `disabled` | `boolean` | `bool` | `false` | No presses, half opacity. |
 | `invalid` | `boolean` | `bool` | `false` | The value fails the app's checks: a destructive border and ring (shadcn's `aria-invalid`). |
 | `accessibilityLabel` | `string \| null` | `Option<SharedString>` |  | What screen readers say: what the checkbox is for (shadcn's label is a separate `Label`). |
@@ -140,4 +175,4 @@ shadcn's Checkbox: `<Checkbox defaultChecked onCheckedChange={..} />`.
 - `peer` is left out (NSH has no `peer-*`): a label beside a disabled checkbox dims itself.
 - `flex items-center justify-center` is added: the root is a `<button>` in shadcn, which centers its content.
 - `border` is `border border-input` already in shadcn.
-- Radix's `indeterminate` state is not ported: shadcn draws it as an unchecked box holding the same check mark.
+- Radix's `checked="indeterminate"` is the `indeterminate` prop. It looks as shadcn draws it in every style, the unchecked box holding the same check mark, and screen readers say it is mixed.

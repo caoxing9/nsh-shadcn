@@ -65,6 +65,7 @@ fn data_table() -> View {
             ui::checkbox()
                 .accessibility_label(Some("Select all".into()))
                 .checked(move || Some(state.with(|s| s.all_page_rows_selected(&PAYMENTS))))
+                .indeterminate(move || state.with(|s| s.some_page_rows_selected(&PAYMENTS)))
                 .on_checked_change(move |on: &bool| {
                     state.update(|s| s.toggle_all_page_rows_selected(&PAYMENTS, *on))
                 }),
@@ -192,7 +193,7 @@ fn data_table() -> View {
         );
 
     view()
-        .app_class(cls("w-full"))
+        .app_class(cls("min-h-[592px] w-full"))
         .child(toolbar)
         .child(
             view()
@@ -200,6 +201,51 @@ fn data_table() -> View {
                 .child(ui::table().child(header).child(body)),
         )
         .child(footer)
+}
+
+fn scrolling_data_table() -> View {
+    let state = signal(ui::DataTableState::new().without_pages());
+    let rows = signal(invoices(10_000));
+    let columns = vec![
+        ui::DataTableColumn::new("invoice", "Invoice").size(120.0).pinned(ui::ColumnPin::Left),
+        ui::DataTableColumn::new("customer", "Customer").size(200.0).sortable(),
+        ui::DataTableColumn::new("status", "Status")
+            .size(130.0)
+            .sortable()
+            .render_cell(|cell: &ui::DataTableCell| {
+                view().flex_row().child(ui::badge(cell.text.clone()).variant(match cell.text.as_ref() {
+                    "Paid" => ui::BadgeVariant::Secondary,
+                    "Unpaid" => ui::BadgeVariant::Destructive,
+                    _ => ui::BadgeVariant::Outline,
+                }))
+            }),
+        ui::DataTableColumn::new("method", "Method").size(180.0),
+        ui::DataTableColumn::new("country", "Country").size(180.0).sortable(),
+        ui::DataTableColumn::new("amount", "Amount")
+            .size(130.0)
+            .align_end()
+            .sortable()
+            .cell_class("font-medium")
+            .pinned(ui::ColumnPin::Right),
+    ];
+    section(
+        "10,000 rows, sorted, resized and pinned",
+        view()
+            .gap_4()
+            .child(
+                ui::data_table(state, rows, columns)
+                    .selectable(true)
+                    .accessibility_label(Some("Invoices".into()))
+                    .app_class("h-[228px]"),
+            )
+            .child(
+                text(move || {
+                    let selected = rows.with(|rows| state.with(|s| s.filtered_selected_count(rows)));
+                    format!("{selected} of 10000 row(s) selected.")
+                })
+                .app_class("text-sm text-muted-foreground"),
+            ),
+    )
 }
 ```
 
@@ -211,10 +257,22 @@ impl DataTableState {
     pub fn new() -> Self;
     /// The same with pages of `size` rows (at least 1).
     pub fn with_page_size(mut self, size: usize) -> Self;
+    /// The same with every row on one page, for a table that scrolls through them (`data_table` makes only the rows in view).
+    pub fn without_pages(self) -> Self;
     /// The direction `column` is sorted in, if the table is sorted by it (`column.getIsSorted()`).
     pub fn sorted(&self, column: &str) -> Option<SortDirection>;
-    /// Sorts by `column`, descending when `desc` (`column.toggleSorting(desc)`); shadcn's header passes whether it is sorted ascending, so presses go ascending, descending, ascending.
+    /// The place of `column` among the sorted ones, from 0 (`column.getSortIndex()`).
+    pub fn sort_index(&self, column: &str) -> Option<usize>;
+    /// The columns the rows are sorted by, the first first; rows equal in one are sorted by the next.
+    pub fn sorting(&self) -> &[DataTableSorting];
+    /// Sorts by these columns (`table.setSorting(sorting)`).
+    pub fn set_sorting(&mut self, sorting: Vec<DataTableSorting>);
+    /// Sorts by `column` alone, descending when `desc` (`column.toggleSorting(desc)`); shadcn's header passes whether it is sorted ascending, so presses go ascending, descending, ascending.
     pub fn toggle_sorting(&mut self, column: &str, desc: bool);
+    /// Sorts by `column` too, after the columns the rows are sorted by already; one of those keeps its place and changes its direction (`column.toggleSorting(desc, true)`).
+    pub fn toggle_multi_sorting(&mut self, column: &str, desc: bool);
+    /// Sorts by `column` no more, by the others still (`column.clearSorting()`).
+    pub fn remove_sorting(&mut self, column: &str);
     /// No sort: the rows in their order.
     pub fn clear_sorting(&mut self);
     /// `column`'s filter text, empty when it has none (`column.getFilterValue()`).
@@ -225,6 +283,16 @@ impl DataTableState {
     pub fn is_visible(&self, column: &str) -> bool;
     /// Shows or hides `column` (`column.toggleVisibility(visible)`).
     pub fn toggle_visibility(&mut self, column: &str, visible: bool);
+    /// The width the user or the app gave `column`, in points (`columnSizing[column]`); none: its own.
+    pub fn column_size(&self, column: &str) -> Option<f32>;
+    /// Makes `column` `size` points wide (`table.setColumnSizing(..)`).
+    pub fn set_column_size(&mut self, column: &str, size: f32);
+    /// Gives `column` its own width back (`column.resetSize()`).
+    pub fn reset_column_size(&mut self, column: &str);
+    /// Where `column` was pinned with `pin_column` (`column.getIsPinned()`).
+    pub fn pinned(&self, column: &str) -> Option<ColumnPin>;
+    /// Pins `column` at a side, or lets it scroll with `None`, whatever its `DataTableColumn` says (`column.pin(side)`).
+    pub fn pin_column(&mut self, column: &str, side: Option<ColumnPin>);
     /// Whether the row `id` is selected (`row.getIsSelected()`).
     pub fn is_selected(&self, id: &str) -> bool;
     /// Selects or deselects the row `id` (`row.toggleSelected(selected)`).
@@ -264,70 +332,112 @@ impl DataTableState {
 
 ```tsx
 import { signal, Text, View } from "nsh";
-import { Button, Checkbox, Input, Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "nsh-shadcn";
+import { DataTable, type DataTableColumn, type DataTableSorting, Input } from "nsh-shadcn";
 
 const payments = [
-  { id: "m5gr84i9", email: "ken99@example.com", amount: 316 },
-  { id: "3u1reuv4", email: "abe45@example.com", amount: 242 },
-  { id: "derv1ws0", email: "monserrat44@example.com", amount: 837 },
+  { id: "m5gr84i9", email: "ken99@example.com", status: "Success", amount: 316 },
+  { id: "3u1reuv4", email: "abe45@example.com", status: "Success", amount: 242 },
+  { id: "derv1ws0", email: "monserrat44@example.com", status: "Processing", amount: 837 },
 ];
+
+type Payment = (typeof payments)[number];
+
+const columns: DataTableColumn[] = [
+  { key: "email", title: "Email", sortable: true },
+  { key: "status", title: "Status", size: 130, sortable: true },
+  { key: "amount", title: "Amount", size: 120, align: "end", sortable: true, pinned: "right" },
+];
+
+const compare = (a: Payment, b: Payment, key: keyof Payment) =>
+  typeof a[key] === "number" ? Number(a[key]) - Number(b[key]) : String(a[key]).localeCompare(String(b[key]));
 
 export function DataTableExample() {
   const filter = signal("");
-  const descending = signal(false);
+  const sorting = signal<DataTableSorting[]>([]);
   const selected = signal<string[]>([]);
   const rows = () =>
     payments
       .filter((p) => p.email.includes(filter()))
-      .sort((a, b) => a.email.localeCompare(b.email) * (descending() ? -1 : 1));
+      .sort((a, b) => {
+        for (const { column, desc } of sorting()) {
+          const order = compare(a, b, column as keyof Payment);
+          if (order !== 0) return desc ? -order : order;
+        }
+        return 0;
+      });
   const toggle = (id: string, on: boolean) =>
     selected.update((ids) => (on ? [...ids, id] : ids.filter((other) => other !== id)));
   return (
     <View class="gap-4">
       <Input class="max-w-sm" placeholder="Filter emails..." value={filter()} onChange={(e) => filter.set(e.value)} />
-      <Table>
-        <TableHeader>
-          <TableRow>
-            <TableHead text="" class="w-10" />
-            <TableHead class="flex-1">
-              <Button
-                label="Email"
-                variant="ghost"
-                icon="arrow-up-down"
-                class="self-start"
-                onPress={() => descending.update((on) => !on)}
-              />
-            </TableHead>
-            <TableHead text="Amount" class="w-[120px] text-right" />
-          </TableRow>
-        </TableHeader>
-        <TableBody>
-          <Each of={rows()} key={(row) => row.id}>
-            {(row) => (
-              <TableRow selected={selected().includes(row().id)}>
-                <TableCell class="w-10">
-                  <Checkbox
-                    checked={selected().includes(row().id)}
-                    onCheckedChange={(e) => toggle(row().id, e.checked)}
-                    accessibilityLabel={`Select ${row().email}`}
-                  />
-                </TableCell>
-                <TableCell text={row().email} class="flex-1" />
-                <TableCell text={`$${row().amount.toFixed(2)}`} class="w-[120px] text-right" />
-              </TableRow>
-            )}
-          </Each>
-        </TableBody>
-      </Table>
+      <DataTable
+        columns={columns}
+        data={rows()}
+        sorting={sorting()}
+        onSortingChange={(e) => sorting.set(e.sorting)}
+        selectable
+        selectedRows={rows().flatMap((row, at) => (selected().includes(row.id) ? [at] : []))}
+        onSelectRow={(e) => toggle(rows()[e.row]!.id, e.selected)}
+        onSelectAll={(e) => selected.set(e.selected ? rows().map((row) => row.id) : [])}
+        accessibilityLabel="Payments"
+      />
       <Text class="text-sm text-muted-foreground">{`${selected().length} of ${rows().length} row(s) selected.`}</Text>
     </View>
   );
 }
 ```
 
+## Props and events
+
+A prop is a setter in Rust, in snake_case: `defaultValue` is `.default_value(..)`. It takes a value, or a closure or signal that follows state (`move || open.get()`); an `Option` prop takes `Some(..)`. Every component also takes `class` in TSX and `.app_class("..")` in Rust: Tailwind classes, which win over its own.
+
+### DataTable
+
+shadcn's Data Table guide as a component: sortable titles, resizable and pinned columns, a column of checkboxes, over any number of rows.
+
+| Prop | TSX type | Rust type | Default | What it is |
+|---|---|---|---|---|
+| `columns` | `DataTableColumn[]` | `Vec<DataTableColumn>` |  | The columns, left to right; pinned ones at their side. |
+| `data` | `DataTableRows` | `DataTableRows` |  | The rows to show, sorted and filtered already: objects whose fields the columns' `key`s name. |
+| `rowIds` | `string[]` | `Vec<SharedString>` |  | Who the rows are, one id per row, for the `id` of the cells the app draws. |
+| `sorting` | `DataTableSorting[]` | `Vec<DataTableSorting>` |  | What the rows are sorted by, shown on the titles; the app sorts. |
+| `selectable` | `boolean` | `bool` | `false` | A column of checkboxes before the others, pinned there, with one for every row in its title. |
+| `selectedRows` | `number[]` | `Vec<u32>` |  | The rows selected, by their place in `data`: a muted fill and a checked box. |
+| `resizable` | `boolean` | `bool` | `true` | Whether a drag of a column's edge resizes it (a column's own `resizable` wins). |
+| `rowHeight` | `number` | `f32` | `ROW_HEIGHT` | The height of every row, in points. |
+| `empty` | `string` | `SharedString` | `SharedString::from("No results.")` | What shows when there are no rows. |
+| `accessibilityLabel` | `string \| null` | `Option<SharedString>` |  | What screen readers call the table. |
+
+| Event | TSX | Rust | When |
+|---|---|---|---|
+| `onSortingChange` | `(e: { sorting: DataTableSorting[] }) => void` | `.on_sorting_change(\|sorting: &Vec<DataTableSorting>\| ..)` | A sortable title was pressed: what to sort by now. Sort the rows and set `sorting`. |
+| `onColumnResize` | `(e: { column: string, size: number }) => void` | `.on_column_resize(\|event: &DataTableEvent\| ..)` | The user resized a column (at every step of the drag): its key and width. |
+| `onSelectRow` | `(e: { row: number, selected: boolean }) => void` | `.on_select_row(\|event: &DataTableEvent\| ..)` | A row's checkbox was pressed: the row's place in `data`, and whether to select it. |
+| `onSelectAll` | `(e: { selected: boolean }) => void` | `.on_select_all(\|selected: &bool\| ..)` | The title's checkbox was pressed: whether to select every row. |
+
+### Types
+
+As TSX has them; in Rust the names are the same, in `nsh_shadcn`.
+
+```ts
+/** A column of a `DataTable`(crate::DataTable) (TanStack's `ColumnDef`). */
+export interface DataTableColumn {
+  /** Who it is, unique among the columns: the field of the rows its cells show, and what the state and the events name it by. */
+  key: string;
+
+/** A column the rows are sorted by (TanStack's `ColumnSort`). */
+export interface DataTableSorting {
+  /** The column's key. */
+  column: string;
+```
+
 ## Where it differs from shadcn/ui in the browser
 
-- One sort column, no multi-sort; text sorts as TanStack's `alphanumeric` (case-insensitive, runs of digits by value), numbers by value, missing values last.
+- Text sorts as TanStack's `alphanumeric` (case-insensitive, runs of digits by value), numbers by value, missing values after the others.
 - A filter is TanStack's `includesString` (case-insensitive substring); an empty filter is no filter.
 - Changing a filter or the sort goes back to the first page, as TanStack's `autoResetPageIndex`.
-- Checkbox has no `indeterminate` look (shadcn draws it as an unchecked box with the same check mark), so a select-all checkbox shows [`DataTableState::all_page_rows_selected`] only.
+- A press on a title sorts by it alone, ascending then descending, as the guide's; with Shift held it sorts by it too, ascending, descending, then not (TanStack's multi-sort), and each title shows its place.
+- Every row of a `DataTable` has one height (37 points, a line of text; `row_height` for taller cells), which finds the rows in view without making the others. It is as tall as its rows: give it a height or a `max-h-[400px]` and it scrolls.
+- A row's `transition-colors` is left out: a view shows another row as the table scrolls, and would fade to its colors.
+- `[&_tr:last-child]:border-0` is the last row's own `border-b-0`.
+- A resize handle is TanStack's (the guide has none): a line at a column's edge while the pointer is on it.

@@ -253,6 +253,7 @@ shadcn's SidebarProvider: the sidebar's state, and the row of the sidebar and th
 |---|---|---|---|---|
 | `open` | `boolean \| null` | `Option<bool>` |  | Open (expanded), held by the app; without it the provider keeps its own, from `defaultOpen`. |
 | `defaultOpen` | `boolean` | `bool` | `true` | Open at first (default true). |
+| `sidebarWidth` | `number` | `Points` | `WIDTH` | How wide the open sidebar is, in points (shadcn's `--sidebar-width`; default 256). The mobile sheet keeps its 288. |
 | `children` | `JSX.Element` | `.child(..)` |  | The `Sidebar` and the `SidebarInset`. |
 
 | Event | TSX | Rust | When |
@@ -309,6 +310,7 @@ shadcn's SidebarGroupLabel: a group's title, hidden while collapsed to icons.
 | Prop | TSX type | Rust type | Default | What it is |
 |---|---|---|---|---|
 | `label` | `string` | `SharedString` |  | Its text. |
+| `children` | `JSX.Element` | `.child(..)` |  | Content after the text (the chevron of a group that collapses). |
 
 ### SidebarGroupContent
 
@@ -485,7 +487,7 @@ shadcn's SidebarInset: the content beside an `inset` sidebar (the page beside an
 ## Where it differs from shadcn/ui in the browser
 
 - `group-data-[collapsible=…]`, `group-data-[variant=…]`, `group-data-[side=…]` and `peer-data-[…]` read the sidebar's state, which its parts know through context: each picks the classes of the state it is in.
-- The CSS variables are written out (NSH has no `calc()`): `w-(--sidebar-width)` is `w-[256px]` (16rem), `--sidebar-width-icon` 48 points, `calc(var(--sidebar-width-icon)+(--spacing(4)))` 64 and its `+2px` 66, `left-[calc(var(--sidebar-width)*-1)]` `left-[-256px]`.
+- The CSS variables are written out (NSH has no `calc()`): `w-(--sidebar-width)` is `w-[256px]` (16rem), or the provider's `sidebar_width` (shadcn's `style={{ "--sidebar-width": "18rem" }}`), `--sidebar-width-icon` 48 points, `calc(var(--sidebar-width-icon)+(--spacing(4)))` 64 and its `+2px` 66, `left-[calc(var(--sidebar-width)*-1)]` `left-[-256px]`.
 - The sidebar's container is `fixed inset-y-0 h-svh` in shadcn: placed in the window. Here it is `absolute inset-y-0` in the sidebar, so the sidebar sits where its provider is laid out, and the provider clips (`overflow-hidden`) the sidebar that slides off the canvas.
 - `md:block` / `md:flex` (the desktop layout) and `isMobile` follow the window's width (`window()`), wherever the sidebar is in it. The mobile sheet is `nsh_base::Sheet` with the classes shadcn's `Sheet` and `SheetContent` have; its `sr-only` title is the sheet's label. Its parts look as in an open sidebar: shadcn's `group-data-*` find no sidebar around them there.
 - `transition-[width]`, `transition-[left,right,width]`, `transition-[margin,opacity]` and `transition-[width,height,padding]`: NSH's transitions do not animate layout, so the widths, margins and paddings change at once; the label's `opacity` fades (`transition`).

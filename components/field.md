@@ -100,6 +100,55 @@ fn field() -> View {
             )),
     )
 }
+
+fn validated_form() -> View {
+    let form = ui::use_form(SignUp::default())
+        .validate_on(ui::ValidateOn::Blur)
+        .rule("email", |v| validate::required(&v.email, "Enter your email."))
+        .rule("email", |v| validate::email(&v.email, "Enter a valid email address."))
+        .rule("password", |v| validate::required(&v.password, "Choose a password."))
+        .rule("password", |v| validate::min_length(&v.password, 8, "Use at least 8 characters."))
+        .rule("repeat", |v| (v.repeat != v.password).then(|| "The passwords differ.".into()));
+    let welcome = signal(None::<SharedString>);
+    let text_field = move |name: &'static str,
+                           title: &'static str,
+                           value: fn(&mut SignUp) -> &mut SharedString| {
+        ui::field()
+            .invalid(move || form.invalid(name))
+            .child(ui::field_label(title))
+            .child(
+                ui::input()
+                    .r#type(if name == "email" { ui::InputType::Email } else { ui::InputType::Password })
+                    .value(move || Some(form.with(|v| value(&mut v.clone()).clone())))
+                    .invalid(move || form.invalid(name))
+                    .accessibility_label(some(title))
+                    .on_change(move |text: &SharedString| form.set(name, |v| *value(v) = text.clone()))
+                    .on_blur(move || form.blur(name)),
+            )
+            .child(form.field_error(name))
+    };
+    div("w-full max-w-md").child(section(
+        "Validation",
+        div("flex flex-col").child(
+            ui::field_group()
+                .child(text_field("email", "Email", |v| &mut v.email))
+                .child(text_field("password", "Password", |v| &mut v.password))
+                .child(text_field("repeat", "Repeat password", |v| &mut v.repeat))
+                .child(
+                    ui::field()
+                        .orientation(ui::FieldOrientation::Horizontal)
+                        .child(ui::button("Sign up").on_press(move || {
+                            form.submit(|v| welcome.set(Some(format!("Welcome, {}.", v.email).into())));
+                        }))
+                        .child(ui::button("Reset").outline().on_press(move || {
+                            form.reset();
+                            welcome.set(None);
+                        })),
+                )
+                .child(dynamic(move || welcome.get().map(ui::field_description))),
+        ),
+    ))
+}
 ```
 
 Constructors (`ui::…`), with the shorthands of what they return:
@@ -125,31 +174,92 @@ pub fn field_description(label: impl Into<SharedString>) -> FieldDescriptionElem
 pub fn field_separator() -> FieldSeparatorElement;
 ```
 
+Also in Rust:
+
+```rust
+/// A form starting at `initial`; call it in a component, as `signal`.
+pub fn use_form<T: Clone + PartialEq + 'static>(initial: T) -> Form<T>;
+/// Something other than white space.
+pub fn required(value: &str, message: impl Into<SharedString>) -> Option<SharedString>;
+/// At least `length` characters.
+pub fn min_length(value: &str, length: usize, message: impl Into<SharedString>) -> Option<SharedString>;
+/// At most `length` characters.
+pub fn max_length(value: &str, length: usize, message: impl Into<SharedString>) -> Option<SharedString>;
+/// An email address: the ones HTML's `type="email"` takes whose domain has a dot (`max@example.com`).
+pub fn email(value: &str, message: impl Into<SharedString>) -> Option<SharedString>;
+impl Form {
+    /// Checks `field` with `rule`: what is wrong, if something is. A field takes any number of rules and shows the errors of all.
+    pub fn rule(self, field: &'static str, rule: impl Fn(&T) -> Option<SharedString> + 'static) -> Self;
+    /// When a field is first checked (`ValidateOn::Submit` without it).
+    pub fn validate_on(self, when: ValidateOn) -> Self;
+    /// Reads the values, and follows them: `form.with(|v| v.email.clone())`.
+    pub fn with<R>(self, read: impl FnOnce(&T) -> R) -> R;
+    /// Changes the value of `field`: `form.set("email", |v| v.email = text)`. An error the app gave it with `set_error` goes.
+    pub fn set(self, field: &'static str, change: impl FnOnce(&mut T));
+    /// `field` lost the focus: an input's `on_blur`.
+    pub fn blur(self, field: &'static str);
+    /// The `FieldError` of `field`, mounted while `errors` has something to say.
+    pub fn field_error(self, field: &'static str) -> impl IntoElement;
+    /// What is wrong with `field`, for its `FieldError`; nothing until it is checked.
+    pub fn errors(self, field: &str) -> Vec<SharedString>;
+    /// Whether `errors` has any, for the `invalid` of the field and its control.
+    pub fn invalid(self, field: &str) -> bool;
+    /// Whether every rule holds, shown or not: for a submit button that is disabled until then.
+    pub fn is_valid(self) -> bool;
+    /// Gives `field` an error no rule can find (the server's "This email is taken."), until its value changes.
+    pub fn set_error(self, field: &'static str, error: impl Into<SharedString>);
+    /// Checks every field, and calls `save` with the values when every rule holds; otherwise the fields show their errors. Whether it called it.
+    pub fn submit(self, save: impl FnOnce(&T)) -> bool;
+    /// The first field with an error, in the order of the rules: the one to focus after a `submit` that failed.
+    pub fn first_invalid(self) -> Option<&'static str>;
+    /// The initial values, and no field checked.
+    pub fn reset(self);
+}
+```
+
 ## TSX
 
 `nsh add nsh-shadcn`.
 
 ```tsx
 import { signal } from "nsh";
-import { Field, FieldContent, FieldDescription, FieldError, FieldGroup, FieldLabel, Input, Switch } from "nsh-shadcn";
+import {
+  Button,
+  Field,
+  FieldContent,
+  FieldDescription,
+  FieldError,
+  FieldGroup,
+  FieldLabel,
+  Input,
+  Switch,
+  validate,
+} from "nsh-shadcn";
 
 export function FieldExample() {
   const password = signal("");
-  const short = () => password() !== "" && password().length < 8;
+  const checked = signal(false);
+  const errors = () =>
+    checked()
+      ? validate(password(), {
+          required: "Choose a password.",
+          minLength: { length: 8, message: "Use at least 8 characters." },
+        })
+      : [];
   return (
     <FieldGroup>
-      <Field invalid={short()}>
+      <Field invalid={errors().length > 0}>
         <FieldLabel label="Password" />
         <Input
           type="password"
           value={password()}
-          invalid={short()}
+          invalid={errors().length > 0}
           onChange={(e) => password.set(e.value)}
           accessibilityLabel="Password"
         />
         <FieldDescription label="Must be at least 8 characters long." />
-        <If when={short()}>
-          <FieldError errors={["The password is too short."]} />
+        <If when={errors().length > 0}>
+          <FieldError errors={errors()} />
         </If>
       </Field>
       <Field orientation="horizontal">
@@ -159,6 +269,7 @@ export function FieldExample() {
         </FieldContent>
         <Switch defaultChecked accessibilityLabel="Multi-factor authentication" />
       </Field>
+      <Button label="Save" class="self-start" onPress={() => checked.set(true)} />
     </FieldGroup>
   );
 }
@@ -246,6 +357,7 @@ shadcn's FieldSeparator: a line between groups of fields, with an optional label
 | Prop | TSX type | Rust type | Default | What it is |
 |---|---|---|---|---|
 | `label` | `string \| null` | `Option<SharedString>` |  | Text on the line ("Or continue with"). |
+| `labelClass` | `string \| null` | `Option<SharedString>` |  | The classes of the text, after its own (shadcn's `*:data-[slot=field-separator-content]:…`): `bg-card` in a card. |
 
 ### FieldError
 

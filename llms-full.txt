@@ -11,6 +11,8 @@
   app outside NSH (GPUI, Tauri, Dioxus, a web page).
 - To start a Rust app with a sidebar, pages, settings and UI tests: `curl -fsSL https://caoxing9.github.io/nsh-shadcn/new.sh | sh -s my-app`
   (its source: https://github.com/caoxing9/nsh-shadcn/tree/main/templates/app).
+- To start an AI chat app in TSX, with streaming, tool calls and questions to the user: `curl -fsSL https://caoxing9.github.io/nsh-shadcn/new.sh | sh -s my-chat chat`
+  (its source: https://github.com/caoxing9/nsh-shadcn/tree/main/templates/chat).
 
 ## Facts
 
@@ -23,6 +25,330 @@
 - Theme: shadcn's tokens (`background`, `primary`, `radius`…); `"theme"` in `nsh.json` takes shadcn `cssVars`.
 - Skill for coding agents: `npx skills add caoxing9/nsh-shadcn` (https://github.com/caoxing9/nsh-shadcn/blob/main/skills/nsh-shadcn/SKILL.md).
 - Not affiliated with shadcn/ui, nor with shadcn-nsh, another project. Source: https://github.com/caoxing9/nsh-shadcn. Crate: https://crates.io/crates/nsh-shadcn.
+
+# shadcn/ui in Rust: the options
+
+How to give a Rust app shadcn/ui's look: nsh-shadcn, GPUI Kit, Dioxus components, or the original in Tauri. What each draws with, where it runs, and when to choose it.
+
+shadcn/ui is React components for the browser. A Rust app that should look like it has four main routes. This page is
+by the authors of one of them, nsh-shadcn, so it says when another fits better. What it says of the others is from
+their own pages, read in December 2026.
+
+| | Draws with | Runs on | You write | shadcn/ui |
+|---|---|---|---|---|
+| **nsh-shadcn** on [NSH](https://github.com/longbridge/nsh) | Native views: AppKit, UIKit, Android, Win32, GTK 4; HTML on the web | macOS, Windows, Linux, iOS, Android, web | Rust or TSX | A port: shadcn's own classes, parts, props and themes |
+| [GPUI Kit](https://github.com/longbridge/gpui-component) (gpui-component) | GPUI, on the GPU | macOS, Windows, Linux, WebAssembly | Rust | "UI design based on shadcn/ui" |
+| [Dioxus components](https://github.com/DioxusLabs/components) | A web view; WGPU or Freya experimentally | Web, macOS, Windows, Linux, iOS, Android | Rust (`rsx!`) | "a shadcn style component library" |
+| [Tauri](https://github.com/tauri-apps/tauri) with shadcn/ui itself | The system's web view | Windows, macOS, Linux, iOS, Android | TypeScript for the UI, Rust behind it | The original |
+
+## When to choose which
+
+**nsh-shadcn**, when the app should have native views and shadcn's look, on the desktop and on phones, or when the team
+(or its coding agent) knows shadcn/ui: the class strings and the parts are the same. It is young, at version 0.1, and so
+is NSH: expect changes between versions.
+
+**GPUI Kit**, for a desktop app that draws a lot, such as an editor or a trading screen. GPUI draws every pixel itself,
+so the app looks the same everywhere and does not use the platform's controls.
+
+**Dioxus**, when the app is mostly a website, or when you want React's model in Rust with HTML and CSS underneath.
+
+**Tauri**, when you have a React app with shadcn/ui already, or need a web library that has no Rust counterpart. You get
+the real shadcn/ui, and a web view with it.
+
+## Without shadcn's look
+
+[egui](https://github.com/emilk/egui), [iced](https://github.com/iced-rs/iced) and [Slint](https://github.com/slint-ui/slint)
+are established Rust GUI libraries with looks of their own. Choose one of them if shadcn/ui is not a requirement: egui
+for tools and debug panels, iced for an app in Elm's style, Slint for a UI in its own markup language, on embedded
+devices too.
+
+For Leptos and Yew there was a [port of shadcn/ui](https://github.com/RustForWeb/shadcn-ui); its repository was archived
+in February 2026.
+
+## How close is nsh-shadcn?
+
+Each component is drawn next to shadcn's own markup in a browser, in light and dark, and compared. Where NSH cannot do
+what CSS does, the component's page lists the difference under "Where NSH differs". What is not there: `form`, which
+is a wrapper around react-hook-form.
+
+## Try it
+
+```sh
+curl -fsSL https://caoxing9.github.io/nsh-shadcn/new.sh | sh -s my-app
+cd my-app && nsh run
+```
+
+Or look first: [every component](https://caoxing9.github.io/nsh-shadcn/components/) runs live in the browser. To build something with it, follow
+[Build a Rust desktop app with shadcn/ui](https://caoxing9.github.io/nsh-shadcn/guides/rust-desktop-app.md).
+
+# Build a native AI chat app
+
+A desktop and mobile chat client on shadcn/ui's chat components: replies streamed as Markdown, thoughts, tool calls, questions to the user, any server with OpenAI's chat API.
+
+This guide starts from a chat app that works and shows where to change it: the model it talks to, the tools the model
+may call, and how a reply is drawn. The app is TSX on [NSH](https://nsh.dev); its components are native views from a
+Rust crate.
+
+You need [Rust](https://rustup.rs) and the [NSH CLI](https://nsh.dev/docs/installation).
+
+## Start the app
+
+```sh
+curl -fsSL https://caoxing9.github.io/nsh-shadcn/new.sh | sh -s my-chat chat
+cd my-chat && nsh run
+```
+
+It answers from a demo model that needs no network, so everything can be tried at once: a reply that streams, the
+model's thoughts, a tool call, and a question it asks you.
+
+## Connect a model
+
+Open the settings in the app and choose a server with OpenAI's chat API. For [Ollama](https://ollama.com) on the same
+machine the address is `http://localhost:11434/v1`. The key is kept in memory only: it is gone when the app closes. To
+remember it, store it where your platform keeps secrets, not in the app's settings.
+
+A model is an object whose `reply` yields chunks of text, thoughts and tool calls. One with another API is a file in
+`model/` that keeps to `Model`, from `model/types.ts`:
+
+```tsx
+export type TextPart = { type: "text"; text: string };
+
+export type ThinkingPart = { type: "thinking"; text: string; seconds: number | null };
+
+export type ToolState = "running" | "waiting" | "done" | "error" | "stopped";
+
+export type ToolPart = {
+  type: "tool";
+  id: string;
+  name: string;
+  input: string;
+  output: string;
+  state: ToolState;
+};
+
+export type Part = TextPart | ThinkingPart | ToolPart;
+
+export type ChatMessage = {
+  id: string;
+  role: "user" | "assistant";
+  parts: Part[];
+  error?: string;
+};
+
+export type Chunk =
+  | { type: "text"; text: string }
+  | { type: "thinking"; text: string }
+  | { type: "tool"; id: string; name: string; input: string };
+
+export interface Model {
+  reply(history: ChatMessage[], signal: AbortSignal): AsyncIterable<Chunk>;
+}
+```
+
+## Give the model a tool
+
+`model/tools.ts` holds what the model may call: each tool's description, its parameters as a JSON Schema, and the
+function that runs it. The app has two, `current_time` and `ask_user`. The second does not run anything: the app draws
+its questions with [Questionnaire](https://caoxing9.github.io/nsh-shadcn/components/questionnaire.md) and gives the user's answers back to the model.
+
+A tool that changes something, such as a file, should ask the user first. A model can be talked into a call by the text
+it reads.
+
+## Draw the reply
+
+A reply is a list of parts, and each has its component:
+
+| Part | Component |
+|---|---|
+| Text | [Markdown](https://caoxing9.github.io/nsh-shadcn/components/markdown.md): `streaming` while it is written |
+| Thoughts and tool calls | [Trace](https://caoxing9.github.io/nsh-shadcn/components/trace.md): one line that opens |
+| A question | [Questionnaire](https://caoxing9.github.io/nsh-shadcn/components/questionnaire.md) |
+| Code in the text | [Code Block](https://caoxing9.github.io/nsh-shadcn/components/code-block.md)'s look, inside Markdown |
+
+```tsx
+<Markdown
+  text={props.part.text}
+  streaming={props.streaming}
+  size="sm"
+  onLinkPress={(e) => open(e.url)}
+/>
+```
+
+A link in a reply is the model's text, not yours: the app opens only `http` and `https` addresses.
+
+The list itself is a [Message Scroller](https://caoxing9.github.io/nsh-shadcn/components/message-scroller.md): it follows the reply as it grows, and stops
+following when the reader scrolls up.
+
+## Test it
+
+`tests/app.test.tsx` runs the whole app on the demo model: a reply that streams, Stop, a question answered, a
+conversation deleted. `nsh test` needs no network and no key.
+
+## In Rust
+
+The components are the same from Rust (`ui::markdown(..)`, `ui::trace()`, `ui::use_questionnaire()`). The app is TSX for
+one reason: in NSH 0.11, `fetch` in Rust gives the whole body, and only in TSX does it give a reply piece by piece. A
+Rust app can stream with an HTTP client of its own.
+
+## Next
+
+- [Every component](https://caoxing9.github.io/nsh-shadcn/components/), running live
+- [A desktop app in Rust](https://caoxing9.github.io/nsh-shadcn/guides/rust-desktop-app.md)
+
+# Build a Rust desktop app with shadcn/ui
+
+From an empty folder to a native macOS, Windows or Linux app in Rust that looks like shadcn/ui: a sidebar, pages, a dialog, a theme, a UI test and a package.
+
+This guide makes a native app in Rust with shadcn/ui's components, adds a page to it, tests the page and packages the
+app. There is no web view and no JavaScript in the app: [NSH](https://nsh.dev) draws the components with the
+platform's own views.
+
+You need [Rust](https://rustup.rs) and the [NSH CLI](https://nsh.dev/docs/installation).
+
+## Start the app
+
+```sh
+curl -fsSL https://caoxing9.github.io/nsh-shadcn/new.sh | sh -s my-app
+cd my-app && nsh run
+```
+
+A window opens with a sidebar, a page of cards, a list of tasks and settings that change the theme. It rebuilds as you
+edit. The parts you touch most:
+
+| Where | What |
+|---|---|
+| `src/lib.rs` | The window, the sidebar and the pages it shows |
+| `src/pages/` | A file per page |
+| `src/settings.rs` | Light and dark, the theme's color, saved across launches |
+| `tests/` | UI tests |
+
+## Add a page
+
+The page keeps notes: a button opens a dialog, and Save adds what was typed. Write it in `src/pages/notes.rs`:
+
+```rust
+use nsh_core::prelude::*;
+use nsh_shadcn::{self as ui, IconName};
+
+pub fn page(notes: Signal<Vec<SharedString>>) -> View {
+    let open = signal(false);
+    let draft = signal(SharedString::default());
+    let save = move || {
+        notes.update(|notes| notes.push(draft.get_untracked()));
+        draft.set(SharedString::default());
+        open.set(false);
+        ui::toast("Note saved").show();
+    };
+    view()
+        .app_class("gap-4")
+        .child(
+            view().app_class("flex-row").child(
+                ui::button("New note").icon(Some(IconName::Plus)).on_press(move || open.set(true)),
+            ),
+        )
+        .child(each(notes, |note| note.clone(), |note, _| {
+            ui::card().child(ui::card_content().child(text(move || note.get()).app_class("text-sm")))
+        }))
+        .child(
+            ui::dialog()
+                .open(move || Some(open.get()))
+                .on_open_change(move |now: &bool| open.set(*now))
+                .child(
+                    ui::dialog_content()
+                        .child(ui::dialog_header().child(ui::dialog_title("New note")))
+                        .child(
+                            ui::textarea()
+                                .placeholder(Some("What do you want to remember?".into()))
+                                .accessibility_label(Some("Note".into()))
+                                .value(move || Some(draft.get()))
+                                .on_change(move |value: &SharedString| draft.set(value.clone())),
+                        )
+                        .child(ui::dialog_footer().child(
+                            ui::button("Save").disabled(move || draft.with(|d| d.trim().is_empty())).on_press(save),
+                        )),
+                ),
+        )
+}
+```
+
+If you know shadcn/ui, you know this: `DialogContent`, `DialogHeader` and `DialogFooter` are `dialog_content()`,
+`dialog_header()` and `dialog_footer()`, a prop is a setter, and `className` is `.app_class("..")`. State lives in
+signals; a closure that reads one follows it.
+
+Then tell the app about it. In `src/pages/mod.rs`:
+
+```rust
+pub mod notes;
+```
+
+In `src/lib.rs`, `Page` gets a variant, and the compiler names each `match` that needs a line for it:
+
+```rust
+enum Page { Home, Tasks, Notes, Settings }
+
+const ALL: [Page; 4] = [Page::Home, Page::Tasks, Page::Notes, Page::Settings];
+
+Page::Notes => "Notes",
+Page::Notes => IconName::File,
+Page::Notes => pages::notes::page(notes).into_element(),
+```
+
+The notes live in `App`, next to the tasks, so they stay when the user changes page:
+
+```rust
+let notes = signal(Vec::new());
+```
+
+## Test it
+
+A UI test presses and types as a user does. In `tests/notes.test.tsx`:
+
+```tsx
+import { open, test } from "nsh/test";
+
+test("a saved note shows on the page", async () => {
+  const ui = await open("..", { width: 1024, height: 720 });
+  await ui.press("role:button[Notes]");
+  await ui.press("role:button[New note]");
+  await ui.type("label:Note", "Buy milk");
+  await ui.press("role:button[Save]");
+  await ui.waitFor("text:Buy milk");
+});
+```
+
+`nsh test` runs it without opening a window. `nsh test --target macos` (or `windows`, `linux`) runs it in the
+platform's own views.
+
+## Make it yours
+
+`ThemeConfig` takes shadcn's base colors, accent themes and radius, and changes every component at once:
+
+```rust
+use nsh_shadcn::theme::{BaseColor, Radius, ThemeColor, ThemeConfig};
+
+ThemeConfig::new(BaseColor::Zinc).color(ThemeColor::Blue).radius(Radius::Large).apply();
+```
+
+A theme exported from shadcn's theme editor or tweakcn works as it is:
+`nsh_shadcn::theme::apply_css(include_str!("theme.css"))`.
+
+One component changes with classes, which come after its own and so win:
+
+```rust
+ui::button("Upgrade").app_class("rounded-full bg-blue-600 px-6 hover:bg-blue-700")
+```
+
+## Package it
+
+```sh
+nsh package --target macos   # or windows, linux, web, ios, android
+```
+
+## Next
+
+- [Every component](https://caoxing9.github.io/nsh-shadcn/components/), running live, with its Rust and TSX
+- [An AI chat app](https://caoxing9.github.io/nsh-shadcn/guides/ai-chat-app.md) that streams a model's reply
+- [The other ways to have shadcn/ui's look in Rust](https://caoxing9.github.io/nsh-shadcn/guides/shadcn-ui-in-rust.md), and when to choose them
 
 ## A whole app
 
@@ -462,10 +788,10 @@ test("on a phone the sidebar is a sheet that goes once a page is chosen", async 
 
 ## Icons
 
-Every `icon` prop takes a built-in icon by name or any other image. The built-in ones are Lucide's, 97 of them:
+Every `icon` prop takes a built-in icon by name or any other image. The built-in ones are Lucide's, 98 of them:
 `icon="git-branch"` in TSX, `.icon(Some(IconName::GitBranch))` in Rust.
 
-`align-center`, `align-left`, `align-right`, `arrow-down`, `arrow-left`, `arrow-right`, `arrow-up`, `arrow-up-down`, `bell`, `bold`, `bot`, `calendar`, `check`, `chevron-down`, `chevron-left`, `chevron-right`, `chevron-up`, `chevrons-up-down`, `circle`, `circle-alert`, `circle-check`, `circle-help`, `code`, `copy`, `credit-card`, `download`, `ellipsis`, `external-link`, `eye`, `eye-off`, `file`, `folder`, `git-branch`, `grip-vertical`, `heart`, `house`, `image`, `inbox`, `info`, `italic`, `keyboard`, `loader`, `loader-circle`, `lock`, `log-out`, `mail`, `message-square`, `minus`, `octagon-x`, `panel-left`, `paperclip`, `plus`, `refresh-cw`, `search`, `send`, `settings`, `share`, `smile`, `sparkles`, `square-pen`, `star`, `terminal`, `trash-2`, `triangle-alert`, `underline`, `upload`, `user`, `x`, `calculator`, `arrow-up-right`, `badge-check`, `bookmark`, `cloud`, `folder-code`, `popcorn`, `slash`, `gallery-vertical-end`, `clock`, `file-code`, `file-text`, `file-warning`, `refresh-ccw`, `rotate-ccw`, `thumbs-down`, `thumbs-up`, `corner-down-left`, `audio-waveform`, `command`, `square-terminal`, `book-open`, `settings-2`, `frame`, `chart-pie`, `map`, `forward`, `globe`, `wrap-text`
+`align-center`, `align-left`, `align-right`, `arrow-down`, `arrow-left`, `arrow-right`, `arrow-up`, `arrow-up-down`, `bell`, `bold`, `bot`, `calendar`, `check`, `chevron-down`, `chevron-left`, `chevron-right`, `chevron-up`, `chevrons-up-down`, `circle`, `circle-alert`, `circle-check`, `circle-help`, `code`, `copy`, `credit-card`, `download`, `ellipsis`, `external-link`, `eye`, `eye-off`, `file`, `folder`, `git-branch`, `grip-vertical`, `heart`, `house`, `image`, `inbox`, `info`, `italic`, `keyboard`, `loader`, `loader-circle`, `lock`, `log-out`, `mail`, `message-square`, `minus`, `octagon-x`, `panel-left`, `paperclip`, `plus`, `refresh-cw`, `search`, `send`, `settings`, `share`, `smile`, `sparkles`, `square`, `square-pen`, `star`, `terminal`, `trash-2`, `triangle-alert`, `underline`, `upload`, `user`, `x`, `calculator`, `arrow-up-right`, `badge-check`, `bookmark`, `cloud`, `folder-code`, `popcorn`, `slash`, `gallery-vertical-end`, `clock`, `file-code`, `file-text`, `file-warning`, `refresh-ccw`, `rotate-ccw`, `thumbs-down`, `thumbs-up`, `corner-down-left`, `audio-waveform`, `command`, `square-terminal`, `book-open`, `settings-2`, `frame`, `chart-pie`, `map`, `forward`, `globe`, `wrap-text`
 
 For any other, add a set: `nsh add nsh-icon-lucide` (all of Lucide; Heroicons, Tabler, Phosphor and others exist too:
 https://github.com/native-shell/nsh-icon). In TSX `import { Rocket } from "nsh-icon-lucide"` and `icon={Rocket}`; in Rust
@@ -2794,6 +3120,7 @@ fn data_table() -> View {
             ui::checkbox()
                 .accessibility_label(Some("Select all".into()))
                 .checked(move || Some(state.with(|s| s.all_page_rows_selected(&PAYMENTS))))
+                .indeterminate(move || state.with(|s| s.some_page_rows_selected(&PAYMENTS)))
                 .on_checked_change(move |on: &bool| {
                     state.update(|s| s.toggle_all_page_rows_selected(&PAYMENTS, *on))
                 }),
@@ -2921,7 +3248,7 @@ fn data_table() -> View {
         );
 
     view()
-        .app_class(cls("w-full"))
+        .app_class(cls("min-h-[592px] w-full"))
         .child(toolbar)
         .child(
             view()
@@ -2929,6 +3256,51 @@ fn data_table() -> View {
                 .child(ui::table().child(header).child(body)),
         )
         .child(footer)
+}
+
+fn scrolling_data_table() -> View {
+    let state = signal(ui::DataTableState::new().without_pages());
+    let rows = signal(invoices(10_000));
+    let columns = vec![
+        ui::DataTableColumn::new("invoice", "Invoice").size(120.0).pinned(ui::ColumnPin::Left),
+        ui::DataTableColumn::new("customer", "Customer").size(200.0).sortable(),
+        ui::DataTableColumn::new("status", "Status")
+            .size(130.0)
+            .sortable()
+            .render_cell(|cell: &ui::DataTableCell| {
+                view().flex_row().child(ui::badge(cell.text.clone()).variant(match cell.text.as_ref() {
+                    "Paid" => ui::BadgeVariant::Secondary,
+                    "Unpaid" => ui::BadgeVariant::Destructive,
+                    _ => ui::BadgeVariant::Outline,
+                }))
+            }),
+        ui::DataTableColumn::new("method", "Method").size(180.0),
+        ui::DataTableColumn::new("country", "Country").size(180.0).sortable(),
+        ui::DataTableColumn::new("amount", "Amount")
+            .size(130.0)
+            .align_end()
+            .sortable()
+            .cell_class("font-medium")
+            .pinned(ui::ColumnPin::Right),
+    ];
+    section(
+        "10,000 rows, sorted, resized and pinned",
+        view()
+            .gap_4()
+            .child(
+                ui::data_table(state, rows, columns)
+                    .selectable(true)
+                    .accessibility_label(Some("Invoices".into()))
+                    .app_class("h-[228px]"),
+            )
+            .child(
+                text(move || {
+                    let selected = rows.with(|rows| state.with(|s| s.filtered_selected_count(rows)));
+                    format!("{selected} of 10000 row(s) selected.")
+                })
+                .app_class("text-sm text-muted-foreground"),
+            ),
+    )
 }
 ```
 
@@ -2940,10 +3312,22 @@ impl DataTableState {
     pub fn new() -> Self;
     /// The same with pages of `size` rows (at least 1).
     pub fn with_page_size(mut self, size: usize) -> Self;
+    /// The same with every row on one page, for a table that scrolls through them (`data_table` makes only the rows in view).
+    pub fn without_pages(self) -> Self;
     /// The direction `column` is sorted in, if the table is sorted by it (`column.getIsSorted()`).
     pub fn sorted(&self, column: &str) -> Option<SortDirection>;
-    /// Sorts by `column`, descending when `desc` (`column.toggleSorting(desc)`); shadcn's header passes whether it is sorted ascending, so presses go ascending, descending, ascending.
+    /// The place of `column` among the sorted ones, from 0 (`column.getSortIndex()`).
+    pub fn sort_index(&self, column: &str) -> Option<usize>;
+    /// The columns the rows are sorted by, the first first; rows equal in one are sorted by the next.
+    pub fn sorting(&self) -> &[DataTableSorting];
+    /// Sorts by these columns (`table.setSorting(sorting)`).
+    pub fn set_sorting(&mut self, sorting: Vec<DataTableSorting>);
+    /// Sorts by `column` alone, descending when `desc` (`column.toggleSorting(desc)`); shadcn's header passes whether it is sorted ascending, so presses go ascending, descending, ascending.
     pub fn toggle_sorting(&mut self, column: &str, desc: bool);
+    /// Sorts by `column` too, after the columns the rows are sorted by already; one of those keeps its place and changes its direction (`column.toggleSorting(desc, true)`).
+    pub fn toggle_multi_sorting(&mut self, column: &str, desc: bool);
+    /// Sorts by `column` no more, by the others still (`column.clearSorting()`).
+    pub fn remove_sorting(&mut self, column: &str);
     /// No sort: the rows in their order.
     pub fn clear_sorting(&mut self);
     /// `column`'s filter text, empty when it has none (`column.getFilterValue()`).
@@ -2954,6 +3338,16 @@ impl DataTableState {
     pub fn is_visible(&self, column: &str) -> bool;
     /// Shows or hides `column` (`column.toggleVisibility(visible)`).
     pub fn toggle_visibility(&mut self, column: &str, visible: bool);
+    /// The width the user or the app gave `column`, in points (`columnSizing[column]`); none: its own.
+    pub fn column_size(&self, column: &str) -> Option<f32>;
+    /// Makes `column` `size` points wide (`table.setColumnSizing(..)`).
+    pub fn set_column_size(&mut self, column: &str, size: f32);
+    /// Gives `column` its own width back (`column.resetSize()`).
+    pub fn reset_column_size(&mut self, column: &str);
+    /// Where `column` was pinned with `pin_column` (`column.getIsPinned()`).
+    pub fn pinned(&self, column: &str) -> Option<ColumnPin>;
+    /// Pins `column` at a side, or lets it scroll with `None`, whatever its `DataTableColumn` says (`column.pin(side)`).
+    pub fn pin_column(&mut self, column: &str, side: Option<ColumnPin>);
     /// Whether the row `id` is selected (`row.getIsSelected()`).
     pub fn is_selected(&self, id: &str) -> bool;
     /// Selects or deselects the row `id` (`row.toggleSelected(selected)`).
@@ -2993,73 +3387,115 @@ impl DataTableState {
 
 ```tsx
 import { signal, Text, View } from "nsh";
-import { Button, Checkbox, Input, Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "nsh-shadcn";
+import { DataTable, type DataTableColumn, type DataTableSorting, Input } from "nsh-shadcn";
 
 const payments = [
-  { id: "m5gr84i9", email: "ken99@example.com", amount: 316 },
-  { id: "3u1reuv4", email: "abe45@example.com", amount: 242 },
-  { id: "derv1ws0", email: "monserrat44@example.com", amount: 837 },
+  { id: "m5gr84i9", email: "ken99@example.com", status: "Success", amount: 316 },
+  { id: "3u1reuv4", email: "abe45@example.com", status: "Success", amount: 242 },
+  { id: "derv1ws0", email: "monserrat44@example.com", status: "Processing", amount: 837 },
 ];
+
+type Payment = (typeof payments)[number];
+
+const columns: DataTableColumn[] = [
+  { key: "email", title: "Email", sortable: true },
+  { key: "status", title: "Status", size: 130, sortable: true },
+  { key: "amount", title: "Amount", size: 120, align: "end", sortable: true, pinned: "right" },
+];
+
+const compare = (a: Payment, b: Payment, key: keyof Payment) =>
+  typeof a[key] === "number" ? Number(a[key]) - Number(b[key]) : String(a[key]).localeCompare(String(b[key]));
 
 export function DataTableExample() {
   const filter = signal("");
-  const descending = signal(false);
+  const sorting = signal<DataTableSorting[]>([]);
   const selected = signal<string[]>([]);
   const rows = () =>
     payments
       .filter((p) => p.email.includes(filter()))
-      .sort((a, b) => a.email.localeCompare(b.email) * (descending() ? -1 : 1));
+      .sort((a, b) => {
+        for (const { column, desc } of sorting()) {
+          const order = compare(a, b, column as keyof Payment);
+          if (order !== 0) return desc ? -order : order;
+        }
+        return 0;
+      });
   const toggle = (id: string, on: boolean) =>
     selected.update((ids) => (on ? [...ids, id] : ids.filter((other) => other !== id)));
   return (
     <View class="gap-4">
       <Input class="max-w-sm" placeholder="Filter emails..." value={filter()} onChange={(e) => filter.set(e.value)} />
-      <Table>
-        <TableHeader>
-          <TableRow>
-            <TableHead text="" class="w-10" />
-            <TableHead class="flex-1">
-              <Button
-                label="Email"
-                variant="ghost"
-                icon="arrow-up-down"
-                class="self-start"
-                onPress={() => descending.update((on) => !on)}
-              />
-            </TableHead>
-            <TableHead text="Amount" class="w-[120px] text-right" />
-          </TableRow>
-        </TableHeader>
-        <TableBody>
-          <Each of={rows()} key={(row) => row.id}>
-            {(row) => (
-              <TableRow selected={selected().includes(row().id)}>
-                <TableCell class="w-10">
-                  <Checkbox
-                    checked={selected().includes(row().id)}
-                    onCheckedChange={(e) => toggle(row().id, e.checked)}
-                    accessibilityLabel={`Select ${row().email}`}
-                  />
-                </TableCell>
-                <TableCell text={row().email} class="flex-1" />
-                <TableCell text={`$${row().amount.toFixed(2)}`} class="w-[120px] text-right" />
-              </TableRow>
-            )}
-          </Each>
-        </TableBody>
-      </Table>
+      <DataTable
+        columns={columns}
+        data={rows()}
+        sorting={sorting()}
+        onSortingChange={(e) => sorting.set(e.sorting)}
+        selectable
+        selectedRows={rows().flatMap((row, at) => (selected().includes(row.id) ? [at] : []))}
+        onSelectRow={(e) => toggle(rows()[e.row]!.id, e.selected)}
+        onSelectAll={(e) => selected.set(e.selected ? rows().map((row) => row.id) : [])}
+        accessibilityLabel="Payments"
+      />
       <Text class="text-sm text-muted-foreground">{`${selected().length} of ${rows().length} row(s) selected.`}</Text>
     </View>
   );
 }
 ```
 
+### Props and events
+
+A prop is a setter in Rust, in snake_case: `defaultValue` is `.default_value(..)`. It takes a value, or a closure or signal that follows state (`move || open.get()`); an `Option` prop takes `Some(..)`. Every component also takes `class` in TSX and `.app_class("..")` in Rust: Tailwind classes, which win over its own.
+
+#### DataTable
+
+shadcn's Data Table guide as a component: sortable titles, resizable and pinned columns, a column of checkboxes, over any number of rows.
+
+| Prop | TSX type | Rust type | Default | What it is |
+|---|---|---|---|---|
+| `columns` | `DataTableColumn[]` | `Vec<DataTableColumn>` |  | The columns, left to right; pinned ones at their side. |
+| `data` | `DataTableRows` | `DataTableRows` |  | The rows to show, sorted and filtered already: objects whose fields the columns' `key`s name. |
+| `rowIds` | `string[]` | `Vec<SharedString>` |  | Who the rows are, one id per row, for the `id` of the cells the app draws. |
+| `sorting` | `DataTableSorting[]` | `Vec<DataTableSorting>` |  | What the rows are sorted by, shown on the titles; the app sorts. |
+| `selectable` | `boolean` | `bool` | `false` | A column of checkboxes before the others, pinned there, with one for every row in its title. |
+| `selectedRows` | `number[]` | `Vec<u32>` |  | The rows selected, by their place in `data`: a muted fill and a checked box. |
+| `resizable` | `boolean` | `bool` | `true` | Whether a drag of a column's edge resizes it (a column's own `resizable` wins). |
+| `rowHeight` | `number` | `f32` | `ROW_HEIGHT` | The height of every row, in points. |
+| `empty` | `string` | `SharedString` | `SharedString::from("No results.")` | What shows when there are no rows. |
+| `accessibilityLabel` | `string \| null` | `Option<SharedString>` |  | What screen readers call the table. |
+
+| Event | TSX | Rust | When |
+|---|---|---|---|
+| `onSortingChange` | `(e: { sorting: DataTableSorting[] }) => void` | `.on_sorting_change(\|sorting: &Vec<DataTableSorting>\| ..)` | A sortable title was pressed: what to sort by now. Sort the rows and set `sorting`. |
+| `onColumnResize` | `(e: { column: string, size: number }) => void` | `.on_column_resize(\|event: &DataTableEvent\| ..)` | The user resized a column (at every step of the drag): its key and width. |
+| `onSelectRow` | `(e: { row: number, selected: boolean }) => void` | `.on_select_row(\|event: &DataTableEvent\| ..)` | A row's checkbox was pressed: the row's place in `data`, and whether to select it. |
+| `onSelectAll` | `(e: { selected: boolean }) => void` | `.on_select_all(\|selected: &bool\| ..)` | The title's checkbox was pressed: whether to select every row. |
+
+#### Types
+
+As TSX has them; in Rust the names are the same, in `nsh_shadcn`.
+
+```ts
+/** A column of a `DataTable`(crate::DataTable) (TanStack's `ColumnDef`). */
+export interface DataTableColumn {
+  /** Who it is, unique among the columns: the field of the rows its cells show, and what the state and the events name it by. */
+  key: string;
+
+/** A column the rows are sorted by (TanStack's `ColumnSort`). */
+export interface DataTableSorting {
+  /** The column's key. */
+  column: string;
+```
+
 ### Where it differs from shadcn/ui in the browser
 
-- One sort column, no multi-sort; text sorts as TanStack's `alphanumeric` (case-insensitive, runs of digits by value), numbers by value, missing values last.
+- Text sorts as TanStack's `alphanumeric` (case-insensitive, runs of digits by value), numbers by value, missing values after the others.
 - A filter is TanStack's `includesString` (case-insensitive substring); an empty filter is no filter.
 - Changing a filter or the sort goes back to the first page, as TanStack's `autoResetPageIndex`.
-- Checkbox has no `indeterminate` look (shadcn draws it as an unchecked box with the same check mark), so a select-all checkbox shows [`DataTableState::all_page_rows_selected`] only.
+- A press on a title sorts by it alone, ascending then descending, as the guide's; with Shift held it sorts by it too, ascending, descending, then not (TanStack's multi-sort), and each title shows its place.
+- Every row of a `DataTable` has one height (37 points, a line of text; `row_height` for taller cells), which finds the rows in view without making the others. It is as tall as its rows: give it a height or a `max-h-[400px]` and it scrolls.
+- A row's `transition-colors` is left out: a view shows another row as the table scrolls, and would fade to its colors.
+- `[&_tr:last-child]:border-0` is the last row's own `border-b-0`.
+- A resize handle is TanStack's (the guide has none): a line at a column's edge while the pointer is on it.
 
 ## Typography
 
@@ -3262,12 +3698,13 @@ shadcn's Input: `<Input type="email" placeholder="Email" />`.
 | `disabled` | `boolean` | `bool` | `false` | No focus, no editing, half opacity. |
 | `readonly` | `boolean` | `bool` | `false` | The text can be selected and copied, not changed. |
 | `invalid` | `boolean` | `bool` | `false` | The value fails the app's checks: a destructive border and ring (shadcn's `aria-invalid`). |
+| `submitOnReturn` | `boolean` | `bool` | `false` | In a field of several lines, Return submits and Shift with Return breaks the line, as in a chat's composer. A phone's return key submits too. |
 | `accessibilityLabel` | `string \| null` | `Option<SharedString>` |  | What screen readers say: what the field is for, when no label names it. |
 
 | Event | TSX | Rust | When |
 |---|---|---|---|
 | `onChange` | `(e: { value: string }) => void` | `.on_change(\|value: &SharedString\| ..)` | The user changed the text: the text now. |
-| `onSubmit` | `(e: { value: string }) => void` | `.on_submit(\|value: &SharedString\| ..)` | Return was pressed in a single-line field: its text. |
+| `onSubmit` | `(e: { value: string }) => void` | `.on_submit(\|value: &SharedString\| ..)` | Return was pressed in a single-line field, or in one of several lines with `submitOnReturn`: its text. |
 | `onFocus` | `() => void` | `.on_focus(\|\| ..)` | It took the keyboard focus. |
 | `onBlur` | `() => void` | `.on_blur(\|\| ..)` | It lost the keyboard focus. |
 
@@ -3385,12 +3822,13 @@ shadcn's Textarea: `<Textarea placeholder="Type your message here." />`.
 | `disabled` | `boolean` | `bool` | `false` | No focus, no editing, half opacity. |
 | `readonly` | `boolean` | `bool` | `false` | The text can be selected and copied, not changed. |
 | `invalid` | `boolean` | `bool` | `false` | The value fails the app's checks: a destructive border and ring (shadcn's `aria-invalid`). |
+| `submitOnReturn` | `boolean` | `bool` | `false` | In a field of several lines, Return submits and Shift with Return breaks the line, as in a chat's composer. A phone's return key submits too. |
 | `accessibilityLabel` | `string \| null` | `Option<SharedString>` |  | What screen readers say: what the field is for, when no label names it. |
 
 | Event | TSX | Rust | When |
 |---|---|---|---|
 | `onChange` | `(e: { value: string }) => void` | `.on_change(\|value: &SharedString\| ..)` | The user changed the text: the text now. |
-| `onSubmit` | `(e: { value: string }) => void` | `.on_submit(\|value: &SharedString\| ..)` | Return was pressed in a single-line field: its text. |
+| `onSubmit` | `(e: { value: string }) => void` | `.on_submit(\|value: &SharedString\| ..)` | Return was pressed in a single-line field, or in one of several lines with `submitOnReturn`: its text. |
 | `onFocus` | `() => void` | `.on_focus(\|\| ..)` | It took the keyboard focus. |
 | `onBlur` | `() => void` | `.on_blur(\|\| ..)` | It lost the keyboard focus. |
 
@@ -3407,6 +3845,7 @@ Live: https://caoxing9.github.io/nsh-shadcn/components/checkbox/ · Source: http
 ```rust
 fn checkbox() -> View {
     let terms = signal(false);
+    let all = signal(None::<bool>);
     let card = signal(true);
     columns(
         column().child(section(
@@ -3478,6 +3917,18 @@ fn checkbox() -> View {
                     .child(ui::checkbox().invalid(true))
                     .child(label("Accept terms and conditions")),
             ))
+            .child(section(
+                "Indeterminate",
+                div("flex items-center gap-2")
+                    .child(
+                        ui::checkbox()
+                            .checked(move || Some(all.get() == Some(true)))
+                            .indeterminate(move || all.get().is_none())
+                            .on_checked_change(move |on: &bool| all.set(Some(*on)))
+                            .accessibility_label(some("Select all")),
+                    )
+                    .child(label("Select all")),
+            ))
             .child(status(move || format!("Accepted: {}", if terms.get() { "yes" } else { "no" }))),
     )
 }
@@ -3499,11 +3950,32 @@ import { signal, View } from "nsh";
 import { Checkbox, Label } from "nsh-shadcn";
 
 export function CheckboxExample() {
-  const on = signal(true);
+  const email = signal(true);
+  const push = signal(false);
+  const all = () => email() && push();
+  const setAll = (on: boolean) => {
+    email.set(on);
+    push.set(on);
+  };
   return (
-    <View class="flex-row items-center gap-3">
-      <Checkbox checked={on()} onCheckedChange={(e) => on.set(e.checked)} accessibilityLabel="Notifications" />
-      <Label text="Enable notifications" onPress={() => on.update((v) => !v)} />
+    <View class="gap-3">
+      <View class="flex-row items-center gap-3">
+        <Checkbox
+          checked={all()}
+          indeterminate={email() !== push()}
+          onCheckedChange={(e) => setAll(e.checked)}
+          accessibilityLabel="All notifications"
+        />
+        <Label text="All notifications" onPress={() => setAll(!all())} />
+      </View>
+      <View class="flex-row items-center gap-3 pl-7">
+        <Checkbox checked={email()} onCheckedChange={(e) => email.set(e.checked)} accessibilityLabel="Email" />
+        <Label text="Email" onPress={() => email.update((v) => !v)} />
+      </View>
+      <View class="flex-row items-center gap-3 pl-7">
+        <Checkbox checked={push()} onCheckedChange={(e) => push.set(e.checked)} accessibilityLabel="Push" />
+        <Label text="Push" onPress={() => push.update((v) => !v)} />
+      </View>
     </View>
   );
 }
@@ -3521,6 +3993,7 @@ shadcn's Checkbox: `<Checkbox defaultChecked onCheckedChange={..} />`.
 |---|---|---|---|---|
 | `checked` | `boolean \| null` | `Option<bool>` |  | Checked or not (controlled): the app keeps the value and sets the one `onCheckedChange` asks for. Without it the checkbox keeps its own, from `defaultChecked`. |
 | `defaultChecked` | `boolean` | `bool` | `false` | Checked at first, while `checked` is not set. |
+| `indeterminate` | `boolean` | `bool` | `false` | Neither checked nor unchecked, whatever `checked` is: a "select all" over a partial selection (Radix's `checked="indeterminate"`). The app keeps it; a press asks for checked. |
 | `disabled` | `boolean` | `bool` | `false` | No presses, half opacity. |
 | `invalid` | `boolean` | `bool` | `false` | The value fails the app's checks: a destructive border and ring (shadcn's `aria-invalid`). |
 | `accessibilityLabel` | `string \| null` | `Option<SharedString>` |  | What screen readers say: what the checkbox is for (shadcn's label is a separate `Label`). |
@@ -3536,7 +4009,7 @@ shadcn's Checkbox: `<Checkbox defaultChecked onCheckedChange={..} />`.
 - `peer` is left out (NSH has no `peer-*`): a label beside a disabled checkbox dims itself.
 - `flex items-center justify-center` is added: the root is a `<button>` in shadcn, which centers its content.
 - `border` is `border border-input` already in shadcn.
-- Radix's `indeterminate` state is not ported: shadcn draws it as an unchecked box holding the same check mark.
+- Radix's `checked="indeterminate"` is the `indeterminate` prop. It looks as shadcn draws it in every style, the unchecked box holding the same check mark, and screen readers say it is mixed.
 
 ## Radio Group
 
@@ -4945,12 +5418,13 @@ shadcn's InputGroupInput: the group's single-line field.
 | `disabled` | `boolean` | `bool` | `false` | No focus, no editing, half opacity. |
 | `readonly` | `boolean` | `bool` | `false` | The text can be selected and copied, not changed. |
 | `invalid` | `boolean` | `bool` | `false` | The value fails the app's checks: a destructive border and ring (shadcn's `aria-invalid`). |
+| `submitOnReturn` | `boolean` | `bool` | `false` | In a field of several lines, Return submits and Shift with Return breaks the line, as in a chat's composer. A phone's return key submits too. |
 | `accessibilityLabel` | `string \| null` | `Option<SharedString>` |  | What screen readers say: what the field is for, when no label names it. |
 
 | Event | TSX | Rust | When |
 |---|---|---|---|
 | `onChange` | `(e: { value: string }) => void` | `.on_change(\|value: &SharedString\| ..)` | The user changed the text: the text now. |
-| `onSubmit` | `(e: { value: string }) => void` | `.on_submit(\|value: &SharedString\| ..)` | Return was pressed in a single-line field: its text. |
+| `onSubmit` | `(e: { value: string }) => void` | `.on_submit(\|value: &SharedString\| ..)` | Return was pressed in a single-line field, or in one of several lines with `submitOnReturn`: its text. |
 | `onFocus` | `() => void` | `.on_focus(\|\| ..)` | It took the keyboard focus. |
 | `onBlur` | `() => void` | `.on_blur(\|\| ..)` | It lost the keyboard focus. |
 
@@ -4967,12 +5441,13 @@ shadcn's InputGroupTextarea: the group's field of several lines.
 | `disabled` | `boolean` | `bool` | `false` | No focus, no editing, half opacity. |
 | `readonly` | `boolean` | `bool` | `false` | The text can be selected and copied, not changed. |
 | `invalid` | `boolean` | `bool` | `false` | The value fails the app's checks: a destructive border and ring (shadcn's `aria-invalid`). |
+| `submitOnReturn` | `boolean` | `bool` | `false` | In a field of several lines, Return submits and Shift with Return breaks the line, as in a chat's composer. A phone's return key submits too. |
 | `accessibilityLabel` | `string \| null` | `Option<SharedString>` |  | What screen readers say: what the field is for, when no label names it. |
 
 | Event | TSX | Rust | When |
 |---|---|---|---|
 | `onChange` | `(e: { value: string }) => void` | `.on_change(\|value: &SharedString\| ..)` | The user changed the text: the text now. |
-| `onSubmit` | `(e: { value: string }) => void` | `.on_submit(\|value: &SharedString\| ..)` | Return was pressed in a single-line field: its text. |
+| `onSubmit` | `(e: { value: string }) => void` | `.on_submit(\|value: &SharedString\| ..)` | Return was pressed in a single-line field, or in one of several lines with `submitOnReturn`: its text. |
 | `onFocus` | `() => void` | `.on_focus(\|\| ..)` | It took the keyboard focus. |
 | `onBlur` | `() => void` | `.on_blur(\|\| ..)` | It lost the keyboard focus. |
 
@@ -5088,6 +5563,55 @@ fn field() -> View {
             )),
     )
 }
+
+fn validated_form() -> View {
+    let form = ui::use_form(SignUp::default())
+        .validate_on(ui::ValidateOn::Blur)
+        .rule("email", |v| validate::required(&v.email, "Enter your email."))
+        .rule("email", |v| validate::email(&v.email, "Enter a valid email address."))
+        .rule("password", |v| validate::required(&v.password, "Choose a password."))
+        .rule("password", |v| validate::min_length(&v.password, 8, "Use at least 8 characters."))
+        .rule("repeat", |v| (v.repeat != v.password).then(|| "The passwords differ.".into()));
+    let welcome = signal(None::<SharedString>);
+    let text_field = move |name: &'static str,
+                           title: &'static str,
+                           value: fn(&mut SignUp) -> &mut SharedString| {
+        ui::field()
+            .invalid(move || form.invalid(name))
+            .child(ui::field_label(title))
+            .child(
+                ui::input()
+                    .r#type(if name == "email" { ui::InputType::Email } else { ui::InputType::Password })
+                    .value(move || Some(form.with(|v| value(&mut v.clone()).clone())))
+                    .invalid(move || form.invalid(name))
+                    .accessibility_label(some(title))
+                    .on_change(move |text: &SharedString| form.set(name, |v| *value(v) = text.clone()))
+                    .on_blur(move || form.blur(name)),
+            )
+            .child(form.field_error(name))
+    };
+    div("w-full max-w-md").child(section(
+        "Validation",
+        div("flex flex-col").child(
+            ui::field_group()
+                .child(text_field("email", "Email", |v| &mut v.email))
+                .child(text_field("password", "Password", |v| &mut v.password))
+                .child(text_field("repeat", "Repeat password", |v| &mut v.repeat))
+                .child(
+                    ui::field()
+                        .orientation(ui::FieldOrientation::Horizontal)
+                        .child(ui::button("Sign up").on_press(move || {
+                            form.submit(|v| welcome.set(Some(format!("Welcome, {}.", v.email).into())));
+                        }))
+                        .child(ui::button("Reset").outline().on_press(move || {
+                            form.reset();
+                            welcome.set(None);
+                        })),
+                )
+                .child(dynamic(move || welcome.get().map(ui::field_description))),
+        ),
+    ))
+}
 ```
 
 Constructors (`ui::…`), with the shorthands of what they return:
@@ -5113,31 +5637,92 @@ pub fn field_description(label: impl Into<SharedString>) -> FieldDescriptionElem
 pub fn field_separator() -> FieldSeparatorElement;
 ```
 
+Also in Rust:
+
+```rust
+/// A form starting at `initial`; call it in a component, as `signal`.
+pub fn use_form<T: Clone + PartialEq + 'static>(initial: T) -> Form<T>;
+/// Something other than white space.
+pub fn required(value: &str, message: impl Into<SharedString>) -> Option<SharedString>;
+/// At least `length` characters.
+pub fn min_length(value: &str, length: usize, message: impl Into<SharedString>) -> Option<SharedString>;
+/// At most `length` characters.
+pub fn max_length(value: &str, length: usize, message: impl Into<SharedString>) -> Option<SharedString>;
+/// An email address: the ones HTML's `type="email"` takes whose domain has a dot (`max@example.com`).
+pub fn email(value: &str, message: impl Into<SharedString>) -> Option<SharedString>;
+impl Form {
+    /// Checks `field` with `rule`: what is wrong, if something is. A field takes any number of rules and shows the errors of all.
+    pub fn rule(self, field: &'static str, rule: impl Fn(&T) -> Option<SharedString> + 'static) -> Self;
+    /// When a field is first checked (`ValidateOn::Submit` without it).
+    pub fn validate_on(self, when: ValidateOn) -> Self;
+    /// Reads the values, and follows them: `form.with(|v| v.email.clone())`.
+    pub fn with<R>(self, read: impl FnOnce(&T) -> R) -> R;
+    /// Changes the value of `field`: `form.set("email", |v| v.email = text)`. An error the app gave it with `set_error` goes.
+    pub fn set(self, field: &'static str, change: impl FnOnce(&mut T));
+    /// `field` lost the focus: an input's `on_blur`.
+    pub fn blur(self, field: &'static str);
+    /// The `FieldError` of `field`, mounted while `errors` has something to say.
+    pub fn field_error(self, field: &'static str) -> impl IntoElement;
+    /// What is wrong with `field`, for its `FieldError`; nothing until it is checked.
+    pub fn errors(self, field: &str) -> Vec<SharedString>;
+    /// Whether `errors` has any, for the `invalid` of the field and its control.
+    pub fn invalid(self, field: &str) -> bool;
+    /// Whether every rule holds, shown or not: for a submit button that is disabled until then.
+    pub fn is_valid(self) -> bool;
+    /// Gives `field` an error no rule can find (the server's "This email is taken."), until its value changes.
+    pub fn set_error(self, field: &'static str, error: impl Into<SharedString>);
+    /// Checks every field, and calls `save` with the values when every rule holds; otherwise the fields show their errors. Whether it called it.
+    pub fn submit(self, save: impl FnOnce(&T)) -> bool;
+    /// The first field with an error, in the order of the rules: the one to focus after a `submit` that failed.
+    pub fn first_invalid(self) -> Option<&'static str>;
+    /// The initial values, and no field checked.
+    pub fn reset(self);
+}
+```
+
 ### TSX
 
 `nsh add nsh-shadcn`.
 
 ```tsx
 import { signal } from "nsh";
-import { Field, FieldContent, FieldDescription, FieldError, FieldGroup, FieldLabel, Input, Switch } from "nsh-shadcn";
+import {
+  Button,
+  Field,
+  FieldContent,
+  FieldDescription,
+  FieldError,
+  FieldGroup,
+  FieldLabel,
+  Input,
+  Switch,
+  validate,
+} from "nsh-shadcn";
 
 export function FieldExample() {
   const password = signal("");
-  const short = () => password() !== "" && password().length < 8;
+  const checked = signal(false);
+  const errors = () =>
+    checked()
+      ? validate(password(), {
+          required: "Choose a password.",
+          minLength: { length: 8, message: "Use at least 8 characters." },
+        })
+      : [];
   return (
     <FieldGroup>
-      <Field invalid={short()}>
+      <Field invalid={errors().length > 0}>
         <FieldLabel label="Password" />
         <Input
           type="password"
           value={password()}
-          invalid={short()}
+          invalid={errors().length > 0}
           onChange={(e) => password.set(e.value)}
           accessibilityLabel="Password"
         />
         <FieldDescription label="Must be at least 8 characters long." />
-        <If when={short()}>
-          <FieldError errors={["The password is too short."]} />
+        <If when={errors().length > 0}>
+          <FieldError errors={errors()} />
         </If>
       </Field>
       <Field orientation="horizontal">
@@ -5147,6 +5732,7 @@ export function FieldExample() {
         </FieldContent>
         <Switch defaultChecked accessibilityLabel="Multi-factor authentication" />
       </Field>
+      <Button label="Save" class="self-start" onPress={() => checked.set(true)} />
     </FieldGroup>
   );
 }
@@ -5234,6 +5820,7 @@ shadcn's FieldSeparator: a line between groups of fields, with an optional label
 | Prop | TSX type | Rust type | Default | What it is |
 |---|---|---|---|---|
 | `label` | `string \| null` | `Option<SharedString>` |  | Text on the line ("Or continue with"). |
+| `labelClass` | `string \| null` | `Option<SharedString>` |  | The classes of the text, after its own (shadcn's `*:data-[slot=field-separator-content]:…`): `bg-card` in a card. |
 
 #### FieldError
 
@@ -8811,6 +9398,7 @@ shadcn's SidebarProvider: the sidebar's state, and the row of the sidebar and th
 |---|---|---|---|---|
 | `open` | `boolean \| null` | `Option<bool>` |  | Open (expanded), held by the app; without it the provider keeps its own, from `defaultOpen`. |
 | `defaultOpen` | `boolean` | `bool` | `true` | Open at first (default true). |
+| `sidebarWidth` | `number` | `Points` | `WIDTH` | How wide the open sidebar is, in points (shadcn's `--sidebar-width`; default 256). The mobile sheet keeps its 288. |
 | `children` | `JSX.Element` | `.child(..)` |  | The `Sidebar` and the `SidebarInset`. |
 
 | Event | TSX | Rust | When |
@@ -8867,6 +9455,7 @@ shadcn's SidebarGroupLabel: a group's title, hidden while collapsed to icons.
 | Prop | TSX type | Rust type | Default | What it is |
 |---|---|---|---|---|
 | `label` | `string` | `SharedString` |  | Its text. |
+| `children` | `JSX.Element` | `.child(..)` |  | Content after the text (the chevron of a group that collapses). |
 
 #### SidebarGroupContent
 
@@ -9043,7 +9632,7 @@ shadcn's SidebarInset: the content beside an `inset` sidebar (the page beside an
 ### Where it differs from shadcn/ui in the browser
 
 - `group-data-[collapsible=…]`, `group-data-[variant=…]`, `group-data-[side=…]` and `peer-data-[…]` read the sidebar's state, which its parts know through context: each picks the classes of the state it is in.
-- The CSS variables are written out (NSH has no `calc()`): `w-(--sidebar-width)` is `w-[256px]` (16rem), `--sidebar-width-icon` 48 points, `calc(var(--sidebar-width-icon)+(--spacing(4)))` 64 and its `+2px` 66, `left-[calc(var(--sidebar-width)*-1)]` `left-[-256px]`.
+- The CSS variables are written out (NSH has no `calc()`): `w-(--sidebar-width)` is `w-[256px]` (16rem), or the provider's `sidebar_width` (shadcn's `style={{ "--sidebar-width": "18rem" }}`), `--sidebar-width-icon` 48 points, `calc(var(--sidebar-width-icon)+(--spacing(4)))` 64 and its `+2px` 66, `left-[calc(var(--sidebar-width)*-1)]` `left-[-256px]`.
 - The sidebar's container is `fixed inset-y-0 h-svh` in shadcn: placed in the window. Here it is `absolute inset-y-0` in the sidebar, so the sidebar sits where its provider is laid out, and the provider clips (`overflow-hidden`) the sidebar that slides off the canvas.
 - `md:block` / `md:flex` (the desktop layout) and `isMobile` follow the window's width (`window()`), wherever the sidebar is in it. The mobile sheet is `nsh_base::Sheet` with the classes shadcn's `Sheet` and `SheetContent` have; its `sr-only` title is the sheet's label. Its parts look as in an open sidebar: shadcn's `group-data-*` find no sidebar around them there.
 - `transition-[width]`, `transition-[left,right,width]`, `transition-[margin,opacity]` and `transition-[width,height,padding]`: NSH's transitions do not animate layout, so the widths, margins and paddings change at once; the label's `opacity` fades (`transition`).

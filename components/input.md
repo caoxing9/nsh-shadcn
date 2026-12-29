@@ -110,12 +110,13 @@ shadcn's Input: `<Input type="email" placeholder="Email" />`.
 | `disabled` | `boolean` | `bool` | `false` | No focus, no editing, half opacity. |
 | `readonly` | `boolean` | `bool` | `false` | The text can be selected and copied, not changed. |
 | `invalid` | `boolean` | `bool` | `false` | The value fails the app's checks: a destructive border and ring (shadcn's `aria-invalid`). |
+| `submitOnReturn` | `boolean` | `bool` | `false` | In a field of several lines, Return submits and Shift with Return breaks the line, as in a chat's composer. A phone's return key submits too. |
 | `accessibilityLabel` | `string \| null` | `Option<SharedString>` |  | What screen readers say: what the field is for, when no label names it. |
 
 | Event | TSX | Rust | When |
 |---|---|---|---|
 | `onChange` | `(e: { value: string }) => void` | `.on_change(\|value: &SharedString\| ..)` | The user changed the text: the text now. |
-| `onSubmit` | `(e: { value: string }) => void` | `.on_submit(\|value: &SharedString\| ..)` | Return was pressed in a single-line field: its text. |
+| `onSubmit` | `(e: { value: string }) => void` | `.on_submit(\|value: &SharedString\| ..)` | Return was pressed in a single-line field, or in one of several lines with `submitOnReturn`: its text. |
 | `onFocus` | `() => void` | `.on_focus(\|\| ..)` | It took the keyboard focus. |
 | `onBlur` | `() => void` | `.on_blur(\|\| ..)` | It lost the keyboard focus. |
 
