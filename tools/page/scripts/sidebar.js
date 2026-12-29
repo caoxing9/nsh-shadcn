@@ -4,7 +4,8 @@ function renderSidebar() {
     <a href="./" class="${current === "intro" ? "active" : ""}">Introduction</a>
     <a href="components/" class="${current === "components" ? "active" : ""}">All components <small style="margin-left:auto;color:var(--muted-foreground)">${DATA.length}</small></a>
     <a href="blocks/" class="${current === "blocks" ? "active" : ""}">Blocks <small style="margin-left:auto;color:var(--muted-foreground)">${BLOCKS.length}</small></a>
-    <a href="compare/" class="${current === "compare" ? "active" : ""}">Compared with shadcn/ui</a>`;
+    <a href="compare/" class="${current === "compare" ? "active" : ""}">Compared with shadcn/ui</a>
+    <a href="blog/" class="${current === "blog" ? "active" : ""}">Blog</a>`;
   html += `<h4>Guides</h4>${GUIDES.map((g) => `<a href="${link(g.id)}" class="${g.id === current ? "active" : ""}">${esc(g.title)}</a>`).join("")}`;
   const inBlocks = /^blocks\b/.test(current);
   if (inBlocks) {
@@ -18,7 +19,8 @@ function renderSidebar() {
     }
   }
   $("#sidebar").innerHTML = html;
-  const section = inBlocks ? "blocks" : /^(intro|compare|guides\/.*)$/.test(current) ? "docs" : "components";
+  const section = { intro: "docs", blocks: "blocks", compare: "docs", blog: "blog", guides: "docs" }[current.split("/")[0]] ?? "components";
+  document.body.classList.toggle("reading-blog", section === "blog");
   for (const a of document.querySelectorAll(".top-nav a[data-nav]")) {
     a.classList.toggle("active", a.dataset.nav === section);
   }

@@ -1,5 +1,7 @@
 const DATA = __DATA__;
-const GUIDES = __GUIDES__;
+const ARTICLES = __ARTICLES__;
+const GUIDES = ARTICLES.filter((a) => a.section === "guides");
+const POSTS = ARTICLES.filter((a) => a.section === "blog");
 const BLOCKS = __BLOCKS__;
 const FAMILIES = __FAMILIES__;
 const REPO = "__REPO__";
@@ -13,6 +15,7 @@ const TITLES = {
   components: __TITLE_COMPONENTS__,
   blocks: __TITLE_BLOCKS__,
   compare: __TITLE_COMPARE__,
+  blog: __TITLE_BLOG__,
   component: (c) => `${c.title}: shadcn/ui ${c.title} in Rust for native apps · nsh-shadcn`,
   block: (b) => `${b.title}: a shadcn/ui block in Rust for native apps · nsh-shadcn`,
 };

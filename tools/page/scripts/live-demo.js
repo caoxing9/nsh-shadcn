@@ -101,8 +101,11 @@ function render() {
   } else if (route === "compare") {
     if (changed) $("#view").innerHTML = comparePage();
     document.title = TITLES.compare;
+  } else if (route === "blog") {
+    $("#view").innerHTML = blogPage();
+    document.title = TITLES.blog;
   } else if (!c) {
-    if (changed) showGuide(GUIDES.find((g) => g.id === route));
+    if (changed) showArticle(ARTICLES.find((a) => a.id === route));
   } else {
     $("#view").innerHTML = "";
     document.title = isBlock(c) ? TITLES.block(c) : TITLES.component(c);

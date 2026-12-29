@@ -8,8 +8,8 @@
 .mascot-lids, .mascot-smile { fill: none; stroke: #422006; stroke-width: 2; stroke-linecap: round; }
 .mascot-grin { fill: #7c2d12; }
 .mascot-lids, .mascot-grin { opacity: 0; }
-:is(.star-cta, .star-ask, .star-buddy):is(:hover, :focus-within) .mascot-smile { opacity: 0; }
-:is(.star-cta, .star-ask, .star-buddy):is(:hover, :focus-within) .mascot-grin { opacity: 1; }
+.star-buddy.thankful .mascot-smile, :is(.star-cta, .star-ask, .star-buddy):is(:hover, :focus-within) .mascot-smile { opacity: 0; }
+.star-buddy.thankful .mascot-grin, :is(.star-cta, .star-ask, .star-buddy):is(:hover, :focus-within) .mascot-grin { opacity: 1; }
 
 .spark {
   position: absolute; left: 50%; top: 50%; width: 9px; height: 9px; margin: -4.5px; background: #facc15; opacity: 0;
@@ -46,13 +46,12 @@
 .snore i:nth-child(3) { animation-delay: 1.6s; }
 
 .star-buddy { position: relative; display: inline-flex; }
-.star-buddy .mascot { position: absolute; z-index: 1; left: 12px; top: 100%; width: 34px; height: 34px; margin-top: -9px; }
-.star-buddy:not(.asking) .mascot { display: none; }
+.star-buddy .mascot { position: absolute; z-index: 1; left: 0; top: 100%; width: 34px; height: 34px; margin-top: -9px; }
 .star-buddy .mascot svg { transform-origin: 50% 8%; animation: mascot-swing 9s 3s 4; }
 .star-buddy:is(:hover, :focus-within) .mascot svg { animation: mascot-swing-wide .9s ease-out; }
 .star-buddy .spark { --spark-turn: -1; --spark-reach: 32px; }
-.star-buddy.asking .star-btn { position: relative; }
-.star-buddy.asking .star-btn::before { content: ""; position: absolute; left: 11px; top: 100%; width: 34px; height: 25px; }
+.star-buddy .star-btn { position: relative; }
+.star-buddy .star-btn::before { content: ""; position: absolute; left: -1px; top: 100%; width: 34px; height: 25px; }
 
 @keyframes mascot-swing {
   0%, 14%, 100% { transform: none; }
