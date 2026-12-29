@@ -24,6 +24,10 @@ function starAsk() {
     <a class="btn" href="${REPO}" data-star>${ICON.star} Star on GitHub</a></aside>`;
 }
 
+const headerStar = $(".star-buddy");
+headerStar.insertAdjacentHTML("afterbegin", starMascot());
+headerStar.classList.toggle("asking", !localStorage.getItem(STAR_CLICKED));
+
 const wakeInView = new IntersectionObserver((entries) => {
   for (const { isIntersecting, target } of entries) {
     if (!isIntersecting) continue;
@@ -56,5 +60,7 @@ if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
 }
 
 document.addEventListener("click", (e) => {
-  if (e.target.closest("[data-star]")) localStorage.setItem(STAR_CLICKED, "1");
+  if (!e.target.closest("[data-star]")) return;
+  localStorage.setItem(STAR_CLICKED, "1");
+  headerStar.classList.remove("asking");
 });
