@@ -79,6 +79,9 @@ function render() {
   } else if (route === "components") {
     $("#view").innerHTML = componentsPage();
     document.title = TITLES.components;
+  } else if (route === "blocks") {
+    $("#view").innerHTML = blocksPage();
+    document.title = TITLES.blocks;
   } else if (!c) {
     if (changed) showGuide(GUIDES.find((g) => g.id === route));
   } else {
