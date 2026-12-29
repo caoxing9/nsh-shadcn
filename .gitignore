@@ -5,3 +5,4 @@ site/
 site-web/
 preview/
 __pycache__/
+/visual/

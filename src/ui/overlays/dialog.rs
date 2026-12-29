@@ -169,6 +169,7 @@ pub(crate) fn close_button(
         .label("Close")
         .cursor_pointer()
         .app_class(classes)
+        .hit_slop(crate::touch::corner_button_slop)
         .on_press(move || state.set(false))
         .child(icon(IconName::X).app_class(icon_classes))
 }

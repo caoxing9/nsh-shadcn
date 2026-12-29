@@ -48,6 +48,7 @@ use super::menu_common;
 use crate::cn::cn;
 use crate::icon::{IconName, icon};
 use crate::style::{Style, data, styled};
+use crate::touch;
 
 const ROOT: &str = "w-fit";
 
@@ -193,13 +194,19 @@ pub fn Select(props: SelectProps, cx: Scope<SelectEvents>) -> impl IntoElement {
             .disabled(props.disabled)
             .accessibility_label(props.accessibility_label)
             .popup_class(move || {
-                let content = Style::current().of(CONTENT, &data::SELECT_CONTENT);
-                Some(menu_common::content_classes(content, menu_common::motion(None), content_class.get()))
+                Some(touch::popup_or_sheet(touch::list_is_sheet(), || {
+                    let content = Style::current().of(CONTENT, &data::SELECT_CONTENT);
+                    menu_common::content_classes(content, menu_common::motion(None), content_class.get())
+                }))
             })
             .popup_starting_class(menu_common::PRESENCE)
             .popup_ending_class(menu_common::PRESENCE)
+            .backdrop_class(Some(SharedString::from(touch::SHEET_BACKDROP)))
             .list_class(styled(VIEWPORT, &data::SELECT_VIEWPORT))
-            .item_class(styled(ITEM, &data::SELECT_ITEM))
+            .item_class(move || {
+                let item = Style::current().of(ITEM, &data::SELECT_ITEM);
+                Some(touch::item_or_sheet_item(touch::list_is_sheet(), item))
+            })
             .group_class(styled(LABEL, &data::SELECT_LABEL))
             .render_item(move |entry: &SelectEntry| {
                 view()

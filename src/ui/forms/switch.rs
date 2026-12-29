@@ -17,10 +17,11 @@
 
 use nsh_core::prelude::*;
 
-use super::field::FieldContext;
+use super::field::{FieldContext, control_name};
 use super::state::Controllable;
 use crate::cn::cn;
 use crate::style::{Style, data};
+use crate::touch::control_slop;
 
 const ROOT: &str = "group/switch inline-flex shrink-0 items-center rounded-full border \
     border-transparent shadow-xs transition-all outline-none focus-visible:border-ring \
@@ -116,9 +117,10 @@ pub fn Switch(props: SwitchProps, cx: Scope<SwitchEvent>) -> impl IntoElement {
         field.control(toggle, move || checked.get());
     }
     nsh_base::switch()
+        .hit_slop(control_slop)
         .checked(move || checked.get())
         .disabled(props.disabled)
-        .accessibility_label(props.accessibility_label)
+        .accessibility_label(control_name(props.accessibility_label))
         .on_change(move |_: &bool| toggle())
         .app_class(move || Some(switch_classes(Style::current(), props.size.get()).0))
         .track_class(Some(SharedString::from(TRACK)))

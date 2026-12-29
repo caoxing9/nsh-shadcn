@@ -338,6 +338,7 @@ pub fn NavigationMenuItem(
                 })
                 .trigger(
                     view()
+                        .role(AccessibilityRole::Button)
                         .on_mouse_enter(move |_: &MouseEvent| menu.enter_trigger(id))
                         .on_mouse_leave(move |_: &MouseEvent| menu.leave())
                         .app_class(move || Some(trigger_classes(open())))

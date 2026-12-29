@@ -47,6 +47,58 @@ Two scheduled workflows open issues instead of changing code:
 - **NSH release watch** (daily, `.github/workflows/nsh-release.yml`): `python3 -I tools/nsh_release.py` opens an issue
   once per stable NSH release newer than `Cargo.toml`'s (nightlies and pre-releases are ignored).
 
+## Checks to run by hand
+
+CI does not run these yet.
+
+- **Roles and names**: `cargo test --test accessibility` in `examples/gallery` opens every page, and what 16 triggers open,
+  in NSH's headless engine: whatever takes a press has a role and a name, every input a name or a placeholder. A new
+  page is in it by itself; add its trigger to `OPENED` when it opens something.
+- **Touch in every style**: `cargo test --test phone` in `examples/gallery` plays an iPhone in the headless engine: rows of
+  menus and lists are 44 points tall, and a control's touch area reaches 8 points around it and not past the next one,
+  in New York and the eight styles.
+- **Phones**: `examples/gallery/tests/mobile/` checks safe areas, rows and controls a finger can hit, buttons above the
+  keyboard and the drawer's swipe, on a simulator or an emulator of NSH's own that shows no window
+  (`nsh component add ios` or `android` once):
+
+  ```sh
+  cd examples/gallery && nsh test --target ios --headless tests/mobile/*.test.tsx   # or --target android
+  ```
+- **What a change does to the screenshots**: `tools/visual.py` compares two directories of them, taken by the same kind of
+  machine, and writes the old, the new and the difference side by side. It fails when more than 60 pixels of a page
+  differ by more than 8 of 255; three CI runs of the same code stayed under 20. `--expected FILE` lists the pages a
+  change means to alter. Pages that move (spinner, skeleton, trace, badge; on Linux also empty) are listed, never failed:
+
+  ```sh
+  uv run --no-project --with pillow python -I tools/visual.py BEFORE AFTER --platform macos --out visual
+  ```
+
+  `tools/visual.sh` does it in a CI run, against the screenshots of `main`'s last green run. A display's color profile
+  shifts saturated colors, so compare runs on one display.
+
+## Benchmark
+
+```sh
+cd examples/gallery && cargo bench --bench opening
+```
+
+opens every gallery page and tables of 100 to 10,000 rows 15 times each in NSH's headless engine, and prints the median time
+until the last view is mounted. It measures the components' own work: building views, resolving classes, layout. Text is
+measured approximately and nothing is drawn, so a window adds to it.
+
+On 2026-12-29, on an Apple M5 Pro (64 GB, macOS 27.0, Rust 1.99.1, NSH 0.11.1):
+
+| | Median | Views |
+|---|---:|---:|
+| Data Table, the slowest page | 6.9 ms | 407 |
+| Calendar | 1.6 ms | 398 |
+| Styles | 0.8 ms | 133 |
+| Every other page | 0.6 ms or less | 138 or less |
+| `table_body`, 100 rows of 4 cells | 2.8 ms | 914 |
+| `table_body`, 1,000 rows | 41.3 ms | 9,014 |
+| `table_body`, 10,000 rows | 458 ms | 90,014 |
+| `list` in its place, 100 to 10,000 rows | 1.4 ms | 472 |
+
 ## Releasing
 
 Every release is a 0.1.x patch bump. `python3 tools/version.py 0.1.x` sets the version in `Cargo.toml`, the lock

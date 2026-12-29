@@ -93,15 +93,15 @@ fn choices() -> View {
         .flex_row()
         .items_center()
         .gap_4()
-        .child(choice(ui::checkbox().default_checked(true), "Terms"))
-        .child(choice(ui::switch().default_checked(true), "Wi-Fi"))
-        .child(choice(ui::switch(), "VPN"))
+        .child(choice(ui::checkbox().default_checked(true).accessibility_label(cls("Terms")), "Terms"))
+        .child(choice(ui::switch().default_checked(true).accessibility_label(cls("Wi-Fi")), "Wi-Fi"))
+        .child(choice(ui::switch().accessibility_label(cls("VPN")), "VPN"))
         .child(
             ui::radio_group()
                 .default_value(cls("monthly"))
                 .app_class(cls("flex w-fit flex-row gap-4"))
-                .child(choice(ui::radio_group_item("monthly"), "Monthly"))
-                .child(choice(ui::radio_group_item("yearly"), "Yearly")),
+                .child(choice(ui::radio_group_item("monthly").accessibility_label(cls("Monthly")), "Monthly"))
+                .child(choice(ui::radio_group_item("yearly").accessibility_label(cls("Yearly")), "Yearly")),
         )
 }
 
@@ -135,7 +135,7 @@ fn dialog() -> impl IntoElement {
                         .child(ui::dialog_title("Edit profile"))
                         .child(ui::dialog_description("Make changes to your profile here.")),
                 )
-                .child(field("Username", ui::input().default_value(cls("@shadcn"))))
+                .child(field("Username", ui::input().accessibility_label(cls("Username")).default_value(cls("@shadcn"))))
                 .child(
                     ui::dialog_footer()
                         .child(ui::dialog_close(ui::button("Cancel").outline()))

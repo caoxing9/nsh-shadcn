@@ -32,7 +32,7 @@
 //!   4px`, 12 points, 500, the toast's text color as its background and its
 //!   background as its text, at the end of the row (`margin-left: auto`);
 //! - the toaster: fixed 24 points from its corner (16 below 600 points),
-//!   356 wide.
+//!   356 wide, and clear of a phone's status bar and home indicator.
 //!
 //! Sonner's enter (`translateY(100%)`, transparent, 400 ms) and exit are the
 //! toast's starting and ending looks with a 400 ms transition, and its
@@ -150,27 +150,27 @@ impl ToasterPosition {
     fn classes(self) -> &'static str {
         match self {
             ToasterPosition::TopLeft => {
-                "fixed top-6 left-6 w-[356px] max-[600px]:top-4 max-[600px]:left-4 \
+                "fixed mt-[env(safe-area-inset-top)] top-6 left-6 w-[356px] max-[600px]:top-4 max-[600px]:left-4 \
                  max-[600px]:right-4 max-[600px]:w-auto"
             }
             ToasterPosition::TopCenter => {
-                "fixed top-6 left-1/2 w-[356px] -translate-x-1/2 max-[600px]:top-4 \
+                "fixed mt-[env(safe-area-inset-top)] top-6 left-1/2 w-[356px] -translate-x-1/2 max-[600px]:top-4 \
                  max-[600px]:left-4 max-[600px]:right-4 max-[600px]:w-auto max-[600px]:translate-x-0"
             }
             ToasterPosition::TopRight => {
-                "fixed top-6 right-6 w-[356px] max-[600px]:top-4 max-[600px]:left-4 \
+                "fixed mt-[env(safe-area-inset-top)] top-6 right-6 w-[356px] max-[600px]:top-4 max-[600px]:left-4 \
                  max-[600px]:right-4 max-[600px]:w-auto"
             }
             ToasterPosition::BottomLeft => {
-                "fixed bottom-6 left-6 w-[356px] max-[600px]:bottom-4 max-[600px]:left-4 \
+                "fixed mb-[env(safe-area-inset-bottom)] bottom-6 left-6 w-[356px] max-[600px]:bottom-4 max-[600px]:left-4 \
                  max-[600px]:right-4 max-[600px]:w-auto"
             }
             ToasterPosition::BottomCenter => {
-                "fixed bottom-6 left-1/2 w-[356px] -translate-x-1/2 max-[600px]:bottom-4 \
+                "fixed mb-[env(safe-area-inset-bottom)] bottom-6 left-1/2 w-[356px] -translate-x-1/2 max-[600px]:bottom-4 \
                  max-[600px]:left-4 max-[600px]:right-4 max-[600px]:w-auto max-[600px]:translate-x-0"
             }
             ToasterPosition::BottomRight => {
-                "fixed right-6 bottom-6 w-[356px] max-[600px]:bottom-4 max-[600px]:left-4 \
+                "fixed mb-[env(safe-area-inset-bottom)] right-6 bottom-6 w-[356px] max-[600px]:bottom-4 max-[600px]:left-4 \
                  max-[600px]:right-4 max-[600px]:w-auto"
             }
         }

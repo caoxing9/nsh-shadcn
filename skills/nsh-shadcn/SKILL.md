@@ -123,6 +123,9 @@ export function Rename() {
 - `asChild` triggers are props: `<Dialog trigger={<Button … />}>`.
 - `buttonVariants({ variant, size })`, `badgeVariants(..)`, `toggleVariants(..)` and `navigationMenuTriggerStyle()` give
   the app's own `<View class={…}>` a component's look.
+- Every control has a name for screen readers: inside a `field()`, its `field_label`'s text; elsewhere set
+  `accessibility_label` (`accessibilityLabel`), also on an icon-only `dropdown_menu_trigger`. A resizable group's handle
+  is called "Resize" (`handle_accessibility_label`).
 - Signals, not React state: `const open = signal(false)`, read `open()`, write `open.set(true)`.
 
 ## Blocks

@@ -209,6 +209,7 @@ pub fn InputGroupAddon(props: InputGroupAddonProps, _cx: Scope<NoEvent>) -> impl
     provide_context(addon);
     view()
         .role(AccessibilityRole::Group)
+        .accessible(false)
         .on_press(move || {
             if let Some(control) = group.and_then(|g| g.control.get()) {
                 control.focus();

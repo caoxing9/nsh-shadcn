@@ -31,6 +31,7 @@ use nsh_base::SliderValue;
 use nsh_core::geometry::Axis;
 use nsh_core::prelude::*;
 
+use super::field::control_name;
 use crate::cn::cn;
 
 const ROOT: &str = "relative flex w-full items-center select-none disabled:opacity-50";
@@ -158,7 +159,7 @@ pub fn Slider(props: SliderProps, cx: Scope<SliderEvent>) -> impl IntoElement {
             SliderOrientation::Vertical => Axis::Vertical,
         })
         .disabled(props.disabled)
-        .accessibility_label(props.accessibility_label)
+        .accessibility_label(control_name(props.accessibility_label))
         .on_change(move |value: &SliderValue| cx.emit(SliderEvent::ValueChange(to_values(value))))
         .on_change_end(move |value: &SliderValue| {
             cx.emit(SliderEvent::ValueCommit(to_values(value)))

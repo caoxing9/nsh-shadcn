@@ -2289,10 +2289,12 @@ dependencies = [
  "env_logger",
  "nsh-base",
  "nsh-core",
+ "nsh-engine",
  "nsh-platform-linux",
  "nsh-platform-macos",
  "nsh-platform-windows",
  "nsh-shadcn",
+ "nsh-testing",
 ]
 
 [[package]]
@@ -2590,6 +2592,20 @@ dependencies = [
  "chrono",
  "nsh-base",
  "nsh-core",
+]
+
+[[package]]
+name = "nsh-testing"
+version = "0.11.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "7d91be98c4157fdef93430f861ebd5281373f4871461f788e1e701db7ec3c77d"
+dependencies = [
+ "crossbeam-channel",
+ "log",
+ "nsh-core",
+ "nsh-engine",
+ "regex",
+ "url",
 ]
 
 [[package]]

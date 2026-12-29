@@ -16,17 +16,19 @@
 //! - `flex items-center justify-center` is added: the root is a `<button>`
 //!   in shadcn, which centers its content.
 //! - `border` is `border border-input` already in shadcn.
+//! - On a touch screen it takes presses 8 points around the box.
 //! - Radix's `checked="indeterminate"` is the `indeterminate` prop. It looks
 //!   as shadcn draws it in every style, the unchecked box holding the same
 //!   check mark, and screen readers say it is mixed.
 
 use nsh_core::prelude::*;
 
-use super::field::FieldContext;
+use super::field::{FieldContext, control_name};
 use super::state::Controllable;
 use crate::cn::cn;
 use crate::icon::{IconName, icon};
 use crate::style::{Style, data, styled};
+use crate::touch::control_slop;
 
 const ROOT: &str = "size-4 shrink-0 rounded-[4px] border border-input shadow-xs transition-shadow \
     outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 \
@@ -104,11 +106,12 @@ pub fn Checkbox(props: CheckboxProps, cx: Scope<CheckboxEvent>) -> impl IntoElem
         field.control(toggle, move || checked.get());
     }
     nsh_base::checkbox()
+        .hit_slop(control_slop)
         .checked(move || checked.get())
         .indeterminate(props.indeterminate)
         .disabled(props.disabled)
         .invalid(props.invalid)
-        .accessibility_label(props.accessibility_label)
+        .accessibility_label(control_name(props.accessibility_label))
         .on_change(move |_: &bool| toggle())
         .app_class(move || Some(root_classes(Style::current(), field.is_some_and(|f| f.has_content()))))
         .indicator_class(styled(INDICATOR, &data::CHECKBOX_INDICATOR))

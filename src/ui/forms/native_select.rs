@@ -34,9 +34,11 @@
 use nsh_base::SelectItem;
 use nsh_core::prelude::*;
 
+use super::field::control_name;
 use super::state::Controllable;
 use crate::cn::cn;
 use crate::icon::{IconName, icon};
+use crate::touch;
 
 const WRAPPER: &str = "group/native-select relative w-fit";
 const SELECT: &str = "h-9 w-full min-w-0 rounded-md border border-input bg-transparent px-3 py-2 \
@@ -163,7 +165,7 @@ pub fn NativeSelect(props: NativeSelectProps, cx: Scope<NativeSelectEvent>) -> i
         .items(options)
         .value(move || Some(value.get()))
         .disabled(props.disabled)
-        .accessibility_label(props.accessibility_label)
+        .accessibility_label(control_name(props.accessibility_label))
         .on_change(move |next: &Option<SharedString>| {
             if let Some(next) = next {
                 value.set(next.clone());
@@ -180,8 +182,11 @@ pub fn NativeSelect(props: NativeSelectProps, cx: Scope<NativeSelectEvent>) -> i
                 },
             ]))
         })
-        .popup_class(Some(SharedString::from(POPUP)))
-        .item_class(Some(SharedString::from(OPTION)))
+        .popup_class(move || {
+            Some(touch::popup_or_sheet(touch::list_is_sheet(), || SharedString::from(POPUP)))
+        })
+        .backdrop_class(Some(SharedString::from(touch::SHEET_BACKDROP)))
+        .item_class(move || Some(touch::item_or_sheet_item(touch::list_is_sheet(), OPTION)))
         .group_class(Some(SharedString::from(GROUP)))
         .trigger(trigger)
 }

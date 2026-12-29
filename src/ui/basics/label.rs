@@ -47,6 +47,7 @@ pub enum LabelEvent {
 pub fn Label(props: LabelProps, cx: Scope<LabelEvent>) -> impl IntoElement {
     let label = props.text;
     view()
+        .accessible(false)
         .app_class(move || cls(label_classes(props.disabled.get())))
         .on_press(move || {
             if !props.disabled.get_untracked() {

@@ -78,6 +78,9 @@ pub struct ResizablePanelGroupProps {
     /// A grip on each handle (shadcn's `withHandle`).
     #[prop(default)]
     pub with_handle: Prop<bool>,
+    /// What screen readers call each handle.
+    #[prop(default = SharedString::from("Resize"))]
+    pub handle_accessibility_label: Prop<SharedString>,
     /// No drags.
     #[prop(default)]
     pub disabled: Prop<bool>,
@@ -108,6 +111,7 @@ pub fn ResizablePanelGroup(
             ResizableOrientation::Vertical => Axis::Vertical,
         })
         .disabled(props.disabled)
+        .handle_accessibility_label(move || Some(props.handle_accessibility_label.get()))
         .handle_class(Some(SharedString::from(handle_classes(orientation))))
         .render_handle(move |_: &ResizeHandleContext| {
             dynamic(move || {

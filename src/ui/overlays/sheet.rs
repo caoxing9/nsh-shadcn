@@ -9,6 +9,8 @@
 //!
 //! The classes are shadcn's, word for word, except:
 //!
+//! - `pt-`/`pb-[env(safe-area-inset-*)]` keep the content clear of a phone's
+//!   status bar and home indicator; they are zero elsewhere.
 //! - `border-l` / `-r` / `-t` / `-b` name their color (`border-border`).
 //! - The `data-[state=…]:animate-* slide-* duration-*` classes are
 //!   tw-animate-css's: the panel's slide and the overlay's fade are
@@ -57,11 +59,19 @@ impl SheetSide {
     fn classes(self) -> &'static str {
         match self {
             SheetSide::Right => {
-                "inset-y-0 right-0 h-full w-3/4 border-l border-border sm:max-w-sm"
+                "inset-y-0 right-0 h-full w-3/4 border-l border-border sm:max-w-sm \
+                 pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)]"
             }
-            SheetSide::Left => "inset-y-0 left-0 h-full w-3/4 border-r border-border sm:max-w-sm",
-            SheetSide::Top => "inset-x-0 top-0 h-auto border-b border-border",
-            SheetSide::Bottom => "inset-x-0 bottom-0 h-auto border-t border-border",
+            SheetSide::Left => {
+                "inset-y-0 left-0 h-full w-3/4 border-r border-border sm:max-w-sm \
+                 pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)]"
+            }
+            SheetSide::Top => {
+                "inset-x-0 top-0 h-auto border-b border-border pt-[env(safe-area-inset-top)]"
+            },
+            SheetSide::Bottom => {
+                "inset-x-0 bottom-0 h-auto border-t border-border pb-[env(safe-area-inset-bottom)]"
+            },
         }
     }
 }
@@ -73,10 +83,19 @@ const CLOSE: &str = "absolute top-4 right-4 rounded-xs opacity-70 ring-offset-ba
     transition-opacity hover:opacity-100 focus:ring-2 focus:ring-ring focus:ring-offset-2 \
     focus:outline-hidden disabled:pointer-events-none";
 
+const CLOSE_UNDER_STATUS_BAR: &str = "mt-[env(safe-area-inset-top)]";
+
 const HEADER: &str = "flex flex-col gap-1.5 p-4";
 const FOOTER: &str = "mt-auto flex flex-col gap-2 p-4";
 const TITLE: &str = "font-semibold text-foreground";
 const DESCRIPTION: &str = "text-sm text-muted-foreground";
+
+fn close_classes(side: SheetSide) -> SharedString {
+    cn([
+        CLOSE,
+        if side == SheetSide::Bottom { "" } else { CLOSE_UNDER_STATUS_BAR },
+    ])
+}
 
 pub(crate) fn panel(
     state: OpenContext,
@@ -178,7 +197,14 @@ pub fn SheetContent(props: SheetContentProps) -> impl IntoElement {
             props
                 .show_close_button
                 .get()
-                .then(|| close_button(|| Some(CLOSE.into()), || Some("size-4".into()), closer.clone()).into_element())
+                .then(|| {
+                    close_button(
+                        move || Some(close_classes(props.side.get())),
+                        || Some("size-4".into()),
+                        closer.clone(),
+                    )
+                    .into_element()
+                })
         },
     )
 }
@@ -275,7 +301,7 @@ mod tests {
                 OVERLAY,
                 CONTENT,
                 side.classes(),
-                CLOSE,
+                &*close_classes(side),
                 HEADER,
                 FOOTER,
                 TITLE,

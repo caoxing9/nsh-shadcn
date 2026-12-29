@@ -9,6 +9,8 @@
 //!
 //! The classes are shadcn's, word for word, except:
 //!
+//! - `pt-`/`pb-[env(safe-area-inset-*)]` keep the content clear of a phone's
+//!   status bar and home indicator; they are zero elsewhere.
 //! - `border-t` / `-b` / `-l` / `-r` name their color (`border-border`).
 //! - `data-[vaul-drawer-direction=…]:` and
 //!   `group-data-[vaul-drawer-direction=…]/drawer-content:` select on the
@@ -62,15 +64,21 @@ impl DrawerDirection {
     fn classes(self) -> &'static str {
         match self {
             DrawerDirection::Top => {
-                "inset-x-0 top-0 mb-24 max-h-[80%] rounded-b-lg border-b border-border"
+                "inset-x-0 top-0 mb-24 max-h-[80%] rounded-b-lg border-b border-border \
+                 pt-[env(safe-area-inset-top)]"
             }
             DrawerDirection::Bottom => {
-                "inset-x-0 bottom-0 mt-24 max-h-[80%] rounded-t-lg border-t border-border"
+                "inset-x-0 bottom-0 mt-24 max-h-[80%] rounded-t-lg border-t border-border \
+                 pb-[env(safe-area-inset-bottom)]"
             }
             DrawerDirection::Right => {
-                "inset-y-0 right-0 w-3/4 border-l border-border sm:max-w-sm"
+                "inset-y-0 right-0 w-3/4 border-l border-border sm:max-w-sm \
+                 pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)]"
             }
-            DrawerDirection::Left => "inset-y-0 left-0 w-3/4 border-r border-border sm:max-w-sm",
+            DrawerDirection::Left => {
+                "inset-y-0 left-0 w-3/4 border-r border-border sm:max-w-sm \
+                 pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)]"
+            }
         }
     }
 
