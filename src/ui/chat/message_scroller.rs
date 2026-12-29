@@ -731,15 +731,6 @@ pub fn MessageScrollerButton(props: MessageScrollerButtonProps) -> impl IntoElem
         )
 }
 
-pub(crate) fn register(registry: &mut Registry) {
-    registry.register::<MessageScrollerProvider>();
-    registry.register::<MessageScroller>();
-    registry.register::<MessageScrollerViewport>();
-    registry.register::<MessageScrollerContent>();
-    registry.register::<MessageScrollerItem>();
-    registry.register::<MessageScrollerButton>();
-}
-
 #[cfg(test)]
 mod tests {
     use super::*;

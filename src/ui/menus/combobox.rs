@@ -215,10 +215,6 @@ fn all_classes() -> Vec<String> {
     .collect()
 }
 
-pub(crate) fn register(registry: &mut Registry) {
-    registry.register::<Combobox>();
-}
-
 #[cfg(test)]
 mod tests {
     #[test]

@@ -265,10 +265,6 @@ pub fn Select(props: SelectProps, cx: Scope<SelectEvents>) -> impl IntoElement {
     )
 }
 
-pub(crate) fn register(registry: &mut Registry) {
-    registry.register::<Select>();
-}
-
 #[cfg(test)]
 mod tests {
     use nsh_testing::{Headless, windowed_root};

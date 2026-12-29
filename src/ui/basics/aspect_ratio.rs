@@ -30,10 +30,6 @@ pub fn AspectRatio(props: AspectRatioProps, _cx: Scope<NoEvent>) -> impl IntoEle
         .child(props.children)
 }
 
-pub(crate) fn register(registry: &mut Registry) {
-    registry.register::<AspectRatio>();
-}
-
 #[cfg(test)]
 mod tests {
     use super::*;

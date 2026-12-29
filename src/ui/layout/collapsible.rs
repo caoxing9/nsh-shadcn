@@ -163,13 +163,6 @@ pub fn CollapsibleContent(props: CollapsibleContentProps, _cx: Scope<NoEvent>) -
         )
 }
 
-pub(crate) fn register(registry: &mut Registry) {
-    registry
-        .register::<Collapsible>()
-        .register::<CollapsibleTrigger>()
-        .register::<CollapsibleContent>();
-}
-
 #[cfg(test)]
 mod tests {
     use super::*;

@@ -286,10 +286,6 @@ pub fn Calendar(props: CalendarProps, cx: Scope<CalendarEvent>) -> impl IntoElem
         .app_class(Some(SharedString::from(ROOT)))
 }
 
-pub(crate) fn register(registry: &mut Registry) {
-    registry.register::<Calendar>();
-}
-
 #[cfg(test)]
 mod tests {
     use super::*;

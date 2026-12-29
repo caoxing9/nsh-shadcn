@@ -154,10 +154,6 @@ pub fn ScrollBar(props: ScrollBarProps, _cx: Scope<NoEvent>) -> impl IntoElement
         .app_class(Some(bar_classes(orientation)))
 }
 
-pub(crate) fn register(registry: &mut Registry) {
-    registry.register::<ScrollArea>().register::<ScrollBar>();
-}
-
 #[cfg(test)]
 mod tests {
     use super::*;

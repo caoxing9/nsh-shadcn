@@ -192,10 +192,6 @@ impl ToggleElement {
     }
 }
 
-pub(crate) fn register(registry: &mut Registry) {
-    registry.register::<Toggle>();
-}
-
 #[cfg(test)]
 mod tests {
     use super::*;

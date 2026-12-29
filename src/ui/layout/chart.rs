@@ -538,13 +538,6 @@ pub fn chart_line(key: impl Into<SharedString>, color: &str) -> nsh_base::plot::
         .app_class(Some(SharedString::from(format!("{} stroke-2", color_class("stroke", color)))))
 }
 
-pub(crate) fn register(registry: &mut Registry) {
-    registry
-        .register::<ChartContainer>()
-        .register::<ChartTooltipContent>()
-        .register::<ChartLegendContent>();
-}
-
 #[cfg(test)]
 mod tests {
     use super::*;

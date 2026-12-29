@@ -57,7 +57,3 @@ pub fn use_direction() -> Direction {
         None => Direction::Ltr,
     }
 }
-
-pub(crate) fn register(registry: &mut Registry) {
-    registry.register::<DirectionProvider>();
-}

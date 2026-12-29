@@ -145,10 +145,6 @@ pub fn InputOtp(props: InputOtpProps, cx: Scope<InputOtpEvent>) -> impl IntoElem
         .child(separators)
 }
 
-pub(crate) fn register(registry: &mut Registry) {
-    registry.register::<InputOtp>();
-}
-
 #[cfg(test)]
 mod tests {
     use super::*;

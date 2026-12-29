@@ -156,12 +156,6 @@ pub fn ResizablePanel(props: ResizablePanelProps, _cx: Scope<NoEvent>) -> impl I
         .child(props.children)
 }
 
-pub(crate) fn register(registry: &mut Registry) {
-    registry
-        .register::<ResizablePanelGroup>()
-        .register::<ResizablePanel>();
-}
-
 #[cfg(test)]
 mod tests {
     use super::*;

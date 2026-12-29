@@ -399,15 +399,6 @@ pub fn InputGroupTextarea(props: InputProps, cx: Scope<InputEvent>) -> impl Into
     })
 }
 
-pub(crate) fn register(registry: &mut Registry) {
-    registry.register::<InputGroup>();
-    registry.register::<InputGroupAddon>();
-    registry.register::<InputGroupButton>();
-    registry.register::<InputGroupText>();
-    registry.register::<InputGroupInput>();
-    registry.register::<InputGroupTextarea>();
-}
-
 #[cfg(test)]
 mod tests {
     use super::*;

@@ -62,10 +62,6 @@ impl SeparatorElement {
     }
 }
 
-pub(crate) fn register(registry: &mut Registry) {
-    registry.register::<Separator>();
-}
-
 #[cfg(test)]
 mod tests {
     use super::*;

@@ -361,15 +361,3 @@ pub fn DropdownMenuSub(props: DropdownMenuSubProps, cx: Scope<NoEvent>) -> impl 
         props.children,
     )
 }
-
-pub(crate) fn register(registry: &mut Registry) {
-    registry.register::<DropdownMenu>();
-    registry.register::<DropdownMenuTrigger>();
-    registry.register::<DropdownMenuItem>();
-    registry.register::<DropdownMenuCheckboxItem>();
-    registry.register::<DropdownMenuRadioItem>();
-    registry.register::<DropdownMenuLabel>();
-    registry.register::<DropdownMenuSeparator>();
-    registry.register::<DropdownMenuShortcut>();
-    registry.register::<DropdownMenuSub>();
-}

@@ -60,10 +60,6 @@ pub fn Label(props: LabelProps, cx: Scope<LabelEvent>) -> impl IntoElement {
         .child(props.children)
 }
 
-pub(crate) fn register(registry: &mut Registry) {
-    registry.register::<Label>();
-}
-
 #[cfg(test)]
 mod tests {
     use super::*;

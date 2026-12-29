@@ -75,6 +75,6 @@ impl Variants {
     }
 }
 
-pub(crate) fn register(registry: &mut Registry) {
+pub(crate) fn register_modules(registry: &mut Registry) {
     registry.module::<Variants>();
 }

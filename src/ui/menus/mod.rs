@@ -1,7 +1,6 @@
 //! The menus family of components. Each component is one file in this
-//! directory; this module declares them, re-exports their public API (types
-//! and constructors, which the crate root re-exports in turn) and registers
-//! them for TSX.
+//! directory; this module declares them and re-exports their public API
+//! (types and constructors, which the crate root re-exports in turn).
 
 use nsh_core::prelude::*;
 
@@ -202,14 +201,4 @@ pub fn navigation_menu_link() -> NavigationMenuLinkElement {
 /// The arrow under a navigation menu's open item, last in its list.
 pub fn navigation_menu_indicator() -> NavigationMenuIndicatorElement {
     navigation_menu::navigation_menu_indicator()
-}
-
-pub(crate) fn register(registry: &mut Registry) {
-    dropdown_menu::register(registry);
-    context_menu::register(registry);
-    menubar::register(registry);
-    select::register(registry);
-    combobox::register(registry);
-    command::register(registry);
-    navigation_menu::register(registry);
 }

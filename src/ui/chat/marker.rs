@@ -178,12 +178,6 @@ impl MarkerElement {
     }
 }
 
-pub(crate) fn register(registry: &mut Registry) {
-    registry.register::<Marker>();
-    registry.register::<MarkerIcon>();
-    registry.register::<MarkerContent>();
-}
-
 #[cfg(test)]
 mod tests {
     use super::*;

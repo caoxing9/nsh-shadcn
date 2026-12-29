@@ -1,7 +1,6 @@
 //! The overlays family of components. Each component is one file in this
-//! directory; this module declares them, re-exports their public API (types
-//! and constructors, which the crate root re-exports in turn) and registers
-//! them for TSX.
+//! directory; this module declares them and re-exports their public API
+//! (types and constructors, which the crate root re-exports in turn).
 //!
 //! The roots of the modal overlays (`Dialog`, `AlertDialog`, `Sheet`,
 //! `Drawer`) keep the open state their parts find through context
@@ -261,13 +260,6 @@ pub fn toaster() -> ToasterElement {
     sonner::toaster()
 }
 
-pub(crate) fn register(registry: &mut Registry) {
-    dialog::register(registry);
-    alert_dialog::register(registry);
-    sheet::register(registry);
-    drawer::register(registry);
-    popover::register(registry);
-    hover_card::register(registry);
-    tooltip::register(registry);
-    sonner::register(registry);
+pub(crate) fn register_modules(registry: &mut Registry) {
+    sonner::register_modules(registry);
 }

@@ -245,12 +245,6 @@ pub fn ButtonGroupSeparator(
         })))
 }
 
-pub(crate) fn register(registry: &mut Registry) {
-    registry.register::<ButtonGroup>();
-    registry.register::<ButtonGroupText>();
-    registry.register::<ButtonGroupSeparator>();
-}
-
 #[cfg(test)]
 mod tests {
     use super::*;

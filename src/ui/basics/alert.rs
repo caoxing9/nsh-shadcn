@@ -219,12 +219,6 @@ pub fn AlertDescription(props: AlertDescriptionProps, _cx: Scope<NoEvent>) -> im
         .child(props.children)
 }
 
-pub(crate) fn register(registry: &mut Registry) {
-    registry.register::<Alert>();
-    registry.register::<AlertTitle>();
-    registry.register::<AlertDescription>();
-}
-
 #[cfg(test)]
 mod tests {
     use super::*;

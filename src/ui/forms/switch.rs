@@ -127,10 +127,6 @@ pub fn Switch(props: SwitchProps, cx: Scope<SwitchEvent>) -> impl IntoElement {
         .thumb_class(move || Some(switch_classes(Style::current(), props.size.get()).1))
 }
 
-pub(crate) fn register(registry: &mut Registry) {
-    registry.register::<Switch>();
-}
-
 #[cfg(test)]
 mod tests {
     use super::*;

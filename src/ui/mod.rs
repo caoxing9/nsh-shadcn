@@ -14,13 +14,8 @@ mod variants;
 
 use nsh_core::prelude::*;
 
-pub(crate) fn register(registry: &mut Registry) {
-    button::register(registry);
-    basics::register(registry);
-    forms::register(registry);
-    overlays::register(registry);
-    menus::register(registry);
-    layout::register(registry);
-    chat::register(registry);
-    variants::register(registry);
+pub(crate) fn register_modules(registry: &mut Registry) {
+    forms::register_modules(registry);
+    overlays::register_modules(registry);
+    variants::register_modules(registry);
 }

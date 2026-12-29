@@ -142,10 +142,6 @@ pub(crate) fn select_checkbox(
         .into_element()
 }
 
-pub(crate) fn register(registry: &mut Registry) {
-    registry.register::<Checkbox>();
-}
-
 #[cfg(test)]
 mod tests {
     use super::*;

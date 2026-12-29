@@ -300,10 +300,6 @@ impl ButtonElement {
     }
 }
 
-pub(crate) fn register(registry: &mut Registry) {
-    registry.register::<Button>();
-}
-
 #[cfg(test)]
 mod tests {
     use super::*;

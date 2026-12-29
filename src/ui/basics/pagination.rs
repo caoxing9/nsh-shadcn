@@ -193,16 +193,6 @@ pub fn PaginationEllipsis(
         .child(icon(IconName::Ellipsis).app_class(cls(ICON)))
 }
 
-pub(crate) fn register(registry: &mut Registry) {
-    registry.register::<Pagination>();
-    registry.register::<PaginationContent>();
-    registry.register::<PaginationItem>();
-    registry.register::<PaginationLink>();
-    registry.register::<PaginationPrevious>();
-    registry.register::<PaginationNext>();
-    registry.register::<PaginationEllipsis>();
-}
-
 #[cfg(test)]
 mod tests {
     use super::*;

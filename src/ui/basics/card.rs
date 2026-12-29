@@ -129,16 +129,6 @@ pub fn CardFooter(props: CardPartProps, _cx: Scope<NoEvent>) -> impl IntoElement
     view().app_class(styled(FOOTER, &data::CARD_FOOTER)).child(props.children)
 }
 
-pub(crate) fn register(registry: &mut Registry) {
-    registry.register::<Card>();
-    registry.register::<CardHeader>();
-    registry.register::<CardTitle>();
-    registry.register::<CardDescription>();
-    registry.register::<CardAction>();
-    registry.register::<CardContent>();
-    registry.register::<CardFooter>();
-}
-
 #[cfg(test)]
 mod tests {
     use super::*;

@@ -1,7 +1,7 @@
 //! The chat family of components: shadcn/ui's newest parts for AI chat
 //! transcripts. Each component is one file in this directory; this module
-//! declares them, re-exports their public API (types and constructors,
-//! which the crate root re-exports in turn) and registers them for TSX.
+//! declares them and re-exports their public API (types and constructors,
+//! which the crate root re-exports in turn).
 //!
 //! They compose as shadcn's do: a [`MessageScroller`] of rows, each a
 //! [`Message`] (an avatar beside [`Bubble`]s and [`Attachment`]s, a header,
@@ -430,17 +430,4 @@ pub fn questionnaire_submit() -> QuestionnaireSubmitElement {
 /// Lays its content out in `direction`: `direction_provider(Direction::Rtl)`.
 pub fn direction_provider(direction: Direction) -> DirectionProviderElement {
     direction::direction_provider().direction(direction)
-}
-
-pub(crate) fn register(registry: &mut Registry) {
-    message::register(registry);
-    bubble::register(registry);
-    attachment::register(registry);
-    marker::register(registry);
-    message_scroller::register(registry);
-    direction::register(registry);
-    trace::register(registry);
-    questionnaire::register(registry);
-    markdown::register(registry);
-    code_block::register(registry);
 }

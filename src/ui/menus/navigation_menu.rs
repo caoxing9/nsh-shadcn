@@ -452,14 +452,6 @@ pub fn NavigationMenuLink(
         .child(props.children)
 }
 
-pub(crate) fn register(registry: &mut Registry) {
-    registry.register::<NavigationMenu>();
-    registry.register::<NavigationMenuList>();
-    registry.register::<NavigationMenuItem>();
-    registry.register::<NavigationMenuLink>();
-    registry.register::<NavigationMenuIndicator>();
-}
-
 #[cfg(test)]
 mod tests {
     use super::*;

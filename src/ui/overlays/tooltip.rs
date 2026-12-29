@@ -136,11 +136,6 @@ pub fn TooltipContent(props: TooltipContentProps) -> impl IntoElement {
         }))
 }
 
-pub(crate) fn register(registry: &mut Registry) {
-    registry.register::<Tooltip>();
-    registry.register::<TooltipContent>();
-}
-
 #[cfg(test)]
 mod tests {
     use super::*;

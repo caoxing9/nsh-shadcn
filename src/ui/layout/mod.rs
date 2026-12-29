@@ -1,7 +1,6 @@
 //! The layout family of components. Each component is one file in this
-//! directory; this module declares them, re-exports their public API (types
-//! and constructors, which the crate root re-exports in turn) and registers
-//! them for TSX.
+//! directory; this module declares them and re-exports their public API
+//! (types and constructors, which the crate root re-exports in turn).
 
 use nsh_core::prelude::*;
 
@@ -334,16 +333,4 @@ pub fn sidebar_menu_badge(label: impl Into<SharedString>) -> SidebarMenuBadgeEle
 /// An item of a [`SidebarMenu`] that loads.
 pub fn sidebar_menu_skeleton() -> SidebarMenuSkeletonElement {
     sidebar::sidebar_menu_skeleton()
-}
-
-pub(crate) fn register(registry: &mut Registry) {
-    tabs::register(registry);
-    accordion::register(registry);
-    collapsible::register(registry);
-    scroll_area::register(registry);
-    resizable::register(registry);
-    carousel::register(registry);
-    calendar::register(registry);
-    chart::register(registry);
-    sidebar::register(registry);
 }
