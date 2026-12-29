@@ -149,8 +149,25 @@ icon (a picture, a spinner). Never draw an icon with an emoji or a character.
 - Select, Combobox and Command take `items` as data. Draw a row with `.render_item(|entry: &SelectEntry| ..)`
   (`renderItem={(entry) => …}`): the row keeps its check and states, Select's trigger shows the chosen item so too.
   Command's entry is `CommandEntry`.
-- A table of hundreds of rows or more: NSH's `list(count, |at| table_row()..)` (TSX `<List>`) in `table_body`'s place,
+- A table that sorts, selects, resizes or has hundreds of rows: `data_table(state, rows, columns)`, `state` a signal of
+  `DataTableState` (`.without_pages()` to scroll through all), `rows` a signal of `Vec<impl DataTableRow>`, `columns`
+  `DataTableColumn::new("email", "Email").size(200.0).sortable().pinned(ColumnPin::Left).render_cell(|cell| ..)`;
+  `.selectable(true)`, and a height (`h-[400px]`). TSX: `<DataTable columns data sorting onSortingChange … />`, whose app
+  sorts the rows itself.
+- Rows it cannot draw: NSH's `list(count, |at| table_row()..)` (TSX `<List>`) in `table_body`'s place,
   `.app_class("flex-1")`, in a table with a height (`h-[400px]`). `table_body` makes every row at once.
+
+## Forms
+
+- `use_form(values)` keeps a struct of values and their errors: `.rule("email", |v| validate::required(&v.email, ".."))`
+  (`validate::{required, email, min_length, max_length}`, or any closure giving `Option<SharedString>`),
+  `.validate_on(ValidateOn::Blur)`. Wire a Field with `form.with(..)`, `form.set("email", |v| ..)`, `form.blur("email")`,
+  `form.invalid("email")` and `form.field_error("email")`; `form.submit(|v| ..)` runs only when every rule passes, and
+  `form.set_error(..)` shows a server's answer.
+- TSX: values in signals, `validate(value, { required, email, minLength: { length, message } })` gives `FieldError`'s
+  `errors`; mount it with `<If when={errors().length > 0}>`.
+- A checkbox over a group of others is `.indeterminate(move || some.get() && !all.get())` (`indeterminate={…}`), not
+  Radix's `checked="indeterminate"`.
 
 ## Classes
 
@@ -177,8 +194,8 @@ shadcn's styles, over any theme: `nsh_shadcn::style::Style::{Vega, Nova, Maia, L
 `Style::NewYork`, the default. `Style::Nova.apply()` in `App`'s body or a listener; in TSX `setStyle("nova")`.
 
 Only these follow it: Button, Input, Textarea, Card, Badge, Checkbox, Switch, Radio Group, Select, Tabs, Dialog,
-Dropdown Menu, Popover, Tooltip, Alert, Pagination, Carousel's arrows and Collapsible's trigger. The rest keep New
-York's look: tell the user before you pick a style for an app that uses others (Sheet, Field, Table, Sidebar, …).
+Dropdown Menu, Popover, Tooltip, Alert, Pagination, Carousel's arrows, Collapsible's trigger, and Data Table's
+checkboxes and sort buttons. The rest keep New York's look: tell the user before you pick a style for an app that uses others (Sheet, Field, Table, Sidebar, …).
 Classes of the app's own that assume New York's sizes (`h-9`, `px-6`) do not follow. `button_variants(..)`,
 `badge_variants(..)`, `input_classes()` and `textarea_classes()` are the style's: read them in a closure
 (`.app_class(move || Some(button_variants(..)))`). Sera shows labels in capitals, and a test's `press("Save")` on text

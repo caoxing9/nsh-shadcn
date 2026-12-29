@@ -85,6 +85,15 @@ The code has no comments. These are the choices a name cannot explain; do not un
 - **A chart's band cursor is behind the bars and its line cursor over them**, as recharts draws them.
 - **Spinners and skeletons move in screenshots**: NSH on macOS animates them under reduced motion too, so they differ
   from the reference from run to run.
+- **An indeterminate checkbox shows the check mark on an unfilled box**, not a dash: shadcn's indicator is a check for
+  Radix's `indeterminate` too, and only the checked state fills the box, in New York and in the eight styles.
+- **A data table is `nsh_base`'s `DataTable`, not NSH's `list`**: it makes only the columns in view too, and has the
+  resize handles and the pinned columns. Each column gives it the width it was first mounted with, and later widths go
+  through `set_column_width` (`basics/data_table/widths.rs`): changed columns draw the header anew, which would end the
+  drag that changed them at its first step.
+- **A form's `field_error` is mounted only while there is an error**: an empty view still takes a gap in its Field.
+- **The gallery scrolls two pages in a bare window** (`TALLER_THAN_THE_WINDOW`): what the reference shows comes first, and
+  what this library adds is under it, out of the screenshot.
 - **A style is set under a detached owner** (`Style::apply`): an app picks its style in `App`'s body, where NSH warns
   about a write. No body reads the style, only the bindings do. The last style applied is kept in an atomic too:
   `buttonVariants` from JS runs outside the reactive runtime, where there is no signal to read.
