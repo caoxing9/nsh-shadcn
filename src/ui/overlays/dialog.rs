@@ -36,9 +36,10 @@
 use nsh_core::prelude::*;
 
 use super::open::{OpenContext, close, trigger};
-#[cfg(test)]
 use crate::cn::cn;
 use crate::icon::{IconName, icon};
+use crate::style::{Style, data, styled};
+use crate::ui::button::{ButtonSize, ButtonVariant, button_classes_in};
 
 pub(crate) const OVERLAY: &str = "fixed inset-0 z-50 bg-black/50";
 
@@ -61,6 +62,7 @@ pub(crate) fn modal(
     state: OpenContext,
     role: AccessibilityRole,
     overlay_closes: bool,
+    overlay: impl Fn() -> Option<SharedString> + Clone + 'static,
     content: Prop<Children>,
 ) -> AnyElement {
     let shown = state.clone();
@@ -71,6 +73,7 @@ pub(crate) fn modal(
             let description = state.description;
             let cancel = state.clone();
             let press = state.clone();
+            let overlay = overlay.clone();
             nsh_base::dialog()
                 .role(role)
                 .animation(ModalAnimation::Fade)
@@ -81,7 +84,7 @@ pub(crate) fn modal(
                 .flex_1()
                 .child(
                     view()
-                        .app_class(Some(SharedString::from(OVERLAY)))
+                        .app_class(overlay)
                         .focusable(false)
                         .on_press(move || {
                             if overlay_closes {
@@ -135,7 +138,7 @@ pub fn Dialog(props: DialogProps, cx: Scope<DialogEvent>) -> impl IntoElement {
     .provide();
     view()
         .child(trigger(props.trigger, state.clone()))
-        .child(modal(state, AccessibilityRole::Dialog, true, props.children))
+        .child(modal(state, AccessibilityRole::Dialog, true, styled(OVERLAY, &data::DIALOG_OVERLAY), props.children))
 }
 
 /// The props of [`DialogContent`].
@@ -148,14 +151,26 @@ pub struct DialogContentProps {
     pub children: Prop<Children>,
 }
 
-pub(crate) fn close_button(classes: &'static str, state: OpenContext) -> View {
+fn close_classes(style: Style) -> SharedString {
+    if style.is_new_york() {
+        return CLOSE.into();
+    }
+    let button = button_classes_in(style, ButtonVariant::Ghost, ButtonSize::IconSm, false);
+    cn([&button, style.of("", &data::DIALOG_CLOSE)])
+}
+
+pub(crate) fn close_button(
+    classes: impl Fn() -> Option<SharedString> + 'static,
+    icon_classes: impl Fn() -> Option<SharedString> + 'static,
+    state: OpenContext,
+) -> View {
     view()
         .role(AccessibilityRole::Button)
         .label("Close")
         .cursor_pointer()
-        .app_class(Some(SharedString::from(classes)))
+        .app_class(classes)
         .on_press(move || state.set(false))
-        .child(icon(IconName::X).app_class(Some(SharedString::from("size-4"))))
+        .child(icon(IconName::X).app_class(icon_classes))
 }
 
 /// shadcn's DialogContent: the card in the middle of the window.
@@ -163,11 +178,17 @@ pub(crate) fn close_button(classes: &'static str, state: OpenContext) -> View {
 pub fn DialogContent(props: DialogContentProps) -> impl IntoElement {
     let state = OpenContext::of("DialogContent");
     view()
-        .app_class(Some(SharedString::from(CONTENT)))
+        .app_class(styled(CONTENT, &data::DIALOG_CONTENT))
         .child(props.children)
         .child(when(
             move || props.show_close_button.get(),
-            move || close_button(CLOSE, state.clone()),
+            move || {
+                close_button(
+                    || Some(close_classes(Style::current())),
+                    || Some(ButtonSize::IconSm.icon_class()),
+                    state.clone(),
+                )
+            },
         ))
 }
 
@@ -181,7 +202,7 @@ pub struct DialogHeaderProps {
 /// shadcn's DialogHeader: the title over the description.
 #[component]
 pub fn DialogHeader(props: DialogHeaderProps) -> impl IntoElement {
-    view().app_class(Some(SharedString::from(HEADER))).child(props.children)
+    view().app_class(styled(HEADER, &data::DIALOG_HEADER)).child(props.children)
 }
 
 /// The props of [`DialogFooter`].
@@ -200,7 +221,7 @@ pub struct DialogFooterProps {
 pub fn DialogFooter(props: DialogFooterProps) -> impl IntoElement {
     let state = OpenContext::of("DialogFooter");
     view()
-        .app_class(Some(SharedString::from(FOOTER)))
+        .app_class(styled(FOOTER, &data::DIALOG_FOOTER))
         .child(props.children)
         .child(when(
             move || props.show_close_button.get(),
@@ -222,7 +243,7 @@ pub struct DialogTitleProps {
 #[component]
 pub fn DialogTitle(props: DialogTitleProps) -> impl IntoElement {
     OpenContext::of("DialogTitle").register_title(move || Some(props.text.get()));
-    text(props.text).app_class(Some(SharedString::from(TITLE)))
+    text(props.text).app_class(styled(TITLE, &data::DIALOG_TITLE))
 }
 
 /// shadcn's DialogDescription: muted text under the title, the dialog's
@@ -230,7 +251,7 @@ pub fn DialogTitle(props: DialogTitleProps) -> impl IntoElement {
 #[component]
 pub fn DialogDescription(props: DialogTitleProps) -> impl IntoElement {
     OpenContext::of("DialogDescription").register_description(move || Some(props.text.get()));
-    text(props.text).app_class(Some(SharedString::from(DESCRIPTION)))
+    text(props.text).app_class(styled(DESCRIPTION, &data::DIALOG_DESCRIPTION))
 }
 
 /// The props of [`DialogClose`].
@@ -266,7 +287,10 @@ pub(crate) fn register(registry: &mut Registry) {
 mod tests {
     #[test]
     fn every_class_is_known_to_nsh() {
-        let unknown = crate::cn::unknown_classes(&super::all_classes());
-        assert!(unknown.is_empty(), "classes NSH does not know: {unknown:?}");
+        let closes = crate::style::Style::ALL.map(super::close_classes);
+        for classes in closes.iter().chain([&super::all_classes()]) {
+            let unknown = crate::cn::unknown_classes(classes);
+            assert!(unknown.is_empty(), "classes NSH does not know: {unknown:?}");
+        }
     }
 }

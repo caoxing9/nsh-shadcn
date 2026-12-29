@@ -1,5 +1,5 @@
 import { mount, signal, Text, View } from "nsh";
-import { Button } from "nsh-shadcn";
+import { Button, setStyle } from "nsh-shadcn";
 import { AccordionExample } from "./components/accordion";
 import { AlertDialogExample } from "./components/alert-dialog";
 import { AlertExample } from "./components/alert";
@@ -144,6 +144,8 @@ function App() {
       <View class="flex-row items-center gap-2 border-b border-border p-2">
         <Button label="Previous" size="sm" variant="outline" onPress={() => move(-1)} />
         <Button label="Next" size="sm" variant="outline" onPress={() => move(1)} />
+        <Button label="Nova" size="sm" variant="outline" onPress={() => setStyle("nova")} />
+        <Button label="New York" size="sm" variant="outline" onPress={() => setStyle("new-york")} />
         <Text class="font-mono text-sm">{`Example: ${examples[at()].id}`}</Text>
       </View>
       <View class="flex-1 items-stretch p-6">

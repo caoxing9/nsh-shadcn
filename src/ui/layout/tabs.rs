@@ -33,6 +33,7 @@ use nsh_core::prelude::*;
 
 use crate::cn::cn;
 use crate::icon::{IconSource, icon};
+use crate::style::{Style, data, styled};
 
 /// The direction a tab list runs: shadcn's (Radix's) `orientation`.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, PropEnum)]
@@ -56,6 +57,8 @@ pub enum TabsListVariant {
     Line,
 }
 
+const PANEL: &str = "flex-1 outline-none";
+
 #[derive(Clone)]
 struct TabsContext {
     value: Memo<SharedString>,
@@ -66,14 +69,27 @@ struct TabsContext {
 #[derive(Clone, Copy)]
 struct ListContext(TabsListVariant);
 
-pub(crate) fn tabs_classes(orientation: TabsOrientation) -> &'static str {
+pub(crate) fn tabs_classes(style: Style, orientation: TabsOrientation) -> &'static str {
     match orientation {
-        TabsOrientation::Horizontal => "flex gap-2 flex-col",
-        TabsOrientation::Vertical => "flex gap-2",
+        TabsOrientation::Horizontal => style.of("flex gap-2 flex-col", &data::TABS_HORIZONTAL),
+        TabsOrientation::Vertical => style.of("flex gap-2", &data::TABS_VERTICAL),
     }
 }
 
-pub(crate) fn list_classes(variant: TabsListVariant, orientation: TabsOrientation) -> SharedString {
+pub(crate) fn list_classes(
+    style: Style,
+    variant: TabsListVariant,
+    orientation: TabsOrientation,
+) -> SharedString {
+    if !style.is_new_york() {
+        let part = match (variant, orientation) {
+            (TabsListVariant::Default, TabsOrientation::Horizontal) => &data::TABS_LIST_DEFAULT_HORIZONTAL,
+            (TabsListVariant::Default, TabsOrientation::Vertical) => &data::TABS_LIST_DEFAULT_VERTICAL,
+            (TabsListVariant::Line, TabsOrientation::Horizontal) => &data::TABS_LIST_LINE_HORIZONTAL,
+            (TabsListVariant::Line, TabsOrientation::Vertical) => &data::TABS_LIST_LINE_VERTICAL,
+        };
+        return style.of("", part).into();
+    }
     cn([
         "inline-flex w-fit items-center justify-center rounded-lg p-[3px] text-muted-foreground",
         match orientation {
@@ -87,7 +103,22 @@ pub(crate) fn list_classes(variant: TabsListVariant, orientation: TabsOrientatio
     ])
 }
 
-pub(crate) fn trigger_classes(variant: TabsListVariant, orientation: TabsOrientation) -> SharedString {
+pub(crate) fn trigger_classes(
+    style: Style,
+    variant: TabsListVariant,
+    orientation: TabsOrientation,
+    has_icon: bool,
+) -> SharedString {
+    if !style.is_new_york() {
+        let part = match (variant, orientation) {
+            (TabsListVariant::Default, TabsOrientation::Horizontal) => &data::TABS_TRIGGER_DEFAULT_HORIZONTAL,
+            (TabsListVariant::Default, TabsOrientation::Vertical) => &data::TABS_TRIGGER_DEFAULT_VERTICAL,
+            (TabsListVariant::Line, TabsOrientation::Horizontal) => &data::TABS_TRIGGER_LINE_HORIZONTAL,
+            (TabsListVariant::Line, TabsOrientation::Vertical) => &data::TABS_TRIGGER_LINE_VERTICAL,
+        };
+        let with_icon = if has_icon { style.of("", &data::TABS_WITH_ICON) } else { "" };
+        return cn([style.of("", part), with_icon]);
+    }
     cn([
         "relative inline-flex flex-auto items-center justify-center gap-1.5 \
          rounded-md border border-transparent px-2 py-1 text-sm font-medium whitespace-nowrap \
@@ -165,7 +196,7 @@ pub fn Tabs(props: TabsProps, cx: Scope<TabsEvent>) -> impl IntoElement {
         orientation,
     });
     view()
-        .app_class(Some(SharedString::from(tabs_classes(orientation))))
+        .app_class(move || Some(tabs_classes(Style::current(), orientation).into()))
         .child(props.children)
 }
 
@@ -194,7 +225,7 @@ pub fn TabsList(props: TabsListProps, _cx: Scope<NoEvent>) -> impl IntoElement {
             TabsOrientation::Vertical => Axis::Vertical,
         }))
         .accessibility_label(props.accessibility_label)
-        .app_class(move || Some(list_classes(props.variant.get(), orientation)))
+        .app_class(move || Some(list_classes(Style::current(), props.variant.get(), orientation)))
         .child(props.children)
 }
 
@@ -239,8 +270,13 @@ pub fn TabsTrigger(props: TabsTriggerProps, _cx: Scope<NoEvent>) -> impl IntoEle
                 (tabs.select)(props.value.get_untracked());
             }
         })
-        .app_class(Some(trigger_classes(variant, orientation)))
-        .child(dynamic(move || props.icon.get().map(|name| icon(name).into_element())))
+        .app_class(move || {
+            let has_icon = props.icon.get().is_some();
+            Some(trigger_classes(Style::current(), variant, orientation, has_icon))
+        })
+        .child(dynamic(move || {
+            props.icon.get().map(|name| icon(name).app_class(styled("size-4", &data::TABS_GLYPH)).into_element())
+        }))
         .child(dynamic(move || label.get().map(|label| text(label).into_element())))
         .child(props.children)
         .child(match variant {
@@ -268,7 +304,7 @@ pub fn TabsContent(props: TabsContentProps, _cx: Scope<NoEvent>) -> impl IntoEle
     let tabs = use_context::<TabsContext>();
     let shown = computed(move || tabs.as_ref().is_some_and(|t| t.value.get() == props.value.get()));
     view()
-        .app_class(Some(SharedString::from("flex-1 outline-none")))
+        .app_class(styled(PANEL, &data::TABS_CONTENT))
         .style_when(move || !shown.get(), |s| s.hidden())
         .child(props.children)
 }
@@ -289,14 +325,16 @@ mod tests {
     fn every_class_is_known_to_nsh() {
         let mut all = Vec::new();
         for orientation in [TabsOrientation::Horizontal, TabsOrientation::Vertical] {
-            all.push(SharedString::from(tabs_classes(orientation)));
             all.push(SharedString::from(underline_classes(orientation)));
             for variant in [TabsListVariant::Default, TabsListVariant::Line] {
-                all.push(list_classes(variant, orientation));
-                all.push(trigger_classes(variant, orientation));
+                for style in Style::ALL {
+                    all.push(tabs_classes(style, orientation).into());
+                    all.push(list_classes(style, variant, orientation));
+                    all.push(trigger_classes(style, variant, orientation, true));
+                }
             }
         }
-        all.push("flex-1 outline-none".into());
+        all.push(PANEL.into());
         let unknown: Vec<_> = all.iter().flat_map(|c| crate::cn::unknown_classes(c)).collect();
         assert!(unknown.is_empty(), "classes NSH does not know: {unknown:?}");
     }

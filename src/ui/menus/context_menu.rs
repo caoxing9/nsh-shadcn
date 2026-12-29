@@ -77,7 +77,7 @@ pub fn ContextMenu(props: ContextMenuProps, cx: Scope<ContextMenuEvent>) -> impl
             }
         })
         .trigger(props.trigger.place(|t| t))
-        .child(common::items_view(content_class, props.children))
+        .child(common::items_view(Kind::Context, content_class, props.children))
 }
 
 /// The props of [`ContextMenuItem`].
@@ -111,7 +111,7 @@ pub enum ContextMenuItemEvent {
 /// shadcn's ContextMenuItem.
 #[component]
 pub fn ContextMenuItem(props: ContextMenuItemProps, cx: Scope<ContextMenuItemEvent>) -> impl IntoElement {
-    common::item(props.disabled, props.inset, props.variant, props.icon, props.label, props.children)
+    common::item(Kind::Context, props.disabled, props.inset, props.variant, props.icon, props.label, props.children)
         .on_select(move || cx.emit(ContextMenuItemEvent::Select))
 }
 
@@ -218,7 +218,7 @@ pub struct ContextMenuSeparatorProps {}
 #[component]
 pub fn ContextMenuSeparator(props: ContextMenuSeparatorProps, cx: Scope<NoEvent>) -> impl IntoElement {
     let _ = (props, cx);
-    common::separator()
+    common::separator(Kind::Context)
 }
 
 /// The props of [`ContextMenuShortcut`].
@@ -232,7 +232,7 @@ pub struct ContextMenuShortcutProps {
 #[component]
 pub fn ContextMenuShortcut(props: ContextMenuShortcutProps, cx: Scope<NoEvent>) -> impl IntoElement {
     let _ = cx;
-    common::shortcut(props.keys)
+    common::shortcut(Kind::Context, props.keys)
 }
 
 /// The props of [`ContextMenuSub`].

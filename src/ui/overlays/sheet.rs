@@ -178,7 +178,7 @@ pub fn SheetContent(props: SheetContentProps) -> impl IntoElement {
             props
                 .show_close_button
                 .get()
-                .then(|| close_button(CLOSE, closer.clone()).into_element())
+                .then(|| close_button(|| Some(CLOSE.into()), || Some("size-4".into()), closer.clone()).into_element())
         },
     )
 }

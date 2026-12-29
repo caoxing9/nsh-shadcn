@@ -24,6 +24,7 @@ use nsh_core::prelude::*;
 use super::cls;
 use crate::cn::cn;
 use crate::icon::{IconSource, icon};
+use crate::style::{Part, Style, data};
 
 const BASE: &str = "relative grid w-full grid-cols-[0_1fr] items-start gap-y-0.5 rounded-lg border \
     border-border px-4 py-3 text-sm";
@@ -48,7 +49,21 @@ pub enum AlertVariant {
 }
 
 impl AlertVariant {
-    fn classes(self) -> &'static str {
+    fn part(self) -> &'static Part {
+        match self {
+            AlertVariant::Default => &data::ALERT_VARIANT_DEFAULT,
+            AlertVariant::Destructive => &data::ALERT_VARIANT_DESTRUCTIVE,
+        }
+    }
+
+    fn bar(self) -> &'static Part {
+        match self {
+            AlertVariant::Default => &data::ALERT_BAR_DEFAULT,
+            AlertVariant::Destructive => &data::ALERT_BAR_DESTRUCTIVE,
+        }
+    }
+
+    fn new_york(self) -> &'static str {
         match self {
             AlertVariant::Default => "bg-card text-card-foreground",
             AlertVariant::Destructive => "bg-card text-destructive",
@@ -56,16 +71,54 @@ impl AlertVariant {
     }
 }
 
-fn alert_classes(variant: AlertVariant, has_icon: bool) -> SharedString {
+fn alert_classes(style: Style, variant: AlertVariant, has_icon: bool) -> SharedString {
     cn([
-        BASE,
-        if has_icon { WITH_ICON } else { "" },
-        variant.classes(),
+        style.of(BASE, &data::ALERT),
+        if has_icon { style.of(WITH_ICON, &data::ALERT_WITH_ICON) } else { "" },
+        style.of(variant.new_york(), variant.part()),
+    ])
+}
+
+fn icon_classes(style: Style) -> SharedString {
+    cn([style.of(ICON, &data::ALERT_GLYPH), style.of("", &data::ALERT_GLYPH_SIZE)])
+}
+
+fn bar_classes(style: Style, variant: AlertVariant) -> Option<SharedString> {
+    let bar = style.of("", &data::ALERT_BAR);
+    (!bar.is_empty()).then(|| cn([bar, style.of("", variant.bar())]))
+}
+
+fn title_classes(style: Style, beside_icon: bool) -> SharedString {
+    cn([
+        style.of(TITLE, &data::ALERT_TITLE),
+        if beside_icon { style.of("", &data::ALERT_BESIDE_ICON) } else { "" },
+    ])
+}
+
+fn description_classes(style: Style, variant: AlertVariant, beside_icon: bool) -> SharedString {
+    cn([
+        style.of(DESCRIPTION, &data::ALERT_DESCRIPTION),
+        if beside_icon { style.of("", &data::ALERT_BESIDE_ICON) } else { "" },
+        match variant {
+            AlertVariant::Default => "",
+            AlertVariant::Destructive => {
+                style.of(DESTRUCTIVE_DESCRIPTION, &data::ALERT_DESCRIPTION_DESTRUCTIVE)
+            }
+        },
     ])
 }
 
 #[derive(Clone, Copy)]
-struct AlertContext(Prop<AlertVariant>);
+struct AlertContext {
+    variant: Prop<AlertVariant>,
+    icon: Prop<IconSource>,
+}
+
+impl AlertContext {
+    fn has_icon(self) -> bool {
+        self.icon.get().is_some()
+    }
+}
 
 /// The props of [`Alert`].
 #[derive(Debug, Clone, PartialEq, Props)]
@@ -84,11 +137,12 @@ pub struct AlertProps {
 /// description. Screen readers hear it as an alert.
 #[component]
 pub fn Alert(props: AlertProps, _cx: Scope<NoEvent>) -> impl IntoElement {
-    provide_context(AlertContext(props.variant));
+    provide_context(AlertContext { variant: props.variant, icon: props.icon });
     view()
         .role(AccessibilityRole::Alert)
         .app_class(move || {
             cls(alert_classes(
+                Style::current(),
                 props.variant.get(),
                 props.icon.get().is_some(),
             ))
@@ -97,9 +151,13 @@ pub fn Alert(props: AlertProps, _cx: Scope<NoEvent>) -> impl IntoElement {
             props
                 .icon
                 .get()
-                .map(|name| icon(name).app_class(cls(ICON)).into_element())
+                .map(|name| icon(name).app_class(move || cls(icon_classes(Style::current()))).into_element())
         }))
         .child(props.children)
+        .child(dynamic(move || {
+            bar_classes(Style::current(), props.variant.get())
+                .map(|bar| view().app_class(cls(bar)).into_element())
+        }))
 }
 
 impl AlertElement {
@@ -121,8 +179,11 @@ pub struct AlertTitleProps {
 /// shadcn's AlertTitle: one line, medium weight.
 #[component]
 pub fn AlertTitle(props: AlertTitleProps, _cx: Scope<NoEvent>) -> impl IntoElement {
+    let alert = use_context::<AlertContext>();
     text(move || props.title.get().unwrap_or_default())
-        .app_class(cls(TITLE))
+        .app_class(move || {
+            cls(title_classes(Style::current(), alert.is_some_and(AlertContext::has_icon)))
+        })
         .child(props.children)
 }
 
@@ -139,14 +200,15 @@ pub struct AlertDescriptionProps {
 /// destructive alert).
 #[component]
 pub fn AlertDescription(props: AlertDescriptionProps, _cx: Scope<NoEvent>) -> impl IntoElement {
-    let variant = use_context::<AlertContext>().map(|c| c.0);
+    let alert = use_context::<AlertContext>();
     let description = props.description;
     view()
         .app_class(move || {
-            cls(match variant.map(|v| v.get()) {
-                Some(AlertVariant::Destructive) => cn([DESCRIPTION, DESTRUCTIVE_DESCRIPTION]),
-                _ => SharedString::from(DESCRIPTION),
-            })
+            cls(description_classes(
+                Style::current(),
+                alert.map(|a| a.variant.get()).unwrap_or_default(),
+                alert.is_some_and(AlertContext::has_icon),
+            ))
         })
         .child(dynamic(move || {
             description
@@ -170,17 +232,16 @@ mod tests {
     #[test]
     fn every_class_is_known_to_nsh() {
         let mut all = Vec::new();
-        for variant in [AlertVariant::Default, AlertVariant::Destructive] {
+        let variants = [AlertVariant::Default, AlertVariant::Destructive];
+        for (style, variant) in Style::ALL.iter().flat_map(|&s| variants.map(|v| (s, v))) {
+            all.push(icon_classes(style));
+            all.extend(bar_classes(style, variant));
             for has_icon in [false, true] {
-                all.push(alert_classes(variant, has_icon));
+                all.push(alert_classes(style, variant, has_icon));
+                all.push(title_classes(style, has_icon));
+                all.push(description_classes(style, variant, has_icon));
             }
         }
-        super::super::assert_known(all.iter().map(|s| s.as_ref()).chain([
-            ICON,
-            TITLE,
-            DESCRIPTION,
-            PARAGRAPH,
-            DESTRUCTIVE_DESCRIPTION,
-        ]));
+        super::super::assert_known(all.iter().map(|s| s.as_ref()).chain([PARAGRAPH]));
     }
 }

@@ -195,10 +195,9 @@ fn sort_button(column: &DataTableColumn, context: SortingContext) -> AnyElement 
             };
             Some(nsh_core::AccessibilityValue { text: Some(text.into()), ..Default::default() })
         })
-        .app_class(cls(cn([
-            &button_classes(ButtonVariant::Ghost, ButtonSize::Sm, true),
-            edge,
-        ])))
+        .app_class(move || {
+            cls(cn([&button_classes(ButtonVariant::Ghost, ButtonSize::Sm, true), edge]))
+        })
         .on_press(move |e: &nsh_core::PressEvent| {
             let next = sorting.with_untracked(|now| next_sorting(now, &key, e.modifiers.shift));
             (context.change.get())(next);
@@ -210,7 +209,7 @@ fn sort_button(column: &DataTableColumn, context: SortingContext) -> AnyElement 
                 Some(SortDirection::Asc) => IconName::ArrowUp,
                 Some(SortDirection::Desc) => IconName::ArrowDown,
             };
-            icon(name).app_class(cls("size-4"))
+            icon(name).app_class(move || Some(ButtonSize::Sm.icon_class()))
         }))
         .child(dynamic(move || {
             let (_, at) = place.get()?;

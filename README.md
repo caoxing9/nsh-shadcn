@@ -226,6 +226,28 @@ Every component follows at once, in both appearances. A fixed theme can also go 
 (`ThemeConfig::to_json()` writes one), and a TSX app sets one with NSH's `setTheme(json)`. The components'
 `rounded-md` and the other steps follow `--radius` once a theme from here is applied (NSH 0.10; see DESIGN.md).
 
+### Styles
+
+shadcn's styles, the looks its `create` page offers (`nsh_shadcn::style`): `Vega`, `Nova`, `Maia`, `Lyra`, `Mira`,
+`Luma`, `Rhea` and `Sera`, beside `NewYork`, the default and the look of every component. A theme sets the colors and
+the radius, a style the heights, paddings, corners, borders and text sizes; an app picks one at its start or while it
+runs, with any theme.
+
+```rust
+use nsh_shadcn::style::Style;
+
+Style::Nova.apply(); // TSX: setStyle("nova")
+```
+
+**These follow the style**: Button, Input, Textarea, Card, Badge, Checkbox, Switch, Radio Group, Select, Tabs, Dialog,
+Dropdown Menu, Popover, Tooltip and Alert, with Pagination, Carousel's arrows, Collapsible's trigger and Data Table's
+checkboxes and sort buttons, which draw as those. **Every other component keeps New York's look in every style** (Sheet, Alert Dialog, Field, Input Group,
+Combobox, Context Menu, Table, Sidebar, …), so an app that uses those next to the ones above shows two looks.
+
+| Nova | Luma | Sera |
+|---|---|---|
+| ![The components in Nova](https://raw.githubusercontent.com/caoxing9/nsh-shadcn/main/screenshots/styles-nova-light.png) | ![The components in Luma](https://raw.githubusercontent.com/caoxing9/nsh-shadcn/main/screenshots/styles-luma-light.png) | ![The components in Sera](https://raw.githubusercontent.com/caoxing9/nsh-shadcn/main/screenshots/styles-sera-light.png) |
+
 ## Components
 
 | Family | Components |
@@ -282,7 +304,8 @@ applies.
 
 **Can I theme it?** Yes, with shadcn's tokens: shadcn's base colors and accent themes from Rust while the app runs
 ([Theming](#theming)), a theme exported from shadcn's theme editor or tweakcn (CSS or JSON), or `"theme"` in `nsh.json`
-set to a file of shadcn `cssVars`.
+set to a file of shadcn `cssVars`. shadcn's styles (Nova, Luma, Sera, …) are there for the components people see most
+([Styles](#styles)).
 
 ## The docs site
 

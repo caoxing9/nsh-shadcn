@@ -17,8 +17,8 @@
 //!   in shadcn, which centers its content.
 //! - `border` is `border border-input` already in shadcn.
 //! - Radix's `checked="indeterminate"` is the `indeterminate` prop. It looks
-//!   as shadcn draws it, an unfilled box holding the same check mark, and
-//!   screen readers say it is mixed.
+//!   as shadcn draws it in every style, the unchecked box holding the same
+//!   check mark, and screen readers say it is mixed.
 
 use nsh_core::prelude::*;
 
@@ -26,6 +26,7 @@ use super::field::FieldContext;
 use super::state::Controllable;
 use crate::cn::cn;
 use crate::icon::{IconName, icon};
+use crate::style::{Style, data, styled};
 
 const ROOT: &str = "size-4 shrink-0 rounded-[4px] border border-input shadow-xs transition-shadow \
     outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 \
@@ -75,9 +76,9 @@ pub enum CheckboxEvent {
     CheckedChange(bool),
 }
 
-pub(crate) fn root_classes(in_field_with_content: bool) -> SharedString {
+pub(crate) fn root_classes(style: Style, in_field_with_content: bool) -> SharedString {
     cn([
-        ROOT,
+        style.of(ROOT, &data::CHECKBOX),
         if in_field_with_content {
             IN_FIELD_WITH_CONTENT
         } else {
@@ -109,14 +110,14 @@ pub fn Checkbox(props: CheckboxProps, cx: Scope<CheckboxEvent>) -> impl IntoElem
         .invalid(props.invalid)
         .accessibility_label(props.accessibility_label)
         .on_change(move |_: &bool| toggle())
-        .app_class(move || Some(root_classes(field.is_some_and(|f| f.has_content()))))
-        .indicator_class(Some(SharedString::from(INDICATOR)))
+        .app_class(move || Some(root_classes(Style::current(), field.is_some_and(|f| f.has_content()))))
+        .indicator_class(styled(INDICATOR, &data::CHECKBOX_INDICATOR))
         .indicator(mark(move || checked.get() || props.indeterminate.get()))
 }
 
 fn mark(shown: impl Fn() -> bool + 'static) -> impl IntoElement {
     dynamic(move || {
-        shown().then(|| icon(IconName::Check).app_class(Some(SharedString::from(CHECK))))
+        shown().then(|| icon(IconName::Check).app_class(styled(CHECK, &data::CHECKBOX_GLYPH)))
     })
 }
 
@@ -132,8 +133,8 @@ pub(crate) fn select_checkbox(
         .indeterminate(indeterminate)
         .accessibility_label(Some(SharedString::from(label)))
         .on_change(move |on: &bool| change(*on))
-        .app_class(Some(root_classes(false)))
-        .indicator_class(Some(SharedString::from(INDICATOR)))
+        .app_class(move || Some(root_classes(Style::current(), false)))
+        .indicator_class(styled(INDICATOR, &data::CHECKBOX_INDICATOR))
         .indicator(mark(move || on() || mixed()))
         .into_element()
 }
@@ -146,15 +147,34 @@ pub(crate) fn register(registry: &mut Registry) {
 mod tests {
     use super::*;
 
+    fn drawn(style: Style) -> [&'static str; 3] {
+        [
+            style.of(ROOT, &data::CHECKBOX),
+            style.of(INDICATOR, &data::CHECKBOX_INDICATOR),
+            style.of(CHECK, &data::CHECKBOX_GLYPH),
+        ]
+    }
+
     #[test]
     fn every_class_is_known_to_nsh() {
-        for classes in [
-            root_classes(false).to_string(),
-            root_classes(true).to_string(),
-        ] {
-            let all = format!("{classes} {INDICATOR} {CHECK}");
-            let unknown = crate::cn::unknown_classes(&all);
-            assert!(unknown.is_empty(), "classes NSH does not know: {unknown:?}");
+        for style in Style::ALL {
+            let [_, indicator, check] = drawn(style);
+            for in_field in [false, true] {
+                let all = format!("{} {indicator} {check}", root_classes(style, in_field));
+                let unknown = crate::cn::unknown_classes(&all);
+                assert!(unknown.is_empty(), "{}: classes NSH does not know: {unknown:?}", style.name());
+            }
+        }
+    }
+
+    #[test]
+    fn indeterminate_is_the_unchecked_box_with_the_check_mark_in_every_style() {
+        for style in Style::ALL {
+            let [root, indicator, check] = drawn(style);
+            assert!(root.contains("checked:bg-primary"), "{}: only checked fills", style.name());
+            assert!(!root.contains("indeterminate:"), "{}: no look of its own", style.name());
+            assert!(indicator.contains("text-current"), "{}: the mark is the text's color", style.name());
+            assert!(check.contains("size-"), "{}: the mark has a size", style.name());
         }
     }
 }

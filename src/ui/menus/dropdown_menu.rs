@@ -83,7 +83,7 @@ pub fn DropdownMenu(props: DropdownMenuProps, cx: Scope<DropdownMenuEvent>) -> i
         .placement(props.side)
         .align(props.align)
         .offset(props.side_offset)
-        .popup_class(move || Some(common::content_classes(common::CONTENT, common::motion(Some(side.get())), None)))
+        .popup_class(move || Some(common::dropdown_content_classes(Some(side.get()))))
         .popup_starting_class(move || Some(SharedString::from(common::starting(Some(side.get())))))
         .popup_ending_class(common::PRESENCE)
         .on_open_change(move |e: &MenuEvent| {
@@ -92,7 +92,7 @@ pub fn DropdownMenu(props: DropdownMenuProps, cx: Scope<DropdownMenuEvent>) -> i
             }
         })
         .trigger(props.trigger.place(|t| t))
-        .child(common::items_view(content_class, props.children))
+        .child(common::items_view(Kind::Dropdown, content_class, props.children))
 }
 
 /// The props of [`DropdownMenuTrigger`].
@@ -127,10 +127,7 @@ pub fn DropdownMenuTrigger(props: DropdownMenuTriggerProps, cx: Scope<NoEvent>) 
         .child(dynamic(move || {
             props.icon.get().map(|name| {
                 icon(name)
-                    .app_class(Some(SharedString::from(match props.size.get() {
-                        ButtonSize::Xs | ButtonSize::IconXs => "size-3",
-                        _ => "size-4",
-                    })))
+                    .app_class(Some(props.size.get().icon_class()))
                     .into_element()
             })
         }))
@@ -191,7 +188,7 @@ pub enum DropdownMenuItemEvent {
 /// shadcn's DropdownMenuItem.
 #[component]
 pub fn DropdownMenuItem(props: DropdownMenuItemProps, cx: Scope<DropdownMenuItemEvent>) -> impl IntoElement {
-    common::item(props.disabled, props.inset, props.variant, props.icon, props.label, props.children)
+    common::item(Kind::Dropdown, props.disabled, props.inset, props.variant, props.icon, props.label, props.children)
         .on_select(move || cx.emit(DropdownMenuItemEvent::Select))
 }
 
@@ -302,7 +299,7 @@ pub struct DropdownMenuSeparatorProps {}
 #[component]
 pub fn DropdownMenuSeparator(props: DropdownMenuSeparatorProps, cx: Scope<NoEvent>) -> impl IntoElement {
     let _ = (props, cx);
-    common::separator()
+    common::separator(Kind::Dropdown)
 }
 
 /// The props of [`DropdownMenuShortcut`].
@@ -316,7 +313,7 @@ pub struct DropdownMenuShortcutProps {
 #[component]
 pub fn DropdownMenuShortcut(props: DropdownMenuShortcutProps, cx: Scope<NoEvent>) -> impl IntoElement {
     let _ = cx;
-    common::shortcut(props.keys)
+    common::shortcut(Kind::Dropdown, props.keys)
 }
 
 /// The props of [`DropdownMenuSub`].

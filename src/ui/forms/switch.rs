@@ -20,6 +20,7 @@ use nsh_core::prelude::*;
 use super::field::FieldContext;
 use super::state::Controllable;
 use crate::cn::cn;
+use crate::style::{Style, data};
 
 const ROOT: &str = "group/switch inline-flex shrink-0 items-center rounded-full border \
     border-transparent shadow-xs transition-all outline-none focus-visible:border-ring \
@@ -59,7 +60,14 @@ impl SwitchSize {
     }
 }
 
-pub(crate) fn switch_classes(size: SwitchSize) -> (SharedString, SharedString) {
+pub(crate) fn switch_classes(style: Style, size: SwitchSize) -> (SharedString, SharedString) {
+    if !style.is_new_york() {
+        let (root, thumb) = match size {
+            SwitchSize::Default => (&data::SWITCH_DEFAULT, &data::SWITCH_THUMB_DEFAULT),
+            SwitchSize::Sm => (&data::SWITCH_SM, &data::SWITCH_THUMB_SM),
+        };
+        return (style.of("", root).into(), style.of("", thumb).into());
+    }
     let thumb = THUMB.replace(" checked:translate-x-[calc(100%-2px)]", "");
     (cn([ROOT, size.root()]), cn([&thumb, size.thumb()]))
 }
@@ -112,9 +120,9 @@ pub fn Switch(props: SwitchProps, cx: Scope<SwitchEvent>) -> impl IntoElement {
         .disabled(props.disabled)
         .accessibility_label(props.accessibility_label)
         .on_change(move |_: &bool| toggle())
-        .app_class(move || Some(switch_classes(props.size.get()).0))
+        .app_class(move || Some(switch_classes(Style::current(), props.size.get()).0))
         .track_class(Some(SharedString::from(TRACK)))
-        .thumb_class(move || Some(switch_classes(props.size.get()).1))
+        .thumb_class(move || Some(switch_classes(Style::current(), props.size.get()).1))
 }
 
 pub(crate) fn register(registry: &mut Registry) {
@@ -127,8 +135,9 @@ mod tests {
 
     #[test]
     fn every_class_is_known_to_nsh() {
-        for size in [SwitchSize::Default, SwitchSize::Sm] {
-            let (root, thumb) = switch_classes(size);
+        let sizes = [SwitchSize::Default, SwitchSize::Sm];
+        for (style, size) in Style::ALL.iter().flat_map(|&s| sizes.map(|size| (s, size))) {
+            let (root, thumb) = switch_classes(style, size);
             let all = format!("{root} {TRACK} {thumb}");
             let unknown = crate::cn::unknown_classes(&all);
             assert!(unknown.is_empty(), "classes NSH does not know: {unknown:?}");

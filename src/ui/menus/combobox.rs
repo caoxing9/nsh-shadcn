@@ -167,7 +167,7 @@ pub fn Combobox(props: ComboboxProps, cx: Scope<ComboboxEvents>) -> impl IntoEle
         .render_item(move |entry: &SelectEntry| {
             view()
                 .app_class(Some(SharedString::from(ITEM_CONTENT)))
-                .child(menu_common::item_content(props.render_item, entry, ""))
+                .child(menu_common::item_content(props.render_item, entry, || None))
                 .child(
                     view()
                         .app_class(Some(SharedString::from(INDICATOR)))

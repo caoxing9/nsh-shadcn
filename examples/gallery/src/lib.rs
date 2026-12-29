@@ -7,6 +7,7 @@ use nsh_core::platform::Appearance;
 use nsh_core::prelude::*;
 use nsh_core::storage::Storage;
 use nsh_shadcn as ui;
+use nsh_shadcn::style::Style;
 
 #[native_module("nsh-shadcn-gallery/native")]
 fn native(registry: &mut Registry) {
@@ -31,6 +32,8 @@ fn content(page: &pages::Page, bare: bool) -> View {
                 .flex_row()
                 .items_center()
                 .justify_between()
+                .flex_wrap()
+                .gap_y_4()
                 .child(text(page.title).text_2xl().font_weight(FontWeight::SEMIBOLD))
                 .child(controls),
         )
@@ -80,6 +83,9 @@ pub fn App() -> impl IntoElement {
     let bare = Storage::get_item("bare").as_deref() == Some("1");
     set_scheme(Storage::get_item("scheme").as_deref());
     theme_picker::apply_picked();
+    if let Some(style) = Storage::get_item("style").and_then(|name| Style::from_name(&name)) {
+        style.apply();
+    }
     let selected = signal(start);
     on_host_event("show", move |to| {
         set_scheme(to["scheme"].as_str());
