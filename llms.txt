@@ -119,4 +119,7 @@ differs from the browser. The same page live: its address without `.md`.
 - [Bubble](https://caoxing9.github.io/nsh-shadcn/components/bubble.md): Displays conversational content in a message bubble. Supports variants, alignment, grouping, reactions, and collapsible content.
 - [Attachment](https://caoxing9.github.io/nsh-shadcn/components/attachment.md): Displays a file or image attachment with media, metadata, upload state, and actions.
 - [Marker](https://caoxing9.github.io/nsh-shadcn/components/marker.md): Displays an inline status, system note, bordered row, or labeled separator in a conversation.
+- [Trace](https://caoxing9.github.io/nsh-shadcn/components/trace.md): The building block for reasoning, tool calls, sources and more.
+- [Code Block](https://caoxing9.github.io/nsh-shadcn/components/code-block.md): Displays code, terminal output and diffs with an optional header, line numbers and a copy button.
+- [Questionnaire](https://caoxing9.github.io/nsh-shadcn/components/questionnaire.md): A multi-step questionnaire with single-choice, multiple-choice, freeform, and skippable questions.
 - [Direction](https://caoxing9.github.io/nsh-shadcn/components/direction.md): A provider component that sets the text direction for your application.
