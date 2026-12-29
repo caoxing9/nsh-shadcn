@@ -1,11 +1,18 @@
-function loadDemo(id) {
-  const scheme = isDark() ? "dark" : "light";
-  localStorage.setItem(PREFIX + "page", id);
-  localStorage.setItem(PREFIX + "bare", "1");
-  localStorage.setItem(PREFIX + "scheme", scheme);
-  const frame = $("#demo"), loading = $("#loading");
-  const src = `${SHARED}demo/index.html?${id}-${scheme}`;
+const demoOf = (c) => isBlock(c) ? DEMOS.blocks : DEMOS.components;
+
+function rememberInDemo(c) {
+  const demo = demoOf(c), scheme = isDark() ? "dark" : "light";
+  const page = c.name ?? c.id, src = `${SHARED}${demo.page}?${page}-${scheme}`;
+  localStorage.setItem(demo.storage + demo.key, page);
+  localStorage.setItem(demo.storage + "scheme", scheme);
   $("#popout").href = src;
+  return { page, scheme, src };
+}
+
+function loadDemo(c) {
+  localStorage.setItem(demoOf(c).storage + "bare", "1");
+  const { src } = rememberInDemo(c);
+  const frame = $("#demo"), loading = $("#loading");
   loading.classList.remove("done");
   frame.onload = () => whenStarted(frame, () => loading.classList.add("done"));
   frame.contentWindow.location.replace(new URL(src, document.baseURI));
@@ -24,12 +31,9 @@ function whenStarted(frame, done) {
   check();
 }
 
-function showInDemo(id) {
-  const scheme = isDark() ? "dark" : "light";
-  localStorage.setItem(PREFIX + "page", id);
-  localStorage.setItem(PREFIX + "scheme", scheme);
-  $("#popout").href = `${SHARED}demo/index.html?${id}-${scheme}`;
-  $("#demo").contentWindow.postMessage({ type: "nsh-shadcn:show", page: id, scheme }, location.origin);
+function showInDemo(c) {
+  const { page, scheme } = rememberInDemo(c);
+  $("#demo").contentWindow.postMessage({ type: "nsh-shadcn:show", page, scheme }, location.origin);
 }
 
 async function loadProps(id) {
@@ -40,13 +44,25 @@ async function loadProps(id) {
   else $('.toc [data-to="props"]')?.remove();
 }
 
-function showComponent(c) {
-  loadProps(c.id);
-  const page = $("#component"), next = document.createElement("template");
-  next.innerHTML = componentPage(c);
-  if (!page.firstElementChild) {
-    page.append(next.content);
-    loadDemo(c.id);
+async function loadBlockCode(b) {
+  const res = await fetch(`${SHARED}${b.id}.rs`).catch(() => null);
+  const code = res?.ok ? await res.text() : "";
+  const box = $(`#block-code[data-for="${b.id}"]`);
+  if (!box) return;
+  box.innerHTML = code ? codeblock(code, { label: `src/${b.module}.rs` })
+    : `<p class="prose">${tr(`The code did not load. <a href="{source}">Read its source</a>.`, { source: b.source })}</p>`;
+}
+
+function showLive(c) {
+  const page = $("#live"), next = document.createElement("template");
+  const sameDemo = state.live && demoOf(state.live) === demoOf(c);
+  state.live = c;
+  next.innerHTML = isBlock(c) ? blockPage(c) : componentPage(c);
+  if (isBlock(c)) loadBlockCode(c);
+  else loadProps(c.id);
+  if (!sameDemo) {
+    page.replaceChildren(next.content);
+    loadDemo(c);
     return;
   }
   const content = $(".content", page), kept = $("#panel-preview", page);
@@ -55,15 +71,15 @@ function showComponent(c) {
   while (fresh.firstElementChild !== at) kept.before(fresh.firstElementChild);
   at.remove();
   content.append(...fresh.children);
-  $(".toc", page).replaceWith($(".toc", next.content));
+  $(".toc", page)?.replaceWith($(".toc", next.content));
   kept.hidden = false;
   $(".loading", page).replaceChildren(...$(".loading", at).children);
-  showInDemo(c.id);
+  showInDemo(c);
 }
 
 function render() {
   const at = routeFromLocation();
-  const c = DATA.find((d) => d.id === at);
+  const c = [...DATA, ...BLOCKS].find((d) => d.id === at);
   const route = c ? c.id : at;
   const changed = route !== state.route;
   state.route = route;
@@ -71,9 +87,9 @@ function render() {
   renderSidebar();
   pointLanguagesAt(route);
   const main = $("#main");
-  if (!$("#view")) main.innerHTML = '<div id="view"></div><div id="component"></div>';
+  if (!$("#view")) main.innerHTML = '<div id="view"></div><div id="live"></div>';
   $("#view").hidden = !!c;
-  $("#component").hidden = !c;
+  $("#live").hidden = !c;
   if (route === "intro") {
     $("#view").innerHTML = introPage();
     document.title = TITLES.intro;
@@ -93,8 +109,8 @@ function render() {
     if (changed) showArticle(ARTICLES.find((a) => a.id === route));
   } else {
     $("#view").innerHTML = "";
-    document.title = TITLES.component(c);
-    if (changed) showComponent(c);
+    document.title = isBlock(c) ? TITLES.block(c) : TITLES.component(c);
+    if (changed) showLive(c);
   }
   if (changed) window.scrollTo(0, 0);
   wakeMascotsInView();

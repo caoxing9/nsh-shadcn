@@ -1,10 +1,11 @@
 const ROOT_PATH = new URL(document.baseURI).pathname;
 const INDEXES = ["components", "blocks", "compare", "blog"];
-const link = (id) => !id || id === "intro" ? "./" : INDEXES.includes(id) || ARTICLES.some((a) => a.id === id) ? `${id}/` : `components/${id}/`;
+const hasOwnAddress = (id) => INDEXES.includes(id) || [...ARTICLES, ...BLOCKS].some((page) => page.id === id);
+const link = (id) => !id || id === "intro" ? "./" : hasOwnAddress(id) ? `${id}/` : `components/${id}/`;
 function routeFromLocation() {
   const rest = location.pathname.startsWith(ROOT_PATH) ? location.pathname.slice(ROOT_PATH.length) : "";
   const page = rest.replace(/(\/index\.html|\/)$/, "");
-  if (INDEXES.includes(page) || ARTICLES.some((a) => a.id === page)) return page;
+  if (hasOwnAddress(page)) return page;
   const m = rest.match(/^components\/([a-z0-9-]+)\/?(?:index\.html)?$/);
   return m && DATA.some((d) => d.id === m[1]) ? m[1] : "intro";
 }

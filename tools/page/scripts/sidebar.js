@@ -7,6 +7,9 @@ function renderSidebar() {
     <a href="compare/" class="${current === "compare" ? "active" : ""}">${tr("Compared with shadcn/ui")}</a>
     <a href="blog/" class="${current === "blog" ? "active" : ""}">${tr("Blog")}</a>`;
   html += `<h4>${tr("Guides")}</h4>${GUIDES.map((g) => `<a href="${link(g.id)}" class="${g.id === current ? "active" : ""}">${esc(g.title)}</a>`).join("")}`;
+  if (/^blocks\b/.test(current)) {
+    html += `<h4>${tr("Blocks")}</h4>${BLOCKS.map((b) => `<a href="${link(b.id)}" class="${b.id === current ? "active" : ""}">${esc(b.title)}</a>`).join("")}`;
+  }
   for (const family of FAMILIES) {
     const items = DATA.filter((c) => c.family === family);
     html += `<h4>${tr(family)}</h4>`;

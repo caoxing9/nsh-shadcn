@@ -91,8 +91,6 @@ function componentsPage() {
 }
 
 function componentPage(c) {
-  const i = DATA.indexOf(c);
-  const prev = DATA[i - 1], next = DATA[i + 1];
   const notes = c.notes.length ? `<h2 id="differs">${tr("Where NSH differs")}</h2>
     <p class="prose" style="color:var(--muted-foreground)">${tr("The component uses shadcn's own classes; these are the places NSH needs something else.")}</p>
     <ul class="notes" lang="en">${c.notes.map((n) => `<li>${inline(n)}</li>`).join("")}</ul>` : "";
@@ -106,35 +104,17 @@ function componentPage(c) {
     <div class="actions">
       <a class="btn sm" href="${c.source}">${ICON.github} ${tr("Source")}</a>
       <a class="btn sm" href="${c.shadcn}">${tr("shadcn/ui docs")} ${ICON.external}</a>
-      <button class="btn sm" id="copy-page" title="${tr("Copy this page as Markdown, for a coding agent")}">${ICON.copy} ${tr("Copy page")}</button>
+      <button class="btn sm" data-copy-file="${SHARED}components/${c.id}.md" title="${tr("Copy this page as Markdown, for a coding agent")}">${ICON.copy} ${tr("Copy page")}</button>
       <a class="btn sm" href="${SHARED}components/${c.id}.md">Markdown</a>
       ${c.partial ? `<span class="badge warn" title="${esc(c.partial)}">${esc(c.partial)}</span>` : ""}
     </div>
-    <div class="tabs" role="tablist" id="preview">
-      <button class="tab" role="tab" data-tab="preview" aria-selected="${state.tab === "preview"}">${tr("Preview")}</button>
-      <button class="tab" role="tab" data-tab="code" aria-selected="${state.tab === "code"}">Rust</button>
-      <button class="tab" role="tab" data-tab="tsx" aria-selected="${state.tab === "tsx"}">TSX</button>
-    </div>
-    <div class="panel" id="panel-preview" ${state.tab === "preview" ? "" : "hidden"}>
-      <div class="preview">
-        <div class="preview-bar"><span class="live-dot"></span><span>${tr("Live on NSH's web runtime")}</span><span class="spacer"></span>
-          <button class="icon-btn" id="reload" aria-label="${tr("Reload the preview")}" title="${tr("Reload")}">${ICON.refresh}</button>
-          <a class="icon-btn" id="popout" href="${SHARED}demo/index.html" target="_blank" rel="noopener" aria-label="${tr("Open in a new tab")}" title="${tr("Open in a new tab")}">${ICON.external}</a></div>
-        <div class="stage"><iframe id="demo" title="${tr("The live component")}"></iframe>
-          <div class="loading" id="loading">${shots(c, "eager")}<p><span class="spinner"></span>${tr("Starting NSH…")}</p></div></div>
-      </div>
-    </div>
-    <div class="panel" id="panel-code" ${state.tab === "code" ? "" : "hidden"}>${code}</div>
-    <div class="panel" id="panel-tsx" ${state.tab === "tsx" ? "" : "hidden"}>${codeblock(c.tsx)}</div>
+    ${tabbedPanels({ preview: [tr("Preview"), livePreview(c)], code: ["Rust", code], tsx: ["TSX", codeblock(c.tsx)] })}
     <h2 id="install">${tr("Installation")}</h2>
     ${codeblock("cargo add nsh-shadcn   # a Rust app\nnsh add nsh-shadcn     # any NSH app, TSX included", { lang: "sh" })}
     <div id="props" class="props" data-for="${c.id}"></div>
     ${notes}
     ${starAsk()}
-    <nav class="pager">
-      ${prev ? `<a href="${link(prev.id)}"><small>${ICON.left} ${tr("Previous")}</small><span>${esc(prev.title)}</span></a>` : ""}
-      ${next ? `<a class="next" href="${link(next.id)}"><small>${tr("Next")} ${ICON.right}</small><span>${esc(next.title)}</span></a>` : ""}
-    </nav>
+    ${pager(c)}
   </div>
   <aside class="toc"><p>${tr("On this page")}</p><a data-to="preview">${tr("Preview")}</a><a data-to="install">${tr("Installation")}</a><a data-to="props">${tr("Props and events")}</a>
     ${c.notes.length ? `<a data-to="differs">${tr("Where NSH differs")}</a>` : ""}</aside>

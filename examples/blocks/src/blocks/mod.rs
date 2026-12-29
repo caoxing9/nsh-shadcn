@@ -3,22 +3,22 @@ use nsh_core::prelude::*;
 mod auth;
 mod nav_user;
 mod shell;
-pub mod dashboard_01;
-pub mod login_01;
-pub mod login_02;
-pub mod login_03;
-pub mod login_04;
-pub mod login_05;
-pub mod sidebar_07;
-pub mod sidebar_11;
-pub mod sidebar_12;
-pub mod sidebar_13;
-pub mod sidebar_14;
-pub mod signup_01;
-pub mod signup_02;
-pub mod signup_03;
-pub mod signup_04;
-pub mod signup_05;
+pub mod dashboard;
+pub mod login_card;
+pub mod login_split;
+pub mod login_muted;
+pub mod login_photo_card;
+pub mod login_email;
+pub mod sidebar_collapsible;
+pub mod sidebar_file_tree;
+pub mod sidebar_calendar;
+pub mod sidebar_right;
+pub mod settings_dialog;
+pub mod signup_card;
+pub mod signup_split;
+pub mod signup_muted;
+pub mod signup_photo_card;
+pub mod signup_email;
 
 pub struct Block {
     pub id: &'static str,
@@ -27,22 +27,22 @@ pub struct Block {
 
 pub fn all() -> Vec<Block> {
     vec![
-        Block { id: "dashboard-01", body: dashboard_01::page },
-        Block { id: "login-01", body: login_01::page },
-        Block { id: "login-02", body: login_02::page },
-        Block { id: "login-03", body: login_03::page },
-        Block { id: "login-04", body: login_04::page },
-        Block { id: "login-05", body: login_05::page },
-        Block { id: "sidebar-07", body: sidebar_07::page },
-        Block { id: "sidebar-11", body: sidebar_11::page },
-        Block { id: "sidebar-12", body: sidebar_12::page },
-        Block { id: "sidebar-13", body: sidebar_13::page },
-        Block { id: "sidebar-14", body: sidebar_14::page },
-        Block { id: "signup-01", body: signup_01::page },
-        Block { id: "signup-02", body: signup_02::page },
-        Block { id: "signup-03", body: signup_03::page },
-        Block { id: "signup-04", body: signup_04::page },
-        Block { id: "signup-05", body: signup_05::page },
+        Block { id: "dashboard", body: dashboard::page },
+        Block { id: "login-card", body: login_card::page },
+        Block { id: "login-split", body: login_split::page },
+        Block { id: "login-muted", body: login_muted::page },
+        Block { id: "login-photo-card", body: login_photo_card::page },
+        Block { id: "login-email", body: login_email::page },
+        Block { id: "sidebar-collapsible", body: sidebar_collapsible::page },
+        Block { id: "sidebar-file-tree", body: sidebar_file_tree::page },
+        Block { id: "sidebar-calendar", body: sidebar_calendar::page },
+        Block { id: "sidebar-right", body: sidebar_right::page },
+        Block { id: "settings-dialog", body: settings_dialog::page },
+        Block { id: "signup-card", body: signup_card::page },
+        Block { id: "signup-split", body: signup_split::page },
+        Block { id: "signup-muted", body: signup_muted::page },
+        Block { id: "signup-photo-card", body: signup_photo_card::page },
+        Block { id: "signup-email", body: signup_email::page },
     ]
 }
 

@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
-"""Writes the docs site's pages in site/: index.html, blocks/index.html (a picture
-of each block of examples/blocks and its source), compare/index.html (each
+"""Writes the docs site's pages in site/: index.html, blocks/index.html and
+blocks/<id>/index.html (each block of examples/blocks live, and its code as one file, blocks/<id>.rs, from
+tools/blocks.py), compare/index.html (each
 component beside shadcn/ui in a browser, from tools/comparisons.py), components/index.html and
 components/<id>/index.html, one page per component, guides/<slug>/index.html
 from docs/guides and blog/<slug>/index.html from docs/blog (tools/articles.py), each with its own title,
@@ -8,7 +9,7 @@ description, canonical link and structured data, and its text in the HTML for
 readers without the script (search engines, AI crawlers); then sitemap.xml,
 llms.txt, llms-full.txt and a Markdown page per component, components/<id>.md
 (tools/markdown.py). Every component runs live in its page: the
-gallery's web build (`nsh package --target web`, in site/demo/) opens at the
+gallery's web build (`nsh package --target web`, in site/demo/; the blocks' is in site/blocks-demo/) opens at the
 component in an iframe, with how to use it and where NSH differs from the
 browser beside it. Its landing page and component index show a card
 per component from site/thumbs/ (tools/thumbs.py), when they are there.
@@ -29,6 +30,7 @@ import re
 import sys
 
 import articles
+import blocks
 import markdown
 from translations import LANGUAGES, Translator, folder, language_links
 
@@ -198,22 +200,36 @@ def head(*, base, lang, rel, title, description, image, ld, md=None):
     return "\n".join(lines)
 
 
-def blocks():
-    described = json.load(open(os.path.join(HERE, "blocks.json")))
-    src = open(os.path.join(ROOT, "examples/blocks/src/blocks/mod.rs")).read()
-    found = []
-    for block_id, module in re.findall(r'id:\s*"([a-z0-9-]+)",\s*body:\s*(\w+)::page', src):
-        one_file = f"examples/blocks/src/blocks/{module}.rs"
-        path = one_file if os.path.exists(os.path.join(ROOT, one_file)) else one_file.removesuffix(".rs")
-        kind = "blob" if path.endswith(".rs") else "tree"
-        found.append({"id": block_id, "description": described[block_id], "source": f"{REPO}/{kind}/main/{path}"})
-    return found
+def block_pages():
+    return [{
+        "id": f"blocks/{b['id']}", "name": b["id"], "title": b["title"], "family": "Blocks", "description": b["description"],
+        "shadcn": b["shadcn"], "module": b["module"], "crates": b["crates"], "code": b["code"], "thumb": True,
+        "source": f"{REPO}/{'blob' if b['path'].endswith('.rs') else 'tree'}/main/{b['path']}",
+    } for b in blocks.load()]
 
 
-def static_blocks(tr):
+def block_title(tr, b):
+    return tr("{title}: a shadcn/ui block in Rust for native apps · nsh-shadcn", title=tr(b["title"]))
+
+
+def block_description(tr, b):
+    return tr(b["description"]) + " " + tr("shadcn/ui's {name} in Rust on NSH: live, and one file to copy into an app.",
+                                           name=b["shadcn"])
+
+
+def static_blocks(tr, windows):
     return "<ul>" + "".join(
-        f'<li><a href="{html.escape(b["source"])}">{b["id"]}</a>: {html.escape(tr(b["description"]))}</li>'
-        for b in blocks()) + "</ul>"
+        f'<li><a href="{b["id"]}/">{html.escape(tr(b["title"]))}</a>: {html.escape(tr(b["description"]))}</li>'
+        for b in windows) + "</ul>"
+
+
+def static_block(tr, b):
+    e = html.escape
+    return (f'<div class="page wide"><div class="content"><p><a href="blocks/">{tr("Blocks")}</a></p><h1>{e(tr(b["title"]))}</h1>'
+            f'<p class="lead">{e(block_description(tr, b))}</p>'
+            f'<p><a href="{tr.shared}{b["id"]}.rs">{b["name"]}.rs</a> · <a href="{e(b["source"])}">{tr("Source")}</a></p>'
+            f'<h2>{tr("Code")}</h2><pre><code>cargo add {" ".join(b["crates"])}</code></pre>'
+            f'<pre><code>{e(b["code"])}</code></pre></div></div>')
 
 
 def static_sidebar(tr, data, guides):
@@ -273,7 +289,9 @@ def static_main(tr, kind, data, c=None, props="", posts=()):
                                      count=len(data)), static_list(tr, data))
     if kind == "blocks":
         return page("Blocks", tr("shadcn/ui's blocks, built with these components: whole windows to copy into an app. "
-                                 "Each links to its Rust."), static_blocks(tr))
+                                 "Open one to use it live; its code is one Rust file."), static_blocks(tr, c))
+    if kind == "block":
+        return static_block(tr, c)
     if kind == "compare":
         return page("Compared with shadcn/ui", tr(COMPARE_LEAD), static_compare(tr, data)).replace("page", "page wide", 1)
     notes = (f'<h2>{tr("Where NSH differs")}</h2><ul lang="en">' + "".join(f"<li>{e(n)}</li>" for n in c["notes"]) + "</ul>") if c["notes"] else ""
@@ -318,9 +336,9 @@ https://github.com/native-shell/nsh-icon). In TSX `import {{ Rocket }} from "nsh
 """
 
 
-def write_seo_files(out, data, guides, posts, crate, nsh, md):
+def write_seo_files(out, data, guides, posts, windows, crate, nsh, md):
     written = guides + posts
-    pages = ["", "components", "blocks", "compare", "blog"] + [g["id"] for g in written] + [f"components/{c['id']}" for c in data]
+    pages = ["", "components", "blocks", "compare", "blog"] + [g["id"] for g in written] + [b["id"] for b in windows] + [f"components/{c['id']}" for c in data]
     urls = [address(lang, rel) for lang in LANGUAGES for rel in pages]
     with open(os.path.join(out, f"{INDEXNOW_KEY}.txt"), "w") as f:
         f.write(INDEXNOW_KEY)
@@ -370,7 +388,7 @@ def write_seo_files(out, data, guides, posts, crate, nsh, md):
 - [README]({REPO}/blob/main/README.md): overview and component list
 - [DESIGN.md]({REPO}/blob/main/DESIGN.md): how a component is ported and checked against shadcn's rendering
 - [Compared with shadcn/ui]({SITE}compare/): every component beside shadcn/ui's own markup in a browser
-- [Blocks]({REPO}/tree/main/examples/blocks): whole windows to start from (a dashboard, logins, sign-ups, sidebars)
+- [Blocks]({SITE}blocks/): whole windows to start from, listed below
 - [Built-in icons]({SITE}icons.md): their names, and how to use other icons
 - [Full text for LLMs]({SITE}llms-full.txt): a whole app, then every page below in one file; long, so prefer the pages
 
@@ -381,6 +399,12 @@ def write_seo_files(out, data, guides, posts, crate, nsh, md):
 ## Blog
 
 """ + "\n".join(f"- [{p['title']}]({SITE}{p['id']}.md): {p['description']}" for p in posts) + """
+
+## Blocks
+
+Whole windows, each one Rust file to save in an app's `src/`: fetch it, `cargo add` the crates it names, and draw its `page()`.
+
+""" + "\n".join(f"- [{b['title']}]({SITE}{b['id']}.rs): {b['description']} Crates: {', '.join(b['crates'])}." for b in windows) + """
 
 ## Components
 
@@ -431,19 +455,24 @@ def component_data(out):
     return data
 
 
-def page_script(data, crate, nsh):
-    app_id = json.load(open(os.path.join(ROOT, "examples/gallery/nsh.json")))["id"]
+def storage_prefix(example):
+    with open(os.path.join(ROOT, "examples", example, "nsh.json")) as f:
+        return f"nsh:{json.load(f)['id']}:"
+
+
+def page_script(data, windows, crate, nsh):
     return ("".join(page_part("scripts", f"{name}.js") for name in SCRIPTS)
             .replace("__DATA__", json.dumps(data, ensure_ascii=False))
             .replace("__FAMILIES__", json.dumps([label for _, label in FAMILIES]))
-            .replace("__BLOCKS__", json.dumps(blocks(), ensure_ascii=False))
+            .replace("__BLOCKS__", json.dumps([{k: v for k, v in b.items() if k != "code"} for b in windows], ensure_ascii=False))
             .replace("__ICONS_JSON__", json.dumps(ICONS))
             .replace("__REPO__", REPO)
             .replace("__VERSION__", crate)
             .replace("__NSH__", nsh)
             .replace("__NSH_MINOR__", ".".join(nsh.split(".")[:2]))
             .replace("__NEW_APP__", NEW_APP)
-            .replace("__PREFIX__", f"nsh:{app_id}:"))
+            .replace("__PREFIX__", storage_prefix("gallery"))
+            .replace("__BLOCKS_PREFIX__", storage_prefix("blocks")))
 
 
 def locale_script(tr, written):
@@ -452,11 +481,11 @@ def locale_script(tr, written):
                    [("LANG", tr.lang), ("STRINGS", tr.for_scripts()), ("ARTICLES", shown)])
 
 
-def write_language(tr, out, data, props, script, style, crate, nsh):
+def write_language(tr, out, data, windows, props, script, style, crate, nsh):
     guides, posts = articles.load("guides", tr.lang), articles.load("blog", tr.lang)
     written = guides + posts
     tr.use_script("".join(page_part("scripts", f"{name}.js") for name in SCRIPTS))
-    for text in WORDS_FROM_DATA + [label for _, label in FAMILIES] + [x["description"] for x in data + blocks()]:
+    for text in WORDS_FROM_DATA + [label for _, label in FAMILIES] + [x["description"] for x in data + windows] + [b["title"] for b in windows]:
         tr(text)
     template = (tr.markup(page_template())
                 .replace("__LANG__", tr.lang)
@@ -488,8 +517,13 @@ def write_language(tr, out, data, props, script, style, crate, nsh):
           tr("All {count} shadcn/ui components ported to Rust on NSH, each running live: buttons, forms, dialogs, menus, charts and more.",
              count=len(data)), collection("Components", "components"))
     write("blocks", "blocks", tr(TITLE_BLOCKS),
-          tr("shadcn/ui's blocks ported to Rust on NSH: a dashboard, login and sign-up pages and sidebars, with their source."),
-          collection("Blocks", "blocks"))
+          tr("shadcn/ui's blocks ported to Rust on NSH: a dashboard, login and sign-up pages and sidebars, each live and one file to copy."),
+          collection("Blocks", "blocks"), c=windows)
+    for b in windows:
+        write(b["id"], "block", block_title(tr, b), block_description(tr, b),
+              {"@type": "TechArticle", "headline": block_title(tr, b), "description": block_description(tr, b),
+               "url": address(tr.lang, b["id"]), "inLanguage": tr.lang, "codeRepository": REPO, "isPartOf": website},
+              c=b, img=f"{SITE}thumbs/{b['id']}-light.webp")
     write("compare", "compare", tr(TITLE_COMPARE), tr(COMPARE_LEAD), collection("Compared with shadcn/ui", "compare"))
     write("blog", "blog", tr(TITLE_BLOG), tr(BLOG_LEAD), collection("Blog", "blog", "Blog"))
     for g in written:
@@ -544,8 +578,9 @@ def main():
     out = os.path.join(ROOT, "site")
     os.makedirs(out, exist_ok=True)
     data = component_data(out)
+    windows = block_pages()
     crate, nsh = versions()
-    script = page_script(data, crate, nsh)
+    script = page_script(data, windows, crate, nsh)
     style = "".join(page_part("styles", f"{name}.css") for name in STYLES)
     for name, text in [("page.js", script), ("page.css", style), ("favicon.svg", FAVICON)]:
         with open(os.path.join(out, name), "w") as f:
@@ -557,7 +592,7 @@ def main():
     report = {}
     for lang in LANGUAGES:
         tr = Translator(lang)
-        report[lang] = lacking(tr, write_language(tr, out, data, props, script, style, crate, nsh))
+        report[lang] = lacking(tr, write_language(tr, out, data, windows, props, script, style, crate, nsh))
     for page_id, text in props.items():
         with open(os.path.join(out, "components", page_id, "props.html"), "w") as f:
             f.write(text)
@@ -567,8 +602,11 @@ def main():
             f.write(articles.moved_page(new, SITE))
         with open(os.path.join(out, f"{old}.md"), "w") as f:
             f.write(f"This page moved to {SITE}{new}.md\n")
+    for b in windows:
+        with open(os.path.join(out, f"{b['id']}.rs"), "w") as f:
+            f.write(b["code"])
     guides, posts = articles.load("guides"), articles.load("blog")
-    write_seo_files(out, data, guides, posts, crate, nsh, md)
+    write_seo_files(out, data, guides, posts, windows, crate, nsh, md)
     if "--untranslated" in sys.argv:
         print(json.dumps(report, ensure_ascii=False, indent=1))
         return
@@ -612,7 +650,7 @@ ICONS = {
 
 PAGE = os.path.join(HERE, "page")
 STYLES = ["tokens", "header", "layout", "type", "buttons", "preview", "notes", "pager", "landing", "blog", "languages", "star-mascot", "blocks", "compare", "command-palette", "small-screens"]
-SCRIPTS = ["shared", "routes", "highlight", "sidebar", "cards", "blocks", "compare", "star-mascot", "pages", "articles", "live-demo", "events", "languages", "command-palette", "star-count"]
+SCRIPTS = ["shared", "routes", "highlight", "sidebar", "cards", "live-page", "blocks", "compare", "star-mascot", "pages", "articles", "live-demo", "events", "languages", "command-palette", "star-count"]
 
 
 def page_part(*path):

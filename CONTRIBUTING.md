@@ -27,6 +27,7 @@ through a pull request; CI runs on each.
 **Docs site** (`.github/workflows/site.yml`): on every push to `main`, `tools/site.sh` builds the site and the result
 is committed to the `gh-pages` branch, so the site shows main's components and `Cargo.toml`'s version without a manual
 step; it then tells the IndexNow engines. On a pull request that touches `tools/` or the workflow it only builds.
+`tools/site.sh` first compiles the one file the site copies of each block (`tools/blocks.py --check`).
 
 `tools/site.sh` needs the NSH CLI, [uv](https://docs.astral.sh/uv/) (for Pillow) and an LLVM with wasm32 support on
 `PATH` for the C dependencies (macOS: `brew install llvm`, then `PATH="$(brew --prefix llvm)/bin:$PATH"`).

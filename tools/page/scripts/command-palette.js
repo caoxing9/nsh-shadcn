@@ -13,7 +13,7 @@ function renderSearch() {
                  { id: "compare", title: tr("Compared with shadcn/ui"), family: "Getting started", description: tr("Every component beside shadcn/ui in a browser") },
                  ...GUIDES.map((g) => ({ ...g, family: "Guides" })),
                  ...POSTS.map((p) => ({ ...p, family: "Blog" }))];
-  cmdk.items = [...pages, ...DATA].filter((c) => !q || [c.title, c.id, c.family, tr(c.family), c.description, tr(c.description)]
+  cmdk.items = [...pages, ...BLOCKS, ...DATA].filter((c) => !q || [c.title, c.id, c.family, tr(c.family), c.description, tr(c.description), c.shadcn ?? ""]
     .some((text) => text.toLowerCase().includes(q)));
   cmdk.index = 0;
   let html = "", family = null;
@@ -51,10 +51,9 @@ document.addEventListener("keydown", (e) => {
   if (e.key === "Escape") { closeSearch(); document.body.classList.remove("nav-open"); return; }
   if (!$("#cmdk").hidden || /INPUT|TEXTAREA/.test(e.target.tagName)) return;
   if (e.key === "/") { e.preventDefault(); openSearch(); return; }
-  const i = DATA.findIndex((d) => d.id === state.route);
-  if (i < 0) return;
-  if (e.key === "ArrowRight" && DATA[i + 1]) go(DATA[i + 1].id);
-  if (e.key === "ArrowLeft" && DATA[i - 1]) go(DATA[i - 1].id);
+  const { prev, next } = neighbors(state.route);
+  if (e.key === "ArrowRight" && next) go(next.id);
+  if (e.key === "ArrowLeft" && prev) go(prev.id);
 });
 if (/Mac|iPhone|iPad/.test(navigator.platform) === false) $(".search-btn kbd").textContent = "Ctrl K";
 

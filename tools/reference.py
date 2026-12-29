@@ -26,7 +26,7 @@ writes the gallery's Styles page in each style, from `tools/reference/styles/
 and styles-<name>-dialog.html.
 
     python3 tools/reference.py button             # one page
-    python3 tools/reference.py blocks/login-01    # one block
+    python3 tools/reference.py blocks/login-card  # one block
     python3 tools/reference.py                    # every page and block
     python3 tools/reference.py --styles ../shadcn-ui nova sera
 """

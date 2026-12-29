@@ -2,10 +2,13 @@ const DATA = __DATA__;
 const SHARED = LANG === "en" ? "" : "../";
 const GUIDES = ARTICLES.filter((a) => a.section === "guides");
 const POSTS = ARTICLES.filter((a) => a.section === "blog");
-const BLOCKS = __BLOCKS__;
+const BLOCKS = __BLOCKS__.map((b) => ({ ...b, title: tr(b.title) }));
 const FAMILIES = __FAMILIES__;
 const REPO = "__REPO__";
-const PREFIX = "__PREFIX__";
+const DEMOS = {
+  components: { page: "demo/index.html", storage: "__PREFIX__", key: "page" },
+  blocks: { page: "blocks-demo/index.html", storage: "__BLOCKS_PREFIX__", key: "block" },
+};
 const ICON = __ICONS_JSON__;
 function tr(text, values = {}) {
   const english = text.replace(/\s+/g, " ").trim();
@@ -19,9 +22,11 @@ const TITLES = {
   compare: tr("nsh-shadcn compared with shadcn/ui: every component side by side"),
   blog: tr("Blog: native UI in Rust, and how the libraries compare · nsh-shadcn"),
   component: (c) => tr("{title}: shadcn/ui {title} in Rust for native apps · nsh-shadcn", { title: c.title }),
+  block: (b) => tr("{title}: a shadcn/ui block in Rust for native apps · nsh-shadcn", { title: b.title }),
 };
 const $ = (s, el = document) => el.querySelector(s);
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const inline = (s) => esc(String(s).replace(/\[`([^`]+)`\](?:\([^)]*\))?/g, "`$1`")).replace(/`([^`]+)`/g, "<code>$1</code>");
-const state = { route: null, tab: "preview", filter: "All" };
+const isBlock = (c) => BLOCKS.includes(c);
+const state = { route: null, live: null, tab: "preview", filter: "All" };
 const isDark = () => document.documentElement.classList.contains("dark");
