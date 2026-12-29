@@ -121,5 +121,6 @@ differs from the browser. The same page live: its address without `.md`.
 - [Marker](https://caoxing9.github.io/nsh-shadcn/components/marker.md): Displays an inline status, system note, bordered row, or labeled separator in a conversation.
 - [Trace](https://caoxing9.github.io/nsh-shadcn/components/trace.md): The building block for reasoning, tool calls, sources and more.
 - [Code Block](https://caoxing9.github.io/nsh-shadcn/components/code-block.md): Displays code, terminal output and diffs with an optional header, line numbers and a copy button.
+- [Markdown](https://caoxing9.github.io/nsh-shadcn/components/markdown.md): Renders Markdown in the look of shadcn/typeset, whole or as a model streams it.
 - [Questionnaire](https://caoxing9.github.io/nsh-shadcn/components/questionnaire.md): A multi-step questionnaire with single-choice, multiple-choice, freeform, and skippable questions.
 - [Direction](https://caoxing9.github.io/nsh-shadcn/components/direction.md): A provider component that sets the text direction for your application.
