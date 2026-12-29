@@ -17,7 +17,8 @@
 //! Card, Badge, Checkbox, Switch, Radio Group, Select, Tabs, Dialog,
 //! Dropdown Menu, Popover, Tooltip and Alert, with what draws with Button's
 //! classes (Pagination, Carousel's arrows, the triggers of Dropdown Menu and
-//! Collapsible that look like a button). **The others
+//! Collapsible that look like a button) and the checkboxes and sort buttons
+//! of Data Table. **The others
 //! keep New York's look in every style**, so an app that uses many of them
 //! with a style other than New York mixes two looks.
 //!

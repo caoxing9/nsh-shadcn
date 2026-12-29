@@ -3,7 +3,8 @@
 //! [`FieldContent`], [`FieldLabel`], [`FieldTitle`], [`FieldDescription`],
 //! [`FieldSeparator`] and [`FieldError`]. They lay out a form (shadcn's
 //! `form.tsx` is react-hook-form's binding and is not ported: Field is the
-//! form layout, and the app checks its values and shows [`FieldError`]).
+//! form layout, and a [`Form`](crate::Form) checks the values and gives
+//! [`FieldError`] what to show).
 //!
 //! shadcn composes `Label` (FieldLabel) and `Separator` (FieldSeparator);
 //! they are drawn here with those components' classes (`label.tsx`,

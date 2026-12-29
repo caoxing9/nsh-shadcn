@@ -73,7 +73,12 @@ def page_function(src, page_id):
     defined = [n for n in names if re.search(r"\bfn %s\s*\(" % n, src)]
     if not defined:
         return None
-    name = next((n for n in reversed(defined) if n != "body"), defined[-1])
+    pages = [n for n in dict.fromkeys(defined) if re.search(r"\bfn %s\s*\(\s*\)" % n, src)]
+    names = pages or [next((n for n in reversed(defined) if n != "body"), defined[-1])]
+    return "\n\n".join(filter(None, (function_source(src, n) for n in names))) or None
+
+
+def function_source(src, name):
     start = re.search(r"(?m)^(?:pub )?fn %s\s*\(" % name, src)
     if not start:
         return None

@@ -54,9 +54,11 @@ test("data-table: rows selected one by one and all at once are counted", async (
   await app.waitFor("1 of 5 row(s) selected.");
   await app.press("label:Select row >> nth=2");
   await app.waitFor("2 of 5 row(s) selected.");
-  await app.press("label:Select all");
+  expect(app.accessibility("label:Select all >> nth=0")?.checked).toBe("mixed");
+  await app.press("label:Select all >> nth=0");
   await app.waitFor("5 of 5 row(s) selected.");
-  await app.press("label:Select all");
+  expect(app.accessibility("label:Select all >> nth=0")?.checked).toBe("true");
+  await app.press("label:Select all >> nth=0");
   await app.waitFor("0 of 5 row(s) selected.");
   await app.press("label:Select row >> nth=0");
   await app.type("Filter emails...", "carm");
@@ -69,7 +71,7 @@ test("data-table: Columns hides and shows a column", async () => {
   await openMenu(app, "Columns", "role:menuitemcheckbox >> nth=2");
   await app.press("role:menuitemcheckbox >> nth=2");
   await app.waitFor("$316.00", { state: "gone" });
-  expect(app.texts()).not.toContain("Amount");
+  expect(app.texts().filter((t) => t === "Amount")).toHaveLength(1);
   await openMenu(app, "Columns", "role:menuitemcheckbox >> nth=2");
   await app.press("role:menuitemcheckbox >> nth=2");
   await app.waitFor("$316.00");
@@ -99,6 +101,53 @@ test("data-table: a row's actions menu opens", async () => {
   expect(app.texts()).toContain("View payment details");
   await app.press("View customer");
   await app.waitFor("Copy payment ID", { state: "gone" });
+});
+
+const scrolling = async () => {
+  const app = await page("light");
+  await app.scroll("0 of 5 row(s) selected.", 600);
+  await app.waitFor("0 of 10000 row(s) selected.");
+  return app;
+};
+
+const TABLE = "label:Invoices >> ";
+
+const invoices = (texts: string[]) => texts.filter((t) => t.startsWith("INV-"));
+
+test("data-table: 10,000 rows make only the ones in view", async () => {
+  const app = await scrolling();
+  const shown = invoices(app.texts());
+  expect(shown).toContain("INV-00003");
+  expect(shown.length).toBeLessThan(40);
+});
+
+test("data-table: a press on a sortable title sorts up, then down", async () => {
+  const app = await scrolling();
+  const sorted = (title: string) => app.accessibility(`${TABLE}role:button[${title}]`)?.value;
+  await app.press(`${TABLE}role:button[Customer]`);
+  await app.waitUntil(() => sorted("Customer") === "sorted ascending");
+  expect(app.texts()).not.toContain("Olivia Martin");
+  await app.wait(600);
+  await app.press(`${TABLE}role:button[Customer]`);
+  await app.waitUntil(() => sorted("Customer") === "sorted descending");
+  expect(app.texts()).toContain("William Kim");
+});
+
+test("data-table: a drag of a column's edge resizes it", async () => {
+  const app = await scrolling();
+  const status = () => app.layout(`${TABLE}text:Status`)!.x;
+  const before = status();
+  await app.drag("id:resize:customer", { x: 60, y: 0 });
+  await app.waitUntil(() => Math.abs(status() - before - 60) < 2);
+});
+
+test("data-table: checkboxes select rows of the long table, some and all", async () => {
+  const app = await scrolling();
+  await app.press(`${TABLE}label:Select row >> nth=0`);
+  await app.waitFor("1 of 10000 row(s) selected.");
+  expect(app.accessibility(`${TABLE}label:Select all`)?.checked).toBe("mixed");
+  await app.press(`${TABLE}label:Select all`);
+  await app.waitFor("10000 of 10000 row(s) selected.");
 });
 
 for (const scheme of ["light", "dark"] as const) {

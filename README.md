@@ -164,8 +164,23 @@ ui::select(people).render_item(|person: &ui::SelectEntry| {
 })
 ```
 
-A `TableBody` makes every row it holds. For hundreds of rows or more, put NSH's virtualized `list` in its place: only the
-rows in view exist, so 100,000 rows open as fast as 2,000.
+A `TableBody` makes every row it holds. For hundreds of rows or more, use `data_table`, which makes only the rows in view.
+It is shadcn's Data Table guide as a component: titles that sort (Shift-press adds a column to the sort), columns that
+resize and stay pinned at a side, a column of checkboxes:
+
+```rust
+let state = signal(ui::DataTableState::new().without_pages());
+
+ui::data_table(state, payments, vec![
+    ui::DataTableColumn::new("email", "Email").sortable(),
+    ui::DataTableColumn::new("status", "Status").size(130.0).render_cell(|cell| ui::badge(cell.text.clone())),
+    ui::DataTableColumn::new("amount", "Amount").size(120.0).align_end().sortable().pinned(ui::ColumnPin::Right),
+])
+.selectable(true)
+.app_class("h-[400px]")
+```
+
+For rows of any other shape, put NSH's virtualized `list` in `TableBody`'s place:
 
 ```rust
 ui::table()
@@ -178,6 +193,36 @@ ui::table()
         .app_class("flex-1"),
     )
 ```
+
+## Forms
+
+`Field` draws a field and its error; `use_form` keeps the values and says when there is one. Rules are closures over the
+values, checked on submit, on blur or on change, and after that as the user types:
+
+```rust
+use nsh_shadcn::{self as ui, ValidateOn, validate};
+
+let form = ui::use_form(SignUp::default())
+    .validate_on(ValidateOn::Blur)
+    .rule("email", |v| validate::required(&v.email, "Enter your email."))
+    .rule("repeat", |v| (v.repeat != v.password).then(|| "The passwords differ.".into()));
+
+ui::field()
+    .invalid(move || form.invalid("email"))
+    .child(ui::field_label("Email"))
+    .child(
+        ui::input()
+            .value(move || Some(form.with(|v| v.email.clone())))
+            .on_change(move |text: &SharedString| form.set("email", |v| v.email = text.clone()))
+            .on_blur(move || form.blur("email")),
+    )
+    .child(form.field_error("email"));
+
+ui::button("Sign up").on_press(move || { form.submit(|v| sign_up(v)); });
+```
+
+TSX keeps its values in signals and has the checks as a function: `validate(email(), { required: "…", email: "…" })`
+gives `FieldError`'s `errors`.
 
 ## Theming
 
@@ -211,8 +256,8 @@ Style::Nova.apply(); // TSX: setStyle("nova")
 ```
 
 **These follow the style**: Button, Input, Textarea, Card, Badge, Checkbox, Switch, Radio Group, Select, Tabs, Dialog,
-Dropdown Menu, Popover, Tooltip and Alert, with Pagination, Carousel's arrows and Collapsible's trigger, which draw as
-buttons. **Every other component keeps New York's look in every style** (Sheet, Alert Dialog, Field, Input Group,
+Dropdown Menu, Popover, Tooltip and Alert, with Pagination, Carousel's arrows, Collapsible's trigger and Data Table's
+checkboxes and sort buttons, which draw as those. **Every other component keeps New York's look in every style** (Sheet, Alert Dialog, Field, Input Group,
 Combobox, Context Menu, Table, Sidebar, …), so an app that uses those next to the ones above shows two looks.
 
 | Nova | Luma | Sera |
@@ -231,11 +276,11 @@ Combobox, Context Menu, Table, Sidebar, …), so an app that uses those next to 
 | Layout | Accordion, Calendar, Carousel, Chart, Collapsible, Resizable, Scroll Area, Sidebar, Tabs |
 | Chat | Attachment, Bubble, Marker, Message, Message Scroller, Trace, Code Block, Markdown, Questionnaire, Direction |
 
-¹ Data Table is shadcn's guide, not a component: a gallery page composing Table, Checkbox, Dropdown Menu, Input and
-Button, on `DataTableState`, a small headless state (sort, filters, column visibility, selection, pages) in place of
-TanStack Table.
+¹ Data Table is shadcn's guide, not one of its components. Here it is both: the guide's page, composed of Table, Checkbox,
+Dropdown Menu, Input and Button on `DataTableState`, a small headless state (sort, filters, hidden, resized and pinned
+columns, selection, pages) in place of TanStack Table; and `DataTable`, which draws that state over any number of rows.
 
-Not ported: `form` (a react-hook-form wrapper; Field covers the layout).
+Not ported: `form` (a react-hook-form wrapper; Field covers the layout, `use_form` the values and their errors).
 
 ## Blocks
 
