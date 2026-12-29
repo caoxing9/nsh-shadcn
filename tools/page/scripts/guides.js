@@ -4,6 +4,7 @@ function guidePage(g) {
     <h1>${esc(g.title)}</h1>
     <p class="lead">${esc(g.description)}</p>
     <div class="prose guide"></div>
+    ${starAsk()}
   </div>
   <aside class="toc"><p>On this page</p></aside></div>`;
 }
@@ -21,4 +22,5 @@ async function showGuide(g) {
   }
   $("#view .toc").innerHTML += [...body.querySelectorAll("h2")]
     .map((h) => `<a data-to="${h.id}">${esc(h.textContent)}</a>`).join("");
+  wakeMascotsInView();
 }

@@ -90,6 +90,7 @@ function render() {
     if (changed) showComponent(c);
   }
   if (changed) window.scrollTo(0, 0);
+  wakeMascotsInView();
   document.body.classList.remove("nav-open");
   if (innerWidth >= 1024) $("#sidebar a.active")?.scrollIntoView({ block: "nearest" });
 }

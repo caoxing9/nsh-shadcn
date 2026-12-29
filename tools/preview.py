@@ -485,8 +485,8 @@ ICONS = {
 
 
 PAGE = os.path.join(HERE, "page")
-STYLES = ["tokens", "header", "layout", "type", "buttons", "preview", "notes", "pager", "landing", "blocks", "command-palette", "small-screens"]
-SCRIPTS = ["shared", "routes", "highlight", "sidebar", "cards", "blocks", "pages", "guides", "live-demo", "events", "command-palette"]
+STYLES = ["tokens", "header", "layout", "type", "buttons", "preview", "notes", "pager", "landing", "star-mascot", "blocks", "command-palette", "small-screens"]
+SCRIPTS = ["shared", "routes", "highlight", "sidebar", "cards", "blocks", "star-mascot", "pages", "guides", "live-demo", "events", "command-palette"]
 
 
 def page_part(*path):

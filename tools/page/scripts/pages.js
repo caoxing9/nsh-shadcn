@@ -31,7 +31,7 @@ function introPage() {
       <a href="https://nsh.dev">NSH</a> with native views. One Rust crate for Rust and TSX apps.</p>
     <div class="actions">
       <a class="btn primary lg" href="components/">Browse components ${ICON.arrow}</a>
-      <a class="btn lg" href="${REPO}">${ICON.star} Star on GitHub</a>
+      ${starButton()}
     </div>
     <div class="install" id="install">
       <div class="install-tabs" role="tablist">${tabs.map((t, i) => `<button role="tab" data-install="${esc(t)}" aria-selected="${i === 0}">${esc(t)}</button>`).join("")}</div>
@@ -130,6 +130,7 @@ function componentPage(c) {
     ${codeblock("cargo add nsh-shadcn   # a Rust app\nnsh add nsh-shadcn     # any NSH app, TSX included", { lang: "sh" })}
     <div id="props" class="props" data-for="${c.id}"></div>
     ${notes}
+    ${starAsk()}
     <nav class="pager">
       ${prev ? `<a href="${link(prev.id)}"><small>${ICON.left} Previous</small><span>${esc(prev.title)}</span></a>` : ""}
       ${next ? `<a class="next" href="${link(next.id)}"><small>Next ${ICON.right}</small><span>${esc(next.title)}</span></a>` : ""}
