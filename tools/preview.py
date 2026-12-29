@@ -547,7 +547,7 @@ def main():
     crate, nsh = versions()
     script = page_script(data, crate, nsh)
     style = "".join(page_part("styles", f"{name}.css") for name in STYLES)
-    for name, text in [("page.js", script), ("page.css", style)]:
+    for name, text in [("page.js", script), ("page.css", style), ("favicon.svg", FAVICON)]:
         with open(os.path.join(out, name), "w") as f:
             f.write(text)
     md = markdown.load()
@@ -580,8 +580,14 @@ def main():
                   + " (tools/preview.py --untranslated)")
 
 
+LOGO = ("M8 2h8a6 6 0 0 1 6 6v8a6 6 0 0 1-6 6H8a6 6 0 0 1-6-6V8a6 6 0 0 1 6-6Z"
+        "M14.866 5.866a1.25 1.25 0 0 1 1.768 1.768l-9 9a1.25 1.25 0 0 1-1.768-1.768Z"
+        "M16.366 11.866a1.25 1.25 0 0 1 1.768 1.768l-4.5 4.5a1.25 1.25 0 0 1-1.768-1.768Z")
+FAVICON = f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="2 2 20 20"><style>path{{fill:#0a0a0a}}@media(prefers-color-scheme:dark){{path{{fill:#fafafa}}}}</style><path fill-rule="evenodd" d="{LOGO}"/></svg>
+"""
+
 ICONS = {
-    "logo": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="m8 9 3 3-3 3"/><path d="M13 15h3"/></svg>',
+    "logo": f'<svg viewBox="0 0 24 24" fill="currentColor"><path fill-rule="evenodd" d="{LOGO}"/></svg>',
     "search": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>',
     "github": '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 0-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.2.5-2.3 1.3-3.1-.2-.4-.6-1.6 0-3.2 0 0 1-.3 3.4 1.2a11.5 11.5 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.7 1.6.2 2.9.1 3.2.8.8 1.3 1.9 1.3 3.2 0 4.6-2.8 5.6-5.5 5.9.5.4.9 1.1.9 2.2v3.3c0 .3.1.7.8.6A12 12 0 0 0 12 .3"/></svg>',
     "star": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8-6.2-3.2L5.8 21 7 14.2 2 9.3l6.9-1L12 2Z"/></svg>',
