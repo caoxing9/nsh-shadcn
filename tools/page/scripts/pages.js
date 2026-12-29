@@ -31,7 +31,7 @@ function introPage() {
       <a href="https://nsh.dev">NSH</a> with native views. One Rust crate for Rust and TSX apps.</p>
     <div class="actions">
       <a class="btn primary lg" href="components/">Browse components ${ICON.arrow}</a>
-      <a class="btn lg" href="${REPO}">${ICON.github} GitHub</a>
+      <a class="btn lg" href="${REPO}">${ICON.star} Star on GitHub</a>
     </div>
     <div class="install" id="install">
       <div class="install-tabs" role="tablist">${tabs.map((t, i) => `<button role="tab" data-install="${esc(t)}" aria-selected="${i === 0}">${esc(t)}</button>`).join("")}</div>
@@ -39,15 +39,15 @@ function introPage() {
     </div>
     <div class="platforms">${PLATFORMS.map((p) => `<span class="badge">${p}</span>`).join("")}</div>
   </section>
+  <div class="section-head"><div><h2>Components</h2><p>__COUNT__ components, checked against shadcn's own rendering in light and dark.</p></div>
+    <a class="btn sm" href="components/">View all ${ICON.arrow}</a></div>
+  <div class="grid">${featured.map(card).join("")}</div>
   <div class="features">
     <div class="feature"><div class="ic">${ICON.classes}</div><h3>shadcn's own classes</h3><p>Every class string is copied from shadcn's source; each page lists the few places NSH needs another.</p></div>
     <div class="feature"><div class="ic">${ICON.native}</div><h3>Native views</h3><p>No web view: NSH draws them with the platform's views, on desktop, mobile and the web.</p></div>
     <div class="feature"><div class="ic">${ICON.rust}</div><h3>Rust and TSX</h3><p>An nshm: one crate a Rust app calls and a TSX app imports, with props named as shadcn's.</p></div>
     <div class="feature"><div class="ic">${ICON.live}</div><h3>Live here</h3><p>Every page runs the component on NSH's web runtime. Press, type and open things.</p></div>
   </div>
-  <div class="section-head"><div><h2>Components</h2><p>__COUNT__ components, checked against shadcn's own rendering in light and dark.</p></div>
-    <a class="btn sm" href="components/">View all ${ICON.arrow}</a></div>
-  <div class="grid">${featured.map(card).join("")}</div>
   <div class="prose">
   <h2 id="rust">Use it from Rust</h2>
   ${codeblock(RUST, { label: "src/toolbar.rs" })}
