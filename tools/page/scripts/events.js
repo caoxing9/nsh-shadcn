@@ -1,11 +1,11 @@
 document.addEventListener("click", (e) => {
   const copy = e.target.closest("#copy-page");
   if (copy) {
-    const text = fetch(`components/${state.route}.md`).then((r) => r.blob());
+    const text = fetch(`${SHARED}components/${state.route}.md`).then((r) => r.blob());
     navigator.clipboard.write([new ClipboardItem({ "text/plain": text.then((b) => new Blob([b], { type: "text/plain" })) })])
       .then(() => {
-        copy.innerHTML = `${ICON.check} Copied`;
-        setTimeout(() => (copy.innerHTML = `${ICON.copy} Copy page`), 1400);
+        copy.innerHTML = `${ICON.check} ${tr("Copied")}`;
+        setTimeout(() => (copy.innerHTML = `${ICON.copy} ${tr("Copy page")}`), 1400);
       });
     return;
   }

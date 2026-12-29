@@ -8,20 +8,20 @@ function openSearch() {
 function closeSearch() { $("#cmdk").hidden = true; }
 function renderSearch() {
   const q = $("#cmdk-q").value.trim().toLowerCase();
-  const pages = [{ id: "", title: "Introduction", family: "Getting started", description: "Install and use nsh-shadcn" },
-                 { id: "components", title: "All components", family: "Getting started", description: "Every component, with a preview" },
-                 { id: "compare", title: "Compared with shadcn/ui", family: "Getting started", description: "Every component beside shadcn/ui in a browser" },
+  const pages = [{ id: "", title: tr("Introduction"), family: "Getting started", description: tr("Install and use nsh-shadcn") },
+                 { id: "components", title: tr("All components"), family: "Getting started", description: tr("Every component, with a preview") },
+                 { id: "compare", title: tr("Compared with shadcn/ui"), family: "Getting started", description: tr("Every component beside shadcn/ui in a browser") },
                  ...GUIDES.map((g) => ({ ...g, family: "Guides" })),
                  ...POSTS.map((p) => ({ ...p, family: "Blog" }))];
-  cmdk.items = [...pages, ...DATA].filter((c) => !q || c.title.toLowerCase().includes(q) || c.id.includes(q)
-    || c.family.toLowerCase().includes(q) || (c.description || "").toLowerCase().includes(q));
+  cmdk.items = [...pages, ...DATA].filter((c) => !q || [c.title, c.id, c.family, tr(c.family), c.description, tr(c.description)]
+    .some((text) => text.toLowerCase().includes(q)));
   cmdk.index = 0;
   let html = "", family = null;
   cmdk.items.forEach((c, i) => {
-    if (c.family !== family) { family = c.family; html += `<h5>${esc(family)}</h5>`; }
-    html += `<a class="cmdk-item${i === 0 ? " selected" : ""}" role="option" href="${link(c.id)}" data-i="${i}"><span>${esc(c.title)}</span><small>${esc(c.description || "")}</small></a>`;
+    if (c.family !== family) { family = c.family; html += `<h5>${esc(tr(family))}</h5>`; }
+    html += `<a class="cmdk-item${i === 0 ? " selected" : ""}" role="option" href="${link(c.id)}" data-i="${i}"><span>${esc(c.title)}</span><small>${esc(tr(c.description))}</small></a>`;
   });
-  $("#cmdk-list").innerHTML = html || `<div class="cmdk-empty">No component matches.</div>`;
+  $("#cmdk-list").innerHTML = html || `<div class="cmdk-empty">${tr("No component matches.")}</div>`;
 }
 function select(i) {
   const items = document.querySelectorAll(".cmdk-item");

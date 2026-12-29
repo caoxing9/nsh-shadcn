@@ -6,7 +6,7 @@
 .announce:hover { background: var(--accent); }
 .announce b { padding: 2px 8px; border-radius: 999px; background: var(--primary); color: var(--primary-foreground); font-weight: 500; font-size: 12px; }
 .announce svg { width: 14px; height: 14px; color: var(--muted-foreground); }
-.hero h1 { margin-top: 22px; font-size: clamp(34px, 5vw, 52px); line-height: 1.05; letter-spacing: -0.035em; max-width: 760px; }
+.hero h1 { margin-top: 22px; font-size: clamp(34px, 5vw, 52px); line-height: 1.05; letter-spacing: -0.035em; max-width: 760px; text-wrap: balance; }
 .hero .lead { font-size: 18px; max-width: 680px; margin-top: 16px; }
 .hero .actions { margin-top: 48px; }
 .install { margin-top: 36px; max-width: 640px; }
