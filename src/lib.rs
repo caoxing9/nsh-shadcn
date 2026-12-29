@@ -24,6 +24,7 @@
 mod cn;
 pub mod icon;
 mod report;
+pub mod style;
 pub mod theme;
 mod ui;
 
@@ -59,4 +60,5 @@ pub fn icon_button(icon: impl Into<ImageSrc>, label: impl Into<SharedString>) ->
 #[native_module("nsh-shadcn")]
 fn native(registry: &mut Registry) {
     ui::register(registry);
+    style::register(registry);
 }

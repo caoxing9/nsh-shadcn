@@ -131,11 +131,7 @@ pub fn CollapsibleTrigger(props: CollapsibleTriggerProps, _cx: Scope<NoEvent>) -
         })
         .child(dynamic(move || {
             props.icon.get().map(|name| {
-                let size = match props.size.get() {
-                    ButtonSize::Xs | ButtonSize::IconXs => "size-3",
-                    _ => "size-4",
-                };
-                icon(name).app_class(Some(SharedString::from(size))).into_element()
+                icon(name).app_class(Some(props.size.get().icon_class())).into_element()
             })
         }))
         .child(dynamic(move || label.get().map(|label| text(label).into_element())))

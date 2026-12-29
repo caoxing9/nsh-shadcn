@@ -17,6 +17,8 @@
 use nsh_core::prelude::*;
 
 use super::cls;
+use crate::cn::cn;
+use crate::style::{Style, data, styled};
 
 const CARD: &str = "flex flex-col gap-6 rounded-xl border border-border bg-card py-6 \
     text-card-foreground shadow-sm text-base";
@@ -41,7 +43,7 @@ pub struct CardPartProps {
 /// footer.
 #[component]
 pub fn Card(props: CardPartProps, _cx: Scope<NoEvent>) -> impl IntoElement {
-    view().app_class(cls(CARD)).child(props.children)
+    view().app_class(styled(CARD, &data::CARD)).child(props.children)
 }
 
 /// The props of [`CardHeader`].
@@ -61,10 +63,14 @@ pub fn CardHeader(props: CardHeaderProps, _cx: Scope<NoEvent>) -> impl IntoEleme
     let action = props.action;
     view()
         .app_class(move || {
-            cls(match action.get() {
-                Some(_) => format!("{HEADER} {HEADER_WITH_ACTION}"),
-                None => HEADER.to_owned(),
-            })
+            let style = Style::current();
+            cls(cn([
+                style.of(HEADER, &data::CARD_HEADER),
+                match action.get() {
+                    Some(_) => style.of(HEADER_WITH_ACTION, &data::CARD_HEADER_WITH_ACTION),
+                    None => "",
+                },
+            ]))
         })
         .child(props.children)
         .child(action.place(|slot| slot))
@@ -83,7 +89,7 @@ pub struct CardTitleProps {
 #[component]
 pub fn CardTitle(props: CardTitleProps, _cx: Scope<NoEvent>) -> impl IntoElement {
     text(move || props.title.get().unwrap_or_default())
-        .app_class(cls(TITLE))
+        .app_class(styled(TITLE, &data::CARD_TITLE))
         .child(props.children)
 }
 
@@ -100,7 +106,7 @@ pub struct CardDescriptionProps {
 #[component]
 pub fn CardDescription(props: CardDescriptionProps, _cx: Scope<NoEvent>) -> impl IntoElement {
     text(move || props.description.get().unwrap_or_default())
-        .app_class(cls(DESCRIPTION))
+        .app_class(styled(DESCRIPTION, &data::CARD_DESCRIPTION))
         .child(props.children)
 }
 
@@ -108,19 +114,19 @@ pub fn CardDescription(props: CardDescriptionProps, _cx: Scope<NoEvent>) -> impl
 /// a link). Give it to [`CardHeader`]'s `action`.
 #[component]
 pub fn CardAction(props: CardPartProps, _cx: Scope<NoEvent>) -> impl IntoElement {
-    view().app_class(cls(ACTION)).child(props.children)
+    view().app_class(styled(ACTION, &data::CARD_ACTION)).child(props.children)
 }
 
 /// shadcn's CardContent: the card's body.
 #[component]
 pub fn CardContent(props: CardPartProps, _cx: Scope<NoEvent>) -> impl IntoElement {
-    view().app_class(cls(CONTENT)).child(props.children)
+    view().app_class(styled(CONTENT, &data::CARD_CONTENT)).child(props.children)
 }
 
 /// shadcn's CardFooter: a row under the content.
 #[component]
 pub fn CardFooter(props: CardPartProps, _cx: Scope<NoEvent>) -> impl IntoElement {
-    view().app_class(cls(FOOTER)).child(props.children)
+    view().app_class(styled(FOOTER, &data::CARD_FOOTER)).child(props.children)
 }
 
 pub(crate) fn register(registry: &mut Registry) {

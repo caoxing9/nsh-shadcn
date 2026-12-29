@@ -173,10 +173,11 @@ pub struct CarouselControlProps {
 /// disabled on the first slide.
 #[component]
 pub fn CarouselPrevious(props: CarouselControlProps, _cx: Scope<NoEvent>) -> impl IntoElement {
+    let orientation = orientation();
     nsh_base::carousel_previous()
         .accessibility_label(move || props.accessibility_label.get().or_else(|| Some("Previous slide".into())))
         .cursor_pointer()
-        .app_class(Some(control_classes(orientation(), false)))
+        .app_class(move || Some(control_classes(orientation, false)))
         .child(icon(IconName::ArrowLeft).app_class(Some(SharedString::from("size-4"))))
 }
 
@@ -184,10 +185,11 @@ pub fn CarouselPrevious(props: CarouselControlProps, _cx: Scope<NoEvent>) -> imp
 /// disabled on the last slide.
 #[component]
 pub fn CarouselNext(props: CarouselControlProps, _cx: Scope<NoEvent>) -> impl IntoElement {
+    let orientation = orientation();
     nsh_base::carousel_next()
         .accessibility_label(move || props.accessibility_label.get().or_else(|| Some("Next slide".into())))
         .cursor_pointer()
-        .app_class(Some(control_classes(orientation(), true)))
+        .app_class(move || Some(control_classes(orientation, true)))
         .child(icon(IconName::ArrowRight).app_class(Some(SharedString::from("size-4"))))
 }
 

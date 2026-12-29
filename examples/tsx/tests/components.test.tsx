@@ -1,4 +1,4 @@
-import { open, test } from "nsh/test";
+import { expect, open, test } from "nsh/test";
 
 const ids = [
   "accordion",
@@ -69,6 +69,17 @@ const ids = [
   "trace",
   "typography",
 ];
+
+test("setStyle redraws the components in a style and back", async () => {
+  const ui = await open("../Components.tsx", { width: 800, height: 600 });
+  const height = () => ui.layout("role:button[Next]")?.height;
+  await ui.waitFor("Next");
+  expect(height()).toBe(32);
+  await ui.press("Nova");
+  await ui.waitUntil(() => height() === 28);
+  await ui.press("New York");
+  await ui.waitUntil(() => height() === 32);
+});
 
 test("every example draws", async () => {
   const ui = await open("../Components.tsx", { width: 800, height: 600 });
