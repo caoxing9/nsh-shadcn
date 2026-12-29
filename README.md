@@ -258,7 +258,7 @@ Combobox, Context Menu, Table, Sidebar, …), so an app that uses those next to 
 | Overlays | Alert Dialog, Dialog, Drawer, Hover Card, Popover, Sheet, Sonner (toasts), Tooltip |
 | Menus | Combobox, Command, Context Menu, Dropdown Menu, Menubar, Navigation Menu, Select |
 | Layout | Accordion, Calendar, Carousel, Chart, Collapsible, Resizable, Scroll Area, Sidebar, Tabs |
-| Chat | Attachment, Bubble, Marker, Message, Message Scroller, Trace, Code Block, Questionnaire, Direction |
+| Chat | Attachment, Bubble, Marker, Message, Message Scroller, Trace, Code Block, Markdown, Questionnaire, Direction |
 
 ¹ Data Table is shadcn's guide, not one of its components. Here it is both: the guide's page, composed of Table, Checkbox,
 Dropdown Menu, Input and Button on `DataTableState`, a small headless state (sort, filters, hidden, resized and pinned

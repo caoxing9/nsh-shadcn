@@ -137,6 +137,9 @@ icon (a picture, a spinner). Never draw an icon with an emoji or a character.
   `.pending()`), a line with details in a `trace_collapsible`. Reasoning, tool calls, sources and plans are all Traces.
 - Code, output and diffs: `code_block()` with `code_block_content().code(source)`; line by line with
   `code_block_line` for added, removed and highlighted lines.
+- What it wrote: `markdown(move || reply.get()).streaming(move || busy.get())`, `.size(MarkdownSize::Sm)` in a message.
+  Give it the growing text; it makes again only the blocks that changed. A pressed link is reported (`on_link_press`),
+  not opened: a model wrote its address. Do not split the text into components of your own.
 - Questions to the user: `questionnaire()` of `questionnaire_item("name")`s. It keeps the answers, validates and moves
   between questions; `on_submit` gives a `QuestionnaireAnswer { name, values, status }` per item. A choice's text is its
   `label` and `description`. `use_questionnaire()` is its handle, for controls of your own.

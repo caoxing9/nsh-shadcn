@@ -37,6 +37,7 @@ const ids = [
   "item",
   "kbd",
   "label",
+  "markdown",
   "marker",
   "menubar",
   "message-scroller",

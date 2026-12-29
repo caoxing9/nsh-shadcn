@@ -7,7 +7,7 @@
 //! [`Message`] (an avatar beside [`Bubble`]s and [`Attachment`]s, a header,
 //! a footer) or a [`Marker`]. A [`Trace`] in a message is the steps the agent
 //! took for it, a [`CodeBlock`] the code or the output in one, a
-//! [`Questionnaire`] what it asks the user.
+//! [`Questionnaire`] what it asks the user, [`Markdown`] what it writes.
 //!
 //! ```ignore
 //! use nsh_shadcn as ui;
@@ -19,12 +19,14 @@
 //! )
 //! ```
 
+use nsh_core::element::IntoProp;
 use nsh_core::prelude::*;
 
 mod attachment;
 mod bubble;
 mod code_block;
 mod direction;
+mod markdown;
 mod marker;
 mod message;
 mod message_scroller;
@@ -50,6 +52,7 @@ pub use code_block::{
     CodeBlockLineVariant, CodeBlockSize, CodeBlockTitle, CodeBlockTitleElement, CodeBlockVariant,
 };
 pub use direction::{Direction, DirectionProvider, DirectionProviderElement, use_direction};
+pub use markdown::{Markdown, MarkdownElement, MarkdownEvent, MarkdownSize};
 pub use marker::{
     Marker, MarkerContent, MarkerContentElement, MarkerElement, MarkerEvent, MarkerIcon, MarkerIconElement,
     MarkerVariant,
@@ -346,6 +349,11 @@ pub fn code_block_footer() -> CodeBlockFooterElement {
     code_block::code_block_footer()
 }
 
+/// A reply in Markdown, whole or streaming: `markdown(move || reply.get())`.
+pub fn markdown<M>(text: impl IntoProp<SharedString, M>) -> MarkdownElement {
+    markdown::markdown().text(text)
+}
+
 /// Questions, one at a time: `questionnaire().child(questionnaire_item(..)…)`.
 pub fn questionnaire() -> QuestionnaireElement {
     questionnaire::questionnaire()
@@ -433,5 +441,6 @@ pub(crate) fn register(registry: &mut Registry) {
     direction::register(registry);
     trace::register(registry);
     questionnaire::register(registry);
+    markdown::register(registry);
     code_block::register(registry);
 }

@@ -77,6 +77,8 @@ The code has no comments. These are the choices a name cannot explain; do not un
   follows the end instead, as shadcn's hand-off does.
 - **A panic in a cleanup ends a web app**, where natively it is only logged: `overlays/open.rs` tests that a page with an
   open modal can go. The test waits until the modal was seen, not for a time, which a slow machine outlasts.
+- **Markdown's look is written in pixels** (`typeset` in `chat/markdown.rs`): typeset's `em`s are of the text around
+  it, which a class on a part of `nsh_base::text_view` cannot refer to.
 - **A questionnaire moves the focus to another radio by way of none** (`move_focus`): in a radio group only the stop of
   Tab takes the focus, and that is the focused radio until the focus has left it.
 - **A questionnaire's error is there and `hidden`** while there is none: the empty place of a `when` takes a `gap`.
