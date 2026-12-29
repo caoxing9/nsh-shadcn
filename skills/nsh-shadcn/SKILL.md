@@ -23,6 +23,7 @@ Do not confuse it with `shadcn-nsh`, another project: its components, API and CL
 
 ```sh
 curl -fsSL https://caoxing9.github.io/nsh-shadcn/new.sh | sh -s my-app   # then: cd my-app && nsh run
+curl -fsSL https://caoxing9.github.io/nsh-shadcn/new.sh | sh -s my-chat chat   # an AI chat app, in TSX
 ```
 
 It has a sidebar, pages, saved settings with light and dark, and UI tests. Build on its structure: a page is a file in
@@ -140,6 +141,9 @@ icon (a picture, a spinner). Never draw an icon with an emoji or a character.
 - What it wrote: `markdown(move || reply.get()).streaming(move || busy.get())`, `.size(MarkdownSize::Sm)` in a message.
   Give it the growing text; it makes again only the blocks that changed. A pressed link is reported (`on_link_press`),
   not opened: a model wrote its address. Do not split the text into components of your own.
+- Where the user writes: `InputGroupTextarea` (or `Textarea`) with `submitOnReturn`: Return sends, Shift+Return breaks
+  the line.
+- A whole agent UI to start from: `templates/chat` (streaming, tools, questions, stop, retry, saved conversations).
 - Questions to the user: `questionnaire()` of `questionnaire_item("name")`s. It keeps the answers, validates and moves
   between questions; `on_submit` gives a `QuestionnaireAnswer { name, values, status }` per item. A choice's text is its
   `label` and `description`. `use_questionnaire()` is its handle, for controls of your own.

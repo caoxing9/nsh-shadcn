@@ -100,6 +100,11 @@ pub struct InputProps {
     /// (shadcn's `aria-invalid`).
     #[prop(default)]
     pub invalid: Prop<bool>,
+    /// In a field of several lines, Return submits and Shift with Return
+    /// breaks the line, as in a chat's composer. A phone's return key
+    /// submits too.
+    #[prop(default)]
+    pub submit_on_return: Prop<bool>,
     /// What screen readers say: what the field is for, when no label
     /// names it.
     pub accessibility_label: Prop<Option<SharedString>>,
@@ -111,7 +116,8 @@ pub enum InputEvent {
     /// The user changed the text: the text now.
     #[args(value)]
     Change(SharedString),
-    /// Return was pressed in a single-line field: its text.
+    /// Return was pressed in a single-line field, or in one of several
+    /// lines with `submitOnReturn`: its text.
     #[args(value)]
     Submit(SharedString),
     /// It took the keyboard focus.
@@ -133,9 +139,15 @@ pub(crate) fn text_field(
     let kind = props.r#type;
     let invalid = props.invalid;
     let controlled = props.value;
+    let submits = props.submit_on_return;
     let field = nsh_core::element::input()
         .element_ref(&field_ref)
         .multiline(multiline)
+        .submit_behavior(move || match (multiline, submits.get()) {
+            (true, false) => SubmitBehavior::Newline,
+            (true, true) => SubmitBehavior::Submit,
+            (false, _) => SubmitBehavior::BlurAndSubmit,
+        })
         .placeholder({
             let placeholder = props.placeholder;
             move || placeholder.get().map(|p| p.to_string()).unwrap_or_default()

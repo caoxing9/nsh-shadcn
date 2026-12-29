@@ -28,6 +28,17 @@ launches, UI tests, and an `AGENTS.md` for coding agents. It needs [Rust](https:
 [NSH CLI](https://nsh.dev/docs/installation); on Windows, run it in Git Bash. To add nsh-shadcn to an app you have, see
 [Install](#install).
 
+An AI chat app, in TSX:
+
+```sh
+curl -fsSL https://caoxing9.github.io/nsh-shadcn/new.sh | sh -s my-chat chat
+cd my-chat && nsh run
+```
+
+[`templates/chat`](https://github.com/caoxing9/nsh-shadcn/tree/main/templates/chat) streams replies as Markdown, shows
+the model's thoughts and tool calls, lets it ask the user questions, and keeps the conversations. It starts with a demo
+model that needs no network; its settings take any server with OpenAI's chat API, Ollama on the same machine included.
+
 ## In a Rust app
 
 ```rust

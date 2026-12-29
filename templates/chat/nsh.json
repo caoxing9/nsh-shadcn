@@ -1,0 +1,14 @@
+{
+  "name": "My App",
+  "id": "com.example.myapp",
+  "version": "0.1.0",
+  "build": 1,
+  "window": {
+    "title": "My App",
+    "defaultSize": { "width": 1024, "height": 720 },
+    "minSize": { "width": 360, "height": 480 }
+  },
+  "dependencies": {
+    "nsh-shadcn": "0.1.8"
+  }
+}

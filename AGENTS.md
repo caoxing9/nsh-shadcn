@@ -27,6 +27,7 @@ shadcn/ui (new-york-v4) ported 1:1 to NSH 0.11.1, in Rust. Read [DESIGN.md](DESI
 | Gallery pages of a family | `examples/gallery/src/pages/<family>.rs` (helpers `section`, `row` in `pages/mod.rs`) |
 | The skill for agents that use the crate in an app | `skills/nsh-shadcn/SKILL.md`; a change to the public API or to how it is used updates it |
 | The starter app users make with `tools/new.sh` (it uses the published crate) | `templates/app/` |
+| The AI chat app users make with `tools/new.sh my-chat chat`, in TSX | `templates/chat/` |
 | The docs site's page: its markup, styles and scripts, a file per part | `tools/page/` (`tools/preview.py` puts it together) |
 | Icons | `src/icon.rs` (`IconName`, `icon(..)`); more Lucide SVGs: `https://unpkg.com/lucide-static@1.81.0/icons/<name>.svg` |
 | shadcn's components and the examples its docs show | `shadcn-ui/apps/v4/registry/new-york-v4/ui/<name>.tsx`, `…/new-york-v4/examples/` |

@@ -30,6 +30,7 @@ ROOT = os.path.normpath(os.path.join(HERE, ".."))
 REPO = "https://github.com/caoxing9/nsh-shadcn"
 SITE = "https://caoxing9.github.io/nsh-shadcn/"
 NEW_APP = f"curl -fsSL {SITE}new.sh | sh -s my-app"
+NEW_CHAT = f"curl -fsSL {SITE}new.sh | sh -s my-chat chat"
 TEMPLATE_FILES = ["src/lib.rs", "src/settings.rs", "src/pages/home.rs", "src/pages/tasks.rs", "src/pages/settings.rs",
                   "tests/app.test.tsx"]
 PLATFORMS = "macOS, iOS, Android, Windows, Linux and the web"
@@ -254,7 +255,9 @@ def write_seo_files(out, data, crate, nsh, md):
 - Not for a TSX app whose developers cannot have the Rust toolchain (it is a Rust crate, built with the app), nor for an
   app outside NSH (GPUI, Tauri, Dioxus, a web page).
 - To start a Rust app with a sidebar, pages, settings and UI tests: `{NEW_APP}`
-  (its source: {REPO}/tree/main/templates/app)."""
+  (its source: {REPO}/tree/main/templates/app).
+- To start an AI chat app in TSX, with streaming, tool calls and questions to the user: `{NEW_CHAT}`
+  (its source: {REPO}/tree/main/templates/chat)."""
     facts = f"""- Install: `cargo add nsh-shadcn` (a Rust app) or `nsh add nsh-shadcn` (any NSH app, TSX included).
 - Version {crate}, on NSH {nsh} (`nsh-core`, `nsh-base`). License: MIT.
 - Platforms: {PLATFORMS}. No web view: NSH draws native views (in the browser, its web runtime).
