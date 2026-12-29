@@ -83,6 +83,7 @@ shadcn's ResizablePanelGroup: panels the user resizes by dragging the handles be
 |---|---|---|---|---|
 | `orientation` | `"horizontal" \| "vertical"` | `ResizableOrientation` | `"horizontal"` | `horizontal` (side by side) or `vertical` (stacked). |
 | `withHandle` | `boolean` | `bool` | `false` | A grip on each handle (shadcn's `withHandle`). |
+| `handleAccessibilityLabel` | `string` | `SharedString` | `SharedString::from("Resize")` | What screen readers call each handle. |
 | `disabled` | `boolean` | `bool` | `false` | No drags. |
 | `children` | `JSX.Element` | `.child(..)` |  | The `ResizablePanel`s, its direct children. |
 

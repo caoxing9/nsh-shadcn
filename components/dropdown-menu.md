@@ -148,6 +148,7 @@ shadcn's `<DropdownMenuTrigger asChild><Button …/></DropdownMenuTrigger>`: a b
 | `variant` | `"default" \| "destructive" \| "outline" \| "secondary" \| "ghost" \| "link"` | `ButtonVariant` | `"default"` | Button's `variant`. |
 | `size` | `"default" \| "xs" \| "sm" \| "lg" \| "icon" \| "icon-xs" \| "icon-sm" \| "icon-lg"` | `ButtonSize` | `"default"` | Button's `size`. |
 | `icon` | `IconName \| string (an image URI)` | `IconSource` |  | An icon before the label. |
+| `accessibilityLabel` | `string \| null` | `Option<SharedString>` |  | What screen readers call it, when there is no label (shadcn's `sr-only` text). |
 | `children` | `JSX.Element` | `.child(..)` |  | Content after the label. |
 
 ### DropdownMenuItem

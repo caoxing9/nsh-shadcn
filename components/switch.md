@@ -33,16 +33,16 @@ fn switch() -> View {
             .child(section(
                 "Sizes",
                 div("flex items-center gap-4")
-                    .child(ui::switch().size(ui::SwitchSize::Sm))
-                    .child(ui::switch().size(ui::SwitchSize::Sm).default_checked(true))
-                    .child(ui::switch())
-                    .child(ui::switch().default_checked(true)),
+                    .child(ui::switch().size(ui::SwitchSize::Sm).accessibility_label(some("Small off")))
+                    .child(ui::switch().size(ui::SwitchSize::Sm).default_checked(true).accessibility_label(some("Small on")))
+                    .child(ui::switch().accessibility_label(some("Default off")))
+                    .child(ui::switch().default_checked(true).accessibility_label(some("Default on"))),
             ))
             .child(section(
                 "Disabled",
                 div("flex items-center gap-4")
-                    .child(ui::switch().disabled(true))
-                    .child(ui::switch().disabled(true).default_checked(true)),
+                    .child(ui::switch().disabled(true).accessibility_label(some("Disabled off")))
+                    .child(ui::switch().disabled(true).default_checked(true).accessibility_label(some("Disabled on"))),
             )),
     )
 }

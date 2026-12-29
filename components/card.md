@@ -48,7 +48,7 @@ fn card() -> View {
                                                 .child(text("Forgot your password?")),
                                         ),
                                 )
-                                .child(input().masked(true).app_class(cls(INPUT))),
+                                .child(input().masked(true).label("Password").app_class(cls(INPUT))),
                         ),
                 ),
             )

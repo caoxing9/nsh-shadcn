@@ -136,4 +136,4 @@ shadcn's Toaster: where the page's toasts show. Put one in the page; `toast` sho
 - `[data-icon]`: 16 points, `margin: 0 4px 0 -3px`, its SVG `-1px`;
 - `[data-content]`: a column, `gap: 2px`; `[data-title]` 500 on a 1.5 line; `[data-description]` 400 on a 1.4 line in `#3f3f3f` (`hsl(0 0% 91%)` in the dark theme);
 - `[data-button]`: 24 points tall, `padding: 0 8px`, `border-radius: 4px`, 12 points, 500, the toast's text color as its background and its background as its text, at the end of the row (`margin-left: auto`);
-- the toaster: fixed 24 points from its corner (16 below 600 points), 356 wide.
+- the toaster: fixed 24 points from its corner (16 below 600 points), 356 wide, and clear of a phone's status bar and home indicator.

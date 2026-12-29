@@ -30,6 +30,7 @@ fn slider() -> View {
                 div("flex flex-col").child(
                     ui::slider()
                         .default_value(vec![25.0, 75.0])
+                        .accessibility_label(some("Price range"))
                         .app_class(some("w-[60%]")),
                 ),
             ))
@@ -38,6 +39,7 @@ fn slider() -> View {
                 div("flex flex-col").child(
                     ui::slider()
                         .default_value(vec![33.0])
+                        .accessibility_label(some("Brightness"))
                         .disabled(true)
                         .app_class(some("w-[60%]")),
                 ),
@@ -49,11 +51,13 @@ fn slider() -> View {
                 .child(
                     ui::slider()
                         .default_value(vec![50.0])
+                        .accessibility_label(some("Bass"))
                         .orientation(ui::SliderOrientation::Vertical),
                 )
                 .child(
                     ui::slider()
                         .default_value(vec![20.0, 80.0])
+                        .accessibility_label(some("Equalizer range"))
                         .orientation(ui::SliderOrientation::Vertical),
                 ),
         )),

@@ -15,15 +15,15 @@ fn input_otp() -> View {
         column()
             .child(section(
                 "Demo",
-                div("flex flex-row").child(ui::input_otp(6).groups(2)),
+                div("flex flex-row").child(ui::input_otp(6).groups(2).accessibility_label(some("Demo code"))),
             ))
             .child(section(
                 "Single group",
-                div("flex flex-row").child(ui::input_otp(6)),
+                div("flex flex-row").child(ui::input_otp(6).accessibility_label(some("Single group code"))),
             ))
             .child(section(
                 "Separators",
-                div("flex flex-row").child(ui::input_otp(6).groups(3)),
+                div("flex flex-row").child(ui::input_otp(6).groups(3).accessibility_label(some("Separated code"))),
             )),
         column()
             .child(section(
@@ -55,6 +55,7 @@ fn input_otp() -> View {
                     ui::input_otp(6)
                         .groups(2)
                         .default_value(some("123"))
+                        .accessibility_label(some("Disabled code"))
                         .disabled(true),
                 ),
             ))
@@ -64,6 +65,7 @@ fn input_otp() -> View {
                     ui::input_otp(6)
                         .groups(2)
                         .default_value(some("12"))
+                        .accessibility_label(some("Invalid code"))
                         .invalid(true),
                 ),
             )),

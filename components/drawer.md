@@ -193,6 +193,7 @@ shadcn's DrawerClose: pressing its button closes the drawer.
 
 ## Where it differs from shadcn/ui in the browser
 
+- `pt-`/`pb-[env(safe-area-inset-*)]` keep the content clear of a phone's status bar and home indicator; they are zero elsewhere.
 - `border-t` / `-b` / `-l` / `-r` name their color (`border-border`).
 - `data-[vaul-drawer-direction=…]:` and `group-data-[vaul-drawer-direction=…]/drawer-content:` select on the direction: the parts pick those classes from the content's `direction` (through context for the header and the handle). The handle's `hidden … group-data-[…=bottom]:block` is: drawn only at the bottom. The header's `md:text-left` is left out at the top and bottom, where Tailwind sorts `group-data-[…]:text-center` after it (it wins in shadcn at every width); NSH sorts breakpoints last.
 - `max-h-[80vh]` is `max-h-[80%]`: NSH has no viewport units, and the panel is fixed to the window, whose height `%` measures.

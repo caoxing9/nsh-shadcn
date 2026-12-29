@@ -28,7 +28,7 @@ fn checkbox() -> View {
                 )
                 .child(
                     div("flex items-start gap-3")
-                        .child(ui::checkbox().default_checked(true))
+                        .child(ui::checkbox().default_checked(true).accessibility_label(some("Accept terms and conditions")))
                         .child(
                             div("grid shrink gap-2")
                                 .child(label("Accept terms and conditions"))
@@ -40,7 +40,7 @@ fn checkbox() -> View {
                 )
                 .child(
                     div("flex items-start gap-3")
-                        .child(ui::checkbox().disabled(true))
+                        .child(ui::checkbox().disabled(true).accessibility_label(some("Notifications")))
                         .child(div("flex items-center gap-2 text-sm leading-none font-medium select-none opacity-50").child(text("Enable notifications"))),
                 )
                 .child(
@@ -50,7 +50,7 @@ fn checkbox() -> View {
                         } else {
                             "flex items-start gap-3 rounded-lg border border-border p-3 hover:bg-accent/50"
                         })))
-                        .child(ui::checkbox().default_checked(true).on_checked_change(move |c: &bool| card.set(*c)).app_class(some(
+                        .child(ui::checkbox().default_checked(true).accessibility_label(some("Notifications card")).on_checked_change(move |c: &bool| card.set(*c)).app_class(some(
                             "checked:border-blue-600 checked:bg-blue-600 checked:text-white dark:checked:border-blue-700 dark:checked:bg-blue-700",
                         )))
                         .child(
@@ -67,7 +67,7 @@ fn checkbox() -> View {
             .child(section(
                 "With text",
                 div("flex gap-2")
-                    .child(ui::checkbox())
+                    .child(ui::checkbox().accessibility_label(some("Terms of Service")))
                     .child(
                         div("grid shrink gap-1.5 leading-none")
                             .child(p("Accept terms and conditions", "text-sm leading-none font-medium"))
@@ -80,7 +80,7 @@ fn checkbox() -> View {
             .child(section(
                 "Invalid",
                 div("flex items-center gap-2")
-                    .child(ui::checkbox().invalid(true))
+                    .child(ui::checkbox().invalid(true).accessibility_label(some("Invalid terms")))
                     .child(label("Accept terms and conditions")),
             ))
             .child(section(
@@ -175,4 +175,5 @@ shadcn's Checkbox: `<Checkbox defaultChecked onCheckedChange={..} />`.
 - `peer` is left out (NSH has no `peer-*`): a label beside a disabled checkbox dims itself.
 - `flex items-center justify-center` is added: the root is a `<button>` in shadcn, which centers its content.
 - `border` is `border border-input` already in shadcn.
+- On a touch screen it takes presses 8 points around the box.
 - Radix's `checked="indeterminate"` is the `indeterminate` prop. It looks as shadcn draws it in every style, the unchecked box holding the same check mark, and screen readers say it is mixed.

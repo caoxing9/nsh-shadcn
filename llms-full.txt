@@ -1066,7 +1066,7 @@ fn card() -> View {
                                                 .child(text("Forgot your password?")),
                                         ),
                                 )
-                                .child(input().masked(true).app_class(cls(INPUT))),
+                                .child(input().masked(true).label("Password").app_class(cls(INPUT))),
                         ),
                 ),
             )
@@ -3199,6 +3199,7 @@ fn data_table() -> View {
                                 .label(None::<SharedString>)
                                 .ghost()
                                 .icon(Some(IconName::Ellipsis))
+                                .accessibility_label(Some("Open menu".into()))
                                 .app_class(cls("h-8 w-8 p-0"))
                                 .test_id(&format!("actions-{id}")),
                         )
@@ -3862,7 +3863,7 @@ fn checkbox() -> View {
                 )
                 .child(
                     div("flex items-start gap-3")
-                        .child(ui::checkbox().default_checked(true))
+                        .child(ui::checkbox().default_checked(true).accessibility_label(some("Accept terms and conditions")))
                         .child(
                             div("grid shrink gap-2")
                                 .child(label("Accept terms and conditions"))
@@ -3874,7 +3875,7 @@ fn checkbox() -> View {
                 )
                 .child(
                     div("flex items-start gap-3")
-                        .child(ui::checkbox().disabled(true))
+                        .child(ui::checkbox().disabled(true).accessibility_label(some("Notifications")))
                         .child(div("flex items-center gap-2 text-sm leading-none font-medium select-none opacity-50").child(text("Enable notifications"))),
                 )
                 .child(
@@ -3884,7 +3885,7 @@ fn checkbox() -> View {
                         } else {
                             "flex items-start gap-3 rounded-lg border border-border p-3 hover:bg-accent/50"
                         })))
-                        .child(ui::checkbox().default_checked(true).on_checked_change(move |c: &bool| card.set(*c)).app_class(some(
+                        .child(ui::checkbox().default_checked(true).accessibility_label(some("Notifications card")).on_checked_change(move |c: &bool| card.set(*c)).app_class(some(
                             "checked:border-blue-600 checked:bg-blue-600 checked:text-white dark:checked:border-blue-700 dark:checked:bg-blue-700",
                         )))
                         .child(
@@ -3901,7 +3902,7 @@ fn checkbox() -> View {
             .child(section(
                 "With text",
                 div("flex gap-2")
-                    .child(ui::checkbox())
+                    .child(ui::checkbox().accessibility_label(some("Terms of Service")))
                     .child(
                         div("grid shrink gap-1.5 leading-none")
                             .child(p("Accept terms and conditions", "text-sm leading-none font-medium"))
@@ -3914,7 +3915,7 @@ fn checkbox() -> View {
             .child(section(
                 "Invalid",
                 div("flex items-center gap-2")
-                    .child(ui::checkbox().invalid(true))
+                    .child(ui::checkbox().invalid(true).accessibility_label(some("Invalid terms")))
                     .child(label("Accept terms and conditions")),
             ))
             .child(section(
@@ -4009,6 +4010,7 @@ shadcn's Checkbox: `<Checkbox defaultChecked onCheckedChange={..} />`.
 - `peer` is left out (NSH has no `peer-*`): a label beside a disabled checkbox dims itself.
 - `flex items-center justify-center` is added: the root is a `<button>` in shadcn, which centers its content.
 - `border` is `border border-input` already in shadcn.
+- On a touch screen it takes presses 8 points around the box.
 - Radix's `checked="indeterminate"` is the `indeterminate` prop. It looks as shadcn draws it in every style, the unchecked box holding the same check mark, and screen readers say it is mixed.
 
 ## Radio Group
@@ -4158,16 +4160,16 @@ fn switch() -> View {
             .child(section(
                 "Sizes",
                 div("flex items-center gap-4")
-                    .child(ui::switch().size(ui::SwitchSize::Sm))
-                    .child(ui::switch().size(ui::SwitchSize::Sm).default_checked(true))
-                    .child(ui::switch())
-                    .child(ui::switch().default_checked(true)),
+                    .child(ui::switch().size(ui::SwitchSize::Sm).accessibility_label(some("Small off")))
+                    .child(ui::switch().size(ui::SwitchSize::Sm).default_checked(true).accessibility_label(some("Small on")))
+                    .child(ui::switch().accessibility_label(some("Default off")))
+                    .child(ui::switch().default_checked(true).accessibility_label(some("Default on"))),
             ))
             .child(section(
                 "Disabled",
                 div("flex items-center gap-4")
-                    .child(ui::switch().disabled(true))
-                    .child(ui::switch().disabled(true).default_checked(true)),
+                    .child(ui::switch().disabled(true).accessibility_label(some("Disabled off")))
+                    .child(ui::switch().disabled(true).default_checked(true).accessibility_label(some("Disabled on"))),
             )),
     )
 }
@@ -4258,6 +4260,7 @@ fn slider() -> View {
                 div("flex flex-col").child(
                     ui::slider()
                         .default_value(vec![25.0, 75.0])
+                        .accessibility_label(some("Price range"))
                         .app_class(some("w-[60%]")),
                 ),
             ))
@@ -4266,6 +4269,7 @@ fn slider() -> View {
                 div("flex flex-col").child(
                     ui::slider()
                         .default_value(vec![33.0])
+                        .accessibility_label(some("Brightness"))
                         .disabled(true)
                         .app_class(some("w-[60%]")),
                 ),
@@ -4277,11 +4281,13 @@ fn slider() -> View {
                 .child(
                     ui::slider()
                         .default_value(vec![50.0])
+                        .accessibility_label(some("Bass"))
                         .orientation(ui::SliderOrientation::Vertical),
                 )
                 .child(
                     ui::slider()
                         .default_value(vec![20.0, 80.0])
+                        .accessibility_label(some("Equalizer range"))
                         .orientation(ui::SliderOrientation::Vertical),
                 ),
         )),
@@ -5051,15 +5057,15 @@ fn input_otp() -> View {
         column()
             .child(section(
                 "Demo",
-                div("flex flex-row").child(ui::input_otp(6).groups(2)),
+                div("flex flex-row").child(ui::input_otp(6).groups(2).accessibility_label(some("Demo code"))),
             ))
             .child(section(
                 "Single group",
-                div("flex flex-row").child(ui::input_otp(6)),
+                div("flex flex-row").child(ui::input_otp(6).accessibility_label(some("Single group code"))),
             ))
             .child(section(
                 "Separators",
-                div("flex flex-row").child(ui::input_otp(6).groups(3)),
+                div("flex flex-row").child(ui::input_otp(6).groups(3).accessibility_label(some("Separated code"))),
             )),
         column()
             .child(section(
@@ -5091,6 +5097,7 @@ fn input_otp() -> View {
                     ui::input_otp(6)
                         .groups(2)
                         .default_value(some("123"))
+                        .accessibility_label(some("Disabled code"))
                         .disabled(true),
                 ),
             ))
@@ -5100,6 +5107,7 @@ fn input_otp() -> View {
                     ui::input_otp(6)
                         .groups(2)
                         .default_value(some("12"))
+                        .accessibility_label(some("Invalid code"))
                         .invalid(true),
                 ),
             )),
@@ -5283,7 +5291,12 @@ fn input_group() -> View {
                 div("grid w-full max-w-sm gap-6")
                     .child(
                         ui::input_group()
-                            .child(ui::input_group_input().default_value(some("https://x.com/shadcn")).readonly(true))
+                            .child(
+                                ui::input_group_input()
+                                    .default_value(some("https://x.com/shadcn"))
+                                    .readonly(true)
+                                    .accessibility_label(some("Profile link")),
+                            )
                             .child(
                                 ui::input_group_addon().align(ui::InputGroupAddonAlign::InlineEnd).child(
                                     ui::input_group_button()
@@ -6378,6 +6391,7 @@ shadcn's SheetClose: pressing its button closes the sheet.
 
 ### Where it differs from shadcn/ui in the browser
 
+- `pt-`/`pb-[env(safe-area-inset-*)]` keep the content clear of a phone's status bar and home indicator; they are zero elsewhere.
 - `border-l` / `-r` / `-t` / `-b` name their color (`border-border`).
 - The `data-[state=…]:animate-* slide-* duration-*` classes are tw-animate-css's: the panel's slide and the overlay's fade are `nsh_base::Sheet`'s motion (`SheetMotion`), on its own timing rather than 500 ms in and 300 ms out.
 - `SheetContent`'s box is the sheet's panel, which the core places: the app's classes for it (shadcn's `className`, `w-[400px]`) go in its `class` prop.
@@ -6579,6 +6593,7 @@ shadcn's DrawerClose: pressing its button closes the drawer.
 
 ### Where it differs from shadcn/ui in the browser
 
+- `pt-`/`pb-[env(safe-area-inset-*)]` keep the content clear of a phone's status bar and home indicator; they are zero elsewhere.
 - `border-t` / `-b` / `-l` / `-r` name their color (`border-border`).
 - `data-[vaul-drawer-direction=…]:` and `group-data-[vaul-drawer-direction=…]/drawer-content:` select on the direction: the parts pick those classes from the content's `direction` (through context for the header and the handle). The handle's `hidden … group-data-[…=bottom]:block` is: drawn only at the bottom. The header's `md:text-left` is left out at the top and bottom, where Tailwind sorts `group-data-[…]:text-center` after it (it wins in shadcn at every width); NSH sorts breakpoints last.
 - `max-h-[80vh]` is `max-h-[80%]`: NSH has no viewport units, and the panel is fixed to the window, whose height `%` measures.
@@ -7099,7 +7114,7 @@ shadcn's Toaster: where the page's toasts show. Put one in the page; `toast` sho
 - `[data-icon]`: 16 points, `margin: 0 4px 0 -3px`, its SVG `-1px`;
 - `[data-content]`: a column, `gap: 2px`; `[data-title]` 500 on a 1.5 line; `[data-description]` 400 on a 1.4 line in `#3f3f3f` (`hsl(0 0% 91%)` in the dark theme);
 - `[data-button]`: 24 points tall, `padding: 0 8px`, `border-radius: 4px`, 12 points, 500, the toast's text color as its background and its background as its text, at the end of the row (`margin-left: auto`);
-- the toaster: fixed 24 points from its corner (16 below 600 points), 356 wide.
+- the toaster: fixed 24 points from its corner (16 below 600 points), 356 wide, and clear of a phone's status bar and home indicator.
 
 ## Dropdown Menu
 
@@ -7251,6 +7266,7 @@ shadcn's `<DropdownMenuTrigger asChild><Button …/></DropdownMenuTrigger>`: a b
 | `variant` | `"default" \| "destructive" \| "outline" \| "secondary" \| "ghost" \| "link"` | `ButtonVariant` | `"default"` | Button's `variant`. |
 | `size` | `"default" \| "xs" \| "sm" \| "lg" \| "icon" \| "icon-xs" \| "icon-sm" \| "icon-lg"` | `ButtonSize` | `"default"` | Button's `size`. |
 | `icon` | `IconName \| string (an image URI)` | `IconSource` |  | An icon before the label. |
+| `accessibilityLabel` | `string \| null` | `Option<SharedString>` |  | What screen readers call it, when there is no label (shadcn's `sr-only` text). |
 | `children` | `JSX.Element` | `.child(..)` |  | Content after the label. |
 
 #### DropdownMenuItem
@@ -9116,6 +9132,7 @@ shadcn's ResizablePanelGroup: panels the user resizes by dragging the handles be
 |---|---|---|---|---|
 | `orientation` | `"horizontal" \| "vertical"` | `ResizableOrientation` | `"horizontal"` | `horizontal` (side by side) or `vertical` (stacked). |
 | `withHandle` | `boolean` | `bool` | `false` | A grip on each handle (shadcn's `withHandle`). |
+| `handleAccessibilityLabel` | `string` | `SharedString` | `SharedString::from("Resize")` | What screen readers call each handle. |
 | `disabled` | `boolean` | `bool` | `false` | No drags. |
 | `children` | `JSX.Element` | `.child(..)` |  | The `ResizablePanel`s, its direct children. |
 

@@ -115,7 +115,12 @@ fn input_group() -> View {
                 div("grid w-full max-w-sm gap-6")
                     .child(
                         ui::input_group()
-                            .child(ui::input_group_input().default_value(some("https://x.com/shadcn")).readonly(true))
+                            .child(
+                                ui::input_group_input()
+                                    .default_value(some("https://x.com/shadcn"))
+                                    .readonly(true)
+                                    .accessibility_label(some("Profile link")),
+                            )
                             .child(
                                 ui::input_group_addon().align(ui::InputGroupAddonAlign::InlineEnd).child(
                                     ui::input_group_button()

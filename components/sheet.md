@@ -152,6 +152,7 @@ shadcn's SheetClose: pressing its button closes the sheet.
 
 ## Where it differs from shadcn/ui in the browser
 
+- `pt-`/`pb-[env(safe-area-inset-*)]` keep the content clear of a phone's status bar and home indicator; they are zero elsewhere.
 - `border-l` / `-r` / `-t` / `-b` name their color (`border-border`).
 - The `data-[state=…]:animate-* slide-* duration-*` classes are tw-animate-css's: the panel's slide and the overlay's fade are `nsh_base::Sheet`'s motion (`SheetMotion`), on its own timing rather than 500 ms in and 300 ms out.
 - `SheetContent`'s box is the sheet's panel, which the core places: the app's classes for it (shadcn's `className`, `w-[400px]`) go in its `class` prop.
