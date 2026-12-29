@@ -109,7 +109,7 @@ pub fn MenubarMenu(props: MenubarMenuProps, cx: Scope<MenubarMenuEvent>) -> impl
                 .app_class(move || Some(trigger_classes(open.get())))
                 .child(text(props.label)),
         )
-        .child(common::items_view(content_class, props.children))
+        .child(common::items_view(Kind::Menubar, content_class, props.children))
 }
 
 fn trigger_classes(open: bool) -> SharedString {
@@ -147,7 +147,7 @@ pub enum MenubarItemEvent {
 /// shadcn's MenubarItem.
 #[component]
 pub fn MenubarItem(props: MenubarItemProps, cx: Scope<MenubarItemEvent>) -> impl IntoElement {
-    common::item(props.disabled, props.inset, props.variant, props.icon, props.label, props.children)
+    common::item(Kind::Menubar, props.disabled, props.inset, props.variant, props.icon, props.label, props.children)
         .on_select(move || cx.emit(MenubarItemEvent::Select))
 }
 
@@ -254,7 +254,7 @@ pub struct MenubarSeparatorProps {}
 #[component]
 pub fn MenubarSeparator(props: MenubarSeparatorProps, cx: Scope<NoEvent>) -> impl IntoElement {
     let _ = (props, cx);
-    common::separator()
+    common::separator(Kind::Menubar)
 }
 
 /// The props of [`MenubarShortcut`].
@@ -268,7 +268,7 @@ pub struct MenubarShortcutProps {
 #[component]
 pub fn MenubarShortcut(props: MenubarShortcutProps, cx: Scope<NoEvent>) -> impl IntoElement {
     let _ = cx;
-    common::shortcut(props.keys)
+    common::shortcut(Kind::Menubar, props.keys)
 }
 
 /// The props of [`MenubarSub`].

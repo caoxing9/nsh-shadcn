@@ -47,6 +47,7 @@ use nsh_core::prelude::*;
 use super::menu_common;
 use crate::cn::cn;
 use crate::icon::{IconName, icon};
+use crate::style::{Style, data, styled};
 use crate::touch;
 
 const ROOT: &str = "w-fit";
@@ -87,16 +88,21 @@ pub enum SelectSize {
     Sm,
 }
 
-fn trigger_classes(size: SelectSize, placeholder: bool, invalid: bool) -> SharedString {
+fn trigger_classes(style: Style, size: SelectSize, placeholder: bool, invalid: bool) -> SharedString {
+    let (height, part) = match size {
+        SelectSize::Sm => ("h-8", &data::SELECT_TRIGGER_SM),
+        SelectSize::Default => ("h-9", &data::SELECT_TRIGGER_DEFAULT),
+    };
     cn([
-        TRIGGER,
-        match size {
-            SelectSize::Sm => "h-8",
-            _ => "h-9",
-        },
-        if placeholder { PLACEHOLDER } else { "" },
-        if invalid { INVALID } else { "" },
+        style.of(TRIGGER, part),
+        if style.is_new_york() { height } else { "" },
+        if placeholder { style.of(PLACEHOLDER, &data::SELECT_PLACEHOLDER) } else { "" },
+        if invalid { style.of(INVALID, &data::SELECT_INVALID) } else { "" },
     ])
+}
+
+fn check_classes(style: Style) -> &'static str {
+    style.of(CHECK, &data::SELECT_GLYPH)
 }
 
 /// The props of [`Select`].
@@ -189,26 +195,33 @@ pub fn Select(props: SelectProps, cx: Scope<SelectEvents>) -> impl IntoElement {
             .accessibility_label(props.accessibility_label)
             .popup_class(move || {
                 Some(touch::popup_or_sheet(touch::list_is_sheet(), || {
-                    menu_common::content_classes(CONTENT, menu_common::motion(None), content_class.get())
+                    let content = Style::current().of(CONTENT, &data::SELECT_CONTENT);
+                    menu_common::content_classes(content, menu_common::motion(None), content_class.get())
                 }))
             })
             .popup_starting_class(menu_common::PRESENCE)
             .popup_ending_class(menu_common::PRESENCE)
             .backdrop_class(Some(SharedString::from(touch::SHEET_BACKDROP)))
-            .list_class(VIEWPORT)
-            .item_class(move || Some(touch::item_or_sheet_item(touch::list_is_sheet(), ITEM)))
-            .group_class(LABEL)
+            .list_class(styled(VIEWPORT, &data::SELECT_VIEWPORT))
+            .item_class(move || {
+                let item = Style::current().of(ITEM, &data::SELECT_ITEM);
+                Some(touch::item_or_sheet_item(touch::list_is_sheet(), item))
+            })
+            .group_class(styled(LABEL, &data::SELECT_LABEL))
             .render_item(move |entry: &SelectEntry| {
                 view()
                     .flex_1()
                     .flex_row()
                     .items_center()
                     .gap_2()
-                    .child(menu_common::item_content(props.render_item, entry, VALUE))
+                    .child(menu_common::item_content(props.render_item, entry, styled(VALUE, &data::SELECT_VALUE)))
                     .child(
                         view()
-                            .app_class(Some(SharedString::from(INDICATOR)))
-                            .child(icon(IconName::Check).app_class(Some(SharedString::from(CHECK)))),
+                            .app_class(styled(INDICATOR, &data::SELECT_INDICATOR))
+                            .child(
+                                icon(IconName::Check)
+                                    .app_class(move || Some(check_classes(Style::current()).into())),
+                            ),
                     )
             })
             .on_change(move |next: &Option<SharedString>| {
@@ -227,6 +240,7 @@ pub fn Select(props: SelectProps, cx: Scope<SelectEvents>) -> impl IntoElement {
                     .disabled(props.disabled)
                     .app_class(move || {
                         Some(trigger_classes(
+                            Style::current(),
                             props.size.get(),
                             title.get().is_none(),
                             props.invalid.get(),
@@ -243,10 +257,10 @@ pub fn Select(props: SelectProps, cx: Scope<SelectEvents>) -> impl IntoElement {
                                 .or_else(|| props.placeholder.get())
                                 .unwrap_or_default()
                         })
-                        .app_class(VALUE)
+                        .app_class(styled(VALUE, &data::SELECT_VALUE))
                         .into_element(),
                     }))
-                    .child(icon(IconName::ChevronDown).app_class(Some(SharedString::from(CHEVRON)))),
+                    .child(icon(IconName::ChevronDown).app_class(styled(CHEVRON, &data::SELECT_CHEVRON))),
             ),
     )
 }
@@ -301,10 +315,11 @@ mod tests {
         .into_iter()
         .map(str::to_owned)
         .collect::<Vec<_>>();
-        for size in [SelectSize::Default, SelectSize::Sm] {
+        let sizes = [SelectSize::Default, SelectSize::Sm];
+        for (style, size) in Style::ALL.iter().flat_map(|&s| sizes.map(|size| (s, size))) {
             for placeholder in [false, true] {
                 for invalid in [false, true] {
-                    all.push(trigger_classes(size, placeholder, invalid).to_string());
+                    all.push(trigger_classes(style, size, placeholder, invalid).to_string());
                 }
             }
         }

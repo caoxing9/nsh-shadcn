@@ -23,6 +23,7 @@ Do not confuse it with `shadcn-nsh`, another project: its components, API and CL
 
 ```sh
 curl -fsSL https://caoxing9.github.io/nsh-shadcn/new.sh | sh -s my-app   # then: cd my-app && nsh run
+curl -fsSL https://caoxing9.github.io/nsh-shadcn/new.sh | sh -s my-chat chat   # an AI chat app, in TSX
 ```
 
 It has a sidebar, pages, saved settings with light and dark, and UI tests. Build on its structure: a page is a file in
@@ -127,6 +128,12 @@ export function Rename() {
   is called "Resize" (`handle_accessibility_label`).
 - Signals, not React state: `const open = signal(false)`, read `open()`, write `open.set(true)`.
 
+## Blocks
+
+For a dashboard, a login or sign-up page or an app shell with a sidebar, start from shadcn's block of it in Rust
+(<https://github.com/caoxing9/nsh-shadcn/tree/main/examples/blocks>, `src/blocks/<id>.rs`) and copy what you need.
+`sidebar_provider().sidebar_width(Points(288.0))` sets a sidebar's width.
+
 ## Icons
 
 `IconName` (`"plus"` in TSX) holds only the icons shadcn's own components use. For any other, add a set
@@ -140,6 +147,12 @@ icon (a picture, a spinner). Never draw an icon with an emoji or a character.
   `.pending()`), a line with details in a `trace_collapsible`. Reasoning, tool calls, sources and plans are all Traces.
 - Code, output and diffs: `code_block()` with `code_block_content().code(source)`; line by line with
   `code_block_line` for added, removed and highlighted lines.
+- What it wrote: `markdown(move || reply.get()).streaming(move || busy.get())`, `.size(MarkdownSize::Sm)` in a message.
+  Give it the growing text; it makes again only the blocks that changed. A pressed link is reported (`on_link_press`),
+  not opened: a model wrote its address. Do not split the text into components of your own.
+- Where the user writes: `InputGroupTextarea` (or `Textarea`) with `submitOnReturn`: Return sends, Shift+Return breaks
+  the line.
+- A whole agent UI to start from: `templates/chat` (streaming, tools, questions, stop, retry, saved conversations).
 - Questions to the user: `questionnaire()` of `questionnaire_item("name")`s. It keeps the answers, validates and moves
   between questions; `on_submit` gives a `QuestionnaireAnswer { name, values, status }` per item. A choice's text is its
   `label` and `description`. `use_questionnaire()` is its handle, for controls of your own.
@@ -149,8 +162,25 @@ icon (a picture, a spinner). Never draw an icon with an emoji or a character.
 - Select, Combobox and Command take `items` as data. Draw a row with `.render_item(|entry: &SelectEntry| ..)`
   (`renderItem={(entry) => …}`): the row keeps its check and states, Select's trigger shows the chosen item so too.
   Command's entry is `CommandEntry`.
-- A table of hundreds of rows or more: NSH's `list(count, |at| table_row()..)` (TSX `<List>`) in `table_body`'s place,
+- A table that sorts, selects, resizes or has hundreds of rows: `data_table(state, rows, columns)`, `state` a signal of
+  `DataTableState` (`.without_pages()` to scroll through all), `rows` a signal of `Vec<impl DataTableRow>`, `columns`
+  `DataTableColumn::new("email", "Email").size(200.0).sortable().pinned(ColumnPin::Left).render_cell(|cell| ..)`;
+  `.selectable(true)`, and a height (`h-[400px]`). TSX: `<DataTable columns data sorting onSortingChange … />`, whose app
+  sorts the rows itself.
+- Rows it cannot draw: NSH's `list(count, |at| table_row()..)` (TSX `<List>`) in `table_body`'s place,
   `.app_class("flex-1")`, in a table with a height (`h-[400px]`). `table_body` makes every row at once.
+
+## Forms
+
+- `use_form(values)` keeps a struct of values and their errors: `.rule("email", |v| validate::required(&v.email, ".."))`
+  (`validate::{required, email, min_length, max_length}`, or any closure giving `Option<SharedString>`),
+  `.validate_on(ValidateOn::Blur)`. Wire a Field with `form.with(..)`, `form.set("email", |v| ..)`, `form.blur("email")`,
+  `form.invalid("email")` and `form.field_error("email")`; `form.submit(|v| ..)` runs only when every rule passes, and
+  `form.set_error(..)` shows a server's answer.
+- TSX: values in signals, `validate(value, { required, email, minLength: { length, message } })` gives `FieldError`'s
+  `errors`; mount it with `<If when={errors().length > 0}>`.
+- A checkbox over a group of others is `.indeterminate(move || some.get() && !all.get())` (`indeterminate={…}`), not
+  Radix's `checked="indeterminate"`.
 
 ## Classes
 
@@ -170,6 +200,19 @@ theme::apply_css(include_str!("theme.css"))?; // as shadcn's theme editor or twe
 ```
 
 Without Rust, set shadcn's `cssVars` JSON as `"theme"` in `nsh.json`, or call NSH's `setTheme(json)`.
+
+## Style
+
+shadcn's styles, over any theme: `nsh_shadcn::style::Style::{Vega, Nova, Maia, Lyra, Mira, Luma, Rhea, Sera}`, and
+`Style::NewYork`, the default. `Style::Nova.apply()` in `App`'s body or a listener; in TSX `setStyle("nova")`.
+
+Only these follow it: Button, Input, Textarea, Card, Badge, Checkbox, Switch, Radio Group, Select, Tabs, Dialog,
+Dropdown Menu, Popover, Tooltip, Alert, Pagination, Carousel's arrows, Collapsible's trigger, and Data Table's
+checkboxes and sort buttons. The rest keep New York's look: tell the user before you pick a style for an app that uses others (Sheet, Field, Table, Sidebar, …).
+Classes of the app's own that assume New York's sizes (`h-9`, `px-6`) do not follow. `button_variants(..)`,
+`badge_variants(..)`, `input_classes()` and `textarea_classes()` are the style's: read them in a closure
+(`.app_class(move || Some(button_variants(..)))`). Sera shows labels in capitals, and a test's `press("Save")` on text
+sees `SAVE`.
 
 ## Check
 

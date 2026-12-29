@@ -1,5 +1,5 @@
 import { mount, signal, Text, View } from "nsh";
-import { Button } from "nsh-shadcn";
+import { Button, setStyle } from "nsh-shadcn";
 import { AccordionExample } from "./components/accordion";
 import { AlertDialogExample } from "./components/alert-dialog";
 import { AlertExample } from "./components/alert";
@@ -36,6 +36,7 @@ import { InputExample } from "./components/input";
 import { ItemExample } from "./components/item";
 import { KbdExample } from "./components/kbd";
 import { LabelExample } from "./components/label";
+import { MarkdownExample } from "./components/markdown";
 import { MarkerExample } from "./components/marker";
 import { MenubarExample } from "./components/menubar";
 import { MessageScrollerExample } from "./components/message-scroller";
@@ -104,6 +105,7 @@ const examples = [
   { id: "item", Example: ItemExample },
   { id: "kbd", Example: KbdExample },
   { id: "label", Example: LabelExample },
+  { id: "markdown", Example: MarkdownExample },
   { id: "marker", Example: MarkerExample },
   { id: "menubar", Example: MenubarExample },
   { id: "message-scroller", Example: MessageScrollerExample },
@@ -144,6 +146,8 @@ function App() {
       <View class="flex-row items-center gap-2 border-b border-border p-2">
         <Button label="Previous" size="sm" variant="outline" onPress={() => move(-1)} />
         <Button label="Next" size="sm" variant="outline" onPress={() => move(1)} />
+        <Button label="Nova" size="sm" variant="outline" onPress={() => setStyle("nova")} />
+        <Button label="New York" size="sm" variant="outline" onPress={() => setStyle("new-york")} />
         <Text class="font-mono text-sm">{`Example: ${examples[at()].id}`}</Text>
       </View>
       <View class="flex-1 items-stretch p-6">

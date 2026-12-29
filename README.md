@@ -28,6 +28,22 @@ launches, UI tests, and an `AGENTS.md` for coding agents. It needs [Rust](https:
 [NSH CLI](https://nsh.dev/docs/installation); on Windows, run it in Git Bash. To add nsh-shadcn to an app you have, see
 [Install](#install).
 
+An AI chat app, in TSX:
+
+```sh
+curl -fsSL https://caoxing9.github.io/nsh-shadcn/new.sh | sh -s my-chat chat
+cd my-chat && nsh run
+```
+
+[`templates/chat`](https://github.com/caoxing9/nsh-shadcn/tree/main/templates/chat) streams replies as Markdown, shows
+the model's thoughts and tool calls, lets it ask the user questions, and keeps the conversations. It starts with a demo
+model that needs no network; its settings take any server with OpenAI's chat API, Ollama on the same machine included.
+
+Guides: [a Rust desktop app](https://caoxing9.github.io/nsh-shadcn/guides/rust-desktop-app/), step by step;
+[an AI chat app](https://caoxing9.github.io/nsh-shadcn/guides/ai-chat-app/);
+[the options for shadcn/ui in Rust](https://caoxing9.github.io/nsh-shadcn/guides/shadcn-ui-in-rust/) and when to choose
+which.
+
 ## In a Rust app
 
 ```rust
@@ -148,8 +164,23 @@ ui::select(people).render_item(|person: &ui::SelectEntry| {
 })
 ```
 
-A `TableBody` makes every row it holds. For hundreds of rows or more, put NSH's virtualized `list` in its place: only the
-rows in view exist, so 100,000 rows open as fast as 2,000.
+A `TableBody` makes every row it holds. For hundreds of rows or more, use `data_table`, which makes only the rows in view.
+It is shadcn's Data Table guide as a component: titles that sort (Shift-press adds a column to the sort), columns that
+resize and stay pinned at a side, a column of checkboxes:
+
+```rust
+let state = signal(ui::DataTableState::new().without_pages());
+
+ui::data_table(state, payments, vec![
+    ui::DataTableColumn::new("email", "Email").sortable(),
+    ui::DataTableColumn::new("status", "Status").size(130.0).render_cell(|cell| ui::badge(cell.text.clone())),
+    ui::DataTableColumn::new("amount", "Amount").size(120.0).align_end().sortable().pinned(ui::ColumnPin::Right),
+])
+.selectable(true)
+.app_class("h-[400px]")
+```
+
+For rows of any other shape, put NSH's virtualized `list` in `TableBody`'s place:
 
 ```rust
 ui::table()
@@ -162,6 +193,36 @@ ui::table()
         .app_class("flex-1"),
     )
 ```
+
+## Forms
+
+`Field` draws a field and its error; `use_form` keeps the values and says when there is one. Rules are closures over the
+values, checked on submit, on blur or on change, and after that as the user types:
+
+```rust
+use nsh_shadcn::{self as ui, ValidateOn, validate};
+
+let form = ui::use_form(SignUp::default())
+    .validate_on(ValidateOn::Blur)
+    .rule("email", |v| validate::required(&v.email, "Enter your email."))
+    .rule("repeat", |v| (v.repeat != v.password).then(|| "The passwords differ.".into()));
+
+ui::field()
+    .invalid(move || form.invalid("email"))
+    .child(ui::field_label("Email"))
+    .child(
+        ui::input()
+            .value(move || Some(form.with(|v| v.email.clone())))
+            .on_change(move |text: &SharedString| form.set("email", |v| v.email = text.clone()))
+            .on_blur(move || form.blur("email")),
+    )
+    .child(form.field_error("email"));
+
+ui::button("Sign up").on_press(move || { form.submit(|v| sign_up(v)); });
+```
+
+TSX keeps its values in signals and has the checks as a function: `validate(email(), { required: "…", email: "…" })`
+gives `FieldError`'s `errors`.
 
 ## Theming
 
@@ -181,6 +242,28 @@ Every component follows at once, in both appearances. A fixed theme can also go 
 (`ThemeConfig::to_json()` writes one), and a TSX app sets one with NSH's `setTheme(json)`. The components'
 `rounded-md` and the other steps follow `--radius` once a theme from here is applied (NSH 0.10; see DESIGN.md).
 
+### Styles
+
+shadcn's styles, the looks its `create` page offers (`nsh_shadcn::style`): `Vega`, `Nova`, `Maia`, `Lyra`, `Mira`,
+`Luma`, `Rhea` and `Sera`, beside `NewYork`, the default and the look of every component. A theme sets the colors and
+the radius, a style the heights, paddings, corners, borders and text sizes; an app picks one at its start or while it
+runs, with any theme.
+
+```rust
+use nsh_shadcn::style::Style;
+
+Style::Nova.apply(); // TSX: setStyle("nova")
+```
+
+**These follow the style**: Button, Input, Textarea, Card, Badge, Checkbox, Switch, Radio Group, Select, Tabs, Dialog,
+Dropdown Menu, Popover, Tooltip and Alert, with Pagination, Carousel's arrows, Collapsible's trigger and Data Table's
+checkboxes and sort buttons, which draw as those. **Every other component keeps New York's look in every style** (Sheet, Alert Dialog, Field, Input Group,
+Combobox, Context Menu, Table, Sidebar, …), so an app that uses those next to the ones above shows two looks.
+
+| Nova | Luma | Sera |
+|---|---|---|
+| ![The components in Nova](https://raw.githubusercontent.com/caoxing9/nsh-shadcn/main/screenshots/styles-nova-light.png) | ![The components in Luma](https://raw.githubusercontent.com/caoxing9/nsh-shadcn/main/screenshots/styles-luma-light.png) | ![The components in Sera](https://raw.githubusercontent.com/caoxing9/nsh-shadcn/main/screenshots/styles-sera-light.png) |
+
 ## Components
 
 | Family | Components |
@@ -191,20 +274,21 @@ Every component follows at once, in both appearances. A fixed theme can also go 
 | Overlays | Alert Dialog, Dialog, Drawer, Hover Card, Popover, Sheet, Sonner (toasts), Tooltip |
 | Menus | Combobox, Command, Context Menu, Dropdown Menu, Menubar, Navigation Menu, Select |
 | Layout | Accordion, Calendar, Carousel, Chart, Collapsible, Resizable, Scroll Area, Sidebar, Tabs |
-| Chat | Attachment, Bubble, Marker, Message, Message Scroller, Trace, Code Block, Questionnaire, Direction |
+| Chat | Attachment, Bubble, Marker, Message, Message Scroller, Trace, Code Block, Markdown, Questionnaire, Direction |
 
-¹ Data Table is shadcn's guide, not a component: a gallery page composing Table, Checkbox, Dropdown Menu, Input and
-Button, on `DataTableState`, a small headless state (sort, filters, column visibility, selection, pages) in place of
-TanStack Table.
+¹ Data Table is shadcn's guide, not one of its components. Here it is both: the guide's page, composed of Table, Checkbox,
+Dropdown Menu, Input and Button on `DataTableState`, a small headless state (sort, filters, hidden, resized and pinned
+columns, selection, pages) in place of TanStack Table; and `DataTable`, which draws that state over any number of rows.
 
-Not ported: `form` (a react-hook-form wrapper; Field covers the layout).
+Not ported: `form` (a react-hook-form wrapper; Field covers the layout, `use_form` the values and their errors).
 
 ## Blocks
 
 [`examples/blocks`](https://github.com/caoxing9/nsh-shadcn/tree/main/examples/blocks): shadcn/ui's blocks, full-window
-templates built with these components only: `login-01` (a login form) and `sidebar-07` (an app shell whose sidebar
-collapses to icons, with a team switcher, collapsible navigation, project actions and a user menu). `cd examples/blocks
-&& nsh run`; `mod+]` shows the next block.
+templates built with these components: `dashboard-01` (a sidebar, metric cards, a chart and a data table), `login-01` to
+`login-05`, `signup-01` to `signup-05`, and five sidebars (`sidebar-07`, `sidebar-11` to `sidebar-14`). See them on the
+[Blocks page](https://caoxing9.github.io/nsh-shadcn/blocks/), or `cd examples/blocks && nsh run`; `mod+]` shows the next
+block.
 
 Compositions, as in shadcn (no component of their own; the gallery shows them): Date Picker (Popover and
 Calendar), Typography (classes on text).
@@ -237,7 +321,8 @@ applies.
 
 **Can I theme it?** Yes, with shadcn's tokens: shadcn's base colors and accent themes from Rust while the app runs
 ([Theming](#theming)), a theme exported from shadcn's theme editor or tweakcn (CSS or JSON), or `"theme"` in `nsh.json`
-set to a file of shadcn `cssVars`.
+set to a file of shadcn `cssVars`. shadcn's styles (Nova, Luma, Sera, …) are there for the components people see most
+([Styles](#styles)).
 
 ## The docs site
 

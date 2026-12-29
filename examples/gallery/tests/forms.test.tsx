@@ -12,6 +12,15 @@ test("checkbox: a press checks it", async () => {
   expect(app.texts()).toContain("Accepted: no");
 });
 
+test("checkbox: a press on an indeterminate one checks it", async () => {
+  const app = await page("checkbox", "light");
+  expect(app.accessibility("label:Select all")?.checked).toBe("mixed");
+  await app.press("label:Select all");
+  expect(app.accessibility("label:Select all")?.checked).toBe("true");
+  await app.press("label:Select all");
+  expect(app.accessibility("label:Select all")?.checked).toBe("false");
+});
+
 test("radio-group: a press chooses", async () => {
   const app = await page("radio-group", "light");
   expect(app.texts()).toContain("Density: comfortable");
@@ -40,6 +49,31 @@ test("field: a press on a label activates its control", async () => {
   await app.press("text:Virtual Machine");
   expect(app.accessibility("label:Virtual Machine")?.checked).toBe("true");
   expect(app.accessibility("label:Kubernetes")?.checked).toBe("false");
+});
+
+test("field: a form shows its errors on blur and submit, then submits", async () => {
+  const app = await page("field", "light");
+  await app.scroll("Username", 900);
+  const wrongEmails = () => app.texts().filter((t) => t === "Enter a valid email address.").length;
+  const before = wrongEmails();
+  await app.type("label:Email >> nth=1", "max@");
+  expect(wrongEmails()).toBe(before);
+  await app.type("label:Password >> nth=1", "short");
+  await app.waitUntil(() => wrongEmails() === before + 1);
+  await app.type("label:Email >> nth=1", "example.com");
+  await app.waitUntil(() => wrongEmails() === before);
+  await app.waitFor("Use at least 8 characters.");
+  await app.press("Sign up");
+  await app.waitFor("The passwords differ.");
+  expect(app.texts()).not.toContain("Welcome, max@example.com.");
+  await app.type("label:Password >> nth=1", "-but-longer");
+  await app.waitFor("Use at least 8 characters.", { state: "gone" });
+  await app.type("label:Repeat password", "short-but-longer");
+  await app.waitFor("The passwords differ.", { state: "gone" });
+  await app.press("Sign up");
+  await app.waitFor("Welcome, max@example.com.");
+  await app.press("Reset");
+  await app.waitFor("Welcome, max@example.com.", { state: "gone" });
 });
 
 test("slider: a drag moves the thumb", async () => {

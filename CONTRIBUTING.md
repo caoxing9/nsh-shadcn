@@ -51,9 +51,12 @@ Two scheduled workflows open issues instead of changing code:
 
 CI does not run these yet.
 
-- **Roles and names**: `cargo test --test accessibility` in `examples/gallery` opens every page, and what 14 triggers open,
+- **Roles and names**: `cargo test --test accessibility` in `examples/gallery` opens every page, and what 16 triggers open,
   in NSH's headless engine: whatever takes a press has a role and a name, every input a name or a placeholder. A new
   page is in it by itself; add its trigger to `OPENED` when it opens something.
+- **Touch in every style**: `cargo test --test phone` in `examples/gallery` plays an iPhone in the headless engine: rows of
+  menus and lists are 44 points tall, and a control's touch area reaches 8 points around it and not past the next one,
+  in New York and the eight styles.
 - **Phones**: `examples/gallery/tests/mobile/` checks safe areas, rows and controls a finger can hit, buttons above the
   keyboard and the drawer's swipe, on a simulator or an emulator of NSH's own that shows no window
   (`nsh component add ios` or `android` once):
@@ -87,13 +90,13 @@ On 2026-12-29, on an Apple M5 Pro (64 GB, macOS 27.0, Rust 1.99.1, NSH 0.11.1):
 
 | | Median | Views |
 |---|---:|---:|
-| Calendar, the slowest page | 2.0 ms | 398 |
-| Chart | 1.0 ms | 138 |
-| Data Table | 0.7 ms | 115 |
-| Every other page | 0.7 ms or less | 126 or less |
-| `table_body`, 100 rows of 4 cells | 3.2 ms | 914 |
-| `table_body`, 1,000 rows | 44.5 ms | 9,014 |
-| `table_body`, 10,000 rows | 463 ms | 90,014 |
+| Data Table, the slowest page | 6.9 ms | 407 |
+| Calendar | 1.6 ms | 398 |
+| Styles | 0.8 ms | 133 |
+| Every other page | 0.6 ms or less | 138 or less |
+| `table_body`, 100 rows of 4 cells | 2.8 ms | 914 |
+| `table_body`, 1,000 rows | 41.3 ms | 9,014 |
+| `table_body`, 10,000 rows | 458 ms | 90,014 |
 | `list` in its place, 100 to 10,000 rows | 1.4 ms | 472 |
 
 ## Releasing

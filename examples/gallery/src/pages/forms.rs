@@ -1,7 +1,7 @@
 use nsh_base::theme;
 use nsh_core::element::{ImageSrc, svg};
 use nsh_core::prelude::*;
-use nsh_shadcn::{self as ui, IconName};
+use nsh_shadcn::{self as ui, IconName, validate};
 
 use super::{Page, section};
 
@@ -70,7 +70,7 @@ pub fn pages() -> Vec<Page> {
         Page {
             id: "field",
             title: "Field",
-            body: field,
+            body: || div("w-full").child(div("min-h-[592px] w-full").child(field())).child(validated_form()),
         },
     ]
 }
@@ -210,6 +210,7 @@ fn textarea() -> View {
 
 fn checkbox() -> View {
     let terms = signal(false);
+    let all = signal(None::<bool>);
     let card = signal(true);
     columns(
         column().child(section(
@@ -280,6 +281,18 @@ fn checkbox() -> View {
                 div("flex items-center gap-2")
                     .child(ui::checkbox().invalid(true).accessibility_label(some("Invalid terms")))
                     .child(label("Accept terms and conditions")),
+            ))
+            .child(section(
+                "Indeterminate",
+                div("flex items-center gap-2")
+                    .child(
+                        ui::checkbox()
+                            .checked(move || Some(all.get() == Some(true)))
+                            .indeterminate(move || all.get().is_none())
+                            .on_checked_change(move |on: &bool| all.set(Some(*on)))
+                            .accessibility_label(some("Select all")),
+                    )
+                    .child(label("Select all")),
             ))
             .child(status(move || format!("Accepted: {}", if terms.get() { "yes" } else { "no" }))),
     )
@@ -448,6 +461,62 @@ fn field() -> View {
                 ),
             )),
     )
+}
+
+#[derive(Clone, Default, PartialEq)]
+struct SignUp {
+    email: SharedString,
+    password: SharedString,
+    repeat: SharedString,
+}
+
+fn validated_form() -> View {
+    let form = ui::use_form(SignUp::default())
+        .validate_on(ui::ValidateOn::Blur)
+        .rule("email", |v| validate::required(&v.email, "Enter your email."))
+        .rule("email", |v| validate::email(&v.email, "Enter a valid email address."))
+        .rule("password", |v| validate::required(&v.password, "Choose a password."))
+        .rule("password", |v| validate::min_length(&v.password, 8, "Use at least 8 characters."))
+        .rule("repeat", |v| (v.repeat != v.password).then(|| "The passwords differ.".into()));
+    let welcome = signal(None::<SharedString>);
+    let text_field = move |name: &'static str,
+                           title: &'static str,
+                           value: fn(&mut SignUp) -> &mut SharedString| {
+        ui::field()
+            .invalid(move || form.invalid(name))
+            .child(ui::field_label(title))
+            .child(
+                ui::input()
+                    .r#type(if name == "email" { ui::InputType::Email } else { ui::InputType::Password })
+                    .value(move || Some(form.with(|v| value(&mut v.clone()).clone())))
+                    .invalid(move || form.invalid(name))
+                    .accessibility_label(some(title))
+                    .on_change(move |text: &SharedString| form.set(name, |v| *value(v) = text.clone()))
+                    .on_blur(move || form.blur(name)),
+            )
+            .child(form.field_error(name))
+    };
+    div("w-full max-w-md").child(section(
+        "Validation",
+        div("flex flex-col").child(
+            ui::field_group()
+                .child(text_field("email", "Email", |v| &mut v.email))
+                .child(text_field("password", "Password", |v| &mut v.password))
+                .child(text_field("repeat", "Repeat password", |v| &mut v.repeat))
+                .child(
+                    ui::field()
+                        .orientation(ui::FieldOrientation::Horizontal)
+                        .child(ui::button("Sign up").on_press(move || {
+                            form.submit(|v| welcome.set(Some(format!("Welcome, {}.", v.email).into())));
+                        }))
+                        .child(ui::button("Reset").outline().on_press(move || {
+                            form.reset();
+                            welcome.set(None);
+                        })),
+                )
+                .child(dynamic(move || welcome.get().map(ui::field_description))),
+        ),
+    ))
 }
 
 fn choice_card(

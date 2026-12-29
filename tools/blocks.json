@@ -1,0 +1,18 @@
+{
+  "dashboard-01": "A dashboard: an inset sidebar, metric cards, an area chart by date range, and a table whose rows are selected, paged, reordered by dragging and opened in a drawer.",
+  "login-01": "A login form in a card.",
+  "login-02": "A login form beside a cover image.",
+  "login-03": "A login form in a card on a muted page, with Apple and Google.",
+  "login-04": "A login form and an image in one card.",
+  "login-05": "An email-only login.",
+  "sidebar-07": "A sidebar that collapses to icons, with a team switcher, projects and a user menu.",
+  "sidebar-11": "A sidebar with a collapsible file tree and the changed files.",
+  "sidebar-12": "A sidebar with a calendar and groups of calendars.",
+  "sidebar-13": "A settings dialog with a sidebar.",
+  "sidebar-14": "A sidebar on the right with a table of contents.",
+  "signup-01": "A sign-up form in a card.",
+  "signup-02": "A sign-up form beside a cover image.",
+  "signup-03": "A sign-up form in a card on a muted page.",
+  "signup-04": "A sign-up form and an image in one card.",
+  "signup-05": "An email-only sign-up."
+}

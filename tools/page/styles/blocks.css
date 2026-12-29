@@ -1,0 +1,2 @@
+.grid.blocks { grid-template-columns: repeat(auto-fill, minmax(380px, 1fr)); margin-top: 24px; }
+@media (max-width: 480px) { .grid.blocks { grid-template-columns: 1fr; } }

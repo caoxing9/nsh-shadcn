@@ -39,7 +39,7 @@ fn every_interactive_view_of_every_page_has_a_role_and_a_name() {
     assert!(problems.is_empty(), "{} problems:\n{}", problems.len(), problems.join("\n"));
 }
 
-const OPENED: [(&str, &str); 14] = [
+const OPENED: [(&str, &str); 16] = [
     ("dialog", "text:Open Dialog"),
     ("alert-dialog", "text:Show Dialog"),
     ("sheet", "text:bottom"),
@@ -54,6 +54,8 @@ const OPENED: [(&str, &str); 14] = [
     ("native-select", "label:Status"),
     ("date-picker", "text:Pick a date >> nth=0"),
     ("data-table", "text:Columns"),
+    ("styles", "text:Dialog"),
+    ("styles", "text:Menu"),
 ];
 
 #[test]

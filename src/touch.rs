@@ -6,7 +6,7 @@ use nsh_core::prelude::*;
 
 pub(crate) const SHEET_BACKDROP: &str = "bg-black/50";
 
-const CONTROL_SLOP: f32 = 10.0;
+const CONTROL_SLOP: f32 = 8.0;
 const CORNER_BUTTON_SLOP: f32 = 14.0;
 
 const SHEET_ITEM: &str = "min-h-11";

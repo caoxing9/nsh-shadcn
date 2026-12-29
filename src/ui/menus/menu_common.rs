@@ -3,7 +3,8 @@
 //! submenus with (almost) the same classes. Each family file has its own
 //! components (`DropdownMenuItem`, `ContextMenuItem`, `MenubarItem`, …);
 //! they draw with the class strings below, picked by [`Kind`] where the
-//! three sources differ.
+//! three sources differ. Only the dropdown menu's follow the app's
+//! [`Style`]; the two others keep New York's.
 //!
 //! Changes from shadcn's classes, for all three menus:
 //!
@@ -45,6 +46,7 @@ use nsh_core::prelude::*;
 
 use crate::cn::cn;
 use crate::icon::{IconName, IconSource, icon};
+use crate::style::{Part, Style, data};
 use crate::touch;
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -52,6 +54,23 @@ pub(crate) enum Kind {
     Dropdown,
     Context,
     Menubar,
+}
+
+impl Kind {
+    fn style(self) -> Style {
+        match self {
+            Kind::Dropdown => Style::current(),
+            Kind::Context | Kind::Menubar => Style::NewYork,
+        }
+    }
+
+    fn styled(
+        self,
+        new_york: &'static str,
+        part: &'static Part,
+    ) -> impl Fn() -> Option<SharedString> + Clone + 'static {
+        move || Some(self.style().of(new_york, part).into())
+    }
 }
 
 /// How a menu item looks: shadcn's `variant`.
@@ -135,54 +154,61 @@ const SUB_TRIGGER_OPEN: &str = "bg-accent text-accent-foreground";
 const ICON: &str = "size-4 text-muted-foreground";
 const ICON_DESTRUCTIVE: &str = "size-4 text-destructive";
 
-pub(crate) fn item_classes(inset: bool, variant: MenuItemVariant) -> SharedString {
+fn inset_classes(style: Style, inset: bool) -> &'static str {
+    if inset { style.of(INSET, &data::DROPDOWN_INSET) } else { "" }
+}
+
+pub(crate) fn item_classes(style: Style, inset: bool, variant: MenuItemVariant) -> SharedString {
     cn([
-        ITEM,
-        if inset { INSET } else { "" },
+        style.of(ITEM, &data::DROPDOWN_ITEM),
+        inset_classes(style, inset),
         if variant == MenuItemVariant::Destructive {
-            ITEM_DESTRUCTIVE
+            style.of(ITEM_DESTRUCTIVE, &data::DROPDOWN_ITEM_DESTRUCTIVE)
         } else {
             ""
         },
     ])
 }
 
-pub(crate) fn checkable_classes(kind: Kind) -> &'static str {
-    match kind {
+pub(crate) fn checkable_classes(style: Style, kind: Kind) -> &'static str {
+    let new_york = match kind {
         Kind::Menubar => MENUBAR_CHECKABLE,
         Kind::Dropdown | Kind::Context => CHECKABLE,
-    }
+    };
+    style.of(new_york, &data::DROPDOWN_CHECKABLE)
 }
 
-pub(crate) fn label_classes(kind: Kind, inset: bool) -> SharedString {
+pub(crate) fn label_classes(style: Style, kind: Kind, inset: bool) -> SharedString {
     let base = match kind {
         Kind::Context => CONTEXT_LABEL,
         Kind::Dropdown | Kind::Menubar => LABEL,
     };
-    cn([base, if inset { INSET } else { "" }])
+    cn([style.of(base, &data::DROPDOWN_LABEL), inset_classes(style, inset)])
 }
 
-pub(crate) fn sub_trigger_classes(kind: Kind, inset: bool, open: bool) -> SharedString {
+pub(crate) fn sub_trigger_classes(style: Style, kind: Kind, inset: bool, open: bool) -> SharedString {
     let base = match kind {
         Kind::Dropdown => SUB_TRIGGER,
         Kind::Context => CONTEXT_SUB_TRIGGER,
         Kind::Menubar => MENUBAR_SUB_TRIGGER,
     };
     cn([
-        base,
-        if inset { INSET } else { "" },
-        if open { SUB_TRIGGER_OPEN } else { "" },
+        style.of(base, &data::DROPDOWN_SUB_TRIGGER),
+        inset_classes(style, inset),
+        if open { style.of(SUB_TRIGGER_OPEN, &data::DROPDOWN_SUB_TRIGGER_OPEN) } else { "" },
     ])
 }
 
-pub(crate) fn sub_chevron_classes(kind: Kind) -> &'static str {
-    match kind {
-        Kind::Menubar => "ml-auto h-4 w-4",
-        Kind::Dropdown | Kind::Context => "ml-auto size-4 text-muted-foreground",
-    }
+pub(crate) fn sub_chevron_classes(style: Style, kind: Kind) -> SharedString {
+    let new_york = match kind {
+        Kind::Menubar => "h-4 w-4",
+        Kind::Dropdown | Kind::Context => "size-4 text-muted-foreground",
+    };
+    cn(["ml-auto", style.of(new_york, &data::DROPDOWN_GLYPH)])
 }
 
 pub(crate) fn item(
+    kind: Kind,
     disabled: Prop<bool>,
     inset: Prop<bool>,
     variant: Prop<MenuItemVariant>,
@@ -195,7 +221,7 @@ pub(crate) fn item(
         .app_class(move || {
             Some(touch::item_or_sheet_item(
                 touch::menu_is_sheet(),
-                &item_classes(inset.get(), variant.get()),
+                &item_classes(kind.style(), inset.get(), variant.get()),
             ))
         })
         .child(dynamic(move || {
@@ -205,7 +231,7 @@ pub(crate) fn item(
                     _ => ICON,
                 };
                 icon(name)
-                    .app_class(Some(SharedString::from(class)))
+                    .app_class(kind.styled(class, &data::DROPDOWN_GLYPH))
                     .into_element()
             })
         }))
@@ -218,7 +244,7 @@ pub(crate) const ITEM_RENDERED: &str = "min-w-0 flex-1";
 pub(crate) fn item_content(
     renderer: Prop<Option<Renderer<SelectEntry>>>,
     entry: &SelectEntry,
-    title_class: &'static str,
+    title_class: impl Fn() -> Option<SharedString> + 'static,
 ) -> AnyElement {
     match renderer.get() {
         Some(renderer) => renderer
@@ -239,12 +265,12 @@ pub(crate) fn checkbox_item(
     menu_item()
         .checked(move || Some(checked.get()))
         .disabled(disabled)
-        .indicator_class(INDICATOR)
-        .indicator(icon(IconName::Check).app_class(Some(SharedString::from("size-4"))))
+        .indicator_class(kind.styled(INDICATOR, &data::DROPDOWN_INDICATOR))
+        .indicator(icon(IconName::Check).app_class(kind.styled("size-4", &data::DROPDOWN_GLYPH)))
         .app_class(move || {
             Some(touch::item_or_sheet_item(
                 touch::menu_is_sheet(),
-                checkable_classes(kind),
+                checkable_classes(kind.style(), kind),
             ))
         })
         .child(dynamic(move || label.get().map(|label| text(label).into_element())))
@@ -262,12 +288,21 @@ pub(crate) fn radio_item(
         .role(Some(AccessibilityRole::MenuItemRadio))
         .checked(move || Some(checked.get()))
         .disabled(disabled)
-        .indicator_class(INDICATOR)
-        .indicator(dot().app_class(Some(SharedString::from("size-2"))))
+        .indicator_class(kind.styled(INDICATOR, &data::DROPDOWN_INDICATOR))
+        .indicator(dynamic(move || {
+            let style = kind.style();
+            Some(if style.is_new_york() {
+                dot().app_class(Some(SharedString::from("size-2"))).into_element()
+            } else {
+                icon(IconName::Check)
+                    .app_class(Some(SharedString::from(style.of("", &data::DROPDOWN_GLYPH))))
+                    .into_element()
+            })
+        }))
         .app_class(move || {
             Some(touch::item_or_sheet_item(
                 touch::menu_is_sheet(),
-                checkable_classes(kind),
+                checkable_classes(kind.style(), kind),
             ))
         })
         .child(dynamic(move || label.get().map(|label| text(label).into_element())))
@@ -285,7 +320,7 @@ pub(crate) fn dot() -> Svg {
 }
 
 pub(crate) fn label(kind: Kind, inset: Prop<bool>, label: Prop<SharedString>) -> Text {
-    text(label).app_class(move || Some(label_classes(kind, inset.get())))
+    text(label).app_class(move || Some(label_classes(kind.style(), kind, inset.get())))
 }
 
 pub(crate) fn label_view(
@@ -295,7 +330,7 @@ pub(crate) fn label_view(
     children: Prop<Children>,
 ) -> View {
     view()
-        .app_class(move || Some(label_classes(kind, inset.get())))
+        .app_class(move || Some(label_classes(kind.style(), kind, inset.get())))
         .child(dynamic(move || {
             let label = label.get();
             (!label.is_empty()).then(|| text(label).into_element())
@@ -303,12 +338,12 @@ pub(crate) fn label_view(
         .child(children)
 }
 
-pub(crate) fn separator() -> MenuSeparatorElement {
-    menu_separator().app_class(Some(SharedString::from(SEPARATOR)))
+pub(crate) fn separator(kind: Kind) -> MenuSeparatorElement {
+    menu_separator().app_class(kind.styled(SEPARATOR, &data::DROPDOWN_SEPARATOR))
 }
 
-pub(crate) fn shortcut(keys: Prop<SharedString>) -> Text {
-    text(keys).app_class(Some(SharedString::from(SHORTCUT)))
+pub(crate) fn shortcut(kind: Kind, keys: Prop<SharedString>) -> Text {
+    text(keys).app_class(kind.styled(SHORTCUT, &data::DROPDOWN_SHORTCUT))
 }
 
 pub(crate) fn sub(
@@ -331,29 +366,37 @@ pub(crate) fn sub(
                 .app_class(move || {
                     Some(touch::item_or_sheet_item(
                         touch::menu_is_sheet(),
-                        &sub_trigger_classes(kind, inset.get(), open.get()),
+                        &sub_trigger_classes(kind.style(), kind, inset.get(), open.get()),
                     ))
                 })
                 .child(text(label))
                 .child(
                     icon(IconName::ChevronRight)
-                        .app_class(Some(SharedString::from(sub_chevron_classes(kind)))),
+                        .app_class(move || Some(sub_chevron_classes(kind.style(), kind))),
                 ),
         )
-        .child(items_view(content_class, children))
+        .child(items_view(kind, content_class, children))
         .into_element()
 }
 
-pub(crate) fn items_view(class: Prop<Option<SharedString>>, children: Prop<Children>) -> View {
+pub(crate) fn items_view(
+    kind: Kind,
+    class: Prop<Option<SharedString>>,
+    children: Prop<Children>,
+) -> View {
     view()
         .app_class(move || {
             Some(cn([
-                ITEMS,
+                kind.style().of(ITEMS, &data::DROPDOWN_ITEMS),
                 class.get().as_deref().unwrap_or(""),
                 if touch::menu_is_sheet() { SHEET_ITEMS } else { "" },
             ]))
         })
         .child(children)
+}
+
+pub(crate) fn dropdown_content_classes(side: Option<Placement>) -> SharedString {
+    content_classes(Style::current().of(CONTENT, &data::DROPDOWN_CONTENT), motion(side), None)
 }
 
 pub(crate) fn content_classes(base: &str, motion: &str, class: Option<SharedString>) -> SharedString {
@@ -379,19 +422,18 @@ pub(crate) fn all_classes() -> Vec<String> {
         all.push(motion(side).to_owned());
         all.push(starting(side).to_owned());
     }
-    for kind in [Kind::Dropdown, Kind::Context, Kind::Menubar] {
-        all.push(checkable_classes(kind).to_owned());
-        all.push(sub_chevron_classes(kind).to_owned());
+    let new_york = [Kind::Context, Kind::Menubar].map(|kind| (Style::NewYork, kind));
+    for (style, kind) in Style::ALL.map(|style| (style, Kind::Dropdown)).into_iter().chain(new_york) {
+        all.push(checkable_classes(style, kind).to_owned());
+        all.push(sub_chevron_classes(style, kind).to_string());
         for inset in [false, true] {
-            all.push(label_classes(kind, inset).to_string());
+            all.push(label_classes(style, kind, inset).to_string());
             for open in [false, true] {
-                all.push(sub_trigger_classes(kind, inset, open).to_string());
+                all.push(sub_trigger_classes(style, kind, inset, open).to_string());
             }
-        }
-    }
-    for inset in [false, true] {
-        for variant in [MenuItemVariant::Default, MenuItemVariant::Destructive] {
-            all.push(item_classes(inset, variant).to_string());
+            for variant in [MenuItemVariant::Default, MenuItemVariant::Destructive] {
+                all.push(item_classes(style, inset, variant).to_string());
+            }
         }
     }
     all

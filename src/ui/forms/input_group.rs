@@ -394,7 +394,7 @@ pub fn InputGroupTextarea(props: InputProps, cx: Scope<InputEvent>) -> impl Into
         crate::report::report(group.textarea, || true);
         group.control.replace(Some(field_ref));
     }
-    textarea_field(&props, cx, field_ref, CONTROL_TEXTAREA_CHROME, || {
+    textarea_field(&props, cx, field_ref, || CONTROL_TEXTAREA_CHROME, || {
         cn([TEXTAREA, CONTROL_TEXTAREA])
     })
 }

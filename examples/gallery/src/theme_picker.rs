@@ -1,4 +1,5 @@
 use nsh_core::prelude::*;
+use nsh_shadcn::style::Style;
 use nsh_shadcn::theme::{BaseColor, Radius, ThemeColor, ThemeConfig};
 use nsh_shadcn::{self as ui, SelectItem, SelectSize};
 
@@ -56,10 +57,17 @@ pub fn theme_picker() -> View {
         .into_iter()
         .find(|r| r.rem() == now.radius_rem)
         .unwrap_or_default();
+    let styles = Style::ALL
+        .iter()
+        .map(|s| SelectItem::new(s.name(), s.title()))
+        .collect();
     view()
         .flex_row()
         .items_center()
         .gap_2()
+        .child(picker("Style", styles, Style::current().name(), |name| {
+            Style::from_name(name).unwrap_or_default().apply()
+        }))
         .child(picker(
             "Base color",
             base_colors,

@@ -6,11 +6,11 @@
 .callout p { margin: 0; color: var(--muted-foreground); }
 .props h3 { margin: 32px 0 4px; font-size: 16px; font-weight: 600; }
 .props p { margin: 0 0 12px; color: var(--muted-foreground); font-size: 14px; }
-.props .table { overflow-x: auto; border: 1px solid var(--border); border-radius: 12px; margin-bottom: 12px; }
-.props table { width: 100%; border-collapse: collapse; font-size: 13px; }
-.props th, .props td { padding: 8px 12px; text-align: left; vertical-align: top; }
-.props th { font-weight: 500; color: var(--muted-foreground); white-space: nowrap; }
-.props td { border-top: 1px solid var(--border); }
+:is(.props, .guide) .table { overflow-x: auto; border: 1px solid var(--border); border-radius: 12px; margin-bottom: 12px; }
+:is(.props, .guide) table { width: 100%; border-collapse: collapse; font-size: 13px; }
+:is(.props, .guide) :is(th, td) { padding: 8px 12px; text-align: left; vertical-align: top; }
+:is(.props, .guide) th { font-weight: 500; color: var(--muted-foreground); white-space: nowrap; }
+:is(.props, .guide) td { border-top: 1px solid var(--border); }
 .props td:last-child { min-width: 260px; }
 .props td code { font-size: 12px; word-break: normal; overflow-wrap: normal; }
 .props td:first-child { white-space: nowrap; }
@@ -23,3 +23,7 @@
 .notes li::before {
   content: ""; position: absolute; left: 17px; top: 21px; width: 6px; height: 6px; border-radius: 50%; background: var(--ring);
 }
+.guide { margin-top: 28px; }
+.guide .table { margin: 0 0 18px; }
+.guide .codeblock { margin: 0 0 18px; }
+.guide td { color: var(--foreground); }

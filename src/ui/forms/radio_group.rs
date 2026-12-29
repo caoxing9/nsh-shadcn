@@ -22,6 +22,7 @@ use nsh_core::prelude::*;
 use super::field::{FieldContext, FieldParent, control_name};
 use super::state::Controllable;
 use crate::cn::cn;
+use crate::style::{Style, data, styled};
 use crate::touch::control_slop;
 
 const GROUP: &str = "grid gap-3";
@@ -38,10 +39,10 @@ const DOT_SVG: &str = r#"<svg xmlns="http://www.w3.org/2000/svg" width="24" heig
 
 const INVALID: &str = "border-destructive ring-destructive/20 dark:ring-destructive/40";
 
-pub(crate) fn item_classes(invalid: bool, beside_content: bool) -> SharedString {
+pub(crate) fn item_classes(style: Style, invalid: bool, beside_content: bool) -> SharedString {
     cn([
-        ITEM,
-        if invalid { INVALID } else { "" },
+        style.of(ITEM, &data::RADIO),
+        if invalid { style.of(INVALID, &data::RADIO_INVALID) } else { "" },
         if beside_content { "mt-px" } else { "" },
     ])
 }
@@ -95,7 +96,7 @@ pub fn RadioGroup(props: RadioGroupProps, cx: Scope<RadioGroupEvent>) -> impl In
     provide_context(FieldParent::Other);
     nsh_base::radio_group()
         .accessibility_label(props.accessibility_label)
-        .app_class(Some(SharedString::from(GROUP)))
+        .app_class(styled(GROUP, &data::RADIO_GROUP))
         .child(props.children)
 }
 
@@ -151,15 +152,25 @@ pub fn RadioGroupItem(props: RadioGroupItemProps, _cx: Scope<NoEvent>) -> impl I
         .on_change(move |_: &bool| choose())
         .app_class(move || {
             Some(item_classes(
+                Style::current(),
                 props.invalid.get(),
                 field.is_some_and(|f| f.horizontal() && f.has_content()),
             ))
         })
-        .child(when(checked, || {
-            svg(ImageSrc::svg_markup(DOT_SVG))
-                .accessibility_elements_hidden(true)
-                .app_class(Some(SharedString::from(DOT)))
-        }))
+        .child(when(checked, || dynamic(|| Some(dot(Style::current())))))
+}
+
+fn dot(style: Style) -> AnyElement {
+    if style.is_new_york() {
+        return svg(ImageSrc::svg_markup(DOT_SVG))
+            .accessibility_elements_hidden(true)
+            .app_class(Some(SharedString::from(DOT)))
+            .into_element();
+    }
+    view()
+        .accessibility_elements_hidden(true)
+        .app_class(Some(SharedString::from(style.of("", &data::RADIO_DOT))))
+        .into_element()
 }
 
 pub(crate) fn register(registry: &mut Registry) {
@@ -173,8 +184,10 @@ mod tests {
 
     #[test]
     fn every_class_is_known_to_nsh() {
-        let all = format!("{GROUP} {} {DOT}", item_classes(true, true));
-        let unknown = crate::cn::unknown_classes(&all);
-        assert!(unknown.is_empty(), "classes NSH does not know: {unknown:?}");
+        for style in Style::ALL {
+            let all = format!("{GROUP} {} {DOT}", item_classes(style, true, true));
+            let unknown = crate::cn::unknown_classes(&all);
+            assert!(unknown.is_empty(), "classes NSH does not know: {unknown:?}");
+        }
     }
 }

@@ -4,13 +4,15 @@
 //! them for TSX.
 //!
 //! shadcn's `form.tsx` (react-hook-form's binding) is not ported: [`field`]
-//! is the form layout, and the app checks values and shows [`field_error`].
+//! is the form layout, [`use_form`] keeps a form's values and what is wrong
+//! with them, and [`field_error`] shows it.
 
 use nsh_core::prelude::*;
 
 mod button_group;
 mod checkbox;
 mod field;
+mod form;
 mod input;
 mod input_group;
 mod input_otp;
@@ -21,6 +23,7 @@ mod state;
 mod switch;
 mod toggle;
 mod toggle_group;
+pub mod validate;
 
 pub use button_group::{
     ButtonGroup, ButtonGroupElement, ButtonGroupItem, ButtonGroupOrientation, ButtonGroupProps,
@@ -52,6 +55,7 @@ pub use toggle_group::{
 pub type NativeSelectOption = nsh_base::SelectItem;
 
 pub use checkbox::{Checkbox, CheckboxElement, CheckboxEvent, CheckboxProps};
+pub(crate) use checkbox::select_checkbox;
 pub use field::{
     Field, FieldContent, FieldContentElement, FieldContentProps, FieldDescription,
     FieldDescriptionElement, FieldDescriptionProps, FieldElement, FieldError, FieldErrorElement,
@@ -61,6 +65,7 @@ pub use field::{
     FieldSet, FieldSetElement, FieldSetProps, FieldTitle, FieldTitleElement, FieldTitleProps,
     FIELD_DESCRIPTION_LINK,
 };
+pub use form::{Form, ValidateOn, use_form};
 pub use input::{
     Input, InputElement, InputEvent, InputProps, InputType, Textarea, TextareaElement,
     input_classes, textarea_classes,
@@ -249,4 +254,5 @@ pub(crate) fn register(registry: &mut Registry) {
     input::register(registry);
     radio_group::register(registry);
     switch::register(registry);
+    validate::register(registry);
 }
