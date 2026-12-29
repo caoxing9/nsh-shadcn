@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="__LANG__">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -10,50 +10,53 @@ __HEAD__
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
 <script>
 __SCRIPT_THEME__</script>
-<style>
-__STYLES__</style>
+<link rel="stylesheet" href="__SHARED__page.css?v=__PAGE_HASH__">
+<script defer blocking="render" src="locale.js?v=__PAGE_HASH__"></script>
+<script defer blocking="render" src="__SHARED__page.js?v=__PAGE_HASH__"></script>
 </head>
 <body>
 <header class="site-header">
   <div class="container header-inner">
-    <button class="icon-btn menu-btn" id="menu" aria-label="Open the menu">__ICON_menu__</button>
+    <button class="icon-btn menu-btn" id="menu" aria-label="__TR(Open the menu)__">__ICON_menu__</button>
     <a class="logo" href="./">__ICON_logo__<span>nsh-shadcn</span></a>
     <a class="version" href="__REPO__/releases/tag/v__VERSION__" title="nsh-shadcn __VERSION__ on NSH __NSH__">v__VERSION__</a>
-    <nav class="top-nav" aria-label="Site">
-      <a href="./" data-nav="docs">Docs</a>
-      <a href="components/" data-nav="components">Components</a>
-      <a href="blocks/" data-nav="blocks">Blocks</a>
-      <a href="blog/" data-nav="blog">Blog</a>
-      <a href="__REPO__/releases">Changelog</a>
+    <nav class="top-nav" aria-label="__TR(Site)__">
+      <a href="./" data-nav="docs">__TR(Docs)__</a>
+      <a href="components/" data-nav="components">__TR(Components)__</a>
+      <a href="blocks/" data-nav="blocks">__TR(Blocks)__</a>
+      <a href="blog/" data-nav="blog">__TR(Blog)__</a>
+      <a href="__REPO__/releases">__TR(Changelog)__</a>
     </nav>
     <div class="spacer"></div>
-    <button class="search-btn" id="open-search" aria-label="Search components">__ICON_search__<span>Search components…</span><kbd>⌘K</kbd></button>
+    <button class="search-btn" id="open-search" aria-label="__TR(Search components)__">__ICON_search__<span>__TR(Search components…)__</span><kbd>⌘K</kbd></button>
     <span class="header-divider"></span>
-    <span class="star-buddy"><a class="btn star-btn" href="__REPO__" data-star aria-label="Star nsh-shadcn on GitHub">__ICON_github__<span>Star</span><span class="star-count" id="star-count" hidden></span></a></span>
+    <span class="star-buddy"><a class="btn star-btn" href="__REPO__" data-star aria-label="__TR(Star nsh-shadcn on GitHub)__">__ICON_github__<span>__TR(Star)__</span><span class="star-count" id="star-count" hidden></span></a></span>
     <span class="header-divider"></span>
-    <button class="icon-btn" id="theme" aria-label="Toggle the theme"><span class="sun-icon">__ICON_sun__</span><span class="moon-icon">__ICON_moon__</span></button>
+    <details class="languages">
+      <summary class="icon-btn" aria-label="__TR(Language)__">__ICON_languages__</summary>
+      <nav aria-label="__TR(Language)__">__LANGUAGES__</nav>
+    </details>
+    <button class="icon-btn" id="theme" aria-label="__TR(Toggle the theme)__"><span class="sun-icon">__ICON_sun__</span><span class="moon-icon">__ICON_moon__</span></button>
   </div>
 </header>
 <div class="container layout">
-  <aside class="sidebar" id="sidebar" aria-label="Components">__SIDEBAR__</aside>
+  <aside class="sidebar" id="sidebar" aria-label="__TR(Components)__">__SIDEBAR__</aside>
   <div class="scrim" id="scrim"></div>
   <main id="main">__MAIN__</main>
 </div>
 <footer>
   <div class="container">
-    <span>nsh-shadcn __VERSION__ on <a href="https://nsh.dev">NSH</a> __NSH__ · MIT · Components after <a href="https://ui.shadcn.com">shadcn/ui</a>; not affiliated with it.</span>
-    <span><a href="__REPO__">Source on GitHub</a> · <a href="https://crates.io/crates/nsh-shadcn">crates.io</a></span>
+    <span>nsh-shadcn __VERSION__ on <a href="https://nsh.dev">NSH</a> __NSH__ · MIT · __TR(Components after <a href="https://ui.shadcn.com">shadcn/ui</a>; not affiliated with it.)__</span>
+    <span><a href="__REPO__">__TR(Source on GitHub)__</a> · <a href="https://crates.io/crates/nsh-shadcn">crates.io</a></span>
   </div>
 </footer>
 <div class="cmdk" id="cmdk" hidden>
   <div class="cmdk-backdrop" id="cmdk-backdrop"></div>
-  <div class="cmdk-panel" role="dialog" aria-modal="true" aria-label="Search components">
-    <div class="cmdk-input">__ICON_search__<input id="cmdk-q" placeholder="Search components…" autocomplete="off" spellcheck="false"><kbd>Esc</kbd></div>
+  <div class="cmdk-panel" role="dialog" aria-modal="true" aria-label="__TR(Search components)__">
+    <div class="cmdk-input">__ICON_search__<input id="cmdk-q" placeholder="__TR(Search components…)__" autocomplete="off" spellcheck="false"><kbd>Esc</kbd></div>
     <div class="cmdk-list" id="cmdk-list" role="listbox"></div>
-    <div class="cmdk-foot"><span><kbd>↑</kbd><kbd>↓</kbd> to move</span><span><kbd>↵</kbd> to open</span></div>
+    <div class="cmdk-foot"><span><kbd>↑</kbd><kbd>↓</kbd> __TR(to move)__</span><span><kbd>↵</kbd> __TR(to open)__</span></div>
   </div>
 </div>
-<script>
-__SCRIPTS__</script>
 </body>
 </html>

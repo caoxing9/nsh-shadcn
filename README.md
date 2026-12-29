@@ -11,6 +11,16 @@ It is an [nshm](https://nsh.dev/docs/nshm.md): one Rust crate that a Rust app ca
 **Live demo and docs: <https://caoxing9.github.io/nsh-shadcn/>**: every component running in the browser on NSH's web
 runtime, with how to use it.
 
+The docs in other languages:
+[简体中文](https://caoxing9.github.io/nsh-shadcn/zh-CN/) ·
+[日本語](https://caoxing9.github.io/nsh-shadcn/ja/) ·
+[한국어](https://caoxing9.github.io/nsh-shadcn/ko/) ·
+[Русский](https://caoxing9.github.io/nsh-shadcn/ru/) ·
+[Deutsch](https://caoxing9.github.io/nsh-shadcn/de/) ·
+[Français](https://caoxing9.github.io/nsh-shadcn/fr/) ·
+[Español](https://caoxing9.github.io/nsh-shadcn/es/) ·
+[Português](https://caoxing9.github.io/nsh-shadcn/pt-BR/)
+
 > Status: every component of shadcn/ui's new-york-v4 registry except `form` (it is react-hook-form), and the ones
 > shadcn has added since (Trace, Code Block, Questionnaire), each checked against shadcn's own rendering in light and
 > dark. See [DESIGN.md](https://github.com/caoxing9/nsh-shadcn/blob/main/DESIGN.md) for how a component is ported and

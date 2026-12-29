@@ -2,11 +2,14 @@
 the description and, in the blog, the date, as HTML for <section>/<slug>/ and as
 Markdown for <section>/<slug>.md. The sections are the guides and the blog.
 
+docs/<section>/<language>/<slug>.md is a translation. Its `english` is the version of the English file it was made from
+(`version`); when that file changes, the page says so.
+
 A line `{{ path }}` stands for that file of the repository, so an article shows the
 code that CI runs. Links are relative to the site's root.
 """
 
-import datetime
+import hashlib
 import html
 import os
 import re
@@ -36,7 +39,7 @@ def included(text):
 
 
 def anchor(heading):
-    return re.sub(r"[^a-z0-9]+", "-", heading.lower()).strip("-")
+    return re.sub(r"[\W_]+", "-", heading.lower()).strip("-")
 
 
 def inline(text):
@@ -86,21 +89,38 @@ def as_markdown(article, site):
     return f"# {article['title']}\n\n{article['description']}\n\n{body.strip()}\n"
 
 
-def readable_date(iso):
-    day = datetime.date.fromisoformat(iso)
-    return f"{day:%B} {day.day}, {day.year}"
+def version(text):
+    return hashlib.sha256(text.encode()).hexdigest()[:12]
 
 
-def load(section):
+def read(path):
+    with open(path, encoding="utf-8") as f:
+        text = f.read()
+    front, body = re.match(r"(?s)---\n(.*?)\n---\n(.*)", text).groups()
+    return text, dict(line.split(": ", 1) for line in front.split("\n")), body
+
+
+def kept(body):
+    fences = re.findall(r"(?ms)^```.*?^```$", body)
+    prose = re.sub(r"(?ms)^```.*?^```$", "", body)
+    return fences, sorted(re.findall(r"\]\(([^)\s]+)\)", prose)), len(re.findall(r"(?m)^#{2,3} ", prose))
+
+
+def load(section, lang="en"):
     articles = []
     for slug in ORDER[section]:
-        with open(os.path.join(ROOT, "docs", section, f"{slug}.md"), encoding="utf-8") as f:
-            front, body = re.match(r"(?s)---\n(.*?)\n---\n(.*)", f.read()).groups()
-        fields = dict(line.split(": ", 1) for line in front.split("\n"))
+        text, fields, body = read(os.path.join(ROOT, "docs", section, f"{slug}.md"))
+        date, shown_in, outdated = fields.get("date", ""), "en", False
+        translation = os.path.join(ROOT, "docs", section, lang, f"{slug}.md")
+        if lang != "en" and os.path.exists(translation):
+            english = body
+            _, fields, body = read(translation)
+            shown_in, outdated = lang, fields["english"] != version(text)
+            if not outdated and kept(english) != kept(body):
+                raise SystemExit(f"{translation}: code blocks, links or headings differ from the English article")
         body = included(body)
-        date = fields.get("date", "")
         articles.append({"id": f"{section}/{slug}", "section": section, "title": fields["title"],
-                         "description": fields["description"], "date": date, "day": readable_date(date) if date else "",
+                         "description": fields["description"], "date": date, "lang": shown_in, "outdated": outdated,
                          "body": body, "html": to_html(body)})
     return articles
 

@@ -31,6 +31,7 @@ shadcn/ui (new-york-v4) ported 1:1 to NSH 0.11.1, in Rust. Read [DESIGN.md](DESI
 | The docs site's page: its markup, styles and scripts, a file per part | `tools/page/` (`tools/preview.py` puts it together) |
 | The docs site's Compare page: its pictures, from `reference/` and `screenshots/` | `tools/comparisons.py`, `tools/page/scripts/compare.js` |
 | The docs site's guides (how to build something) and blog posts (comparisons, opinions), and the pages they become | `docs/guides/`, `docs/blog/`, `tools/articles.py` |
+| The docs site's languages: its texts, its translated articles, and how they fall back to English | `tools/page/translations/<language>.json`, `docs/<section>/<language>/`, `tools/translations.py` |
 | shadcn's styles (Nova, Sera, …) | `src/style/` (`data.rs` is written by `tools/styles.py`; DESIGN.md, "Styles"), the gallery's Styles page (`examples/gallery/src/pages/styles.rs`), `tools/reference.py --styles <shadcn-ui>` |
 | Icons | `src/icon.rs` (`IconName`, `icon(..)`); more Lucide SVGs: `https://unpkg.com/lucide-static@1.81.0/icons/<name>.svg` |
 | shadcn's components and the examples its docs show | `shadcn-ui/apps/v4/registry/new-york-v4/ui/<name>.tsx`, `…/new-york-v4/examples/` |
@@ -78,7 +79,11 @@ for dark), open `reference/compare.html?c=<id>`, and fix what does not look like
 
 ## Rules
 
-- Code, docs, commit messages and pull requests in English.
+- Code, docs, commit messages and pull requests in English. The docs site's translations are the exception. In its
+  scripts and `tools/preview.py` a text a reader sees goes through `tr(..)`; one whose English changes shows in English
+  until each language has its translation again (`python3 tools/preview.py --untranslated` lists them). After a change to
+  an English article, update its translations and their `english` (`articles.version`): until then their pages say that
+  the English one has changed.
 - **No comments.** The directory, the file, the function and the test name say what a comment would; a file that needs
   dividers becomes a directory of files. A reason that no name can carry (what NSH cannot do, a workaround) goes in
   DESIGN.md, "Reasons behind the code". CI fails on a comment. What stays is what a tool publishes: `///` on the crate's

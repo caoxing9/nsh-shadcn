@@ -25,7 +25,7 @@ function codeblock(src, { label = "", lang = "rust" } = {}) {
   CODE[id] = src;
   return `<div class="codeblock">${label ? `<div class="label">${esc(label)}</div>` : ""}
     <pre><code>${lang === "sh" ? esc(src) : highlight(src)}</code></pre>
-    <button class="icon-btn copy" data-copy="${id}" aria-label="Copy">${ICON.copy}</button></div>`;
+    <button class="icon-btn copy" data-copy="${id}" aria-label="${tr("Copy")}">${ICON.copy}</button></div>`;
 }
 const CODE = {};
 document.addEventListener("click", (e) => {

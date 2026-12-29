@@ -4,7 +4,7 @@ function loadDemo(id) {
   localStorage.setItem(PREFIX + "bare", "1");
   localStorage.setItem(PREFIX + "scheme", scheme);
   const frame = $("#demo"), loading = $("#loading");
-  const src = `demo/index.html?${id}-${scheme}`;
+  const src = `${SHARED}demo/index.html?${id}-${scheme}`;
   $("#popout").href = src;
   loading.classList.remove("done");
   frame.onload = () => whenStarted(frame, () => loading.classList.add("done"));
@@ -28,15 +28,15 @@ function showInDemo(id) {
   const scheme = isDark() ? "dark" : "light";
   localStorage.setItem(PREFIX + "page", id);
   localStorage.setItem(PREFIX + "scheme", scheme);
-  $("#popout").href = `demo/index.html?${id}-${scheme}`;
+  $("#popout").href = `${SHARED}demo/index.html?${id}-${scheme}`;
   $("#demo").contentWindow.postMessage({ type: "nsh-shadcn:show", page: id, scheme }, location.origin);
 }
 
 async function loadProps(id) {
-  const res = await fetch(`components/${id}/props.html`).catch(() => null);
+  const res = await fetch(`${SHARED}components/${id}/props.html`).catch(() => null);
   const box = $(`#props[data-for="${id}"]`), html = res?.ok ? await res.text() : "";
   if (!box) return;
-  if (html) box.innerHTML = `<h2>Props and events</h2><p>In Rust a prop is a setter in snake_case (<code>.default_value(..)</code>); it takes a value, or a closure or signal that follows state.</p>${html}`;
+  if (html) box.innerHTML = `<h2>${tr("Props and events")}</h2><p>${tr("In Rust a prop is a setter in snake_case (<code>.default_value(..)</code>); it takes a value, or a closure or signal that follows state.")}</p><div lang="en">${html}</div>`;
   else $('.toc [data-to="props"]')?.remove();
 }
 
@@ -69,6 +69,7 @@ function render() {
   state.route = route;
   if (changed && c) state.tab = "preview";
   renderSidebar();
+  pointLanguagesAt(route);
   const main = $("#main");
   if (!$("#view")) main.innerHTML = '<div id="view"></div><div id="component"></div>';
   $("#view").hidden = !!c;
