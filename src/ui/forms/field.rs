@@ -487,6 +487,9 @@ pub const FIELD_DESCRIPTION_LINK: &str = "underline underline-offset-4 hover:tex
 pub struct FieldSeparatorProps {
     /// Text on the line ("Or continue with").
     pub label: Prop<Option<SharedString>>,
+    /// The classes of the text, after its own (shadcn's
+    /// `*:data-[slot=field-separator-content]:…`): `bg-card` in a card.
+    pub label_class: Prop<Option<SharedString>>,
 }
 
 const SEPARATOR: &str = "relative -my-2 h-5 text-sm";
@@ -504,7 +507,10 @@ pub fn FieldSeparator(props: FieldSeparatorProps, _cx: Scope<NoEvent>) -> impl I
         .child(dynamic(move || {
             props.label.get().map(|label| {
                 text(label)
-                    .app_class(Some(SharedString::from(SEPARATOR_LABEL)))
+                    .app_class(move || {
+                        let app = props.label_class.get().unwrap_or_default();
+                        Some(cn([SEPARATOR_LABEL, app.as_ref()]))
+                    })
                     .into_element()
             })
         }))
@@ -586,6 +592,7 @@ mod tests {
             SharedString::from(SEPARATOR),
             SharedString::from(SEPARATOR_LINE),
             SharedString::from(SEPARATOR_LABEL),
+            cn([SEPARATOR_LABEL, "bg-card"]),
             description_classes(false),
             description_classes(true),
             SharedString::from(FIELD_DESCRIPTION_LINK),

@@ -1,24 +1,11 @@
-import { expect, open, test } from "nsh/test";
+import { expect, test } from "nsh/test";
 
-const block = (id: string, colorScheme: "light" | "dark") =>
-  open("..", { width: 1280, height: 800, colorScheme, storage: { block: id } });
-
-test("login-01: the fields take what is typed", async () => {
-  const app = await block("login-01", "light");
-  expect(app.texts()).toContain("Login to your account");
-  await app.type("text:m@example.com", "ada@example.com");
-  expect(app.value("role:group[Email]")).toBe("ada@example.com");
-  await app.type("role:group[/^Password/]", "hunter2");
-  expect(app.value("role:group[/^Password/]")).toBe("hunter2");
-  expect(app.enabled("role:button[Login]")).toBe(true);
-  expect(app.enabled("role:button[Login with Google]")).toBe(true);
-  expect(app.shows("role:link[Forgot your password?]")).toBe(true);
-});
+import { openBlock } from "./open-block";
 
 const trigger = "role:button[Toggle Sidebar] >> nth=1";
 
 test("sidebar-07: the trigger collapses the sidebar to its icons and opens it again", async () => {
-  const app = await block("sidebar-07", "light");
+  const app = await openBlock("sidebar-07");
   expect(app.layout("text:Build Your Application")!.x).toBeGreaterThan(300);
   expect(app.layout(trigger)!.y).toBe(18);
   expect(app.shows("text:Design Engineering")).toBe(true);
@@ -35,7 +22,7 @@ test("sidebar-07: the trigger collapses the sidebar to its icons and opens it ag
 });
 
 test("sidebar-07: mod+b collapses it too", async () => {
-  const app = await block("sidebar-07", "light");
+  const app = await openBlock("sidebar-07");
   await app.keyboard.press("mod+b");
   expect(app.shows("text:Design Engineering")).toBe(false);
   await app.keyboard.press("mod+b");
@@ -43,7 +30,7 @@ test("sidebar-07: mod+b collapses it too", async () => {
 });
 
 test("sidebar-07: the sections open and close their pages", async () => {
-  const app = await block("sidebar-07", "light");
+  const app = await openBlock("sidebar-07");
   expect(app.shows("text:History")).toBe(true);
   expect(app.shows("text:Genesis")).toBe(false);
   await app.press("text:Models");
@@ -53,7 +40,7 @@ test("sidebar-07: the sections open and close their pages", async () => {
 });
 
 test("sidebar-07: the team switcher switches the team", async () => {
-  const app = await block("sidebar-07", "light");
+  const app = await openBlock("sidebar-07");
   expect(app.texts()).toContain("Enterprise");
   await app.press("text:Acme Inc");
   await app.waitFor("text:Add team");
@@ -64,7 +51,7 @@ test("sidebar-07: the team switcher switches the team", async () => {
 });
 
 test("sidebar-07: a project's action opens its menu", async () => {
-  const app = await block("sidebar-07", "light");
+  const app = await openBlock("sidebar-07");
   const action = "label:More >> nth=0";
   expect(app.viewStyle(action)!.opacity).toBe(0);
   await app.hover("text:Design Engineering");
@@ -76,7 +63,7 @@ test("sidebar-07: a project's action opens its menu", async () => {
 });
 
 test("sidebar-07: the user menu opens from the footer", async () => {
-  const app = await block("sidebar-07", "light");
+  const app = await openBlock("sidebar-07");
   expect(app.shows("text:Log out")).toBe(false);
   await app.press("text:m@example.com");
   await app.waitFor("text:Log out");
@@ -85,20 +72,45 @@ test("sidebar-07: the user menu opens from the footer", async () => {
   await app.waitFor("text:Log out", { state: "gone" });
 });
 
-const shots: Record<string, (app: any) => Promise<void>> = {
-  "login-01": async () => {},
-  "sidebar-07": async (app) => {
-    await app.press("text:m@example.com");
-    await app.waitFor("text:Log out");
-  },
-};
+test("sidebar-11: a folder opens and closes", async () => {
+  const app = await openBlock("sidebar-11");
+  expect(app.shows("text:card.tsx")).toBe(true);
+  expect(app.shows("text:util.ts")).toBe(false);
+  await app.press("text:lib");
+  expect(app.shows("text:util.ts")).toBe(true);
+  await app.press("text:ui >> nth=0");
+  expect(app.shows("text:card.tsx")).toBe(false);
+});
 
-for (const [id, prepare] of Object.entries(shots)) {
-  for (const scheme of ["light", "dark"] as const) {
-    test(`${id}: screenshot (${scheme})`, async () => {
-      const app = await block(id, scheme);
-      await prepare(app);
-      await app.screenshot(`../../screenshots/blocks/${id}-${scheme}.png`);
-    });
-  }
-}
+test("sidebar-12: the groups open and the calendar turns its pages", async () => {
+  const app = await openBlock("sidebar-12");
+  expect(app.shows("text:Personal")).toBe(true);
+  expect(app.shows("text:Holidays")).toBe(false);
+  await app.press("text:Favorites");
+  expect(app.shows("text:Holidays")).toBe(true);
+  await app.press("text:My Calendars");
+  expect(app.shows("text:Personal")).toBe(false);
+  expect(app.texts()).not.toContain("November");
+  await app.press("role:button[/next/i]");
+  expect(app.texts()).toContain("November");
+});
+
+test("sidebar-13: the dialog closes and opens again", async () => {
+  const app = await openBlock("sidebar-13");
+  await app.waitFor("text:Notifications");
+  await app.press("role:button[Close]");
+  await app.waitFor("text:Notifications", { state: "gone" });
+  await app.press("text:Open Dialog");
+  await app.waitFor("text:Privacy & visibility");
+});
+
+test("sidebar-14: the sidebar on the right leaves its room to the page", async () => {
+  const app = await openBlock("sidebar-14");
+  const toggle = "role:button[Toggle Sidebar] >> nth=0";
+  const open = app.layout(toggle)!.x;
+  await app.press(toggle);
+  await app.waitUntil(() => app.layout(toggle)!.x > open + 200);
+  await app.press(toggle);
+  await app.waitUntil(() => app.layout(toggle)!.x === open);
+  expect(app.shows("text:Table of Contents")).toBe(true);
+});

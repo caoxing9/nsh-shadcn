@@ -125,6 +125,12 @@ export function Rename() {
   the app's own `<View class={…}>` a component's look.
 - Signals, not React state: `const open = signal(false)`, read `open()`, write `open.set(true)`.
 
+## Blocks
+
+For a dashboard, a login or sign-up page or an app shell with a sidebar, start from shadcn's block of it in Rust
+(<https://github.com/caoxing9/nsh-shadcn/tree/main/examples/blocks>, `src/blocks/<id>.rs`) and copy what you need.
+`sidebar_provider().sidebar_width(Points(288.0))` sets a sidebar's width.
+
 ## Icons
 
 `IconName` (`"plus"` in TSX) holds only the icons shadcn's own components use. For any other, add a set
