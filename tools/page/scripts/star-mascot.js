@@ -26,7 +26,7 @@ function starAsk() {
 
 const headerStar = $(".star-buddy");
 headerStar.insertAdjacentHTML("afterbegin", starMascot());
-headerStar.classList.toggle("asking", !localStorage.getItem(STAR_CLICKED));
+headerStar.classList.toggle("thankful", !!localStorage.getItem(STAR_CLICKED));
 
 const wakeInView = new IntersectionObserver((entries) => {
   for (const { isIntersecting, target } of entries) {
@@ -62,5 +62,5 @@ if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
 document.addEventListener("click", (e) => {
   if (!e.target.closest("[data-star]")) return;
   localStorage.setItem(STAR_CLICKED, "1");
-  headerStar.classList.remove("asking");
+  headerStar.classList.add("thankful");
 });

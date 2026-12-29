@@ -1,5 +1,6 @@
 ---
 title: shadcn/ui in Rust: the options
+date: 2026-12-29
 description: How to give a Rust app shadcn/ui's look: nsh-shadcn, GPUI Kit, Dioxus components, or the original in Tauri. What each draws with, where it runs, and when to choose it.
 ---
 

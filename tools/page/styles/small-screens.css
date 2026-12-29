@@ -14,9 +14,8 @@
 }
 @media (max-width: 640px) {
   .container { padding: 0 16px; }
-  .search-btn { width: auto; } .search-btn span, .search-btn kbd { display: none; }
-  .star-btn { width: 34px; padding: 0; border-color: transparent; } .star-btn span { display: none; }
-  .star-buddy .mascot { left: 0; } .star-buddy.asking .star-btn::before { left: -1px; }
+  .search-btn { width: 32px; padding: 0; justify-content: center; background: transparent; color: var(--foreground); } .search-btn span, .search-btn kbd { display: none; }
+  .btn.star-btn { width: 34px; padding: 0; } .star-btn span, .header-divider { display: none; }
   .features { grid-template-columns: minmax(0, 1fr); }
   .stage { height: 560px; }
   .star-ask { flex-wrap: wrap; } .star-ask .btn { width: 100%; }

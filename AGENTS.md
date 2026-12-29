@@ -30,7 +30,7 @@ shadcn/ui (new-york-v4) ported 1:1 to NSH 0.11.1, in Rust. Read [DESIGN.md](DESI
 | The AI chat app users make with `tools/new.sh my-chat chat`, in TSX | `templates/chat/` |
 | The docs site's page: its markup, styles and scripts, a file per part | `tools/page/` (`tools/preview.py` puts it together) |
 | The docs site's Compare page: its pictures, from `reference/` and `screenshots/` | `tools/comparisons.py`, `tools/page/scripts/compare.js` |
-| The docs site's guides, and the page they become | `docs/guides/`, `tools/guides.py` |
+| The docs site's guides (how to build something) and blog posts (comparisons, opinions), and the pages they become | `docs/guides/`, `docs/blog/`, `tools/articles.py` |
 | shadcn's styles (Nova, Sera, …) | `src/style/` (`data.rs` is written by `tools/styles.py`; DESIGN.md, "Styles"), the gallery's Styles page (`examples/gallery/src/pages/styles.rs`), `tools/reference.py --styles <shadcn-ui>` |
 | Icons | `src/icon.rs` (`IconName`, `icon(..)`); more Lucide SVGs: `https://unpkg.com/lucide-static@1.81.0/icons/<name>.svg` |
 | shadcn's components and the examples its docs show | `shadcn-ui/apps/v4/registry/new-york-v4/ui/<name>.tsx`, `…/new-york-v4/examples/` |
