@@ -19,9 +19,10 @@
 use nsh_core::element::ImageSrc;
 use nsh_core::prelude::*;
 
-use super::field::{FieldContext, FieldParent};
+use super::field::{FieldContext, FieldParent, control_name};
 use super::state::Controllable;
 use crate::cn::cn;
+use crate::touch::control_slop;
 
 const GROUP: &str = "grid gap-3";
 
@@ -143,9 +144,10 @@ pub fn RadioGroupItem(props: RadioGroupItemProps, _cx: Scope<NoEvent>) -> impl I
         field.control(choose, checked);
     }
     nsh_base::radio()
+        .hit_slop(control_slop)
         .checked(checked)
         .disabled(disabled)
-        .accessibility_label(props.accessibility_label)
+        .accessibility_label(control_name(props.accessibility_label))
         .on_change(move |_: &bool| choose())
         .app_class(move || {
             Some(item_classes(

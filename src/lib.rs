@@ -25,6 +25,7 @@ mod cn;
 pub mod icon;
 mod report;
 pub mod theme;
+mod touch;
 mod ui;
 
 pub use icon::{IconName, IconSource, icon, labeled_icon};

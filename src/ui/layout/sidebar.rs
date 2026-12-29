@@ -330,7 +330,8 @@ pub(crate) fn sheet_classes(side: SidebarSide) -> SharedString {
             SidebarSide::Left => "inset-y-0 left-0 h-full border-r border-border sm:max-w-sm",
             SidebarSide::Right => "inset-y-0 right-0 h-full border-l border-border sm:max-w-sm",
         },
-        "w-[288px] bg-sidebar p-0 text-sidebar-foreground",
+        "w-[288px] bg-sidebar p-0 pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)] \
+         text-sidebar-foreground",
     ])
 }
 pub(crate) const SHEET_OVERLAY: &str = "fixed inset-0 z-50 bg-black/50";

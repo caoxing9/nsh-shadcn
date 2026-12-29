@@ -201,7 +201,7 @@ fn card() -> View {
                                                 .child(text("Forgot your password?")),
                                         ),
                                 )
-                                .child(input().masked(true).app_class(cls(INPUT))),
+                                .child(input().masked(true).label("Password").app_class(cls(INPUT))),
                         ),
                 ),
             )
@@ -998,6 +998,7 @@ fn data_table() -> View {
                                 .label(None::<SharedString>)
                                 .ghost()
                                 .icon(Some(IconName::Ellipsis))
+                                .accessibility_label(Some("Open menu".into()))
                                 .app_class(cls("h-8 w-8 p-0"))
                                 .test_id(&format!("actions-{id}")),
                         )

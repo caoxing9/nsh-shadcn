@@ -30,6 +30,7 @@
 
 use nsh_core::prelude::*;
 
+use super::field::control_name;
 use crate::cn::cn;
 use crate::icon::{IconName, icon};
 
@@ -101,7 +102,7 @@ pub fn InputOtp(props: InputOtpProps, cx: Scope<InputOtpEvent>) -> impl IntoElem
         .groups(props.groups)
         .default_value(props.default_value)
         .disabled(props.disabled)
-        .accessibility_label(props.accessibility_label)
+        .accessibility_label(control_name(props.accessibility_label))
         .on_change(move |code: &SharedString| cx.emit(InputOtpEvent::Change(code.clone())))
         .on_complete(move |done: &nsh_base::OtpInputCompleteEvent| {
             cx.emit(InputOtpEvent::Complete(done.value.clone()))

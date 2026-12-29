@@ -154,6 +154,7 @@ pub(crate) fn close_button(classes: &'static str, state: OpenContext) -> View {
         .label("Close")
         .cursor_pointer()
         .app_class(Some(SharedString::from(classes)))
+        .hit_slop(crate::touch::corner_button_slop)
         .on_press(move || state.set(false))
         .child(icon(IconName::X).app_class(Some(SharedString::from("size-4"))))
 }

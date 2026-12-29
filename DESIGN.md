@@ -84,6 +84,17 @@ The code has no comments. These are the choices a name cannot explain; do not un
 - **Spinners and skeletons move in screenshots**: NSH on macOS animates them under reduced motion too, so they differ
   from the reference from run to run.
 - **Gallery and example roots set `text-base`**, a browser page's body text.
+- **On a touch screen shadcn's sizes stay and the area that takes the finger grows** (`src/touch.rs`): 10 points around
+  a checkbox, radio or switch, less than the 12 between two of them, so neither takes a press on the other; 14 around a
+  dialog's close button. A mouse gets no larger area. Buttons keep shadcn's heights (24 to 40 points, where Apple asks
+  for 44): an app for phones picks `lg`.
+- **`touch::menu_is_sheet` repeats nsh-base's private rule** for when a menu is a sheet, as nsh-base has no way to ask;
+  a list (Select, Combobox) is one on every touch screen. Check both when NSH moves.
+- **Safe areas are padding on the panel and a margin on its close button**: NSH reads `env()` in paddings and margins
+  only, and an absolute child is placed from the panel's edge, not its padding.
+- **A label is not an element of its own for screen readers**: its field gives its text to the control as the name
+  (`FieldContext::name`), so it is not read twice. A label outside a Field names nothing: such a control needs an
+  `accessibility_label`.
 
 ## API
 

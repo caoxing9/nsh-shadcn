@@ -28,6 +28,7 @@ use nsh_core::prelude::*;
 use super::menu_common::{self as common, Kind, MenuItemVariant};
 use crate::cn::cn;
 use crate::icon::IconSource;
+use crate::touch;
 
 const MENUBAR: &str = "flex h-9 items-center gap-1 rounded-md border border-border bg-background p-1 shadow-xs";
 
@@ -85,14 +86,17 @@ pub fn MenubarMenu(props: MenubarMenuProps, cx: Scope<MenubarMenuEvent>) -> impl
         .align(Align::Start)
         .offset(px(8.0))
         .popup_class(move || {
-            Some(common::content_classes(
-                &cn([common::MENUBAR_CONTENT, ALIGN_OFFSET]),
-                common::motion(Some(Placement::Bottom)),
-                None,
-            ))
+            Some(touch::popup_or_sheet(touch::menu_is_sheet(), || {
+                common::content_classes(
+                    &cn([common::MENUBAR_CONTENT, ALIGN_OFFSET]),
+                    common::motion(Some(Placement::Bottom)),
+                    None,
+                )
+            }))
         })
         .popup_starting_class(common::starting(Some(Placement::Bottom)))
         .popup_ending_class(common::PRESENCE)
+        .backdrop_class(Some(SharedString::from(touch::SHEET_BACKDROP)))
         .on_open_change(move |e: &MenuEvent| {
             if let MenuEvent::OpenChange(now, _) = e {
                 open.set(*now);
@@ -101,6 +105,7 @@ pub fn MenubarMenu(props: MenubarMenuProps, cx: Scope<MenubarMenuEvent>) -> impl
         })
         .trigger(
             view()
+                .role(AccessibilityRole::Menuitem)
                 .app_class(move || Some(trigger_classes(open.get())))
                 .child(text(props.label)),
         )

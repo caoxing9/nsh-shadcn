@@ -35,6 +35,7 @@ use nsh_core::prelude::*;
 
 use super::menu_common::{self as common, Kind, MenuItemVariant};
 use crate::icon::{IconSource, icon};
+use crate::touch;
 use crate::ui::button::{ButtonSize, ButtonVariant, button_classes};
 
 /// The props of [`DropdownMenu`].
@@ -83,15 +84,24 @@ pub fn DropdownMenu(props: DropdownMenuProps, cx: Scope<DropdownMenuEvent>) -> i
         .placement(props.side)
         .align(props.align)
         .offset(props.side_offset)
-        .popup_class(move || Some(common::content_classes(common::CONTENT, common::motion(Some(side.get())), None)))
+        .popup_class(move || {
+            Some(touch::popup_or_sheet(touch::menu_is_sheet(), || {
+                common::content_classes(common::CONTENT, common::motion(Some(side.get())), None)
+            }))
+        })
         .popup_starting_class(move || Some(SharedString::from(common::starting(Some(side.get())))))
         .popup_ending_class(common::PRESENCE)
+        .backdrop_class(Some(SharedString::from(touch::SHEET_BACKDROP)))
         .on_open_change(move |e: &MenuEvent| {
             if let MenuEvent::OpenChange(open, _) = e {
                 cx.emit(DropdownMenuEvent::OpenChange(*open));
             }
         })
-        .trigger(props.trigger.place(|t| t))
+        .trigger(
+            view()
+                .role(AccessibilityRole::Button)
+                .child(props.trigger.place(|t| t)),
+        )
         .child(common::items_view(content_class, props.children))
 }
 
@@ -109,6 +119,9 @@ pub struct DropdownMenuTriggerProps {
     /// An icon before the label.
     #[prop(default)]
     pub icon: Prop<IconSource>,
+    /// What screen readers call it, when there is no label (shadcn's
+    /// `sr-only` text).
+    pub accessibility_label: Prop<Option<SharedString>>,
     /// Content after the label.
     pub children: Prop<Children>,
 }
@@ -120,6 +133,7 @@ pub fn DropdownMenuTrigger(props: DropdownMenuTriggerProps, cx: Scope<NoEvent>) 
     let _ = cx;
     let label = props.label;
     view()
+        .optional_label(props.accessibility_label)
         .cursor_pointer()
         .app_class(move || {
             Some(button_classes(props.variant.get(), props.size.get(), props.icon.get().is_some()))

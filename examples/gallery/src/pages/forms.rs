@@ -226,7 +226,7 @@ fn checkbox() -> View {
                 )
                 .child(
                     div("flex items-start gap-3")
-                        .child(ui::checkbox().default_checked(true))
+                        .child(ui::checkbox().default_checked(true).accessibility_label(some("Accept terms and conditions")))
                         .child(
                             div("grid shrink gap-2")
                                 .child(label("Accept terms and conditions"))
@@ -238,7 +238,7 @@ fn checkbox() -> View {
                 )
                 .child(
                     div("flex items-start gap-3")
-                        .child(ui::checkbox().disabled(true))
+                        .child(ui::checkbox().disabled(true).accessibility_label(some("Notifications")))
                         .child(div("flex items-center gap-2 text-sm leading-none font-medium select-none opacity-50").child(text("Enable notifications"))),
                 )
                 .child(
@@ -248,7 +248,7 @@ fn checkbox() -> View {
                         } else {
                             "flex items-start gap-3 rounded-lg border border-border p-3 hover:bg-accent/50"
                         })))
-                        .child(ui::checkbox().default_checked(true).on_checked_change(move |c: &bool| card.set(*c)).app_class(some(
+                        .child(ui::checkbox().default_checked(true).accessibility_label(some("Notifications card")).on_checked_change(move |c: &bool| card.set(*c)).app_class(some(
                             "checked:border-blue-600 checked:bg-blue-600 checked:text-white dark:checked:border-blue-700 dark:checked:bg-blue-700",
                         )))
                         .child(
@@ -265,7 +265,7 @@ fn checkbox() -> View {
             .child(section(
                 "With text",
                 div("flex gap-2")
-                    .child(ui::checkbox())
+                    .child(ui::checkbox().accessibility_label(some("Terms of Service")))
                     .child(
                         div("grid shrink gap-1.5 leading-none")
                             .child(p("Accept terms and conditions", "text-sm leading-none font-medium"))
@@ -278,7 +278,7 @@ fn checkbox() -> View {
             .child(section(
                 "Invalid",
                 div("flex items-center gap-2")
-                    .child(ui::checkbox().invalid(true))
+                    .child(ui::checkbox().invalid(true).accessibility_label(some("Invalid terms")))
                     .child(label("Accept terms and conditions")),
             ))
             .child(status(move || format!("Accepted: {}", if terms.get() { "yes" } else { "no" }))),
@@ -344,16 +344,16 @@ fn switch() -> View {
             .child(section(
                 "Sizes",
                 div("flex items-center gap-4")
-                    .child(ui::switch().size(ui::SwitchSize::Sm))
-                    .child(ui::switch().size(ui::SwitchSize::Sm).default_checked(true))
-                    .child(ui::switch())
-                    .child(ui::switch().default_checked(true)),
+                    .child(ui::switch().size(ui::SwitchSize::Sm).accessibility_label(some("Small off")))
+                    .child(ui::switch().size(ui::SwitchSize::Sm).default_checked(true).accessibility_label(some("Small on")))
+                    .child(ui::switch().accessibility_label(some("Default off")))
+                    .child(ui::switch().default_checked(true).accessibility_label(some("Default on"))),
             ))
             .child(section(
                 "Disabled",
                 div("flex items-center gap-4")
-                    .child(ui::switch().disabled(true))
-                    .child(ui::switch().disabled(true).default_checked(true)),
+                    .child(ui::switch().disabled(true).accessibility_label(some("Disabled off")))
+                    .child(ui::switch().disabled(true).default_checked(true).accessibility_label(some("Disabled on"))),
             )),
     )
 }
@@ -488,6 +488,7 @@ fn slider() -> View {
                 div("flex flex-col").child(
                     ui::slider()
                         .default_value(vec![25.0, 75.0])
+                        .accessibility_label(some("Price range"))
                         .app_class(some("w-[60%]")),
                 ),
             ))
@@ -496,6 +497,7 @@ fn slider() -> View {
                 div("flex flex-col").child(
                     ui::slider()
                         .default_value(vec![33.0])
+                        .accessibility_label(some("Brightness"))
                         .disabled(true)
                         .app_class(some("w-[60%]")),
                 ),
@@ -507,11 +509,13 @@ fn slider() -> View {
                 .child(
                     ui::slider()
                         .default_value(vec![50.0])
+                        .accessibility_label(some("Bass"))
                         .orientation(ui::SliderOrientation::Vertical),
                 )
                 .child(
                     ui::slider()
                         .default_value(vec![20.0, 80.0])
+                        .accessibility_label(some("Equalizer range"))
                         .orientation(ui::SliderOrientation::Vertical),
                 ),
         )),
@@ -940,15 +944,15 @@ fn input_otp() -> View {
         column()
             .child(section(
                 "Demo",
-                div("flex flex-row").child(ui::input_otp(6).groups(2)),
+                div("flex flex-row").child(ui::input_otp(6).groups(2).accessibility_label(some("Demo code"))),
             ))
             .child(section(
                 "Single group",
-                div("flex flex-row").child(ui::input_otp(6)),
+                div("flex flex-row").child(ui::input_otp(6).accessibility_label(some("Single group code"))),
             ))
             .child(section(
                 "Separators",
-                div("flex flex-row").child(ui::input_otp(6).groups(3)),
+                div("flex flex-row").child(ui::input_otp(6).groups(3).accessibility_label(some("Separated code"))),
             )),
         column()
             .child(section(
@@ -980,6 +984,7 @@ fn input_otp() -> View {
                     ui::input_otp(6)
                         .groups(2)
                         .default_value(some("123"))
+                        .accessibility_label(some("Disabled code"))
                         .disabled(true),
                 ),
             ))
@@ -989,6 +994,7 @@ fn input_otp() -> View {
                     ui::input_otp(6)
                         .groups(2)
                         .default_value(some("12"))
+                        .accessibility_label(some("Invalid code"))
                         .invalid(true),
                 ),
             )),
@@ -1101,7 +1107,12 @@ fn input_group() -> View {
                 div("grid w-full max-w-sm gap-6")
                     .child(
                         ui::input_group()
-                            .child(ui::input_group_input().default_value(some("https://x.com/shadcn")).readonly(true))
+                            .child(
+                                ui::input_group_input()
+                                    .default_value(some("https://x.com/shadcn"))
+                                    .readonly(true)
+                                    .accessibility_label(some("Profile link")),
+                            )
                             .child(
                                 ui::input_group_addon().align(ui::InputGroupAddonAlign::InlineEnd).child(
                                     ui::input_group_button()

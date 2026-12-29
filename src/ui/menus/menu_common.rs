@@ -34,6 +34,10 @@
 //!   open state, which nsh-base reports (`onOpenChange`): nsh-base gives
 //!   its `aria-expanded` and keyboard focus to a node around the trigger a
 //!   Rust component fills, so `focus:` cannot reach the trigger's own view.
+//! - On a phone nsh-base shows a menu as a sheet at the bottom: there the
+//!   content spans the screen over a dimmed backdrop, clear of the home
+//!   indicator, and its rows are 44 points tall. Select, Combobox and
+//!   Native Select do the same on every touch screen.
 
 use nsh_base::{MenuItemElement, MenuSeparatorElement, SelectEntry, menu_item, menu_separator};
 use nsh_core::element::{ImageSrc, Svg};
@@ -41,6 +45,7 @@ use nsh_core::prelude::*;
 
 use crate::cn::cn;
 use crate::icon::{IconName, IconSource, icon};
+use crate::touch;
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub(crate) enum Kind {
@@ -89,6 +94,7 @@ pub(crate) fn starting(side: Option<Placement>) -> &'static str {
 }
 
 pub(crate) const ITEMS: &str = "p-1";
+const SHEET_ITEMS: &str = "w-full min-w-0 max-w-full";
 
 const ITEM: &str = "relative flex cursor-default items-center gap-2 rounded-sm px-2 py-1.5 text-sm \
     outline-hidden select-none focus:bg-accent focus:text-accent-foreground \
@@ -186,7 +192,12 @@ pub(crate) fn item(
 ) -> MenuItemElement {
     menu_item()
         .disabled(disabled)
-        .app_class(move || Some(item_classes(inset.get(), variant.get())))
+        .app_class(move || {
+            Some(touch::item_or_sheet_item(
+                touch::menu_is_sheet(),
+                &item_classes(inset.get(), variant.get()),
+            ))
+        })
         .child(dynamic(move || {
             icon_name.get().map(|name| {
                 let class = match variant.get() {
@@ -230,7 +241,12 @@ pub(crate) fn checkbox_item(
         .disabled(disabled)
         .indicator_class(INDICATOR)
         .indicator(icon(IconName::Check).app_class(Some(SharedString::from("size-4"))))
-        .app_class(Some(SharedString::from(checkable_classes(kind))))
+        .app_class(move || {
+            Some(touch::item_or_sheet_item(
+                touch::menu_is_sheet(),
+                checkable_classes(kind),
+            ))
+        })
         .child(dynamic(move || label.get().map(|label| text(label).into_element())))
         .child(children)
 }
@@ -248,7 +264,12 @@ pub(crate) fn radio_item(
         .disabled(disabled)
         .indicator_class(INDICATOR)
         .indicator(dot().app_class(Some(SharedString::from("size-2"))))
-        .app_class(Some(SharedString::from(checkable_classes(kind))))
+        .app_class(move || {
+            Some(touch::item_or_sheet_item(
+                touch::menu_is_sheet(),
+                checkable_classes(kind),
+            ))
+        })
         .child(dynamic(move || label.get().map(|label| text(label).into_element())))
         .child(children)
 }
@@ -307,7 +328,12 @@ pub(crate) fn sub(
         })
         .trigger(
             view()
-                .app_class(move || Some(sub_trigger_classes(kind, inset.get(), open.get())))
+                .app_class(move || {
+                    Some(touch::item_or_sheet_item(
+                        touch::menu_is_sheet(),
+                        &sub_trigger_classes(kind, inset.get(), open.get()),
+                    ))
+                })
                 .child(text(label))
                 .child(
                     icon(IconName::ChevronRight)
@@ -320,7 +346,13 @@ pub(crate) fn sub(
 
 pub(crate) fn items_view(class: Prop<Option<SharedString>>, children: Prop<Children>) -> View {
     view()
-        .app_class(move || Some(cn([ITEMS, class.get().as_deref().unwrap_or("")])))
+        .app_class(move || {
+            Some(cn([
+                ITEMS,
+                class.get().as_deref().unwrap_or(""),
+                if touch::menu_is_sheet() { SHEET_ITEMS } else { "" },
+            ]))
+        })
         .child(children)
 }
 
@@ -335,6 +367,7 @@ pub(crate) fn all_classes() -> Vec<String> {
         MENUBAR_CONTENT.to_owned(),
         PRESENCE.to_owned(),
         ITEMS.to_owned(),
+        SHEET_ITEMS.to_owned(),
         INDICATOR.to_owned(),
         SEPARATOR.to_owned(),
         SHORTCUT.to_owned(),

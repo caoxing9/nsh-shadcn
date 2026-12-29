@@ -49,6 +49,7 @@ use nsh_core::prelude::*;
 
 use super::menu_common;
 use crate::icon::{IconName, icon};
+use crate::touch;
 
 const GROUP: &str = "group/input-group relative flex w-auto items-center rounded-md border \
     border-input shadow-xs transition outline-none dark:bg-input/30 h-9 min-w-0 \
@@ -153,16 +154,19 @@ pub fn Combobox(props: ComboboxProps, cx: Scope<ComboboxEvents>) -> impl IntoEle
         .offset(px(6.0))
         .input_class(INPUT)
         .popup_class(move || {
-            Some(menu_common::content_classes(
-                CONTENT,
-                &crate::cn::cn([menu_common::motion(Some(Placement::Bottom)), DURATION]),
-                content_class.get(),
-            ))
+            Some(touch::popup_or_sheet(touch::list_is_sheet(), || {
+                menu_common::content_classes(
+                    CONTENT,
+                    &crate::cn::cn([menu_common::motion(Some(Placement::Bottom)), DURATION]),
+                    content_class.get(),
+                )
+            }))
         })
         .popup_starting_class(menu_common::starting(Some(Placement::Bottom)))
         .popup_ending_class(menu_common::PRESENCE)
+        .backdrop_class(Some(SharedString::from(touch::SHEET_BACKDROP)))
         .list_class(LIST)
-        .item_class(ITEM)
+        .item_class(move || Some(touch::item_or_sheet_item(touch::list_is_sheet(), ITEM)))
         .group_class(LABEL)
         .render_item(move |entry: &SelectEntry| {
             view()

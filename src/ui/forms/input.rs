@@ -24,7 +24,7 @@
 
 use nsh_core::prelude::*;
 
-use super::field::FieldContext;
+use super::field::{FieldContext, control_name};
 
 pub(crate) const INPUT: &str = "shrink h-9 w-full min-w-0 rounded-md border border-input bg-transparent \
     px-3 py-1 text-base shadow-xs transition outline-none selection:bg-primary \
@@ -160,7 +160,7 @@ pub(crate) fn text_field(
         })
         .disabled(props.disabled)
         .readonly(props.readonly)
-        .optional_label(props.accessibility_label)
+        .optional_label(control_name(props.accessibility_label))
         .accessibility_state(move || AccessibilityState {
             invalid: invalid.get(),
             ..AccessibilityState::default()

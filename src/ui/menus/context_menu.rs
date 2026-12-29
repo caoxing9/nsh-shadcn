@@ -34,6 +34,7 @@ use nsh_core::prelude::*;
 
 use super::menu_common::{self as common, Kind, MenuItemVariant};
 use crate::icon::IconSource;
+use crate::touch;
 
 /// The props of [`ContextMenu`].
 #[derive(Debug, Clone, PartialEq, Props)]
@@ -68,9 +69,14 @@ pub fn ContextMenu(props: ContextMenuProps, cx: Scope<ContextMenuEvent>) -> impl
         .open(props.open)
         .disabled(props.disabled)
         .offset(px(2.0))
-        .popup_class(move || Some(common::content_classes(common::CONTENT, common::motion(Some(Placement::Right)), None)))
+        .popup_class(move || {
+            Some(touch::popup_or_sheet(touch::menu_is_sheet(), || {
+                common::content_classes(common::CONTENT, common::motion(Some(Placement::Right)), None)
+            }))
+        })
         .popup_starting_class(common::starting(Some(Placement::Right)))
         .popup_ending_class(common::PRESENCE)
+        .backdrop_class(Some(SharedString::from(touch::SHEET_BACKDROP)))
         .on_open_change(move |e: &ContextMenuEvents| {
             if let ContextMenuEvents::OpenChange(open, _) = e {
                 cx.emit(ContextMenuEvent::OpenChange(*open));

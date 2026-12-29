@@ -32,8 +32,9 @@ fn label(name: &'static str, extra: &'static str) -> impl IntoElement {
     ))))
 }
 
-fn input(value: &'static str, extra: &'static str) -> impl IntoElement {
+fn input(name: &'static str, value: &'static str, extra: &'static str) -> impl IntoElement {
     nsh_core::element::input()
+        .label(name)
         .default_value(value.to_owned())
         .app_class(Some(SharedString::from(format!(
             "h-9 w-full min-w-0 rounded-md border border-input bg-transparent px-3 py-1 text-base \
@@ -44,7 +45,7 @@ fn input(value: &'static str, extra: &'static str) -> impl IntoElement {
 }
 
 fn field(name: &'static str, value: &'static str) -> impl IntoElement {
-    view().app_class(cls("grid gap-3")).child(label(name, "")).child(input(value, ""))
+    view().app_class(cls("grid gap-3")).child(label(name, "")).child(input(name, value, ""))
 }
 
 fn dialog() -> View {
@@ -122,7 +123,7 @@ fn side_field(name: &'static str, value: &'static str) -> impl IntoElement {
     view()
         .app_class(cls("grid grid-cols-4 items-center gap-4"))
         .child(label(name, "text-right"))
-        .child(input(value, "col-span-3"))
+        .child(input(name, value, "col-span-3"))
 }
 
 fn sheet_side(side: ui::SheetSide, name: &'static str) -> impl IntoElement {
@@ -243,7 +244,7 @@ fn dimension(name: &'static str, value: &'static str) -> impl IntoElement {
     view()
         .app_class(cls("grid grid-cols-3 items-center gap-4"))
         .child(label(name, ""))
-        .child(input(value, "col-span-2 h-8"))
+        .child(input(name, value, "col-span-2 h-8"))
 }
 
 fn popover() -> View {

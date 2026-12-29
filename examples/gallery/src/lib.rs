@@ -13,6 +13,8 @@ fn native(registry: &mut Registry) {
     registry.register::<App>();
 }
 
+const SAFE_AREA: &str = "pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)]";
+
 fn content(page: &pages::Page, bare: bool) -> View {
     let toggle = ui::button("Toggle theme").outline().sm().on_press(move || {
         set_color_scheme(if dark() { Appearance::Light } else { Appearance::Dark });
@@ -24,7 +26,7 @@ fn content(page: &pages::Page, bare: bool) -> View {
     };
     view()
         .flex_1()
-        .p_8()
+        .p(if is_desktop() { px(32.0) } else { px(16.0) })
         .gap_8()
         .child(
             view()
@@ -98,7 +100,14 @@ pub fn App() -> impl IntoElement {
             .app_class(Some(SharedString::from("text-base")))
             .bg(move || theme().background)
             .text_color(move || theme().foreground);
-        if bare {
+        if bare && !is_desktop() {
+            root.child(
+                scroll()
+                    .flex_1()
+                    .app_class(Some(SharedString::from(SAFE_AREA)))
+                    .child(dynamic(move || page().into_element())),
+            )
+        } else if bare {
             root.child(dynamic(move || page().into_element()))
         } else {
             root.child(sidebar(selected))

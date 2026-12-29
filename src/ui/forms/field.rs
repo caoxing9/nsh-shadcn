@@ -48,7 +48,9 @@
 //!   link it puts in the description (a span of its text).
 //!
 //! A press on a [`FieldLabel`] activates its field's control (a checkbox,
-//! a switch, a radio; focuses an input), as an HTML `<label htmlFor>`.
+//! a switch, a radio; focuses an input), and the label (a choice card's
+//! [`FieldTitle`]) names the control for screen readers while it has no
+//! `accessibility_label` of its own, as an HTML `<label htmlFor>`.
 
 use std::rc::Rc;
 
@@ -214,6 +216,7 @@ pub(crate) struct FieldContext {
     has_content: Signal<bool>,
     activate: Stored<Option<Rc<dyn Fn()>>>,
     checked: Signal<bool>,
+    name: Signal<Option<SharedString>>,
 }
 
 impl FieldContext {
@@ -242,11 +245,20 @@ impl FieldContext {
         self.activate.replace(Some(Rc::new(activate)));
     }
 
+    fn named(self, name: Prop<Option<SharedString>>) {
+        report(self.name, move || name.get().filter(|name| !name.is_empty()));
+    }
+
     fn activate(self) {
         if let Some(activate) = self.activate.get() {
             activate();
         }
     }
+}
+
+pub(crate) fn control_name(own: Prop<Option<SharedString>>) -> Prop<Option<SharedString>> {
+    let field = use_context::<FieldContext>();
+    Prop::bind(move || own.get().or_else(|| field.and_then(|field| field.name.get())))
 }
 
 #[derive(Clone, Copy)]
@@ -304,6 +316,7 @@ pub fn Field(props: FieldProps, _cx: Scope<NoEvent>) -> impl IntoElement {
         has_content: signal(false),
         activate: stored(None),
         checked: signal(false),
+        name: signal(None),
     };
     let card = use_context::<ChoiceCard>();
     if let Some(card) = card {
@@ -385,6 +398,9 @@ pub(crate) fn label_classes(
 #[component]
 pub fn FieldLabel(props: FieldLabelProps, _cx: Scope<NoEvent>) -> impl IntoElement {
     let outer = use_context::<FieldContext>();
+    if let Some(field) = outer {
+        field.named(props.label);
+    }
     let card = ChoiceCard {
         field: signal(None),
     };
@@ -392,6 +408,7 @@ pub fn FieldLabel(props: FieldLabelProps, _cx: Scope<NoEvent>) -> impl IntoEleme
     provide_context(FieldParent::Other);
     let inner = move || card.field.get().map(|cell| cell.0);
     view()
+        .accessible(false)
         .on_press(move || {
             if let Some(field) = inner().or(outer) {
                 field.activate();
@@ -427,6 +444,9 @@ pub struct FieldTitleProps {
 #[component]
 pub fn FieldTitle(props: FieldTitleProps, _cx: Scope<NoEvent>) -> impl IntoElement {
     let field = use_context::<FieldContext>();
+    if let Some(field) = field {
+        field.named(props.label);
+    }
     view()
         .app_class(move || {
             Some(cn([
