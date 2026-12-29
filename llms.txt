@@ -39,6 +39,7 @@
 
 - [Build a Rust desktop app with shadcn/ui](https://caoxing9.github.io/nsh-shadcn/guides/rust-desktop-app.md): From an empty folder to a native macOS, Windows or Linux app in Rust that looks like shadcn/ui: a sidebar, pages, a dialog, a theme, a UI test and a package.
 - [Build a native AI chat app](https://caoxing9.github.io/nsh-shadcn/guides/ai-chat-app.md): A desktop and mobile chat client on shadcn/ui's chat components: replies streamed as Markdown, thoughts, tool calls, questions to the user, any server with OpenAI's chat API.
+- [Which UI library should I use for NSH (Native Shell)?](https://caoxing9.github.io/nsh-shadcn/guides/nsh-ui-libraries.md): For an app written in Rust, or one that should look like shadcn/ui, use nsh-shadcn. For a TSX app without the Rust toolchain, use shadcn-nsh. For a look of your own made from design tokens, use nsh-ui. To draw everything yourself, use nsh-ui-sdk or nsh-base.
 - [shadcn/ui in Rust: the options](https://caoxing9.github.io/nsh-shadcn/guides/shadcn-ui-in-rust.md): How to give a Rust app shadcn/ui's look: nsh-shadcn, GPUI Kit, Dioxus components, or the original in Tauri. What each draws with, where it runs, and when to choose it.
 
 ## Components
