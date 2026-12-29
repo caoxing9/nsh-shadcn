@@ -181,6 +181,19 @@ theme::apply_css(include_str!("theme.css"))?; // as shadcn's theme editor or twe
 
 Without Rust, set shadcn's `cssVars` JSON as `"theme"` in `nsh.json`, or call NSH's `setTheme(json)`.
 
+## Style
+
+shadcn's styles, over any theme: `nsh_shadcn::style::Style::{Vega, Nova, Maia, Lyra, Mira, Luma, Rhea, Sera}`, and
+`Style::NewYork`, the default. `Style::Nova.apply()` in `App`'s body or a listener; in TSX `setStyle("nova")`.
+
+Only these follow it: Button, Input, Textarea, Card, Badge, Checkbox, Switch, Radio Group, Select, Tabs, Dialog,
+Dropdown Menu, Popover, Tooltip, Alert, Pagination, Carousel's arrows and Collapsible's trigger. The rest keep New
+York's look: tell the user before you pick a style for an app that uses others (Sheet, Field, Table, Sidebar, …).
+Classes of the app's own that assume New York's sizes (`h-9`, `px-6`) do not follow. `button_variants(..)`,
+`badge_variants(..)`, `input_classes()` and `textarea_classes()` are the style's: read them in a closure
+(`.app_class(move || Some(button_variants(..)))`). Sera shows labels in capitals, and a test's `press("Save")` on text
+sees `SAVE`.
+
 ## Check
 
 `nsh check` (types), `nsh test` (headless UI tests), and look for "unknown class" lines in the log of `nsh run`.

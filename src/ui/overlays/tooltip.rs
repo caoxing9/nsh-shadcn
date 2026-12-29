@@ -31,6 +31,7 @@ use nsh_core::prelude::*;
 
 use super::motion;
 use crate::cn::cn;
+use crate::style::{Style, data, styled};
 
 const CONTENT: &str = "relative z-50 w-fit rounded-md bg-foreground px-3 py-1.5 text-xs \
     text-balance text-background";
@@ -126,12 +127,12 @@ pub struct TooltipContentProps {
 pub fn TooltipContent(props: TooltipContentProps) -> impl IntoElement {
     let side = use_context::<Side>();
     view()
-        .app_class(Some(SharedString::from(CONTENT)))
+        .app_class(styled(CONTENT, &data::TOOLTIP_CONTENT))
         .child(dynamic(move || props.text.get().map(|t| text(t).into_element())))
         .child(props.children)
         .child(view().app_class(move || {
             let side = side.map(|s| s.0.get()).unwrap_or(Placement::Top);
-            Some(cn([ARROW, arrow_place(side)]))
+            Some(cn([Style::current().of(ARROW, &data::TOOLTIP_ARROW), arrow_place(side)]))
         }))
 }
 

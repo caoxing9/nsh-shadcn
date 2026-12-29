@@ -25,6 +25,7 @@ use super::field::FieldContext;
 use super::state::Controllable;
 use crate::cn::cn;
 use crate::icon::{IconName, icon};
+use crate::style::{Style, data, styled};
 
 const ROOT: &str = "size-4 shrink-0 rounded-[4px] border border-input shadow-xs transition-shadow \
     outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 \
@@ -69,9 +70,9 @@ pub enum CheckboxEvent {
     CheckedChange(bool),
 }
 
-pub(crate) fn root_classes(in_field_with_content: bool) -> SharedString {
+pub(crate) fn root_classes(style: Style, in_field_with_content: bool) -> SharedString {
     cn([
-        ROOT,
+        style.of(ROOT, &data::CHECKBOX),
         if in_field_with_content {
             IN_FIELD_WITH_CONTENT
         } else {
@@ -102,12 +103,12 @@ pub fn Checkbox(props: CheckboxProps, cx: Scope<CheckboxEvent>) -> impl IntoElem
         .invalid(props.invalid)
         .accessibility_label(props.accessibility_label)
         .on_change(move |_: &bool| toggle())
-        .app_class(move || Some(root_classes(field.is_some_and(|f| f.has_content()))))
-        .indicator_class(Some(SharedString::from(INDICATOR)))
+        .app_class(move || Some(root_classes(Style::current(), field.is_some_and(|f| f.has_content()))))
+        .indicator_class(styled(INDICATOR, &data::CHECKBOX_INDICATOR))
         .indicator(dynamic(move || {
             checked
                 .get()
-                .then(|| icon(IconName::Check).app_class(Some(SharedString::from(CHECK))))
+                .then(|| icon(IconName::Check).app_class(styled(CHECK, &data::CHECKBOX_GLYPH)))
         }))
 }
 
@@ -121,10 +122,7 @@ mod tests {
 
     #[test]
     fn every_class_is_known_to_nsh() {
-        for classes in [
-            root_classes(false).to_string(),
-            root_classes(true).to_string(),
-        ] {
+        for classes in Style::ALL.iter().flat_map(|&s| [root_classes(s, false), root_classes(s, true)]) {
             let all = format!("{classes} {INDICATOR} {CHECK}");
             let unknown = crate::cn::unknown_classes(&all);
             assert!(unknown.is_empty(), "classes NSH does not know: {unknown:?}");

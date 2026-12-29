@@ -17,6 +17,7 @@ use nsh_core::prelude::*;
 use super::cls;
 use crate::cn::cn;
 use crate::icon::{IconSource, icon};
+use crate::style::{Part, Style, data, styled};
 
 const BASE: &str = "inline-flex w-fit shrink-0 items-center justify-center gap-1 overflow-hidden \
     rounded-full border border-transparent px-2 py-0.5 text-xs font-medium whitespace-nowrap \
@@ -56,7 +57,18 @@ impl BadgeVariant {
         BadgeVariant::Link,
     ];
 
-    fn classes(self) -> &'static str {
+    fn part(self) -> &'static Part {
+        match self {
+            BadgeVariant::Default => &data::BADGE_VARIANT_DEFAULT,
+            BadgeVariant::Secondary => &data::BADGE_VARIANT_SECONDARY,
+            BadgeVariant::Destructive => &data::BADGE_VARIANT_DESTRUCTIVE,
+            BadgeVariant::Outline => &data::BADGE_VARIANT_OUTLINE,
+            BadgeVariant::Ghost => &data::BADGE_VARIANT_GHOST,
+            BadgeVariant::Link => &data::BADGE_VARIANT_LINK,
+        }
+    }
+
+    fn new_york(self) -> &'static str {
         match self {
             BadgeVariant::Default => "bg-primary text-primary-foreground",
             BadgeVariant::Secondary => "bg-secondary text-secondary-foreground",
@@ -72,13 +84,18 @@ impl BadgeVariant {
 }
 
 /// shadcn's `badgeVariants({ variant })`: the classes of a badge, for a view of
-/// the app's own that looks like one.
+/// the app's own that looks like one. They are those of the app's [`Style`].
 pub fn badge_variants(variant: BadgeVariant) -> SharedString {
-    badge_classes(variant, false)
+    badge_classes(Style::current(), variant, false, false)
 }
 
-fn badge_classes(variant: BadgeVariant, invalid: bool) -> SharedString {
-    cn([BASE, variant.classes(), if invalid { INVALID } else { "" }])
+fn badge_classes(style: Style, variant: BadgeVariant, has_icon: bool, invalid: bool) -> SharedString {
+    cn([
+        style.of(BASE, &data::BADGE),
+        style.of(variant.new_york(), variant.part()),
+        if has_icon { style.of("", &data::BADGE_WITH_ICON) } else { "" },
+        if invalid { style.of(INVALID, &data::BADGE_INVALID) } else { "" },
+    ])
 }
 
 /// The props of [`Badge`].
@@ -106,12 +123,15 @@ pub struct BadgeProps {
 pub fn Badge(props: BadgeProps, _cx: Scope<NoEvent>) -> impl IntoElement {
     let label = props.label;
     view()
-        .app_class(move || cls(badge_classes(props.variant.get(), props.invalid.get())))
+        .app_class(move || {
+            let has_icon = props.icon.get().is_some();
+            cls(badge_classes(Style::current(), props.variant.get(), has_icon, props.invalid.get()))
+        })
         .child(dynamic(move || {
             props
                 .icon
                 .get()
-                .map(|name| icon(name).app_class(cls(ICON)).into_element())
+                .map(|name| icon(name).app_class(styled(ICON, &data::BADGE_GLYPH)).into_element())
         }))
         .child(dynamic(move || {
             label.get().map(|label| text(label).into_element())
@@ -154,7 +174,8 @@ mod tests {
     fn every_class_is_known_to_nsh() {
         let all: Vec<SharedString> = BadgeVariant::ALL
             .iter()
-            .flat_map(|&v| [badge_classes(v, false), badge_classes(v, true)])
+            .flat_map(|&v| Style::ALL.map(|s| (s, v)))
+            .flat_map(|(s, v)| [badge_classes(s, v, false, false), badge_classes(s, v, true, true)])
             .collect();
         super::super::assert_known(all.iter().map(|s| s.as_ref()).chain([ICON]));
     }

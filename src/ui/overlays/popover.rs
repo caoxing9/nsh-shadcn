@@ -24,6 +24,7 @@
 use nsh_core::prelude::*;
 
 use super::motion;
+use crate::style::{data, styled};
 
 const CONTENT: &str = "z-50 w-72 rounded-md border border-border bg-popover p-4 \
     text-popover-foreground shadow-md outline-hidden text-base";
@@ -98,13 +99,13 @@ pub struct PopoverContentProps {
 /// shadcn's PopoverContent: the card the popover shows.
 #[component]
 pub fn PopoverContent(props: PopoverContentProps) -> impl IntoElement {
-    view().app_class(Some(SharedString::from(CONTENT))).child(props.children)
+    view().app_class(styled(CONTENT, &data::POPOVER_CONTENT)).child(props.children)
 }
 
 /// shadcn's PopoverHeader: a title over a description.
 #[component]
 pub fn PopoverHeader(props: PopoverContentProps) -> impl IntoElement {
-    view().app_class(Some(SharedString::from(HEADER))).child(props.children)
+    view().app_class(styled(HEADER, &data::POPOVER_HEADER)).child(props.children)
 }
 
 /// The props of [`PopoverTitle`] and [`PopoverDescription`].
@@ -117,13 +118,13 @@ pub struct PopoverTitleProps {
 /// shadcn's PopoverTitle.
 #[component]
 pub fn PopoverTitle(props: PopoverTitleProps) -> impl IntoElement {
-    text(props.text).app_class(Some(SharedString::from(TITLE)))
+    text(props.text).app_class(styled(TITLE, &data::POPOVER_TITLE))
 }
 
 /// shadcn's PopoverDescription.
 #[component]
 pub fn PopoverDescription(props: PopoverTitleProps) -> impl IntoElement {
-    text(props.text).app_class(Some(SharedString::from(DESCRIPTION)))
+    text(props.text).app_class(styled(DESCRIPTION, &data::POPOVER_DESCRIPTION))
 }
 
 pub(crate) fn register(registry: &mut Registry) {
