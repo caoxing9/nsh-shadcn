@@ -39,7 +39,7 @@ function introPage() {
     </div>
     <div class="platforms">${PLATFORMS.map((p) => `<span class="badge">${p}</span>`).join("")}</div>
   </section>
-  <div class="section-head"><div><h2>Components</h2><p>__COUNT__ components, checked against shadcn's own rendering in light and dark.</p></div>
+  <div class="section-head"><div><h2>Components</h2><p>__COUNT__ components, <a href="compare/">compared with shadcn/ui</a> in light and dark.</p></div>
     <a class="btn sm" href="components/">View all ${ICON.arrow}</a></div>
   <div class="grid">${featured.map(card).join("")}</div>
   <div class="features">

@@ -82,6 +82,9 @@ function render() {
   } else if (route === "blocks") {
     $("#view").innerHTML = blocksPage();
     document.title = TITLES.blocks;
+  } else if (route === "compare") {
+    if (changed) $("#view").innerHTML = comparePage();
+    document.title = TITLES.compare;
   } else if (!c) {
     if (changed) showGuide(GUIDES.find((g) => g.id === route));
   } else {
