@@ -37,13 +37,13 @@ NEW_CHAT = f"curl -fsSL {SITE}new.sh | sh -s my-chat chat"
 TEMPLATE_FILES = ["src/lib.rs", "src/settings.rs", "src/pages/home.rs", "src/pages/tasks.rs", "src/pages/settings.rs",
                   "tests/app.test.tsx"]
 PLATFORMS = "macOS, iOS, Android, Windows, Linux and the web"
-SUMMARY = ("nsh-shadcn is shadcn/ui ported to Rust on NSH (Native Shell): every component of shadcn's new-york-v4 "
-           "registry, with shadcn's own classes, variants and look, drawn with native views on "
-           f"{PLATFORMS}. One crate that a Rust app calls and a TSX app imports.")
+SUMMARY = ("nsh-shadcn is shadcn/ui for native Rust apps, on desktop and mobile: every component of shadcn's "
+           "new-york-v4 registry, with shadcn's own classes, variants and look, drawn with native views on "
+           f"{PLATFORMS} by NSH (Native Shell). One crate that a Rust app calls and a TSX app imports.")
 INDEXNOW_KEY = "c4ca25bdfc3e472db6391ffafed30306"
 GOOGLE_SITE_VERIFICATION = "IzGLW4eCwQ5q7MOkgwIXWCkoSwIvsZJQ42Gne-7BWeU"
 BING_SITE_VERIFICATION = "462C260276890F8F309F82670EE64FF9"
-TITLE_INTRO = "nsh-shadcn: shadcn/ui for Rust and native apps"
+TITLE_INTRO = "nsh-shadcn: shadcn/ui for native Rust apps, on desktop and mobile"
 TITLE_COMPONENTS = "Components: every shadcn/ui component in Rust · nsh-shadcn"
 TITLE_BLOCKS = "Blocks: shadcn/ui's dashboard, login and sidebar blocks in Rust · nsh-shadcn"
 

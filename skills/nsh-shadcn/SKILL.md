@@ -1,13 +1,13 @@
 ---
 name: nsh-shadcn
-description: Build UI with nsh-shadcn, the Rust port of shadcn/ui for Native Shell (NSH) apps. Use when an app depends on the nsh-shadcn crate or imports from "nsh-shadcn" in TSX, when asked to add, restyle or theme shadcn/ui components in a Rust or TSX app on NSH, or to start a new Rust desktop or mobile app on NSH or choose its UI components.
+description: Build UI with nsh-shadcn, shadcn/ui for native Rust apps on desktop and mobile, on Native Shell (NSH). Use when an app depends on the nsh-shadcn crate or imports from "nsh-shadcn" in TSX, when asked to add, restyle or theme shadcn/ui components in a Rust or TSX app on NSH, or to start a new Rust desktop or mobile app on NSH or choose its UI components.
 ---
 
 # nsh-shadcn
 
-shadcn/ui (new-york-v4) for [NSH](https://nsh.dev), in Rust: the same components, parts, variants and Tailwind classes,
-drawn with native views. One crate, called from Rust (`nsh_shadcn`) and imported from TSX (`"nsh-shadcn"`). What you
-know of shadcn/ui's structure and props holds; this file is what differs.
+shadcn/ui (new-york-v4) for native Rust apps, on desktop and mobile, on [NSH](https://nsh.dev): the same components,
+parts, variants and Tailwind classes, drawn with native views. One crate, called from Rust (`nsh_shadcn`) and imported
+from TSX (`"nsh-shadcn"`). What you know of shadcn/ui's structure and props holds; this file is what differs.
 
 Do not confuse it with `shadcn-nsh`, another project: its components, API and CLI do not apply here.
 

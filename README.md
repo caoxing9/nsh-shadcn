@@ -2,8 +2,9 @@
 
 [![nsh-shadcn: shadcn/ui, drawn natively](https://caoxing9.github.io/nsh-shadcn/og.png)](https://caoxing9.github.io/nsh-shadcn/)
 
-[shadcn/ui](https://ui.shadcn.com) for [NSH (Native Shell)](https://nsh.dev), in Rust: the same components, variants,
-sizes and look, drawn with native views on macOS, iOS, Android, Windows, Linux and the web.
+**nsh-shadcn is [shadcn/ui](https://ui.shadcn.com) for native Rust apps, on desktop and mobile**: the same components,
+variants, sizes and look, drawn with native views on macOS, iOS, Android, Windows, Linux and the web by
+[NSH (Native Shell)](https://nsh.dev).
 
 It is an [nshm](https://nsh.dev/docs/nshm.md): one Rust crate that a Rust app calls and a TSX app imports.
 
@@ -295,8 +296,8 @@ Calendar), Typography (classes on text).
 
 ## FAQ
 
-**Is there a shadcn/ui for Rust?** This is one: shadcn/ui's new-york-v4 components with shadcn's own class strings,
-variants and sizes, as a Rust crate (`cargo add nsh-shadcn`).
+**Is there a shadcn/ui for Rust?** This is one, for native apps on desktop and mobile: shadcn/ui's new-york-v4
+components with shadcn's own class strings, variants and sizes, as a Rust crate (`cargo add nsh-shadcn`).
 
 **Does it run in a web view?** No. NSH draws native views (AppKit, UIKit, Android views, Win32, GTK 4); on the web,
 NSH's web runtime draws them in the page. Tailwind classes are parsed by NSH, not by a browser.

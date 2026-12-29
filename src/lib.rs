@@ -1,5 +1,6 @@
-//! [shadcn/ui](https://ui.shadcn.com) for [NSH](https://nsh.dev): the same
-//! components, with the same variants, sizes and look, written in Rust on
+//! [shadcn/ui](https://ui.shadcn.com) for native Rust apps, on desktop and
+//! mobile: the same components, with the same variants, sizes and look,
+//! drawn with native views by [NSH](https://nsh.dev) (Native Shell), on
 //! `nsh-base`'s behavior. Rust apps call them; TSX apps install the crate
 //! with `nsh add nsh-shadcn` and import the same components.
 //!
