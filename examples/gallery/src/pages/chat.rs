@@ -12,6 +12,7 @@ pub fn pages() -> Vec<Page> {
         Page { id: "marker", title: "Marker", body: marker },
         Page { id: "trace", title: "Trace", body: trace },
         Page { id: "code-block", title: "Code Block", body: code_block },
+        Page { id: "markdown", title: "Markdown", body: markdown },
         Page { id: "questionnaire", title: "Questionnaire", body: questionnaire },
         Page { id: "direction", title: "Direction", body: direction },
     ]
@@ -774,6 +775,72 @@ fn code_block() -> View {
         ))
         .child(ui::code_block_content(SERVERS));
     columns(column(16.0).child(route).child(bare), column(16.0).child(diff).child(terminal).child(error))
+}
+
+const ANSWER: &str = r#"## Why the install stops
+
+CI installs with a **frozen lockfile**, so `pnpm install` stops when `package.json` and the lockfile disagree. See [the pnpm docs](https://pnpm.io/cli/install).
+
+1. Install locally
+2. Commit `pnpm-lock.yaml`
+
+```sh
+pnpm install && git add pnpm-lock.yaml
+```
+
+> The lockfile is part of the change.
+"#;
+
+const REPORT: &str = r#"### Checks
+
+| Step | Time |
+| :-- | --: |
+| Install | 12s |
+| Lint | 4s |
+| Build | 31s |
+
+- [x] Lockfile committed
+- [ ] Cache the store
+
+---
+
+Next: *cache* the store, ~~not the modules~~.
+"#;
+
+fn stream(reply: Signal<SharedString>, streaming: Signal<bool>, shown: usize) {
+    const STEP: usize = 6;
+    let end = REPORT.char_indices().map(|(at, _)| at).nth(shown).unwrap_or(REPORT.len());
+    reply.set(REPORT[..end].into());
+    streaming.set(end < REPORT.len());
+    if end < REPORT.len() {
+        set_timeout(std::time::Duration::from_millis(20), move || stream(reply, streaming, shown + STEP));
+    }
+}
+
+fn markdown() -> View {
+    let reply = signal(SharedString::from(REPORT));
+    let streaming = signal(false);
+    let pressed = signal(SharedString::from("No link pressed"));
+    columns(
+        column(16.0)
+            .child(
+                ui::markdown(ANSWER)
+                    .size(ui::MarkdownSize::Sm)
+                    .on_link_press(move |url: &SharedString| pressed.set(url.clone())),
+            )
+            .child(text(move || pressed.get()).text_sm().text_color(move || nsh_base::theme().muted_foreground)),
+        column(16.0)
+            .child(ui::markdown(move || reply.get()).size(ui::MarkdownSize::Sm).streaming(streaming))
+            .child(
+                view().flex_row().child(
+                    ui::button("Stream again")
+                        .outline()
+                        .sm()
+                        .disabled(streaming)
+                        .on_press(move || stream(reply, streaming, 0)),
+                ),
+            ),
+    )
 }
 
 fn plan_questions(saved: Signal<SharedString>) -> impl IntoElement {

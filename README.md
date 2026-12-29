@@ -191,7 +191,7 @@ Every component follows at once, in both appearances. A fixed theme can also go 
 | Overlays | Alert Dialog, Dialog, Drawer, Hover Card, Popover, Sheet, Sonner (toasts), Tooltip |
 | Menus | Combobox, Command, Context Menu, Dropdown Menu, Menubar, Navigation Menu, Select |
 | Layout | Accordion, Calendar, Carousel, Chart, Collapsible, Resizable, Scroll Area, Sidebar, Tabs |
-| Chat | Attachment, Bubble, Marker, Message, Message Scroller, Trace, Code Block, Questionnaire, Direction |
+| Chat | Attachment, Bubble, Marker, Message, Message Scroller, Trace, Code Block, Markdown, Questionnaire, Direction |
 
 ¹ Data Table is shadcn's guide, not a component: a gallery page composing Table, Checkbox, Dropdown Menu, Input and
 Button, on `DataTableState`, a small headless state (sort, filters, column visibility, selection, pages) in place of
