@@ -19,9 +19,9 @@ through a pull request; CI runs on each.
   (`nsh test --target <platform>`; on Linux on Xvfb). Each platform's screenshots and JUnit reports are uploaded as
   the `gallery-<platform>` artifact.
 - **Starter app and TSX examples** (Linux): type-checks and runs `examples/tsx`, whose `components/` the docs show; and
-  makes an app from `templates/app` and one from `templates/chat` with `tools/new.sh`, as a user does, and runs its lints
-  and UI tests. The first builds with the nsh-shadcn on crates.io, not this repository's: it may only use what is
-  published. The chat app builds with this repository's, and works for users once that is published. When a release moves to a new NSH, set the template's `nsh-*` and `nsh-shadcn` versions once it is on
+  makes an app from `templates/app` with `tools/new.sh`, as a user does, and runs its lints
+  and UI tests. It builds with the nsh-shadcn on crates.io, not this repository's: the template may only use what is
+  published. When a release moves to a new NSH, set the template's `nsh-*` and `nsh-shadcn` versions once it is on
   crates.io.
 
 **Docs site** (`.github/workflows/site.yml`): on every push to `main`, `tools/site.sh` builds the site and the result
