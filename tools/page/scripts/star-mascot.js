@@ -14,14 +14,14 @@ function starMascot() {
 }
 
 function starButton() {
-  return `<span class="star-cta">${starMascot()}<a class="btn lg" href="${REPO}" data-star>${ICON.star} Star on GitHub</a></span>`;
+  return `<span class="star-cta">${starMascot()}<a class="btn lg" href="${REPO}" data-star>${ICON.star} ${tr("Star on GitHub")}</a></span>`;
 }
 
 function starAsk() {
   if (localStorage.getItem(STAR_CLICKED)) return "";
-  return `<aside class="star-ask asleep" aria-label="Star nsh-shadcn on GitHub">${starMascot()}<span class="snore" aria-hidden="true"><i>z</i><i>z</i><i>z</i></span>
-    <div><b>Did this page help?</b><p>A star on GitHub helps other people find nsh-shadcn.</p></div>
-    <a class="btn" href="${REPO}" data-star>${ICON.star} Star on GitHub</a></aside>`;
+  return `<aside class="star-ask asleep" aria-label="${tr("Star nsh-shadcn on GitHub")}">${starMascot()}<span class="snore" aria-hidden="true"><i>z</i><i>z</i><i>z</i></span>
+    <div><b>${tr("Did this page help?")}</b><p>${tr("A star on GitHub helps other people find nsh-shadcn.")}</p></div>
+    <a class="btn" href="${REPO}" data-star>${ICON.star} ${tr("Star on GitHub")}</a></aside>`;
 }
 
 const headerStar = $(".star-buddy");

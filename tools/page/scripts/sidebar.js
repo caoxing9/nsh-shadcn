@@ -1,19 +1,18 @@
 function renderSidebar() {
   const current = state.route;
-  let html = `<h4>Getting started</h4>
-    <a href="./" class="${current === "intro" ? "active" : ""}">Introduction</a>
-    <a href="components/" class="${current === "components" ? "active" : ""}">All components <small style="margin-left:auto;color:var(--muted-foreground)">${DATA.length}</small></a>
-    <a href="blocks/" class="${current === "blocks" ? "active" : ""}">Blocks <small style="margin-left:auto;color:var(--muted-foreground)">${BLOCKS.length}</small></a>
-    <a href="compare/" class="${current === "compare" ? "active" : ""}">Compared with shadcn/ui</a>
-    <a href="blog/" class="${current === "blog" ? "active" : ""}">Blog</a>`;
-  html += `<h4>Guides</h4>${GUIDES.map((g) => `<a href="${link(g.id)}" class="${g.id === current ? "active" : ""}">${esc(g.title)}</a>`).join("")}`;
-  const inBlocks = /^blocks\b/.test(current);
-  if (inBlocks) {
-    html += `<h4>Blocks</h4>${BLOCKS.map((b) => `<a href="${link(b.id)}" class="${b.id === current ? "active" : ""}">${esc(b.title)}</a>`).join("")}`;
+  let html = `<h4>${tr("Getting started")}</h4>
+    <a href="./" class="${current === "intro" ? "active" : ""}">${tr("Introduction")}</a>
+    <a href="components/" class="${current === "components" ? "active" : ""}">${tr("All components")} <small style="margin-left:auto;color:var(--muted-foreground)">${DATA.length}</small></a>
+    <a href="blocks/" class="${current === "blocks" ? "active" : ""}">${tr("Blocks")} <small style="margin-left:auto;color:var(--muted-foreground)">${BLOCKS.length}</small></a>
+    <a href="compare/" class="${current === "compare" ? "active" : ""}">${tr("Compared with shadcn/ui")}</a>
+    <a href="blog/" class="${current === "blog" ? "active" : ""}">${tr("Blog")}</a>`;
+  html += `<h4>${tr("Guides")}</h4>${GUIDES.map((g) => `<a href="${link(g.id)}" class="${g.id === current ? "active" : ""}">${esc(g.title)}</a>`).join("")}`;
+  if (/^blocks\b/.test(current)) {
+    html += `<h4>${tr("Blocks")}</h4>${BLOCKS.map((b) => `<a href="${link(b.id)}" class="${b.id === current ? "active" : ""}">${esc(b.title)}</a>`).join("")}`;
   }
   for (const family of FAMILIES) {
     const items = DATA.filter((c) => c.family === family);
-    html += `<h4>${family}</h4>`;
+    html += `<h4>${tr(family)}</h4>`;
     for (const c of items) {
       html += `<a href="${link(c.id)}" class="${c.id === current ? "active" : ""}">${esc(c.title)}${c.partial ? `<span class="dot" title="${esc(c.partial)}"></span>` : ""}</a>`;
     }

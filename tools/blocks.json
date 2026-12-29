@@ -15,7 +15,7 @@
     "id": "login-split",
     "title": "Login beside a photo",
     "shadcn": "login-02",
-    "description": "A login form on one half of the window, a cover photo on the other."
+    "description": "A login form beside a cover image."
   },
   {
     "id": "login-muted",
@@ -27,13 +27,13 @@
     "id": "login-photo-card",
     "title": "Login card with a photo",
     "shadcn": "login-04",
-    "description": "A login form and a photo in one card, with Apple, Google and Meta."
+    "description": "A login form and an image in one card."
   },
   {
     "id": "login-email",
     "title": "Email-only login",
     "shadcn": "login-05",
-    "description": "A login that asks for an email alone, or Apple and Google."
+    "description": "An email-only login."
   },
   {
     "id": "sidebar-collapsible",
@@ -63,7 +63,7 @@
     "id": "settings-dialog",
     "title": "Settings dialog",
     "shadcn": "sidebar-13",
-    "description": "A settings dialog with a sidebar of its sections."
+    "description": "A settings dialog with a sidebar."
   },
   {
     "id": "signup-card",
@@ -75,7 +75,7 @@
     "id": "signup-split",
     "title": "Sign-up beside a photo",
     "shadcn": "signup-02",
-    "description": "A sign-up form on one half of the window, a cover photo on the other."
+    "description": "A sign-up form beside a cover image."
   },
   {
     "id": "signup-muted",
@@ -87,12 +87,12 @@
     "id": "signup-photo-card",
     "title": "Sign-up card with a photo",
     "shadcn": "signup-04",
-    "description": "A sign-up form and a photo in one card, with Apple, Google and Meta."
+    "description": "A sign-up form and an image in one card."
   },
   {
     "id": "signup-email",
     "title": "Email-only sign-up",
     "shadcn": "signup-05",
-    "description": "A sign-up that asks for an email alone, or Apple and Google."
+    "description": "An email-only sign-up."
   }
 ]

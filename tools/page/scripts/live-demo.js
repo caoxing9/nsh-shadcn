@@ -2,7 +2,7 @@ const demoOf = (c) => isBlock(c) ? DEMOS.blocks : DEMOS.components;
 
 function rememberInDemo(c) {
   const demo = demoOf(c), scheme = isDark() ? "dark" : "light";
-  const page = c.name ?? c.id, src = `${demo.page}?${page}-${scheme}`;
+  const page = c.name ?? c.id, src = `${SHARED}${demo.page}?${page}-${scheme}`;
   localStorage.setItem(demo.storage + demo.key, page);
   localStorage.setItem(demo.storage + "scheme", scheme);
   $("#popout").href = src;
@@ -37,20 +37,20 @@ function showInDemo(c) {
 }
 
 async function loadProps(id) {
-  const res = await fetch(`components/${id}/props.html`).catch(() => null);
+  const res = await fetch(`${SHARED}components/${id}/props.html`).catch(() => null);
   const box = $(`#props[data-for="${id}"]`), html = res?.ok ? await res.text() : "";
   if (!box) return;
-  if (html) box.innerHTML = `<h2>Props and events</h2><p>In Rust a prop is a setter in snake_case (<code>.default_value(..)</code>); it takes a value, or a closure or signal that follows state.</p>${html}`;
+  if (html) box.innerHTML = `<h2>${tr("Props and events")}</h2><p>${tr("In Rust a prop is a setter in snake_case (<code>.default_value(..)</code>); it takes a value, or a closure or signal that follows state.")}</p><div lang="en">${html}</div>`;
   else $('.toc [data-to="props"]')?.remove();
 }
 
 async function loadBlockCode(b) {
-  const res = await fetch(`${b.id}.rs`).catch(() => null);
+  const res = await fetch(`${SHARED}${b.id}.rs`).catch(() => null);
   const code = res?.ok ? await res.text() : "";
   const box = $(`#block-code[data-for="${b.id}"]`);
   if (!box) return;
   box.innerHTML = code ? codeblock(code, { label: `src/${b.module}.rs` })
-    : `<p class="prose">The code did not load. <a href="${b.source}">Read its source</a>.</p>`;
+    : `<p class="prose">${tr(`The code did not load. <a href="{source}">Read its source</a>.`, { source: b.source })}</p>`;
 }
 
 function showLive(c) {
@@ -85,6 +85,7 @@ function render() {
   state.route = route;
   if (changed && c) state.tab = "preview";
   renderSidebar();
+  pointLanguagesAt(route);
   const main = $("#main");
   if (!$("#view")) main.innerHTML = '<div id="view"></div><div id="live"></div>';
   $("#view").hidden = !!c;

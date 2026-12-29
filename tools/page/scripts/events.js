@@ -7,7 +7,7 @@ function copyFile(button) {
     return r.text();
   }).then((body) => new Blob([body], { type: "text/plain" }));
   navigator.clipboard.write([new ClipboardItem({ "text/plain": text })])
-    .then(() => `${ICON.check} Copied`, () => "Copy failed")
+    .then(() => `${ICON.check} ${tr("Copied")}`, () => tr("Copy failed"))
     .then((result) => {
       button.innerHTML = result;
       setTimeout(() => {

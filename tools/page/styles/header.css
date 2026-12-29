@@ -10,7 +10,7 @@
 .top-nav { display: flex; gap: 2px; }
 .top-nav a {
   padding: 6px 10px; border-radius: 6px; text-decoration: none; color: var(--muted-foreground);
-  font-weight: 500; transition: color .15s;
+  font-weight: 500; white-space: nowrap; transition: color .15s;
 }
 .top-nav a:hover, .top-nav a.active { color: var(--foreground); }
 .spacer { flex: 1; }

@@ -10,11 +10,11 @@ function savedStars() {
 }
 
 function showStars(count) {
-  const compact = new Intl.NumberFormat("en", { notation: "compact", maximumFractionDigits: 1 }).format(count);
+  const compact = new Intl.NumberFormat(LANG, { notation: "compact", maximumFractionDigits: 1 }).format(count);
   const badge = $("#star-count");
   badge.textContent = compact;
   badge.hidden = false;
-  badge.parentElement.setAttribute("aria-label", `Star nsh-shadcn on GitHub, ${count} ${count === 1 ? "star" : "stars"}`);
+  badge.parentElement.setAttribute("aria-label", tr("Star nsh-shadcn on GitHub ({count})", { count }));
 }
 
 async function refreshStars() {
