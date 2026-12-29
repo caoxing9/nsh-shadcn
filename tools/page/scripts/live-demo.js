@@ -82,6 +82,8 @@ function render() {
   } else if (route === "blocks") {
     $("#view").innerHTML = blocksPage();
     document.title = TITLES.blocks;
+  } else if (!c) {
+    if (changed) showGuide(GUIDES.find((g) => g.id === route));
   } else {
     $("#view").innerHTML = "";
     document.title = TITLES.component(c);

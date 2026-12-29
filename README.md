@@ -39,6 +39,11 @@ cd my-chat && nsh run
 the model's thoughts and tool calls, lets it ask the user questions, and keeps the conversations. It starts with a demo
 model that needs no network; its settings take any server with OpenAI's chat API, Ollama on the same machine included.
 
+Guides: [a Rust desktop app](https://caoxing9.github.io/nsh-shadcn/guides/rust-desktop-app/), step by step;
+[an AI chat app](https://caoxing9.github.io/nsh-shadcn/guides/ai-chat-app/);
+[the options for shadcn/ui in Rust](https://caoxing9.github.io/nsh-shadcn/guides/shadcn-ui-in-rust/) and when to choose
+which.
+
 ## In a Rust app
 
 ```rust

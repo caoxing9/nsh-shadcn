@@ -1,4 +1,5 @@
 const DATA = __DATA__;
+const GUIDES = __GUIDES__;
 const BLOCKS = __BLOCKS__;
 const FAMILIES = __FAMILIES__;
 const REPO = "__REPO__";
