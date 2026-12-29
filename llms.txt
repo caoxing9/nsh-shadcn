@@ -1,6 +1,6 @@
 # nsh-shadcn
 
-> nsh-shadcn is shadcn/ui ported to Rust on NSH (Native Shell): every component of shadcn's new-york-v4 registry, with shadcn's own classes, variants and look, drawn with native views on macOS, iOS, Android, Windows, Linux and the web. One crate that a Rust app calls and a TSX app imports.
+> nsh-shadcn is shadcn/ui for native Rust apps, on desktop and mobile: every component of shadcn's new-york-v4 registry, with shadcn's own classes, variants and look, drawn with native views on macOS, iOS, Android, Windows, Linux and the web by NSH (Native Shell). One crate that a Rust app calls and a TSX app imports.
 
 ## When to use it
 
@@ -17,7 +17,7 @@
 ## Facts
 
 - Install: `cargo add nsh-shadcn` (a Rust app) or `nsh add nsh-shadcn` (any NSH app, TSX included).
-- Version 0.1.8, on NSH 0.11.1 (`nsh-core`, `nsh-base`). License: MIT.
+- Version 0.1.9, on NSH 0.11.1 (`nsh-core`, `nsh-base`). License: MIT.
 - Platforms: macOS, iOS, Android, Windows, Linux and the web. No web view: NSH draws native views (in the browser, its web runtime).
 - API: a constructor per component (`button("Save")`, `badge("New")`, `card()`), setters named as shadcn's props
   (`.variant(..)`, `.size(..)`), shorthands for variants (`.outline()`, `.sm()`), `.app_class("..")` like `className`.
@@ -31,6 +31,7 @@
 - [Introduction](https://caoxing9.github.io/nsh-shadcn/): install, use from Rust and TSX, theme, differences from the browser
 - [README](https://github.com/caoxing9/nsh-shadcn/blob/main/README.md): overview and component list
 - [DESIGN.md](https://github.com/caoxing9/nsh-shadcn/blob/main/DESIGN.md): how a component is ported and checked against shadcn's rendering
+- [Compared with shadcn/ui](https://caoxing9.github.io/nsh-shadcn/compare/): every component beside shadcn/ui's own markup in a browser
 - [Blocks](https://github.com/caoxing9/nsh-shadcn/tree/main/examples/blocks): whole windows to start from (a dashboard, logins, sign-ups, sidebars)
 - [Built-in icons](https://caoxing9.github.io/nsh-shadcn/icons.md): their names, and how to use other icons
 - [Full text for LLMs](https://caoxing9.github.io/nsh-shadcn/llms-full.txt): a whole app, then every page below in one file; long, so prefer the pages

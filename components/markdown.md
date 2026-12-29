@@ -1,6 +1,6 @@
 # Markdown
 
-> Renders Markdown in the look of shadcn/typeset, whole or as a model streams it. shadcn/ui's Markdown for native apps: nsh-shadcn 0.1.8, on NSH 0.11.1.
+> Renders Markdown in the look of shadcn/typeset, whole or as a model streams it. shadcn/ui's Markdown for native apps: nsh-shadcn 0.1.9, on NSH 0.11.1.
 
 Live: https://caoxing9.github.io/nsh-shadcn/components/markdown/ · Source: https://github.com/caoxing9/nsh-shadcn/blob/main/src/ui/chat/markdown.rs · shadcn/ui: https://ui.shadcn.com/docs/components/markdown · All components: https://caoxing9.github.io/nsh-shadcn/llms.txt
 
