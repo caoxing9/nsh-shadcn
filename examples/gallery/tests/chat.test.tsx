@@ -3,7 +3,7 @@ import { expect, open, test } from "nsh/test";
 const page = (id: string, colorScheme: "light" | "dark") =>
   open("..", { width: 880, height: 640, colorScheme, storage: { page: id, bare: "1" } });
 
-const PAGES = ["message", "message-scroller", "bubble", "attachment", "marker", "direction"];
+const PAGES = ["message", "message-scroller", "bubble", "attachment", "marker", "trace", "code-block", "questionnaire", "direction"];
 
 test("message: a conversation with a footer, reactions and a marker", async () => {
   const app = await page("message", "light");
@@ -85,6 +85,47 @@ test("marker: link and button markers take presses", async () => {
   expect(app.texts()).toContain("Pressed: 2");
 });
 
+test("trace: a step expands and closes, and a link line takes presses", async () => {
+  const app = await page("trace", "light");
+  expect(app.texts()).not.toContain("10.18.0");
+  await app.press("Ran pnpm --version");
+  await app.wait(500);
+  expect(app.texts()).toContain("10.18.0");
+  await app.press("Ran pnpm --version");
+  await app.waitUntil(() => !app.texts().includes("10.18.0"));
+  await app.press("pnpm install | pnpm.io");
+  await app.press("Edited 3 files");
+  expect(app.texts()).toContain("Pressed: 2");
+});
+
+test("trace: a long title is cut in its column", async () => {
+  const app = await page("trace", "light");
+  const title = app.layout("text:Read a file whose very long name does not fit on the line it is on.md")!;
+  const short = app.layout("text:Searched the docs")!;
+  expect(title.height).toBe(short.height);
+  expect(title.width).toBeLessThanOrEqual(384 - 24);
+});
+
+test("code-block: copies its code, and says so for two seconds", async () => {
+  const app = await page("code-block", "light");
+  await app.press("label:Copy the command");
+  await app.wait(100);
+  expect(app.shows("label:Copied")).toBe(true);
+  await app.waitUntil(() => app.shows("label:Copy the command"), { timeout: 4000 });
+});
+
+test("code-block: numbers every line, and wraps the long ones on demand", async () => {
+  const app = await page("code-block", "light");
+  for (const number of ["1", "9", "12"]) expect(app.texts()).toContain(number);
+  const line = 'text:export async function POST(request: Request) {';
+  const before = app.layout(line)!;
+  await app.press("label:Wrap lines");
+  await app.wait(200);
+  expect(app.layout(line)!.x).toBeCloseTo(before.x, 0);
+  for (const number of ["1", "12"]) expect(app.texts()).toContain(number);
+  expect(app.texts()).not.toContain("13");
+});
+
 test("direction: the provider lays its content out right to left", async () => {
   const app = await page("direction", "light");
   const ltr = app.layout("text:Can you summarize the release notes?")!;
@@ -93,6 +134,64 @@ test("direction: the provider lays its content out right to left", async () => {
   expect(ltr.x).toBeGreaterThan(ltrAvatar.x);
   const rtlReply = app.layout("text:بالتأكيد. ثلاثة إصلاحات وميزة جديدة.")!;
   expect(rtl.x + rtl.width).toBeLessThan(rtlReply.x + rtlReply.width);
+});
+
+test("questionnaire: an answer is needed to go on, going back keeps it, and the last submits", async () => {
+  const app = await page("questionnaire", "light");
+  expect(app.texts()).toContain("Question 1 of 3");
+  expect(app.shows("label:Previous")).toBe(false);
+  expect(app.shows("label:Skip")).toBe(false);
+  await app.press("label:Next");
+  expect(app.texts()).toContain("Choose an answer to continue.");
+
+  await app.press("text:Approval checkpoints");
+  expect(app.texts()).not.toContain("Choose an answer to continue.");
+  await app.press("label:Next");
+  expect(app.texts()).toContain("Question 2 of 3");
+  expect(app.shows("text:Risks")).toBe(true);
+  expect(app.shows("text:Approval checkpoints")).toBe(false);
+
+  await app.press("text:Progress");
+  await app.press("text:Risks");
+  await app.press("label:Previous");
+  expect(app.texts()).toContain("Question 1 of 3");
+  await app.press("label:Next");
+  await app.press("label:Next");
+  expect(app.texts()).toContain("Question 3 of 3");
+  await app.press("text:Start now");
+  await app.press("label:Save plan");
+  expect(app.texts()).toContain("direction: approvals, signals: progress+risks, timing: now");
+});
+
+test("questionnaire: an answer of one's own takes the place of a choice, and Return goes on", async () => {
+  const app = await page("questionnaire", "light");
+  await app.press("text:Tool call timeline");
+  await app.type("label:Another agent feature", "Voice");
+  await app.submit("label:Another agent feature");
+  expect(app.texts()).toContain("Question 2 of 3");
+  await app.press("label:Skip");
+  expect(app.texts()).toContain("Question 3 of 3");
+  await app.press("text:Add it to the backlog");
+  await app.press("label:Save plan");
+  expect(app.texts()).toContain("direction: Voice, signals: skipped, timing: backlog");
+});
+
+test("questionnaire: the keyboard picks by letter, confirms with Return and moves with the arrows", async () => {
+  const app = await page("questionnaire", "light");
+  await app.press("text:Tool call timeline");
+  await app.keyboard.press("c");
+  await app.keyboard.press("Enter");
+  await app.wait(100);
+  expect(app.texts()).toContain("Question 2 of 3");
+  await app.keyboard.press("a");
+  await app.keyboard.press("b");
+  await app.keyboard.press("a");
+  await app.keyboard.press("ArrowRight");
+  await app.wait(100);
+  expect(app.texts()).toContain("Question 3 of 3");
+  await app.keyboard.press("b");
+  await app.keyboard.press("cmd+Enter");
+  expect(app.texts()).toContain("direction: handoffs, signals: decisions, timing: next-cycle");
 });
 
 for (const id of PAGES) {

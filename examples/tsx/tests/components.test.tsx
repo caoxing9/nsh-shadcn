@@ -17,6 +17,7 @@ const ids = [
   "carousel",
   "chart",
   "checkbox",
+  "code-block",
   "collapsible",
   "combobox",
   "command",
@@ -45,6 +46,7 @@ const ids = [
   "pagination",
   "popover",
   "progress",
+  "questionnaire",
   "radio-group",
   "resizable",
   "scroll-area",
@@ -63,6 +65,7 @@ const ids = [
   "toggle-group",
   "toggle",
   "tooltip",
+  "trace",
   "typography",
 ];
 
@@ -73,7 +76,7 @@ test("every example draws", async () => {
     await ui.screenshot(`shots/${id}.png`).catch((error) => {
       if (!`${error}`.includes("needs a real platform")) throw error;
     });
-    await ui.press("Next");
+    await ui.press("Next >> nth=0");
   }
   await ui.waitFor(`Example: ${ids[0]}`);
 });

@@ -16,6 +16,7 @@ import { CardExample } from "./components/card";
 import { CarouselExample } from "./components/carousel";
 import { ChartExample } from "./components/chart";
 import { CheckboxExample } from "./components/checkbox";
+import { CodeBlockExample } from "./components/code-block";
 import { CollapsibleExample } from "./components/collapsible";
 import { ComboboxExample } from "./components/combobox";
 import { CommandExample } from "./components/command";
@@ -44,6 +45,7 @@ import { NavigationMenuExample } from "./components/navigation-menu";
 import { PaginationExample } from "./components/pagination";
 import { PopoverExample } from "./components/popover";
 import { ProgressExample } from "./components/progress";
+import { QuestionnaireExample } from "./components/questionnaire";
 import { RadioGroupExample } from "./components/radio-group";
 import { ResizableExample } from "./components/resizable";
 import { ScrollAreaExample } from "./components/scroll-area";
@@ -62,6 +64,7 @@ import { TextareaExample } from "./components/textarea";
 import { ToggleGroupExample } from "./components/toggle-group";
 import { ToggleExample } from "./components/toggle";
 import { TooltipExample } from "./components/tooltip";
+import { TraceExample } from "./components/trace";
 import { TypographyExample } from "./components/typography";
 
 const examples = [
@@ -81,6 +84,7 @@ const examples = [
   { id: "carousel", Example: CarouselExample },
   { id: "chart", Example: ChartExample },
   { id: "checkbox", Example: CheckboxExample },
+  { id: "code-block", Example: CodeBlockExample },
   { id: "collapsible", Example: CollapsibleExample },
   { id: "combobox", Example: ComboboxExample },
   { id: "command", Example: CommandExample },
@@ -109,6 +113,7 @@ const examples = [
   { id: "pagination", Example: PaginationExample },
   { id: "popover", Example: PopoverExample },
   { id: "progress", Example: ProgressExample },
+  { id: "questionnaire", Example: QuestionnaireExample },
   { id: "radio-group", Example: RadioGroupExample },
   { id: "resizable", Example: ResizableExample },
   { id: "scroll-area", Example: ScrollAreaExample },
@@ -127,6 +132,7 @@ const examples = [
   { id: "toggle-group", Example: ToggleGroupExample },
   { id: "toggle", Example: ToggleExample },
   { id: "tooltip", Example: TooltipExample },
+  { id: "trace", Example: TraceExample },
   { id: "typography", Example: TypographyExample },
 ];
 

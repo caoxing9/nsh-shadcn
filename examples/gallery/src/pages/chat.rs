@@ -10,6 +10,9 @@ pub fn pages() -> Vec<Page> {
         Page { id: "bubble", title: "Bubble", body: bubble },
         Page { id: "attachment", title: "Attachment", body: attachment },
         Page { id: "marker", title: "Marker", body: marker },
+        Page { id: "trace", title: "Trace", body: trace },
+        Page { id: "code-block", title: "Code Block", body: code_block },
+        Page { id: "questionnaire", title: "Questionnaire", body: questionnaire },
         Page { id: "direction", title: "Direction", body: direction },
     ]
 }
@@ -577,5 +580,294 @@ fn direction() -> View {
             "بالتأكيد. ثلاثة إصلاحات وميزة جديدة.",
             "تم التبديل إلى فرع جديد",
         ))),
+    )
+}
+
+const LOCKFILE_ERROR: &str = "ERR_PNPM_OUTDATED_LOCKFILE  Cannot install with \"frozen-lockfile\" because \
+pnpm-lock.yaml is not up to date with package.json";
+
+const REASONING: &str = "CI installs with a frozen lockfile, so the install stops when package.json and \
+pnpm-lock.yaml disagree.";
+
+fn step(icon: IconName, title: &'static str) -> ui::TraceLineElement {
+    ui::trace_line().child(ui::trace_icon(icon)).child(ui::trace_title(title))
+}
+
+fn trace() -> View {
+    let presses = signal(0_u32);
+    let press = move || presses.update(|n| *n += 1);
+    let run = column(0.0).child(
+        ui::trace()
+            .child(
+                ui::trace_collapsible()
+                    .default_open(true)
+                    .child(
+                        ui::trace_collapsible_trigger().child(step(IconName::CircleCheck, "Thought for 5s")),
+                    )
+                    .child(ui::trace_collapsible_content().text(Some(REASONING.into()))),
+            )
+            .child(
+                ui::trace_collapsible()
+                    .child(
+                        ui::trace_collapsible_trigger()
+                            .child(step(IconName::CircleCheck, "Ran pnpm --version")),
+                    )
+                    .child(
+                        ui::trace_collapsible_content()
+                            .child(ui::code_block().sm().child(ui::code_block_content("10.18.0").wrap(true))),
+                    ),
+            )
+            .child(
+                ui::trace_collapsible()
+                    .default_open(true)
+                    .child(ui::trace_collapsible_trigger().child(
+                        step(IconName::CircleAlert, "Failed to run pnpm install --frozen-lockfile").error(),
+                    ))
+                    .child(ui::trace_collapsible_content().child(
+                        ui::code_block().sm().destructive().child(
+                            ui::code_block_content(LOCKFILE_ERROR)
+                                .wrap(true)
+                                .app_class(Some(SharedString::from("max-h-64"))),
+                        ),
+                    )),
+            )
+            .child(
+                ui::trace_collapsible()
+                    .default_open(true)
+                    .child(ui::trace_collapsible_trigger().child(step(IconName::Globe, "Used 2 sources")))
+                    .child(
+                        ui::trace_collapsible_content().child(
+                            ui::trace()
+                                .child(
+                                    step(IconName::Globe, "pnpm install | pnpm.io")
+                                        .link(true)
+                                        .on_press(press)
+                                        .child(ui::trace_icon(IconName::ArrowUpRight).trailing(true)),
+                                )
+                                .child(
+                                    step(IconName::Globe, "Continuous Integration | pnpm.io")
+                                        .link(true)
+                                        .on_press(press)
+                                        .child(ui::trace_icon(IconName::ArrowUpRight).trailing(true)),
+                                ),
+                        ),
+                    ),
+            ),
+    );
+    let statuses = column(32.0)
+        .child(
+            ui::trace()
+                .child(step(IconName::CircleCheck, "Ran pnpm install"))
+                .child(step(IconName::CircleAlert, "Failed to run pnpm lint").error())
+                .child(step(IconName::LoaderCircle, "Running pnpm build").running())
+                .child(step(IconName::Circle, "Run pnpm test").pending()),
+        )
+        .child(
+            ui::trace()
+                .child(step(IconName::Search, "Searched the docs").child(ui::trace_description("4 results")))
+                .child(step(IconName::Terminal, "Ran node --version").child(ui::trace_description("0.2s")))
+                .child(step(
+                    IconName::FileText,
+                    "Read a file whose very long name does not fit on the line it is on.md",
+                )),
+        )
+        .child(
+            ui::trace().child(
+                step(IconName::FolderCode, "Edited 3 files")
+                    .pressable(true)
+                    .on_press(press)
+                    .child(ui::trace_icon(IconName::ChevronRight).trailing(true)),
+            ),
+        )
+        .child(note("").child(text(move || format!("Pressed: {}", presses.get()))));
+    columns(run, statuses)
+}
+
+const ROUTE: &str = r#"import { streamText } from "ai"
+
+export async function POST(request: Request) {
+  const { messages } = await request.json()
+
+  const result = streamText({
+    model: "anthropic/claude-sonnet-4.5",
+    messages,
+  })
+
+  return result.toUIMessageStreamResponse()
+}"#;
+
+const PATCH: &str = r#" export function Greeting({ name }: Props) {
+-  return <p>Hello, {name}</p>
++  return <p className="text-sm">
++    Hello, {name}!
++  </p>
+ }"#;
+
+const TERMINAL: &str = "$ pnpm add ai @ai-sdk/react zod
+Progress: resolved 412, reused 398, downloaded 14, added 14, done
+Done in 2.8s using pnpm v10.18.0";
+
+const TYPE_ERROR: &str = "TypeError: Cannot read properties of undefined (reading 'map')
+    at MessageList (components/message-list.tsx:18:22)";
+
+const SERVERS: &str = "pnpm dev";
+
+fn code_block() -> View {
+    let wrap = signal(false);
+    let route = ui::code_block()
+        .child(
+            ui::code_block_header()
+                .child(ui::code_block_title("app/api/chat/route.ts").icon(Some(IconName::FileCode)))
+                .child(
+                    ui::code_block_actions()
+                        .child(
+                            ui::icon_button(IconName::WrapText, "Wrap lines")
+                                .ghost()
+                                .size(ui::ButtonSize::IconXs)
+                                .on_press(move || wrap.update(|on| *on = !*on)),
+                        )
+                        .child(ui::code_block_copy_button(ROUTE)),
+                ),
+        )
+        .child(
+            ui::code_block_lines()
+                .line_numbers(true)
+                .wrap(move || wrap.get())
+                .children(ROUTE.lines().enumerate().map(|(at, line)| {
+                    let line = ui::code_block_line(line);
+                    if (5..=8).contains(&at) { line.highlighted() } else { line }
+                })),
+        );
+    let diff = ui::code_block()
+        .child(
+            ui::code_block_header()
+                .child(ui::code_block_title("components/greeting.tsx"))
+                .child(ui::code_block_actions().child(ui::code_block_copy_button(PATCH))),
+        )
+        .child(ui::code_block_lines().children(PATCH.lines().map(|line| {
+            let text = ui::code_block_line(&line[1..]);
+            match line.as_bytes()[0] {
+                b'+' => text.added(),
+                b'-' => text.removed(),
+                _ => text,
+            }
+        })));
+    let terminal = ui::code_block()
+        .sm()
+        .child(
+            ui::code_block_header()
+                .child(ui::code_block_title("Terminal").icon(Some(IconName::Terminal)))
+                .child(ui::code_block_actions().child(ui::code_block_copy_button(TERMINAL))),
+        )
+        .child(ui::code_block_content(TERMINAL).wrap(true));
+    let error = ui::code_block()
+        .destructive()
+        .child(
+            ui::code_block_header()
+                .child(ui::code_block_title("Error"))
+                .child(ui::code_block_actions().child(ui::code_block_copy_button(TYPE_ERROR))),
+        )
+        .child(ui::code_block_content(TYPE_ERROR).wrap(true));
+    let bare = ui::code_block()
+        .child(ui::code_block_actions().child(
+            ui::code_block_copy_button(SERVERS).accessibility_label("Copy the command"),
+        ))
+        .child(ui::code_block_content(SERVERS));
+    columns(column(16.0).child(route).child(bare), column(16.0).child(diff).child(terminal).child(error))
+}
+
+fn plan_questions(saved: Signal<SharedString>) -> impl IntoElement {
+    let feature = |value: &'static str, label: &'static str, description: &'static str| {
+        ui::questionnaire_choice(value, label).description(Some(description.into()))
+    };
+    let direction = ui::questionnaire_item("direction")
+        .required(true)
+        .child(ui::questionnaire_title("What should the agent build next?"))
+        .child(ui::questionnaire_description("Choose a direction or describe another task."))
+        .child(
+            ui::questionnaire_choices()
+                .child(feature("tool-calls", "Tool call timeline", "Show what the agent ran and what came back."))
+                .child(feature("approvals", "Approval checkpoints", "Ask before sensitive or destructive actions."))
+                .child(feature("handoffs", "Sub-agent handoffs", "Make delegated work and results easier to follow."))
+                .child(
+                    ui::questionnaire_input("Another agent feature")
+                        .placeholder(Some("Describe another feature…".into())),
+                ),
+        )
+        .child(ui::questionnaire_error());
+    let signals = ui::questionnaire_item("signals")
+        .multiple(true)
+        .child(ui::questionnaire_title("What should every progress update include?"))
+        .child(ui::questionnaire_description("Select all that apply, or skip this question."))
+        .child(
+            ui::questionnaire_choices()
+                .child(ui::questionnaire_choice("progress", "Progress"))
+                .child(ui::questionnaire_choice("decisions", "Decisions"))
+                .child(ui::questionnaire_choice("risks", "Risks"))
+                .child(ui::questionnaire_choice("next-step", "Next step")),
+        )
+        .child(ui::questionnaire_error());
+    let timing = ui::questionnaire_item("timing")
+        .required(true)
+        .child(ui::questionnaire_title("When should work begin?"))
+        .child(
+            ui::questionnaire_choices()
+                .child(ui::questionnaire_choice("now", "Start now"))
+                .child(ui::questionnaire_choice("next-cycle", "Next development cycle"))
+                .child(ui::questionnaire_choice("backlog", "Add it to the backlog")),
+        )
+        .child(ui::questionnaire_error());
+    ui::questionnaire()
+        .shortcuts(ui::QuestionnaireShortcuts::Letters)
+        .on_submit(move |answers: &Vec<ui::QuestionnaireAnswer>| {
+            let line = |answer: &ui::QuestionnaireAnswer| {
+                let values = answer.values.join("+");
+                format!("{}: {}", answer.name, if values.is_empty() { "skipped" } else { &values })
+            };
+            saved.set(answers.iter().map(line).collect::<Vec<_>>().join(", ").into());
+        })
+        .child(ui::questionnaire_progress())
+        .child(direction)
+        .child(signals)
+        .child(timing)
+        .child(
+            ui::questionnaire_actions()
+                .child(ui::questionnaire_previous())
+                .child(ui::questionnaire_skip())
+                .child(ui::questionnaire_next())
+                .child(ui::questionnaire_submit().label(Some("Save plan".into()))),
+        )
+}
+
+fn context_question() -> impl IntoElement {
+    ui::questionnaire()
+        .shortcuts(ui::QuestionnaireShortcuts::Numbers)
+        .child(
+            ui::questionnaire_item("context")
+                .multiple(true)
+                .required(true)
+                .child(ui::questionnaire_title("What context should the agent inspect?"))
+                .child(ui::questionnaire_description("Select every source that may affect the implementation."))
+                .child(
+                    ui::questionnaire_choices()
+                        .child(ui::questionnaire_choice("source", "Relevant source files").default_checked(true))
+                        .child(ui::questionnaire_choice("tests", "Existing tests").default_checked(true))
+                        .child(ui::questionnaire_choice("docs", "Architecture documentation"))
+                        .child(ui::questionnaire_choice("history", "Recent commit history").disabled(true)),
+                )
+                .child(ui::questionnaire_error()),
+        )
+        .child(
+            ui::questionnaire_actions().child(ui::questionnaire_submit().label(Some("Share context".into()))),
+        )
+}
+
+fn questionnaire() -> View {
+    let saved = signal(SharedString::from("Nothing saved yet"));
+    columns(
+        column(0.0).child(plan_questions(saved)),
+        column(24.0)
+            .child(context_question())
+            .child(text(move || saved.get()).text_sm().text_color(move || nsh_base::theme().muted_foreground)),
     )
 }
