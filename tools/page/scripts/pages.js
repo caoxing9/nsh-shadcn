@@ -27,8 +27,8 @@ function introPage() {
   <section class="hero">
     <a class="announce" href="${REPO}/releases/tag/v__VERSION__"><b>New</b>v__VERSION__ runs on NSH __NSH_MINOR__ ${ICON.arrow}</a>
     <h1>shadcn/ui, drawn natively.</h1>
-    <p class="lead">Every component of shadcn/ui's new-york-v4, with its own classes, variants and look, drawn by
-      <a href="https://nsh.dev">NSH</a> with native views. One Rust crate for Rust and TSX apps.</p>
+    <p class="lead">shadcn/ui for native Rust apps, on desktop and mobile: every component of new-york-v4, with its own
+      classes, variants and look, drawn by <a href="https://nsh.dev">NSH</a> with native views. TSX apps can use it too.</p>
     <div class="actions">
       <a class="btn primary lg" href="components/">Browse components ${ICON.arrow}</a>
       ${starButton()}
