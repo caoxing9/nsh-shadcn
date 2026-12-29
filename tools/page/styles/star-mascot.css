@@ -1,0 +1,77 @@
+.mascot { position: relative; display: inline-block; width: 46px; height: 46px; flex: none; pointer-events: none; }
+.mascot svg { display: block; width: 100%; height: 100%; overflow: visible; transform-origin: 50% 90%; }
+.mascot-body { fill: #facc15; stroke: #facc15; stroke-width: 8; stroke-linejoin: round; }
+.mascot-cheeks { fill: #fb7185; opacity: .55; }
+.mascot-gaze { transform: translate(var(--look-x, 0), var(--look-y, 0)); transition: transform .12s ease-out; }
+.mascot-eyes { fill: #422006; transform-box: fill-box; transform-origin: center; animation: mascot-blink 4.6s 2s infinite; }
+.mascot-glint { fill: #ffffff; }
+.mascot-lids, .mascot-smile { fill: none; stroke: #422006; stroke-width: 2; stroke-linecap: round; }
+.mascot-grin { fill: #7c2d12; }
+.mascot-lids, .mascot-grin { opacity: 0; }
+:is(.star-cta, .star-ask):is(:hover, :focus-within) .mascot-smile { opacity: 0; }
+:is(.star-cta, .star-ask):is(:hover, :focus-within) .mascot-grin { opacity: 1; }
+
+.spark {
+  position: absolute; left: 50%; top: 50%; width: 9px; height: 9px; margin: -4.5px; background: #facc15; opacity: 0;
+  clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%);
+}
+:is(.star-cta, .star-ask):is(:hover, :focus-within) .spark { animation: mascot-spark .7s ease-out; }
+.spark:nth-of-type(even) { scale: .7; }
+
+.star-cta { position: relative; isolation: isolate; display: inline-flex; }
+.star-cta .mascot {
+  position: absolute; z-index: -1; right: 16px; bottom: 100%; margin-bottom: -16px;
+  transition: transform .35s cubic-bezier(.34, 1.56, .64, 1);
+}
+.star-cta .mascot svg { animation: mascot-arrive .7s .6s cubic-bezier(.34, 1.56, .64, 1) backwards, mascot-peek 7s 4s ease-in-out 3; }
+.star-cta:is(:hover, :focus-within) .mascot { transform: translateY(-13px) rotate(8deg); }
+
+.star-ask {
+  position: relative; display: flex; align-items: center; gap: 16px; margin-top: 56px; padding: 16px 18px;
+  border: 1px solid var(--border); border-radius: 12px; background: var(--card);
+}
+.star-ask + .pager { margin-top: 16px; }
+.star-ask > div { flex: 1; min-width: 0; }
+.star-ask b { font-weight: 600; }
+.star-ask p { margin: 2px 0 0; color: var(--muted-foreground); font-size: 13.5px; text-wrap: pretty; }
+.star-ask .mascot svg { animation: mascot-hop .8s ease-out; }
+.star-ask:is(:hover, :focus-within) .mascot svg { animation: mascot-cheer .8s ease-out; }
+.star-ask.asleep .mascot svg { animation: mascot-breathe 3s ease-in-out infinite; }
+.star-ask.asleep .mascot-gaze { opacity: 0; }
+.star-ask.asleep .mascot-lids { opacity: 1; }
+.snore { position: absolute; left: 56px; top: 12px; font: 600 11px/1 var(--mono); color: var(--muted-foreground); opacity: 0; }
+.star-ask.asleep .snore { opacity: 1; }
+.snore i { position: absolute; font-style: normal; opacity: 0; animation: mascot-snore 2.4s ease-out infinite; }
+.snore i:nth-child(2) { animation-delay: .8s; }
+.snore i:nth-child(3) { animation-delay: 1.6s; }
+
+@keyframes mascot-blink { 0%, 94%, 100% { transform: scaleY(1); } 97% { transform: scaleY(.08); } }
+@keyframes mascot-arrive { from { transform: translateY(34px); } }
+@keyframes mascot-peek {
+  0%, 60%, 100% { transform: none; }
+  66%, 74% { transform: translateY(32px); }
+  82%, 90% { transform: translateY(-3px) rotate(-9deg); }
+}
+@keyframes mascot-hop {
+  0%, 100% { transform: none; }
+  20% { transform: scale(1.12, .82); }
+  50% { transform: translateY(-12px) scale(.95, 1.06); }
+  80% { transform: scale(1.07, .92); }
+}
+@keyframes mascot-cheer {
+  0%, 100% { transform: none; }
+  25% { transform: translateY(-9px) rotate(-12deg); }
+  50% { transform: scale(1.08, .92); }
+  75% { transform: translateY(-7px) rotate(12deg); }
+}
+@keyframes mascot-breathe { 50% { transform: scale(1.05, .95); } }
+@keyframes mascot-snore {
+  0% { opacity: 0; transform: translate(0, 6px) scale(.7); }
+  35% { opacity: .9; }
+  100% { opacity: 0; transform: translate(10px, -12px) scale(1.15); }
+}
+@keyframes mascot-spark {
+  0% { opacity: 0; transform: rotate(var(--angle)) translateX(14px) scale(.3); }
+  35% { opacity: 1; }
+  100% { opacity: 0; transform: rotate(var(--angle)) translateX(40px) scale(1); }
+}

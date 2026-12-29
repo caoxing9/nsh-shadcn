@@ -18,6 +18,11 @@
   .star-btn { width: 34px; padding: 0; border-color: transparent; } .star-btn span { display: none; }
   .features { grid-template-columns: minmax(0, 1fr); }
   .stage { height: 560px; }
+  .star-ask { flex-wrap: wrap; } .star-ask .btn { width: 100%; }
   h1 { font-size: 28px; }
+}
+@media (max-width: 440px) {
+  .hero .actions { flex-direction: column; align-items: flex-start; margin-top: 28px; }
+  .star-cta { margin-top: 32px; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }

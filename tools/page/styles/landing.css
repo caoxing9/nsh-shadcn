@@ -8,7 +8,7 @@
 .announce svg { width: 14px; height: 14px; color: var(--muted-foreground); }
 .hero h1 { margin-top: 22px; font-size: clamp(34px, 5vw, 52px); line-height: 1.05; letter-spacing: -0.035em; max-width: 760px; }
 .hero .lead { font-size: 18px; max-width: 680px; margin-top: 16px; }
-.hero .actions { margin-top: 28px; }
+.hero .actions { margin-top: 48px; }
 .install { margin-top: 36px; max-width: 640px; }
 .platforms { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
 .features { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-top: 56px; }
