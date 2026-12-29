@@ -24,10 +24,6 @@ pub fn Skeleton(props: SkeletonProps, _cx: Scope<NoEvent>) -> impl IntoElement {
         .child(props.children)
 }
 
-pub(crate) fn register(registry: &mut Registry) {
-    registry.register::<Skeleton>();
-}
-
 #[cfg(test)]
 mod tests {
     use super::*;

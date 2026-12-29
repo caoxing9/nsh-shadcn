@@ -181,11 +181,6 @@ pub fn ToggleGroupItem(props: ToggleGroupItemProps, _cx: Scope<NoEvent>) -> impl
         .child(children)
 }
 
-pub(crate) fn register(registry: &mut Registry) {
-    registry.register::<ToggleGroup>();
-    registry.register::<ToggleGroupItem>();
-}
-
 #[cfg(test)]
 mod tests {
     use super::*;

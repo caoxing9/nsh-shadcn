@@ -191,10 +191,6 @@ pub fn NativeSelect(props: NativeSelectProps, cx: Scope<NativeSelectEvent>) -> i
         .trigger(trigger)
 }
 
-pub(crate) fn register(registry: &mut Registry) {
-    registry.register::<NativeSelect>();
-}
-
 #[cfg(test)]
 mod tests {
     use super::*;

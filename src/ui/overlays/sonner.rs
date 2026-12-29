@@ -644,8 +644,7 @@ impl ToastMembers {
     }
 }
 
-pub(crate) fn register(registry: &mut Registry) {
-    registry.register::<Toaster>();
+pub(crate) fn register_modules(registry: &mut Registry) {
     registry.module::<Sonner>();
     registry.module::<ToastMembers>();
 }

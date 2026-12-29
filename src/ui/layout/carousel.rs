@@ -193,15 +193,6 @@ pub fn CarouselNext(props: CarouselControlProps, _cx: Scope<NoEvent>) -> impl In
         .child(icon(IconName::ArrowRight).app_class(Some(SharedString::from("size-4"))))
 }
 
-pub(crate) fn register(registry: &mut Registry) {
-    registry
-        .register::<Carousel>()
-        .register::<CarouselContent>()
-        .register::<CarouselItem>()
-        .register::<CarouselPrevious>()
-        .register::<CarouselNext>();
-}
-
 #[cfg(test)]
 mod tests {
     use super::*;

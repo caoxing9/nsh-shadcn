@@ -253,16 +253,6 @@ impl DrawerContentElement {
     }
 }
 
-pub(crate) fn register(registry: &mut Registry) {
-    registry.register::<Drawer>();
-    registry.register::<DrawerContent>();
-    registry.register::<DrawerHeader>();
-    registry.register::<DrawerFooter>();
-    registry.register::<DrawerTitle>();
-    registry.register::<DrawerDescription>();
-    registry.register::<DrawerClose>();
-}
-
 #[cfg(test)]
 mod tests {
     use super::*;

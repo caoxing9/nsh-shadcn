@@ -563,17 +563,6 @@ impl CodeBlockLineElement {
     }
 }
 
-pub(crate) fn register(registry: &mut Registry) {
-    registry.register::<CodeBlock>();
-    registry.register::<CodeBlockHeader>();
-    registry.register::<CodeBlockTitle>();
-    registry.register::<CodeBlockActions>();
-    registry.register::<CodeBlockCopyButton>();
-    registry.register::<CodeBlockContent>();
-    registry.register::<CodeBlockLine>();
-    registry.register::<CodeBlockFooter>();
-}
-
 #[cfg(test)]
 mod tests {
     use super::*;

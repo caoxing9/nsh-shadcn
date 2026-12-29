@@ -185,17 +185,6 @@ pub fn TableCaption(props: TableCaptionProps, _cx: Scope<NoEvent>) -> impl IntoE
         .child(props.children)
 }
 
-pub(crate) fn register(registry: &mut Registry) {
-    registry.register::<Table>();
-    registry.register::<TableHeader>();
-    registry.register::<TableBody>();
-    registry.register::<TableFooter>();
-    registry.register::<TableRow>();
-    registry.register::<TableHead>();
-    registry.register::<TableCell>();
-    registry.register::<TableCaption>();
-}
-
 #[cfg(test)]
 mod tests {
     use nsh_testing::{Headless, windowed_root};

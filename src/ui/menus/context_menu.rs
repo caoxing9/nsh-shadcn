@@ -272,14 +272,3 @@ pub fn ContextMenuSub(props: ContextMenuSubProps, cx: Scope<NoEvent>) -> impl In
         props.children,
     )
 }
-
-pub(crate) fn register(registry: &mut Registry) {
-    registry.register::<ContextMenu>();
-    registry.register::<ContextMenuItem>();
-    registry.register::<ContextMenuCheckboxItem>();
-    registry.register::<ContextMenuRadioItem>();
-    registry.register::<ContextMenuLabel>();
-    registry.register::<ContextMenuSeparator>();
-    registry.register::<ContextMenuShortcut>();
-    registry.register::<ContextMenuSub>();
-}

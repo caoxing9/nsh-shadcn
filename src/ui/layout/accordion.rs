@@ -162,14 +162,6 @@ pub fn AccordionContent(props: AccordionContentProps, _cx: Scope<NoEvent>) -> im
         )
 }
 
-pub(crate) fn register(registry: &mut Registry) {
-    registry
-        .register::<Accordion>()
-        .register::<AccordionItem>()
-        .register::<AccordionTrigger>()
-        .register::<AccordionContent>();
-}
-
 #[cfg(test)]
 mod tests {
     #[test]

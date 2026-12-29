@@ -22,7 +22,7 @@ shadcn/ui (new-york-v4) ported 1:1 to NSH 0.11.1, in Rust. Read [DESIGN.md](DESI
 | What | Where |
 |---|---|
 | The finished example to copy the pattern from | `src/ui/button.rs`, `examples/gallery/src/pages/button.rs`, `examples/gallery/tests/button.test.tsx`, `tools/reference/button.html` |
-| A family of components | `src/ui/<family>/` (`mod.rs` declares the files, re-exports the public API, registers them) |
+| A family of components | `src/ui/<family>/` (`mod.rs` declares the files, re-exports the public API); `native` in `src/lib.rs` registers each component |
 | A component's TSX example, which its docs page shows | `examples/tsx/components/<id>.tsx`, listed in `examples/tsx/Components.tsx` and its test |
 | Gallery pages of a family | `examples/gallery/src/pages/<family>.rs` (helpers `section`, `row` in `pages/mod.rs`) |
 | The skill for agents that use the crate in an app | `skills/nsh-shadcn/SKILL.md`; a change to the public API or to how it is used updates it |
@@ -46,6 +46,7 @@ shadcn/ui (new-york-v4) ported 1:1 to NSH 0.11.1, in Rust. Read [DESIGN.md](DESI
 3. One `#[component]` per shadcn part that has its own classes; props named as shadcn's; enums are `PropEnum`,
    `#[non_exhaustive]`, variants named as shadcn's values. A constructor per part in the family's `mod.rs`
    taking the required content (`badge("New")`, `card()`); shorthands for enum props as inherent methods.
+   Register each in `native` (`src/lib.rs`) with a `registry.register::<Card>();` of its own, not through a helper.
 4. A unit test per component asserting `crate::cn::unknown_classes(..)` is empty for every class string it can draw
    with (every variant × size × state), as `button.rs` does.
 5. A gallery page per shadcn component (`id` = shadcn's file name, `title` = its name): the examples shadcn's docs

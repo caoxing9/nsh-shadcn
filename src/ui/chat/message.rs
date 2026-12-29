@@ -210,15 +210,6 @@ pub(crate) fn all_classes() -> SharedString {
     cn([GROUP, MESSAGE, AVATAR, CONTENT, HEADER, FOOTER])
 }
 
-pub(crate) fn register(registry: &mut Registry) {
-    registry.register::<MessageGroup>();
-    registry.register::<Message>();
-    registry.register::<MessageAvatar>();
-    registry.register::<MessageContent>();
-    registry.register::<MessageHeader>();
-    registry.register::<MessageFooter>();
-}
-
 #[cfg(test)]
 mod tests {
     use super::*;

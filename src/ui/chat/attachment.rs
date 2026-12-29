@@ -405,18 +405,6 @@ pub fn AttachmentGroup(props: AttachmentGroupProps) -> impl IntoElement {
         .child(view().app_class(Some(SharedString::from(GROUP_ROW))).child(props.children))
 }
 
-pub(crate) fn register(registry: &mut Registry) {
-    registry.register::<Attachment>();
-    registry.register::<AttachmentMedia>();
-    registry.register::<AttachmentContent>();
-    registry.register::<AttachmentTitle>();
-    registry.register::<AttachmentDescription>();
-    registry.register::<AttachmentActions>();
-    registry.register::<AttachmentAction>();
-    registry.register::<AttachmentTrigger>();
-    registry.register::<AttachmentGroup>();
-}
-
 #[cfg(test)]
 mod tests {
     use super::*;

@@ -302,15 +302,3 @@ pub fn MenubarSub(props: MenubarSubProps, cx: Scope<NoEvent>) -> impl IntoElemen
         props.children,
     )
 }
-
-pub(crate) fn register(registry: &mut Registry) {
-    registry.register::<Menubar>();
-    registry.register::<MenubarMenu>();
-    registry.register::<MenubarItem>();
-    registry.register::<MenubarCheckboxItem>();
-    registry.register::<MenubarRadioItem>();
-    registry.register::<MenubarLabel>();
-    registry.register::<MenubarSeparator>();
-    registry.register::<MenubarShortcut>();
-    registry.register::<MenubarSub>();
-}

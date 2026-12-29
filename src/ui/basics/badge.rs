@@ -162,10 +162,6 @@ impl BadgeElement {
     }
 }
 
-pub(crate) fn register(registry: &mut Registry) {
-    registry.register::<Badge>();
-}
-
 #[cfg(test)]
 mod tests {
     use super::*;

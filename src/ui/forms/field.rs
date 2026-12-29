@@ -580,19 +580,6 @@ pub fn FieldError(props: FieldErrorProps, _cx: Scope<NoEvent>) -> impl IntoEleme
     })
 }
 
-pub(crate) fn register(registry: &mut Registry) {
-    registry.register::<FieldSet>();
-    registry.register::<FieldLegend>();
-    registry.register::<FieldGroup>();
-    registry.register::<Field>();
-    registry.register::<FieldContent>();
-    registry.register::<FieldLabel>();
-    registry.register::<FieldTitle>();
-    registry.register::<FieldDescription>();
-    registry.register::<FieldSeparator>();
-    registry.register::<FieldError>();
-}
-
 #[cfg(test)]
 mod tests {
     use super::*;

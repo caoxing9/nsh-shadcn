@@ -71,6 +71,8 @@ The code has no comments. These are the choices a name cannot explain; do not un
 - **The week row of a calendar has no `flex`**: a `display` of ours would show the sixth week `nsh_base` hides.
 - **Resizable panels take their percentages as flex bases**: when each has one, `nsh_base` grows them in proportion.
 - **An alert dialog sets its state with `try_set`**: the page around an open dialog can go before the dialog does.
+- **`native` registers every component in a statement of its own** (`src/lib.rs`), not through a function per family: NSH
+  links a TSX app's web runtime component by component only from such statements, and otherwise links all of them.
 - **A toast from JS is shown in a task of the core**: a JS call runs outside the reactive runtime. Its id returns at once.
 - **Toasts advance only while they are mounted**, and pause while the stack is expanded.
 - **A message scroller with `auto_scroll` stops holding the anchored turn once the reply fills the viewport**, and

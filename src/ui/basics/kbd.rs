@@ -78,11 +78,6 @@ pub fn KbdGroup(props: KbdGroupProps, _cx: Scope<NoEvent>) -> impl IntoElement {
     view().app_class(cls(GROUP)).child(props.children)
 }
 
-pub(crate) fn register(registry: &mut Registry) {
-    registry.register::<Kbd>();
-    registry.register::<KbdGroup>();
-}
-
 #[cfg(test)]
 mod tests {
     use super::*;

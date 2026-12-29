@@ -1,7 +1,6 @@
 //! The forms family of components. Each component is one file in this
-//! directory; this module declares them, re-exports their public API (types
-//! and constructors, which the crate root re-exports in turn) and registers
-//! them for TSX.
+//! directory; this module declares them and re-exports their public API
+//! (types and constructors, which the crate root re-exports in turn).
 //!
 //! shadcn's `form.tsx` (react-hook-form's binding) is not ported: [`field`]
 //! is the form layout, [`use_form`] keeps a form's values and what is wrong
@@ -241,18 +240,6 @@ pub fn input_group_textarea() -> InputGroupTextareaElement {
     input_group::input_group_textarea()
 }
 
-pub(crate) fn register(registry: &mut Registry) {
-    button_group::register(registry);
-    checkbox::register(registry);
-    input_group::register(registry);
-    input_otp::register(registry);
-    native_select::register(registry);
-    slider::register(registry);
-    toggle::register(registry);
-    toggle_group::register(registry);
-    field::register(registry);
-    input::register(registry);
-    radio_group::register(registry);
-    switch::register(registry);
-    validate::register(registry);
+pub(crate) fn register_modules(registry: &mut Registry) {
+    validate::register_modules(registry);
 }

@@ -173,11 +173,6 @@ fn dot(style: Style) -> AnyElement {
         .into_element()
 }
 
-pub(crate) fn register(registry: &mut Registry) {
-    registry.register::<RadioGroup>();
-    registry.register::<RadioGroupItem>();
-}
-
 #[cfg(test)]
 mod tests {
     use super::*;

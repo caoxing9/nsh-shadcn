@@ -251,11 +251,6 @@ pub(crate) fn all_classes() -> SharedString {
     crate::cn::cn([INPUT, TEXTAREA])
 }
 
-pub(crate) fn register(registry: &mut Registry) {
-    registry.register::<Input>();
-    registry.register::<Textarea>();
-}
-
 #[cfg(test)]
 mod tests {
     #[test]

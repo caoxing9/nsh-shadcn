@@ -216,10 +216,6 @@ pub fn Command(props: CommandProps, cx: Scope<CommandEvents>) -> impl IntoElemen
         .on_query_change(move |query: &SharedString| cx.emit(CommandEvents::QueryChange(query.clone())))
 }
 
-pub(crate) fn register(registry: &mut Registry) {
-    registry.register::<Command>();
-}
-
 #[cfg(test)]
 mod tests {
     use super::*;

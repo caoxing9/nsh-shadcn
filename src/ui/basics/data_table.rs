@@ -442,10 +442,6 @@ pub(crate) fn of_state<T: DataTableRow + 'static>(
         })
 }
 
-pub(crate) fn register(registry: &mut Registry) {
-    registry.register::<DataTable>();
-}
-
 #[cfg(test)]
 mod tests {
     use nsh_testing::{Headless, windowed_root};

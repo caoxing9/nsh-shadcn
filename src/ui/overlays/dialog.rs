@@ -274,16 +274,6 @@ pub(crate) fn all_classes() -> SharedString {
     cn([OVERLAY, CONTENT, CLOSE, HEADER, FOOTER, TITLE, DESCRIPTION, "size-4"])
 }
 
-pub(crate) fn register(registry: &mut Registry) {
-    registry.register::<Dialog>();
-    registry.register::<DialogContent>();
-    registry.register::<DialogHeader>();
-    registry.register::<DialogFooter>();
-    registry.register::<DialogTitle>();
-    registry.register::<DialogDescription>();
-    registry.register::<DialogClose>();
-}
-
 #[cfg(test)]
 mod tests {
     #[test]

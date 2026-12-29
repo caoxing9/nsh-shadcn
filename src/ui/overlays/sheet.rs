@@ -279,16 +279,6 @@ impl SheetContentElement {
     }
 }
 
-pub(crate) fn register(registry: &mut Registry) {
-    registry.register::<Sheet>();
-    registry.register::<SheetContent>();
-    registry.register::<SheetHeader>();
-    registry.register::<SheetFooter>();
-    registry.register::<SheetTitle>();
-    registry.register::<SheetDescription>();
-    registry.register::<SheetClose>();
-}
-
 #[cfg(test)]
 mod tests {
     use super::*;

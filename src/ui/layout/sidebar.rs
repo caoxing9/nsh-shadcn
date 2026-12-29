@@ -1326,33 +1326,6 @@ pub fn SidebarInset(props: SidebarPartProps, _cx: Scope<NoEvent>) -> impl IntoEl
         .child(props.children)
 }
 
-pub(crate) fn register(registry: &mut Registry) {
-    registry
-        .register::<SidebarProvider>()
-        .register::<Sidebar>()
-        .register::<SidebarHeader>()
-        .register::<SidebarFooter>()
-        .register::<SidebarContent>()
-        .register::<SidebarGroup>()
-        .register::<SidebarGroupLabel>()
-        .register::<SidebarGroupContent>()
-        .register::<SidebarMenu>()
-        .register::<SidebarMenuItem>()
-        .register::<SidebarMenuButton>()
-        .register::<SidebarMenuAction>()
-        .register::<SidebarMenuSub>()
-        .register::<SidebarMenuSubItem>()
-        .register::<SidebarMenuSubButton>()
-        .register::<SidebarSeparator>()
-        .register::<SidebarTrigger>()
-        .register::<SidebarRail>()
-        .register::<SidebarInset>()
-        .register::<SidebarInput>()
-        .register::<SidebarGroupAction>()
-        .register::<SidebarMenuBadge>()
-        .register::<SidebarMenuSkeleton>();
-}
-
 #[cfg(test)]
 mod tests {
     use super::*;

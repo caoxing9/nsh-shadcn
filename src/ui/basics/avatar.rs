@@ -257,13 +257,6 @@ pub fn AvatarGroupCount(props: AvatarGroupCountProps, _cx: Scope<NoEvent>) -> im
         .child(props.children)
 }
 
-pub(crate) fn register(registry: &mut Registry) {
-    registry.register::<Avatar>();
-    registry.register::<AvatarBadge>();
-    registry.register::<AvatarGroup>();
-    registry.register::<AvatarGroupCount>();
-}
-
 #[cfg(test)]
 mod tests {
     use super::*;

@@ -104,11 +104,6 @@ pub fn HoverCardContent(props: HoverCardContentProps) -> impl IntoElement {
     view().app_class(Some(SharedString::from(CONTENT))).child(props.children)
 }
 
-pub(crate) fn register(registry: &mut Registry) {
-    registry.register::<HoverCard>();
-    registry.register::<HoverCardContent>();
-}
-
 #[cfg(test)]
 mod tests {
     #[test]

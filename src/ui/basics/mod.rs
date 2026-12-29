@@ -1,7 +1,6 @@
 //! The basics family of components. Each component is one file in this
-//! directory; this module declares them, re-exports their public API (types
-//! and constructors, which the crate root re-exports in turn) and registers
-//! them for TSX.
+//! directory; this module declares them and re-exports their public API
+//! (types and constructors, which the crate root re-exports in turn).
 //!
 //! A constructor takes the part's required content: `badge("New")`,
 //! `card_title("Login")`, `kbd("⌘")`; the parts that hold other parts take
@@ -401,26 +400,6 @@ pub fn data_table<T: DataTableRow + 'static>(
     columns: Vec<DataTableColumn>,
 ) -> DataTableElement {
     data_table::of_state(state, rows, columns)
-}
-
-pub(crate) fn register(registry: &mut Registry) {
-    alert::register(registry);
-    aspect_ratio::register(registry);
-    avatar::register(registry);
-    badge::register(registry);
-    breadcrumb::register(registry);
-    card::register(registry);
-    data_table::register(registry);
-    empty::register(registry);
-    item::register(registry);
-    kbd::register(registry);
-    label::register(registry);
-    pagination::register(registry);
-    progress::register(registry);
-    separator::register(registry);
-    skeleton::register(registry);
-    spinner::register(registry);
-    table::register(registry);
 }
 
 #[cfg(test)]

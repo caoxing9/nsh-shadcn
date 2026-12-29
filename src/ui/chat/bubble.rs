@@ -408,13 +408,6 @@ impl BubbleElement {
     }
 }
 
-pub(crate) fn register(registry: &mut Registry) {
-    registry.register::<BubbleGroup>();
-    registry.register::<Bubble>();
-    registry.register::<BubbleContent>();
-    registry.register::<BubbleReactions>();
-}
-
 #[cfg(test)]
 mod tests {
     use super::*;

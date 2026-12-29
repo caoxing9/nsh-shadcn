@@ -176,10 +176,6 @@ pub fn Slider(props: SliderProps, cx: Scope<SliderEvent>) -> impl IntoElement {
     }
 }
 
-pub(crate) fn register(registry: &mut Registry) {
-    registry.register::<Slider>();
-}
-
 #[cfg(test)]
 mod tests {
     use super::*;

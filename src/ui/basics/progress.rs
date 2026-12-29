@@ -40,10 +40,6 @@ pub fn Progress(props: ProgressProps, _cx: Scope<NoEvent>) -> impl IntoElement {
         .indicator_class(cls(INDICATOR))
 }
 
-pub(crate) fn register(registry: &mut Registry) {
-    registry.register::<Progress>();
-}
-
 #[cfg(test)]
 mod tests {
     use super::*;

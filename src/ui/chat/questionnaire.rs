@@ -822,23 +822,6 @@ pub fn QuestionnaireSubmit(props: QuestionnaireForwardButtonProps) -> impl IntoE
     )
 }
 
-pub(crate) fn register(registry: &mut Registry) {
-    registry.register::<Questionnaire>();
-    registry.register::<QuestionnaireProgress>();
-    registry.register::<QuestionnaireItem>();
-    registry.register::<QuestionnaireTitle>();
-    registry.register::<QuestionnaireDescription>();
-    registry.register::<QuestionnaireChoices>();
-    registry.register::<QuestionnaireChoice>();
-    registry.register::<QuestionnaireInput>();
-    registry.register::<QuestionnaireError>();
-    registry.register::<QuestionnaireActions>();
-    registry.register::<QuestionnairePrevious>();
-    registry.register::<QuestionnaireSkip>();
-    registry.register::<QuestionnaireNext>();
-    registry.register::<QuestionnaireSubmit>();
-}
-
 #[cfg(test)]
 mod tests {
     use super::*;

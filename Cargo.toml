@@ -1,6 +1,6 @@
 [package]
 name = "nsh-shadcn"
-version = "0.1.8"
+version = "0.1.9"
 edition = "2024"
 license = "MIT"
 description = "shadcn/ui for native Rust apps, on desktop and mobile: every component drawn with native views on macOS, iOS, Android, Windows, Linux and the web, on NSH (Native Shell); TSX apps can use it too"

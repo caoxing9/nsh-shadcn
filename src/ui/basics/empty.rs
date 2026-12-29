@@ -152,15 +152,6 @@ pub fn EmptyContent(props: EmptyPartProps, _cx: Scope<NoEvent>) -> impl IntoElem
     view().app_class(cls(CONTENT)).child(props.children)
 }
 
-pub(crate) fn register(registry: &mut Registry) {
-    registry.register::<Empty>();
-    registry.register::<EmptyHeader>();
-    registry.register::<EmptyMedia>();
-    registry.register::<EmptyTitle>();
-    registry.register::<EmptyDescription>();
-    registry.register::<EmptyContent>();
-}
-
 #[cfg(test)]
 mod tests {
     use super::*;

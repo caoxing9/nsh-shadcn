@@ -309,14 +309,6 @@ pub fn TabsContent(props: TabsContentProps, _cx: Scope<NoEvent>) -> impl IntoEle
         .child(props.children)
 }
 
-pub(crate) fn register(registry: &mut Registry) {
-    registry
-        .register::<Tabs>()
-        .register::<TabsList>()
-        .register::<TabsTrigger>()
-        .register::<TabsContent>();
-}
-
 #[cfg(test)]
 mod tests {
     use super::*;

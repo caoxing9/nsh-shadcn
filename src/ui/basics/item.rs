@@ -367,19 +367,6 @@ pub fn ItemFooter(props: ItemPartProps, _cx: Scope<NoEvent>) -> impl IntoElement
     view().app_class(cls(FOOTER)).child(props.children)
 }
 
-pub(crate) fn register(registry: &mut Registry) {
-    registry.register::<Item>();
-    registry.register::<ItemGroup>();
-    registry.register::<ItemSeparator>();
-    registry.register::<ItemMedia>();
-    registry.register::<ItemContent>();
-    registry.register::<ItemTitle>();
-    registry.register::<ItemDescription>();
-    registry.register::<ItemActions>();
-    registry.register::<ItemHeader>();
-    registry.register::<ItemFooter>();
-}
-
 #[cfg(test)]
 mod tests {
     use super::*;

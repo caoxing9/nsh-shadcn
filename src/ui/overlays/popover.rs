@@ -127,14 +127,6 @@ pub fn PopoverDescription(props: PopoverTitleProps) -> impl IntoElement {
     text(props.text).app_class(styled(DESCRIPTION, &data::POPOVER_DESCRIPTION))
 }
 
-pub(crate) fn register(registry: &mut Registry) {
-    registry.register::<Popover>();
-    registry.register::<PopoverContent>();
-    registry.register::<PopoverHeader>();
-    registry.register::<PopoverTitle>();
-    registry.register::<PopoverDescription>();
-}
-
 #[cfg(test)]
 mod tests {
     #[test]

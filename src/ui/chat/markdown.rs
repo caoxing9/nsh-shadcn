@@ -161,10 +161,6 @@ pub fn Markdown(props: MarkdownProps, cx: Scope<MarkdownEvent>) -> impl IntoElem
         .on_link_press(move |event: &TextViewLinkPressEvent| cx.emit(MarkdownEvent::LinkPress(event.url.clone())))
 }
 
-pub(crate) fn register(registry: &mut Registry) {
-    registry.register::<Markdown>();
-}
-
 #[cfg(test)]
 mod tests {
     use super::*;

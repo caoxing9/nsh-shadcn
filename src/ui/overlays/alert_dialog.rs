@@ -339,18 +339,6 @@ impl AlertDialogContentElement {
     }
 }
 
-pub(crate) fn register(registry: &mut Registry) {
-    registry.register::<AlertDialog>();
-    registry.register::<AlertDialogContent>();
-    registry.register::<AlertDialogHeader>();
-    registry.register::<AlertDialogFooter>();
-    registry.register::<AlertDialogTitle>();
-    registry.register::<AlertDialogDescription>();
-    registry.register::<AlertDialogMedia>();
-    registry.register::<AlertDialogAction>();
-    registry.register::<AlertDialogCancel>();
-}
-
 #[cfg(test)]
 mod tests {
     use super::*;

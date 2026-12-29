@@ -37,10 +37,6 @@ pub fn Spinner(props: SpinnerProps, _cx: Scope<NoEvent>) -> impl IntoElement {
         .app_class(cls(SPINNER))
 }
 
-pub(crate) fn register(registry: &mut Registry) {
-    registry.register::<Spinner>();
-}
-
 #[cfg(test)]
 mod tests {
     use super::*;

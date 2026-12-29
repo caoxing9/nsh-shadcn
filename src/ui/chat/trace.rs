@@ -368,17 +368,6 @@ impl TraceLineElement {
     }
 }
 
-pub(crate) fn register(registry: &mut Registry) {
-    registry.register::<Trace>();
-    registry.register::<TraceLine>();
-    registry.register::<TraceIcon>();
-    registry.register::<TraceTitle>();
-    registry.register::<TraceDescription>();
-    registry.register::<TraceCollapsible>();
-    registry.register::<TraceCollapsibleTrigger>();
-    registry.register::<TraceCollapsibleContent>();
-}
-
 #[cfg(test)]
 mod tests {
     use super::*;

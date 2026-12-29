@@ -173,16 +173,6 @@ pub fn BreadcrumbEllipsis(
         .child(icon(IconName::Ellipsis).app_class(cls(ELLIPSIS_ICON)))
 }
 
-pub(crate) fn register(registry: &mut Registry) {
-    registry.register::<Breadcrumb>();
-    registry.register::<BreadcrumbList>();
-    registry.register::<BreadcrumbItem>();
-    registry.register::<BreadcrumbLink>();
-    registry.register::<BreadcrumbPage>();
-    registry.register::<BreadcrumbSeparator>();
-    registry.register::<BreadcrumbEllipsis>();
-}
-
 #[cfg(test)]
 mod tests {
     use super::*;
