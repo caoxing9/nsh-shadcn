@@ -5,7 +5,7 @@
 }
 .container { max-width: 1440px; margin: 0 auto; padding: 0 24px; }
 .header-inner { height: 100%; display: flex; align-items: center; gap: 4px; }
-.logo { display: flex; align-items: center; gap: 8px; font-weight: 600; text-decoration: none; margin-right: 16px; }
+.logo { display: flex; align-items: center; gap: 8px; font-weight: 600; text-decoration: none; margin-right: 16px; white-space: nowrap; flex: none; }
 .logo svg { width: 22px; height: 22px; }
 .top-nav { display: flex; gap: 2px; }
 .top-nav a {
@@ -17,10 +17,10 @@
 .search-btn {
   display: flex; align-items: center; gap: 8px; height: 34px; width: 260px; padding: 0 6px 0 10px;
   border: 1px solid var(--border); border-radius: 8px; background: var(--muted); color: var(--muted-foreground);
-  cursor: pointer; margin-right: 6px; transition: border-color .15s;
+  cursor: pointer; margin-right: 6px; min-width: 0; transition: border-color .15s;
 }
 .search-btn:hover { border-color: var(--ring); }
-.search-btn span { flex: 1; text-align: left; font-size: 13.5px; }
+.search-btn span { flex: 1; min-width: 0; text-align: left; font-size: 13.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 kbd {
   font: 500 11px/1 var(--sans); padding: 4px 6px; border-radius: 5px; border: 1px solid var(--border);
   background: var(--background); color: var(--muted-foreground);
