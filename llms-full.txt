@@ -181,7 +181,7 @@ cd my-app && nsh run
 
 Or look first: [every component](https://caoxing9.github.io/nsh-shadcn/components/) runs live in the browser. To build something with it, follow
 [Build a Rust desktop app with shadcn/ui](https://caoxing9.github.io/nsh-shadcn/guides/rust-desktop-app.md). If you have not settled on NSH yet, read
-[shadcn/ui in Rust: the options](https://caoxing9.github.io/nsh-shadcn/guides/shadcn-ui-in-rust.md).
+[shadcn/ui in Rust: the options](https://caoxing9.github.io/nsh-shadcn/blog/shadcn-ui-in-rust.md).
 
 # Build a native AI chat app
 
@@ -450,7 +450,7 @@ nsh package --target macos   # or windows, linux, web, ios, android
 
 - [Every component](https://caoxing9.github.io/nsh-shadcn/components/), running live, with its Rust and TSX
 - [An AI chat app](https://caoxing9.github.io/nsh-shadcn/guides/ai-chat-app.md) that streams a model's reply
-- [The other ways to have shadcn/ui's look in Rust](https://caoxing9.github.io/nsh-shadcn/guides/shadcn-ui-in-rust.md), and when to choose them
+- [The other ways to have shadcn/ui's look in Rust](https://caoxing9.github.io/nsh-shadcn/blog/shadcn-ui-in-rust.md), and when to choose them
 
 ## A whole app
 
