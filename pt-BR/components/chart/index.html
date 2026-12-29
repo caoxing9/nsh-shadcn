@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<base href="../../">
+<title>Chart: shadcn/ui Chart em Rust para apps nativos · nsh-shadcn</title>
+<meta name="description" content="Gráficos bonitos, feitos com Recharts. Copie e cole nos seus apps. O Chart do shadcn/ui em Rust com NSH, com as classes e variantes do shadcn, desenhado com views nativas no macOS, iOS, Android, Windows, Linux e na web.">
+<link rel="canonical" href="https://caoxing9.github.io/nsh-shadcn/pt-BR/components/chart/">
+<link rel="alternate" hreflang="en" href="https://caoxing9.github.io/nsh-shadcn/components/chart/">
+<link rel="alternate" hreflang="zh-CN" href="https://caoxing9.github.io/nsh-shadcn/zh-CN/components/chart/">
+<link rel="alternate" hreflang="ja" href="https://caoxing9.github.io/nsh-shadcn/ja/components/chart/">
+<link rel="alternate" hreflang="ko" href="https://caoxing9.github.io/nsh-shadcn/ko/components/chart/">
+<link rel="alternate" hreflang="ru" href="https://caoxing9.github.io/nsh-shadcn/ru/components/chart/">
+<link rel="alternate" hreflang="de" href="https://caoxing9.github.io/nsh-shadcn/de/components/chart/">
+<link rel="alternate" hreflang="fr" href="https://caoxing9.github.io/nsh-shadcn/fr/components/chart/">
+<link rel="alternate" hreflang="es" href="https://caoxing9.github.io/nsh-shadcn/es/components/chart/">
+<link rel="alternate" hreflang="pt-BR" href="https://caoxing9.github.io/nsh-shadcn/pt-BR/components/chart/">
+<link rel="alternate" hreflang="x-default" href="https://caoxing9.github.io/nsh-shadcn/components/chart/">
+<meta name="google-site-verification" content="IzGLW4eCwQ5q7MOkgwIXWCkoSwIvsZJQ42Gne-7BWeU">
+<meta name="msvalidate.01" content="462C260276890F8F309F82670EE64FF9">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="nsh-shadcn">
+<meta property="og:url" content="https://caoxing9.github.io/nsh-shadcn/pt-BR/components/chart/">
+<meta property="og:title" content="Chart: shadcn/ui Chart em Rust para apps nativos · nsh-shadcn">
+<meta property="og:description" content="Gráficos bonitos, feitos com Recharts. Copie e cole nos seus apps. O Chart do shadcn/ui em Rust com NSH, com as classes e variantes do shadcn, desenhado com views nativas no macOS, iOS, Android, Windows, Linux e na web.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Chart: shadcn/ui Chart em Rust para apps nativos · nsh-shadcn">
+<meta name="twitter:description" content="Gráficos bonitos, feitos com Recharts. Copie e cole nos seus apps. O Chart do shadcn/ui em Rust com NSH, com as classes e variantes do shadcn, desenhado com views nativas no macOS, iOS, Android, Windows, Linux e na web.">
+<link rel="alternate" type="text/plain" title="llms.txt" href="https://caoxing9.github.io/nsh-shadcn/llms.txt">
+<link rel="alternate" type="text/markdown" title="This page as Markdown" href="https://caoxing9.github.io/nsh-shadcn/components/chart.md">
+<meta property="og:image" content="https://caoxing9.github.io/nsh-shadcn/thumbs/chart-light.webp">
+<meta name="twitter:image" content="https://caoxing9.github.io/nsh-shadcn/thumbs/chart-light.webp">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "Chart: shadcn/ui Chart em Rust para apps nativos · nsh-shadcn", "description": "Gráficos bonitos, feitos com Recharts. Copie e cole nos seus apps. O Chart do shadcn/ui em Rust com NSH, com as classes e variantes do shadcn, desenhado com views nativas no macOS, iOS, Android, Windows, Linux e na web.", "url": "https://caoxing9.github.io/nsh-shadcn/pt-BR/components/chart/", "about": "Chart", "inLanguage": "pt-BR", "isPartOf": {"@type": "WebSite", "name": "nsh-shadcn", "url": "https://caoxing9.github.io/nsh-shadcn/pt-BR/"}, "codeRepository": "https://github.com/caoxing9/nsh-shadcn"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Docs", "item": "https://caoxing9.github.io/nsh-shadcn/pt-BR/"}, {"@type": "ListItem", "position": 2, "name": "Componentes", "item": "https://caoxing9.github.io/nsh-shadcn/pt-BR/components/"}, {"@type": "ListItem", "position": 3, "name": "Chart", "item": "https://caoxing9.github.io/nsh-shadcn/pt-BR/components/chart/"}]}]}</script>
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script>
+(function () {
+  var saved = localStorage.getItem("docs:theme");
+  var dark = saved ? saved === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+  if (dark) document.documentElement.classList.add("dark");
+})();
+</script>
+<link rel="stylesheet" href="../page.css?v=16f4dbb85c43">
+<script defer blocking="render" src="locale.js?v=16f4dbb85c43"></script>
+<script defer blocking="render" src="../page.js?v=16f4dbb85c43"></script>
+</head>
+<body>
+<header class="site-header">
+  <div class="container header-inner">
+    <button class="icon-btn menu-btn" id="menu" aria-label="Abrir o menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+    <a class="logo" href="./"><svg viewBox="0 0 24 24" fill="currentColor"><path fill-rule="evenodd" d="M8 2h8a6 6 0 0 1 6 6v8a6 6 0 0 1-6 6H8a6 6 0 0 1-6-6V8a6 6 0 0 1 6-6ZM14.866 5.866a1.25 1.25 0 0 1 1.768 1.768l-9 9a1.25 1.25 0 0 1-1.768-1.768ZM16.366 11.866a1.25 1.25 0 0 1 1.768 1.768l-4.5 4.5a1.25 1.25 0 0 1-1.768-1.768Z"/></svg><span>nsh-shadcn</span></a>
+    <a class="version" href="https://github.com/caoxing9/nsh-shadcn/releases/tag/v0.1.9" title="nsh-shadcn 0.1.9 on NSH 0.11.1">v0.1.9</a>
+    <nav class="top-nav" aria-label="Site">
+      <a href="./" data-nav="docs">Docs</a>
+      <a href="components/" data-nav="components">Componentes</a>
+      <a href="blocks/" data-nav="blocks">Blocos</a>
+      <a href="blog/" data-nav="blog">Blog</a>
+      <a href="https://github.com/caoxing9/nsh-shadcn/releases">Changelog</a>
+    </nav>
+    <div class="spacer"></div>
+    <button class="search-btn" id="open-search" aria-label="Buscar componentes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><span>Buscar componentes…</span><kbd>⌘K</kbd></button>
+    <span class="header-divider"></span>
+    <span class="star-buddy"><a class="btn star-btn" href="https://github.com/caoxing9/nsh-shadcn" data-star aria-label="Dar uma estrela ao nsh-shadcn no GitHub"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 0-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.2.5-2.3 1.3-3.1-.2-.4-.6-1.6 0-3.2 0 0 1-.3 3.4 1.2a11.5 11.5 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.7 1.6.2 2.9.1 3.2.8.8 1.3 1.9 1.3 3.2 0 4.6-2.8 5.6-5.5 5.9.5.4.9 1.1.9 2.2v3.3c0 .3.1.7.8.6A12 12 0 0 0 12 .3"/></svg><span>Star</span><span class="star-count" id="star-count" hidden></span></a></span>
+    <span class="header-divider"></span>
+    <details class="languages">
+      <summary class="icon-btn" aria-label="Idioma"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 8 6 6M4 14l6-6 2-3M2 5h12M7 2h1M22 22l-5-10-5 10M14 18h6"/></svg></summary>
+      <nav aria-label="Idioma"><a href="https://caoxing9.github.io/nsh-shadcn/components/chart/" data-path="" lang="en" hreflang="en">English<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></a><a href="https://caoxing9.github.io/nsh-shadcn/zh-CN/components/chart/" data-path="zh-CN/" lang="zh-CN" hreflang="zh-CN">简体中文<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></a><a href="https://caoxing9.github.io/nsh-shadcn/ja/components/chart/" data-path="ja/" lang="ja" hreflang="ja">日本語<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></a><a href="https://caoxing9.github.io/nsh-shadcn/ko/components/chart/" data-path="ko/" lang="ko" hreflang="ko">한국어<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></a><a href="https://caoxing9.github.io/nsh-shadcn/ru/components/chart/" data-path="ru/" lang="ru" hreflang="ru">Русский<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></a><a href="https://caoxing9.github.io/nsh-shadcn/de/components/chart/" data-path="de/" lang="de" hreflang="de">Deutsch<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></a><a href="https://caoxing9.github.io/nsh-shadcn/fr/components/chart/" data-path="fr/" lang="fr" hreflang="fr">Français<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></a><a href="https://caoxing9.github.io/nsh-shadcn/es/components/chart/" data-path="es/" lang="es" hreflang="es">Español<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></a><a href="https://caoxing9.github.io/nsh-shadcn/pt-BR/components/chart/" data-path="pt-BR/" lang="pt-BR" hreflang="pt-BR" aria-current="true">Português (Brasil)<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></a></nav>
+    </details>
+    <button class="icon-btn" id="theme" aria-label="Alternar o tema"><span class="sun-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M6.3 17.7l-1.4 1.4M19.1 4.9l-1.4 1.4"/></svg></span><span class="moon-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></span></button>
+  </div>
+</header>
+<div class="container layout">
+  <aside class="sidebar" id="sidebar" aria-label="Componentes"><h4>Primeiros passos</h4><a href="./">Introdução</a><a href="components/">Todos os componentes</a><a href="blocks/">Blocos</a><a href="compare/">Comparação com o shadcn/ui</a><a href="blog/">Blog</a><h4>Guias</h4><a href="guides/rust-desktop-app/">Crie um app desktop em Rust com shadcn/ui</a><a href="guides/ai-chat-app/">Crie um app nativo de chat com IA</a><h4>Ações</h4><a href="components/button/">Button</a><h4>Básicos</h4><a href="components/badge/">Badge</a><a href="components/card/">Card</a><a href="components/separator/">Separator</a><a href="components/label/">Label</a><a href="components/kbd/">Kbd</a><a href="components/skeleton/">Skeleton</a><a href="components/spinner/">Spinner</a><a href="components/alert/">Alert</a><a href="components/avatar/">Avatar</a><a href="components/aspect-ratio/">Aspect Ratio</a><a href="components/empty/">Empty</a><a href="components/item/">Item</a><a href="components/breadcrumb/">Breadcrumb</a><a href="components/pagination/">Pagination</a><a href="components/progress/">Progress</a><a href="components/table/">Table</a><a href="components/data-table/">Data Table</a><a href="components/typography/">Typography</a><h4>Formulários</h4><a href="components/input/">Input</a><a href="components/textarea/">Textarea</a><a href="components/checkbox/">Checkbox</a><a href="components/radio-group/">Radio Group</a><a href="components/switch/">Switch</a><a href="components/slider/">Slider</a><a href="components/toggle/">Toggle</a><a href="components/toggle-group/">Toggle Group</a><a href="components/button-group/">Button Group</a><a href="components/native-select/">Native Select</a><a href="components/input-otp/">Input OTP</a><a href="components/input-group/">Input Group</a><a href="components/field/">Field</a><h4>Overlays</h4><a href="components/dialog/">Dialog</a><a href="components/alert-dialog/">Alert Dialog</a><a href="components/sheet/">Sheet</a><a href="components/drawer/">Drawer</a><a href="components/popover/">Popover</a><a href="components/hover-card/">Hover Card</a><a href="components/tooltip/">Tooltip</a><a href="components/sonner/">Sonner</a><h4>Menus</h4><a href="components/dropdown-menu/">Dropdown Menu</a><a href="components/context-menu/">Context Menu</a><a href="components/menubar/">Menubar</a><a href="components/select/">Select</a><a href="components/combobox/">Combobox</a><a href="components/command/">Command</a><a href="components/navigation-menu/">Navigation Menu</a><h4>Layout</h4><a href="components/tabs/">Tabs</a><a href="components/accordion/">Accordion</a><a href="components/collapsible/">Collapsible</a><a href="components/scroll-area/">Scroll Area</a><a href="components/resizable/">Resizable</a><a href="components/sidebar/">Sidebar</a><a href="components/carousel/">Carousel</a><a href="components/calendar/">Calendar</a><a href="components/date-picker/">Date Picker</a><a href="components/chart/">Chart</a><h4>Chat</h4><a href="components/message/">Message</a><a href="components/message-scroller/">Message Scroller</a><a href="components/bubble/">Bubble</a><a href="components/attachment/">Attachment</a><a href="components/marker/">Marker</a><a href="components/trace/">Trace</a><a href="components/code-block/">Code Block</a><a href="components/markdown/">Markdown</a><a href="components/questionnaire/">Questionnaire</a><a href="components/direction/">Direction</a></aside>
+  <div class="scrim" id="scrim"></div>
+  <main id="main"><div class="page"><div class="content"><p><a href="components/">Componentes</a> / Layout</p><h1>Chart</h1><p class="lead">Gráficos bonitos, feitos com Recharts. Copie e cole nos seus apps. O Chart do shadcn/ui em Rust com NSH, com as classes e variantes do shadcn, desenhado com views nativas no macOS, iOS, Android, Windows, Linux e na web.</p><p><a href="https://github.com/caoxing9/nsh-shadcn/blob/main/src/ui/layout/chart.rs">Código-fonte</a> · <a href="https://ui.shadcn.com/docs/components/chart">Docs do shadcn/ui</a> · <a href="../components/chart.md">Markdown</a></p><h2>Instalação</h2><pre><code>cargo add nsh-shadcn</code></pre><h2>Rust</h2><pre><code>fn chart_page() -&gt; View {
+    let labels: Vec&lt;SharedString&gt; = MONTH_NAMES.iter().map(|m| SharedString::from(*m)).collect();
+    let short: Vec&lt;SharedString&gt; = MONTH_NAMES.iter().map(|m| SharedString::from(&amp;m[..3])).collect();
+    let ticks = vec![0.0, 80.0, 160.0, 240.0, 320.0];
+    let bars = ui::chart_container(vec![
+        ui::ChartConfigItem::new(&quot;desktop&quot;, &quot;Desktop&quot;, &quot;chart-1&quot;),
+        ui::ChartConfigItem::new(&quot;mobile&quot;, &quot;Mobile&quot;, &quot;chart-2&quot;),
+    ])
+    .data(chart_rows())
+    .labels(labels.clone())
+    .x_axis_labels(Some(short.clone()))
+    .x_scale(Some(ui::chart_band_scale()))
+    .y_scale(Some(ui::chart_linear_scale(0.0, 320.0)))
+    .grid(ticks.clone())
+    .legend(true)
+    .accessibility_label(Some(&quot;Bar chart&quot;.into()))
+    .app_class(Some(&quot;w-full&quot;.into()))
+    .child(ui::chart_bar(&quot;desktop&quot;, &quot;chart-1&quot;))
+    .child(ui::chart_bar(&quot;mobile&quot;, &quot;chart-2&quot;));
+    let area = ui::chart_container(vec![ui::ChartConfigItem::new(&quot;desktop&quot;, &quot;Desktop&quot;, &quot;chart-1&quot;)])
+        .data(chart_rows())
+        .labels(labels)
+        .x_axis_labels(Some(short))
+        .y_scale(Some(ui::chart_linear_scale(0.0, 320.0)))
+        .grid(ticks)
+        .cursor(false)
+        .tooltip_indicator(ui::ChartTooltipIndicator::Line)
+        .margin_x(px(12.0))
+        .accessibility_label(Some(&quot;Area chart&quot;.into()))
+        .app_class(Some(&quot;w-full&quot;.into()))
+        .child(ui::chart_area(&quot;desktop&quot;, &quot;chart-1&quot;));
+    let item = ui::ChartTooltipItem::new;
+    let tooltips = view()
+        .flex_row()
+        .items_start()
+        .gap_8()
+        .child(
+            ui::chart_tooltip_content()
+                .label(Some(&quot;Page Views&quot;.into()))
+                .items(vec![item(&quot;Desktop&quot;, 186.0, &quot;chart-1&quot;), item(&quot;Mobile&quot;, 80.0, &quot;chart-2&quot;)])
+                .app_class(Some(&quot;w-[8rem]&quot;.into())),
+        )
+        .child(
+            ui::chart_tooltip_content()
+                .label(Some(&quot;Browser&quot;.into()))
+                .hide_label(true)
+                .indicator(ui::ChartTooltipIndicator::Dashed)
+                .items(vec![item(&quot;Chrome&quot;, 1286.0, &quot;chart-3&quot;), item(&quot;Firefox&quot;, 1000.0, &quot;chart-4&quot;)])
+                .app_class(Some(&quot;w-[8rem]&quot;.into())),
+        )
+        .child(
+            ui::chart_tooltip_content()
+                .label(Some(&quot;Page Views&quot;.into()))
+                .indicator(ui::ChartTooltipIndicator::Line)
+                .items(vec![item(&quot;Desktop&quot;, 12486.0, &quot;chart-3&quot;)])
+                .app_class(Some(&quot;w-[9rem]&quot;.into())),
+        )
+        .child(
+            ui::chart_tooltip_content()
+                .label(Some(&quot;Browser&quot;.into()))
+                .hide_label(true)
+                .items(vec![item(&quot;Chrome&quot;, 1286.0, &quot;chart-1&quot;)])
+                .app_class(Some(&quot;w-[8rem]&quot;.into())),
+        );
+    view()
+        .gap_8()
+        .child(
+            view()
+                .flex_row()
+                .gap_8()
+                .child(section(&quot;Bar chart&quot;, div(&quot;w-[392px]&quot;).child(bars)))
+                .child(section(&quot;Area chart&quot;, div(&quot;w-[392px]&quot;).child(area))),
+        )
+        .child(section(&quot;Tooltip&quot;, tooltips))
+}</code></pre><h2>TSX</h2><pre><code>import { Bar } from &quot;nsh/base/plot&quot;;
+import { ChartContainer } from &quot;nsh-shadcn&quot;;
+
+const rows = [
+  { month: &quot;January&quot;, desktop: 186, mobile: 80 },
+  { month: &quot;February&quot;, desktop: 305, mobile: 200 },
+  { month: &quot;March&quot;, desktop: 237, mobile: 120 },
+];
+
+export function ChartExample() {
+  return (
+    &lt;ChartContainer
+      class=&quot;w-full max-w-md&quot;
+      config={[
+        { key: &quot;desktop&quot;, label: &quot;Desktop&quot;, color: &quot;chart-1&quot; },
+        { key: &quot;mobile&quot;, label: &quot;Mobile&quot;, color: &quot;chart-2&quot; },
+      ]}
+      data={rows}
+      labels={rows.map((row) =&gt; row.month)}
+      xAxisLabels={rows.map((row) =&gt; row.month.slice(0, 3))}
+      xScale={{ type: &quot;band&quot;, paddingInner: 0.1, paddingOuter: 0.05, groupPadding: 0.04 }}
+      yScale={{ type: &quot;linear&quot;, domain: [0, 320] }}
+      grid={[0, 80, 160, 240, 320]}
+      legend
+      accessibilityLabel=&quot;Visitors by month&quot;
+    &gt;
+      &lt;Bar value=&quot;desktop&quot; cornerRadii={4} class=&quot;fill-chart-1&quot; /&gt;
+      &lt;Bar value=&quot;mobile&quot; cornerRadii={4} class=&quot;fill-chart-2&quot; /&gt;
+    &lt;/ChartContainer&gt;
+  );
+}</code></pre><h2>Props e eventos</h2><div lang="en"><h3>ChartTooltipContent</h3><p>shadcn's ChartTooltipContent: the label and a row per series.</p><div class="table"><table><thead><tr><th>Prop</th><th>Type: TSX, Rust</th><th>Default</th><th>What it is</th></tr></thead><tbody><tr><td><code>label</code></td><td><code>string | null</code><br><code>Option&lt;SharedString&gt;</code></td><td></td><td>What the rows are about (the month).</td></tr><tr><td><code>items</code></td><td><code>ChartTooltipItem[]</code><br><code>Vec&lt;ChartTooltipItem&gt;</code></td><td></td><td>The rows: each series' name, value and color.</td></tr><tr><td><code>indicator</code></td><td><code>"dot" | "line" | "dashed"</code><br><code>ChartTooltipIndicator</code></td><td><code>"dot"</code></td><td><code>dot</code> (the default), <code>line</code> or <code>dashed</code>.</td></tr><tr><td><code>hideLabel</code></td><td><code>boolean</code><br><code>bool</code></td><td><code>false</code></td><td>No label.</td></tr><tr><td><code>hideIndicator</code></td><td><code>boolean</code><br><code>bool</code></td><td><code>false</code></td><td>No indicators.</td></tr></tbody></table></div><h3>ChartLegendContent</h3><p>shadcn's ChartLegendContent: a swatch and the label of each series.</p><div class="table"><table><thead><tr><th>Prop</th><th>Type: TSX, Rust</th><th>Default</th><th>What it is</th></tr></thead><tbody><tr><td><code>items</code></td><td><code>ChartConfigItem[]</code><br><code>Vec&lt;ChartConfigItem&gt;</code></td><td></td><td>The series; none: its chart's.</td></tr><tr><td><code>verticalAlign</code></td><td><code>"top" | "bottom"</code><br><code>ChartLegendAlign</code></td><td><code>"bottom"</code></td><td>Over (<code>top</code>) or under (<code>bottom</code>, the default) the chart: which side its padding is on.</td></tr></tbody></table></div><h3>ChartContainer</h3><p>shadcn's ChartContainer: a chart of its <code>config</code>'s series, with shadcn's grid, axis, tooltip and legend.</p><div class="table"><table><thead><tr><th>Prop</th><th>Type: TSX, Rust</th><th>Default</th><th>What it is</th></tr></thead><tbody><tr><td><code>config</code></td><td><code>ChartConfigItem[]</code><br><code>Vec&lt;ChartConfigItem&gt;</code></td><td></td><td>The series (shadcn's <code>config</code>).</td></tr><tr><td><code>data</code></td><td><code>T[]</code><br><code>Rows</code></td><td></td><td>The rows (recharts' <code>data</code>): a column per series' <code>key</code>.</td></tr><tr><td><code>labels</code></td><td><code>string[]</code><br><code>Vec&lt;SharedString&gt;</code></td><td></td><td>What each row is (the month): the tooltip's label.</td></tr><tr><td><code>xAxisLabels</code></td><td><code>string[] | null</code><br><code>Option&lt;Vec&lt;SharedString&gt;&gt;</code></td><td></td><td>The x axis' texts, one per row (<code>tickFormatter</code>'s); none: no axis.</td></tr><tr><td><code>xScale</code></td><td><code>Scale | null</code><br><code>Option&lt;Scale&gt;</code></td><td></td><td>How the x axis places rows (a band per row for bars).</td></tr><tr><td><code>yScale</code></td><td><code>Scale | null</code><br><code>Option&lt;Scale&gt;</code></td><td></td><td>How the y axis places values.</td></tr><tr><td><code>grid</code></td><td><code>number[]</code><br><code>Vec&lt;f64&gt;</code></td><td></td><td>The grid's lines along the y axis (<code>CartesianGrid vertical={false}</code>).</td></tr><tr><td><code>tooltip</code></td><td><code>boolean</code><br><code>bool</code></td><td><code>true</code></td><td>The tooltip, beside the pointer (default true).</td></tr><tr><td><code>tooltipIndicator</code></td><td><code>"dot" | "line" | "dashed"</code><br><code>ChartTooltipIndicator</code></td><td><code>"dot"</code></td><td>The tooltip's indicator.</td></tr><tr><td><code>tooltipHideLabel</code></td><td><code>boolean</code><br><code>bool</code></td><td><code>false</code></td><td>The tooltip has no label.</td></tr><tr><td><code>cursor</code></td><td><code>boolean</code><br><code>bool</code></td><td><code>true</code></td><td>The tooltip's cursor: a band over the row's bars, a line at its point (default true; recharts' <code>cursor</code>).</td></tr><tr><td><code>legend</code></td><td><code>boolean</code><br><code>bool</code></td><td><code>false</code></td><td>The legend under the chart.</td></tr><tr><td><code>marginX</code></td><td><code>number</code><br><code>Points</code></td><td><code>5</code></td><td>The chart's margin left and right (recharts' <code>margin</code>, default 5).</td></tr><tr><td><code>accessibilityLabel</code></td><td><code>string | null</code><br><code>Option&lt;SharedString&gt;</code></td><td></td><td>What screen readers say of the chart.</td></tr><tr><td><code>children</code></td><td><code>JSX.Element</code><br><code>.child(..)</code></td><td></td><td>The marks: <code>chart_bar</code>, <code>chart_area</code>, <code>chart_line</code> or any of <code>nsh_base::plot</code>'s.</td></tr></tbody></table></div><div class="table"><table><thead><tr><th>Event</th><th>Type: TSX, Rust</th><th>When</th></tr></thead><tbody><tr><td><code>onHoverChange</code></td><td><code>(e: { index: number | null }) =&gt; void</code><br><code>.on_hover_change(|index: &amp;Option&lt;u32&gt;| ..)</code></td><td>The pointer came over another row, or left (<code>None</code>).</td></tr></tbody></table></div></div><h2>Onde o NSH difere</h2><ul lang="en"><li>`ChartContainer` is recharts&#x27; chart too: it holds the rows, the scales, the grid (`&lt;CartesianGrid vertical={false} /&gt;`), the x axis (`&lt;XAxis tickLine={false} axisLine={false} tickMargin={10} /&gt;`), the tooltip (`&lt;ChartTooltip content={&lt;ChartTooltipContent /&gt;} /&gt;`) and the legend (`&lt;ChartLegend content={&lt;ChartLegendContent /&gt;} /&gt;`) as props; its children are the marks. It is a column (`flex-col`), the legend under the plot, as recharts lays its legend out inside the chart&#x27;s box.</li><li>Its descendant selectors (`[&amp;_.recharts-cartesian-axis-tick_text]:fill-muted-foreground`, `[&amp;_.recharts-cartesian-grid_line[stroke=&#x27;#ccc&#x27;]]:stroke-border/50`, `[&amp;_.recharts-rectangle.recharts-tooltip-cursor]:fill-muted`, `[&amp;_.recharts-curve.recharts-tooltip-cursor]:stroke-border`, `[&amp;_.recharts-dot[stroke=&#x27;#fff&#x27;]]:stroke-transparent`) are the classes of those parts: the axis labels&#x27; `text-muted-foreground`, the grid&#x27;s `stroke-border/50`, the cursor&#x27;s `bg-muted` (a band) or `bg-border` (a line), the hover dot without a ring.</li><li>`ChartConfig`&#x27;s CSS variables (`--color-desktop`) are the series&#x27; `color`: a theme color (`chart-1`) or a hex color (`#2563eb`), which the parts name in their classes (`bg-chart-1`, `bg-[#2563eb]`).</li><li>recharts&#x27; margins (5 points, the x axis 30 high, the legend&#x27;s height) are the plot&#x27;s margins.</li><li>A band&#x27;s cursor (`fill-muted` behind the bars) is a view of the container&#x27;s under the marks: `nsh_base`&#x27;s cross line is drawn over them. A point&#x27;s cursor is the cross line.</li><li>The tooltip goes beside the pointer, 10 points from it, as recharts&#x27; does.</li></ul></div></div></main>
+</div>
+<footer>
+  <div class="container">
+    <span>nsh-shadcn 0.1.9 on <a href="https://nsh.dev">NSH</a> 0.11.1 · MIT · Componentes baseados no <a href="https://ui.shadcn.com">shadcn/ui</a>, sem afiliação com ele.</span>
+    <span><a href="https://github.com/caoxing9/nsh-shadcn">Código-fonte no GitHub</a> · <a href="https://crates.io/crates/nsh-shadcn">crates.io</a></span>
+  </div>
+</footer>
+<div class="cmdk" id="cmdk" hidden>
+  <div class="cmdk-backdrop" id="cmdk-backdrop"></div>
+  <div class="cmdk-panel" role="dialog" aria-modal="true" aria-label="Buscar componentes">
+    <div class="cmdk-input"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><input id="cmdk-q" placeholder="Buscar componentes…" autocomplete="off" spellcheck="false"><kbd>Esc</kbd></div>
+    <div class="cmdk-list" id="cmdk-list" role="listbox"></div>
+    <div class="cmdk-foot"><span><kbd>↑</kbd><kbd>↓</kbd> mover</span><span><kbd>↵</kbd> abrir</span></div>
+  </div>
+</div>
+</body>
+</html>

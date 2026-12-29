@@ -1,0 +1,98 @@
+<p>In dieser Anleitung bauen Sie eine native App in Rust mit den Komponenten von shadcn/ui, fügen eine Seite hinzu, testen
+sie und paketieren die App. Die App enthält weder WebView noch JavaScript: <a href="https://nsh.dev">NSH</a> zeichnet die
+Komponenten mit den Views der jeweiligen Plattform.</p>
+<p>Sie brauchen <a href="https://rustup.rs">Rust</a> und die <a href="https://nsh.dev/docs/installation">NSH CLI</a>.</p>
+<h2 id="die-app-starten">Die App starten</h2>
+<pre data-lang="sh"><code>curl -fsSL https://caoxing9.github.io/nsh-shadcn/new.sh | sh -s my-app
+cd my-app &amp;&amp; nsh run</code></pre>
+<p>Es öffnet sich ein Fenster mit einer Sidebar, einer Seite mit Karten, einer Aufgabenliste und Einstellungen, die das
+Theme ändern. Während Sie den Code bearbeiten, wird die App neu gebaut. Damit arbeiten Sie am häufigsten:</p>
+<div class="table"><table><thead><tr><th>Wo</th><th>Was</th></tr></thead><tbody><tr><td><code>src/lib.rs</code></td><td>Das Fenster, die Sidebar und die Seiten, die sie anzeigt</td></tr><tr><td><code>src/pages/</code></td><td>Eine Datei pro Seite</td></tr><tr><td><code>src/settings.rs</code></td><td>Hell und Dunkel, die Farbe des Themes, über Neustarts hinweg gespeichert</td></tr><tr><td><code>tests/</code></td><td>UI-Tests</td></tr></tbody></table></div>
+<h2 id="eine-seite-hinzufügen">Eine Seite hinzufügen</h2>
+<p>Die Seite verwaltet Notizen: Ein Button öffnet einen Dialog, und Save fügt den eingegebenen Text hinzu. Schreiben Sie
+sie in <code>src/pages/notes.rs</code>:</p>
+<pre data-lang="rust"><code>use nsh_core::prelude::*;
+use nsh_shadcn::{self as ui, IconName};
+
+pub fn page(notes: Signal&lt;Vec&lt;SharedString&gt;&gt;) -&gt; View {
+    let open = signal(false);
+    let draft = signal(SharedString::default());
+    let save = move || {
+        notes.update(|notes| notes.push(draft.get_untracked()));
+        draft.set(SharedString::default());
+        open.set(false);
+        ui::toast("Note saved").show();
+    };
+    view()
+        .app_class("gap-4")
+        .child(
+            view().app_class("flex-row").child(
+                ui::button("New note").icon(Some(IconName::Plus)).on_press(move || open.set(true)),
+            ),
+        )
+        .child(each(notes, |note| note.clone(), |note, _| {
+            ui::card().child(ui::card_content().child(text(move || note.get()).app_class("text-sm")))
+        }))
+        .child(
+            ui::dialog()
+                .open(move || Some(open.get()))
+                .on_open_change(move |now: &amp;bool| open.set(*now))
+                .child(
+                    ui::dialog_content()
+                        .child(ui::dialog_header().child(ui::dialog_title("New note")))
+                        .child(
+                            ui::textarea()
+                                .placeholder(Some("What do you want to remember?".into()))
+                                .accessibility_label(Some("Note".into()))
+                                .value(move || Some(draft.get()))
+                                .on_change(move |value: &amp;SharedString| draft.set(value.clone())),
+                        )
+                        .child(ui::dialog_footer().child(
+                            ui::button("Save").disabled(move || draft.with(|d| d.trim().is_empty())).on_press(save),
+                        )),
+                ),
+        )
+}</code></pre>
+<p>Wenn Sie shadcn/ui kennen, kennen Sie auch das hier: <code>DialogContent</code>, <code>DialogHeader</code> und <code>DialogFooter</code> heißen
+<code>dialog_content()</code>, <code>dialog_header()</code> und <code>dialog_footer()</code>, eine Prop ist ein Setter, und <code>className</code> ist
+<code>.app_class("..")</code>. Der State liegt in Signalen; eine Closure, die ein Signal liest, folgt ihm.</p>
+<p>Machen Sie die Seite nun in der App bekannt. In <code>src/pages/mod.rs</code>:</p>
+<pre data-lang="rust"><code>pub mod notes;</code></pre>
+<p>In <code>src/lib.rs</code> bekommt <code>Page</code> eine Variante, und der Compiler nennt jedes <code>match</code>, das dafür eine Zeile braucht:</p>
+<pre data-lang="rust"><code>enum Page { Home, Tasks, Notes, Settings }
+
+const ALL: [Page; 4] = [Page::Home, Page::Tasks, Page::Notes, Page::Settings];
+
+Page::Notes =&gt; "Notes",
+Page::Notes =&gt; IconName::File,
+Page::Notes =&gt; pages::notes::page(notes).into_element(),</code></pre>
+<p>Die Notizen liegen in <code>App</code>, neben den Aufgaben, und bleiben deshalb beim Seitenwechsel erhalten:</p>
+<pre data-lang="rust"><code>let notes = signal(Vec::new());</code></pre>
+<h2 id="testen">Testen</h2>
+<p>Ein UI-Test klickt und tippt wie ein Benutzer. In <code>tests/notes.test.tsx</code>:</p>
+<pre data-lang="tsx"><code>import { open, test } from "nsh/test";
+
+test("a saved note shows on the page", async () =&gt; {
+  const ui = await open("..", { width: 1024, height: 720 });
+  await ui.press("role:button[Notes]");
+  await ui.press("role:button[New note]");
+  await ui.type("label:Note", "Buy milk");
+  await ui.press("role:button[Save]");
+  await ui.waitFor("text:Buy milk");
+});</code></pre>
+<p><code>nsh test</code> führt ihn aus, ohne ein Fenster zu öffnen. <code>nsh test --target macos</code> (oder <code>windows</code>, <code>linux</code>) führt ihn in
+den Views der Plattform aus.</p>
+<h2 id="das-aussehen-anpassen">Das Aussehen anpassen</h2>
+<p><code>ThemeConfig</code> nimmt die Basisfarben, Akzent-Themes und Radien von shadcn entgegen und ändert alle Komponenten auf einmal:</p>
+<pre data-lang="rust"><code>use nsh_shadcn::theme::{BaseColor, Radius, ThemeColor, ThemeConfig};
+
+ThemeConfig::new(BaseColor::Zinc).color(ThemeColor::Blue).radius(Radius::Large).apply();</code></pre>
+<p>Ein Theme, das Sie aus dem Theme-Editor von shadcn oder aus tweakcn exportieren, funktioniert unverändert:
+<code>nsh_shadcn::theme::apply_css(include_str!("theme.css"))</code>.</p>
+<p>Eine einzelne Komponente ändern Sie mit Klassen. Sie stehen hinter den eigenen Klassen der Komponente und haben deshalb
+Vorrang:</p>
+<pre data-lang="rust"><code>ui::button("Upgrade").app_class("rounded-full bg-blue-600 px-6 hover:bg-blue-700")</code></pre>
+<h2 id="paketieren">Paketieren</h2>
+<pre data-lang="sh"><code>nsh package --target macos   # or windows, linux, web, ios, android</code></pre>
+<h2 id="wie-es-weitergeht">Wie es weitergeht</h2>
+<ul><li><a href="components/">Alle Komponenten</a>, live ausführbar, mit Rust- und TSX-Code</li><li><a href="guides/ai-chat-app/">Eine KI-Chat-App</a>, die die Antwort eines Modells streamt</li><li><a href="blog/shadcn-ui-in-rust/">Die anderen Wege zum Look von shadcn/ui in Rust</a> und wann welcher passt</li></ul>

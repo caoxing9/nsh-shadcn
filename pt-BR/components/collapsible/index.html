@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<base href="../../">
+<title>Collapsible: shadcn/ui Collapsible em Rust para apps nativos · nsh-shadcn</title>
+<meta name="description" content="Um componente interativo que expande e recolhe um painel. O Collapsible do shadcn/ui em Rust com NSH, com as classes e variantes do shadcn, desenhado com views nativas no macOS, iOS, Android, Windows, Linux e na web.">
+<link rel="canonical" href="https://caoxing9.github.io/nsh-shadcn/pt-BR/components/collapsible/">
+<link rel="alternate" hreflang="en" href="https://caoxing9.github.io/nsh-shadcn/components/collapsible/">
+<link rel="alternate" hreflang="zh-CN" href="https://caoxing9.github.io/nsh-shadcn/zh-CN/components/collapsible/">
+<link rel="alternate" hreflang="ja" href="https://caoxing9.github.io/nsh-shadcn/ja/components/collapsible/">
+<link rel="alternate" hreflang="ko" href="https://caoxing9.github.io/nsh-shadcn/ko/components/collapsible/">
+<link rel="alternate" hreflang="ru" href="https://caoxing9.github.io/nsh-shadcn/ru/components/collapsible/">
+<link rel="alternate" hreflang="de" href="https://caoxing9.github.io/nsh-shadcn/de/components/collapsible/">
+<link rel="alternate" hreflang="fr" href="https://caoxing9.github.io/nsh-shadcn/fr/components/collapsible/">
+<link rel="alternate" hreflang="es" href="https://caoxing9.github.io/nsh-shadcn/es/components/collapsible/">
+<link rel="alternate" hreflang="pt-BR" href="https://caoxing9.github.io/nsh-shadcn/pt-BR/components/collapsible/">
+<link rel="alternate" hreflang="x-default" href="https://caoxing9.github.io/nsh-shadcn/components/collapsible/">
+<meta name="google-site-verification" content="IzGLW4eCwQ5q7MOkgwIXWCkoSwIvsZJQ42Gne-7BWeU">
+<meta name="msvalidate.01" content="462C260276890F8F309F82670EE64FF9">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="nsh-shadcn">
+<meta property="og:url" content="https://caoxing9.github.io/nsh-shadcn/pt-BR/components/collapsible/">
+<meta property="og:title" content="Collapsible: shadcn/ui Collapsible em Rust para apps nativos · nsh-shadcn">
+<meta property="og:description" content="Um componente interativo que expande e recolhe um painel. O Collapsible do shadcn/ui em Rust com NSH, com as classes e variantes do shadcn, desenhado com views nativas no macOS, iOS, Android, Windows, Linux e na web.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Collapsible: shadcn/ui Collapsible em Rust para apps nativos · nsh-shadcn">
+<meta name="twitter:description" content="Um componente interativo que expande e recolhe um painel. O Collapsible do shadcn/ui em Rust com NSH, com as classes e variantes do shadcn, desenhado com views nativas no macOS, iOS, Android, Windows, Linux e na web.">
+<link rel="alternate" type="text/plain" title="llms.txt" href="https://caoxing9.github.io/nsh-shadcn/llms.txt">
+<link rel="alternate" type="text/markdown" title="This page as Markdown" href="https://caoxing9.github.io/nsh-shadcn/components/collapsible.md">
+<meta property="og:image" content="https://caoxing9.github.io/nsh-shadcn/thumbs/collapsible-light.webp">
+<meta name="twitter:image" content="https://caoxing9.github.io/nsh-shadcn/thumbs/collapsible-light.webp">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "Collapsible: shadcn/ui Collapsible em Rust para apps nativos · nsh-shadcn", "description": "Um componente interativo que expande e recolhe um painel. O Collapsible do shadcn/ui em Rust com NSH, com as classes e variantes do shadcn, desenhado com views nativas no macOS, iOS, Android, Windows, Linux e na web.", "url": "https://caoxing9.github.io/nsh-shadcn/pt-BR/components/collapsible/", "about": "Collapsible", "inLanguage": "pt-BR", "isPartOf": {"@type": "WebSite", "name": "nsh-shadcn", "url": "https://caoxing9.github.io/nsh-shadcn/pt-BR/"}, "codeRepository": "https://github.com/caoxing9/nsh-shadcn"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Docs", "item": "https://caoxing9.github.io/nsh-shadcn/pt-BR/"}, {"@type": "ListItem", "position": 2, "name": "Componentes", "item": "https://caoxing9.github.io/nsh-shadcn/pt-BR/components/"}, {"@type": "ListItem", "position": 3, "name": "Collapsible", "item": "https://caoxing9.github.io/nsh-shadcn/pt-BR/components/collapsible/"}]}]}</script>
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script>
+(function () {
+  var saved = localStorage.getItem("docs:theme");
+  var dark = saved ? saved === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+  if (dark) document.documentElement.classList.add("dark");
+})();
+</script>
+<link rel="stylesheet" href="../page.css?v=16f4dbb85c43">
+<script defer blocking="render" src="locale.js?v=16f4dbb85c43"></script>
+<script defer blocking="render" src="../page.js?v=16f4dbb85c43"></script>
+</head>
+<body>
+<header class="site-header">
+  <div class="container header-inner">
+    <button class="icon-btn menu-btn" id="menu" aria-label="Abrir o menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+    <a class="logo" href="./"><svg viewBox="0 0 24 24" fill="currentColor"><path fill-rule="evenodd" d="M8 2h8a6 6 0 0 1 6 6v8a6 6 0 0 1-6 6H8a6 6 0 0 1-6-6V8a6 6 0 0 1 6-6ZM14.866 5.866a1.25 1.25 0 0 1 1.768 1.768l-9 9a1.25 1.25 0 0 1-1.768-1.768ZM16.366 11.866a1.25 1.25 0 0 1 1.768 1.768l-4.5 4.5a1.25 1.25 0 0 1-1.768-1.768Z"/></svg><span>nsh-shadcn</span></a>
+    <a class="version" href="https://github.com/caoxing9/nsh-shadcn/releases/tag/v0.1.9" title="nsh-shadcn 0.1.9 on NSH 0.11.1">v0.1.9</a>
+    <nav class="top-nav" aria-label="Site">
+      <a href="./" data-nav="docs">Docs</a>
+      <a href="components/" data-nav="components">Componentes</a>
+      <a href="blocks/" data-nav="blocks">Blocos</a>
+      <a href="blog/" data-nav="blog">Blog</a>
+      <a href="https://github.com/caoxing9/nsh-shadcn/releases">Changelog</a>
+    </nav>
+    <div class="spacer"></div>
+    <button class="search-btn" id="open-search" aria-label="Buscar componentes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><span>Buscar componentes…</span><kbd>⌘K</kbd></button>
+    <span class="header-divider"></span>
+    <span class="star-buddy"><a class="btn star-btn" href="https://github.com/caoxing9/nsh-shadcn" data-star aria-label="Dar uma estrela ao nsh-shadcn no GitHub"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 0-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.2.5-2.3 1.3-3.1-.2-.4-.6-1.6 0-3.2 0 0 1-.3 3.4 1.2a11.5 11.5 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.7 1.6.2 2.9.1 3.2.8.8 1.3 1.9 1.3 3.2 0 4.6-2.8 5.6-5.5 5.9.5.4.9 1.1.9 2.2v3.3c0 .3.1.7.8.6A12 12 0 0 0 12 .3"/></svg><span>Star</span><span class="star-count" id="star-count" hidden></span></a></span>
+    <span class="header-divider"></span>
+    <details class="languages">
+      <summary class="icon-btn" aria-label="Idioma"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 8 6 6M4 14l6-6 2-3M2 5h12M7 2h1M22 22l-5-10-5 10M14 18h6"/></svg></summary>
+      <nav aria-label="Idioma"><a href="https://caoxing9.github.io/nsh-shadcn/components/collapsible/" data-path="" lang="en" hreflang="en">English<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></a><a href="https://caoxing9.github.io/nsh-shadcn/zh-CN/components/collapsible/" data-path="zh-CN/" lang="zh-CN" hreflang="zh-CN">简体中文<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></a><a href="https://caoxing9.github.io/nsh-shadcn/ja/components/collapsible/" data-path="ja/" lang="ja" hreflang="ja">日本語<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></a><a href="https://caoxing9.github.io/nsh-shadcn/ko/components/collapsible/" data-path="ko/" lang="ko" hreflang="ko">한국어<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></a><a href="https://caoxing9.github.io/nsh-shadcn/ru/components/collapsible/" data-path="ru/" lang="ru" hreflang="ru">Русский<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></a><a href="https://caoxing9.github.io/nsh-shadcn/de/components/collapsible/" data-path="de/" lang="de" hreflang="de">Deutsch<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></a><a href="https://caoxing9.github.io/nsh-shadcn/fr/components/collapsible/" data-path="fr/" lang="fr" hreflang="fr">Français<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></a><a href="https://caoxing9.github.io/nsh-shadcn/es/components/collapsible/" data-path="es/" lang="es" hreflang="es">Español<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></a><a href="https://caoxing9.github.io/nsh-shadcn/pt-BR/components/collapsible/" data-path="pt-BR/" lang="pt-BR" hreflang="pt-BR" aria-current="true">Português (Brasil)<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></a></nav>
+    </details>
+    <button class="icon-btn" id="theme" aria-label="Alternar o tema"><span class="sun-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M6.3 17.7l-1.4 1.4M19.1 4.9l-1.4 1.4"/></svg></span><span class="moon-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></span></button>
+  </div>
+</header>
+<div class="container layout">
+  <aside class="sidebar" id="sidebar" aria-label="Componentes"><h4>Primeiros passos</h4><a href="./">Introdução</a><a href="components/">Todos os componentes</a><a href="blocks/">Blocos</a><a href="compare/">Comparação com o shadcn/ui</a><a href="blog/">Blog</a><h4>Guias</h4><a href="guides/rust-desktop-app/">Crie um app desktop em Rust com shadcn/ui</a><a href="guides/ai-chat-app/">Crie um app nativo de chat com IA</a><h4>Ações</h4><a href="components/button/">Button</a><h4>Básicos</h4><a href="components/badge/">Badge</a><a href="components/card/">Card</a><a href="components/separator/">Separator</a><a href="components/label/">Label</a><a href="components/kbd/">Kbd</a><a href="components/skeleton/">Skeleton</a><a href="components/spinner/">Spinner</a><a href="components/alert/">Alert</a><a href="components/avatar/">Avatar</a><a href="components/aspect-ratio/">Aspect Ratio</a><a href="components/empty/">Empty</a><a href="components/item/">Item</a><a href="components/breadcrumb/">Breadcrumb</a><a href="components/pagination/">Pagination</a><a href="components/progress/">Progress</a><a href="components/table/">Table</a><a href="components/data-table/">Data Table</a><a href="components/typography/">Typography</a><h4>Formulários</h4><a href="components/input/">Input</a><a href="components/textarea/">Textarea</a><a href="components/checkbox/">Checkbox</a><a href="components/radio-group/">Radio Group</a><a href="components/switch/">Switch</a><a href="components/slider/">Slider</a><a href="components/toggle/">Toggle</a><a href="components/toggle-group/">Toggle Group</a><a href="components/button-group/">Button Group</a><a href="components/native-select/">Native Select</a><a href="components/input-otp/">Input OTP</a><a href="components/input-group/">Input Group</a><a href="components/field/">Field</a><h4>Overlays</h4><a href="components/dialog/">Dialog</a><a href="components/alert-dialog/">Alert Dialog</a><a href="components/sheet/">Sheet</a><a href="components/drawer/">Drawer</a><a href="components/popover/">Popover</a><a href="components/hover-card/">Hover Card</a><a href="components/tooltip/">Tooltip</a><a href="components/sonner/">Sonner</a><h4>Menus</h4><a href="components/dropdown-menu/">Dropdown Menu</a><a href="components/context-menu/">Context Menu</a><a href="components/menubar/">Menubar</a><a href="components/select/">Select</a><a href="components/combobox/">Combobox</a><a href="components/command/">Command</a><a href="components/navigation-menu/">Navigation Menu</a><h4>Layout</h4><a href="components/tabs/">Tabs</a><a href="components/accordion/">Accordion</a><a href="components/collapsible/">Collapsible</a><a href="components/scroll-area/">Scroll Area</a><a href="components/resizable/">Resizable</a><a href="components/sidebar/">Sidebar</a><a href="components/carousel/">Carousel</a><a href="components/calendar/">Calendar</a><a href="components/date-picker/">Date Picker</a><a href="components/chart/">Chart</a><h4>Chat</h4><a href="components/message/">Message</a><a href="components/message-scroller/">Message Scroller</a><a href="components/bubble/">Bubble</a><a href="components/attachment/">Attachment</a><a href="components/marker/">Marker</a><a href="components/trace/">Trace</a><a href="components/code-block/">Code Block</a><a href="components/markdown/">Markdown</a><a href="components/questionnaire/">Questionnaire</a><a href="components/direction/">Direction</a></aside>
+  <div class="scrim" id="scrim"></div>
+  <main id="main"><div class="page"><div class="content"><p><a href="components/">Componentes</a> / Layout</p><h1>Collapsible</h1><p class="lead">Um componente interativo que expande e recolhe um painel. O Collapsible do shadcn/ui em Rust com NSH, com as classes e variantes do shadcn, desenhado com views nativas no macOS, iOS, Android, Windows, Linux e na web.</p><p><a href="https://github.com/caoxing9/nsh-shadcn/blob/main/src/ui/layout/collapsible.rs">Código-fonte</a> · <a href="https://ui.shadcn.com/docs/components/collapsible">Docs do shadcn/ui</a> · <a href="../components/collapsible.md">Markdown</a></p><h2>Instalação</h2><pre><code>cargo add nsh-shadcn</code></pre><h2>Rust</h2><pre><code>fn collapsible_page() -&gt; View {
+    let open = signal(false);
+    view().items_start().child(
+        ui::collapsible()
+            .open(move || Some(open.get()))
+            .on_open_change(move |next: &amp;bool| open.set(*next))
+            .app_class(Some(&quot;flex w-[350px] flex-col gap-2&quot;.into()))
+            .child(
+                div(&quot;flex items-center justify-between gap-4 px-4&quot;)
+                    .child(span(&quot;@peduarte starred 3 repositories&quot;, &quot;text-sm font-semibold&quot;))
+                    .child(
+                        ui::collapsible_trigger()
+                            .variant(Some(ui::ButtonVariant::Ghost))
+                            .size(ui::ButtonSize::Icon)
+                            .icon(Some(ui::IconName::ChevronsUpDown))
+                            .accessibility_label(Some(&quot;Toggle&quot;.into()))
+                            .app_class(Some(&quot;size-8&quot;.into())),
+                    ),
+            )
+            .child(repo(&quot;@radix-ui/primitives&quot;))
+            .child(
+                ui::collapsible_content()
+                    .content_class(Some(&quot;flex flex-col gap-2&quot;.into()))
+                    .child(repo(&quot;@radix-ui/colors&quot;))
+                    .child(repo(&quot;@stitches/react&quot;)),
+            ),
+    )
+}</code></pre><h2>TSX</h2><pre><code>import { signal, Text, View } from &quot;nsh&quot;;
+import { Collapsible, CollapsibleContent, CollapsibleTrigger } from &quot;nsh-shadcn&quot;;
+
+export function CollapsibleExample() {
+  const open = signal(true);
+  return (
+    &lt;Collapsible open={open()} onOpenChange={(e) =&gt; open.set(e.open)} class=&quot;w-[350px] gap-2&quot;&gt;
+      &lt;View class=&quot;flex-row items-center justify-between px-4&quot;&gt;
+        &lt;Text class=&quot;text-sm font-semibold&quot;&gt;Starred repositories&lt;/Text&gt;
+        &lt;CollapsibleTrigger icon=&quot;chevrons-up-down&quot; variant=&quot;ghost&quot; size=&quot;icon&quot; accessibilityLabel=&quot;Toggle&quot; /&gt;
+      &lt;/View&gt;
+      &lt;CollapsibleContent&gt;
+        &lt;Text class=&quot;rounded-md border border-border px-4 py-2 font-mono text-sm&quot;&gt;@radix-ui/colors&lt;/Text&gt;
+      &lt;/CollapsibleContent&gt;
+    &lt;/Collapsible&gt;
+  );
+}</code></pre><h2>Props e eventos</h2><div lang="en"><h3>Collapsible</h3><p>shadcn's Collapsible: content its trigger shows and hides.</p><div class="table"><table><thead><tr><th>Prop</th><th>Type: TSX, Rust</th><th>Default</th><th>What it is</th></tr></thead><tbody><tr><td><code>open</code></td><td><code>boolean | null</code><br><code>Option&lt;bool&gt;</code></td><td></td><td>Open, held by the app; without it the collapsible keeps its own, from <code>defaultOpen</code>.</td></tr><tr><td><code>defaultOpen</code></td><td><code>boolean</code><br><code>bool</code></td><td><code>false</code></td><td>Open at first, while <code>open</code> is not set.</td></tr><tr><td><code>disabled</code></td><td><code>boolean</code><br><code>bool</code></td><td><code>false</code></td><td>The trigger takes no presses.</td></tr><tr><td><code>children</code></td><td><code>JSX.Element</code><br><code>.child(..)</code></td><td></td><td>The <code>CollapsibleTrigger</code>, the <code>CollapsibleContent</code> and what shows either way.</td></tr></tbody></table></div><div class="table"><table><thead><tr><th>Event</th><th>Type: TSX, Rust</th><th>When</th></tr></thead><tbody><tr><td><code>onOpenChange</code></td><td><code>(e: { open: boolean }) =&gt; void</code><br><code>.on_open_change(|open: &amp;bool| ..)</code></td><td>The trigger was pressed: whether it is open now.</td></tr></tbody></table></div><h3>CollapsibleTrigger</h3><p>shadcn's CollapsibleTrigger: a press opens or closes its collapsible.</p><div class="table"><table><thead><tr><th>Prop</th><th>Type: TSX, Rust</th><th>Default</th><th>What it is</th></tr></thead><tbody><tr><td><code>variant</code></td><td><code>"default" | "destructive" | "outline" | "secondary" | "ghost" | "link" | null</code><br><code>Option&lt;ButtonVariant&gt;</code></td><td></td><td>A button's look (<code>Button</code>'s <code>variant</code>); none: the app's classes.</td></tr><tr><td><code>size</code></td><td><code>"default" | "xs" | "sm" | "lg" | "icon" | "icon-xs" | "icon-sm" | "icon-lg"</code><br><code>ButtonSize</code></td><td><code>"default"</code></td><td>The button's size, with a <code>variant</code>.</td></tr><tr><td><code>icon</code></td><td><code>IconName | string (an image URI)</code><br><code>IconSource</code></td><td></td><td>An icon before the label.</td></tr><tr><td><code>label</code></td><td><code>string | null</code><br><code>Option&lt;SharedString&gt;</code></td><td></td><td>Its text.</td></tr><tr><td><code>accessibilityLabel</code></td><td><code>string | null</code><br><code>Option&lt;SharedString&gt;</code></td><td></td><td>What screen readers say, when there is no label (shadcn's <code>sr-only</code> text).</td></tr><tr><td><code>children</code></td><td><code>JSX.Element</code><br><code>.child(..)</code></td><td></td><td>Content after the label.</td></tr></tbody></table></div><h3>CollapsibleContent</h3><p>shadcn's CollapsibleContent: in the tree while its collapsible is open.</p><div class="table"><table><thead><tr><th>Prop</th><th>Type: TSX, Rust</th><th>Default</th><th>What it is</th></tr></thead><tbody><tr><td><code>contentClass</code></td><td><code>string | null</code><br><code>Option&lt;SharedString&gt;</code></td><td></td><td>The classes of the view the content is laid out in (shadcn's <code>className</code> of <code>CollapsibleContent</code>).</td></tr><tr><td><code>children</code></td><td><code>JSX.Element</code><br><code>.child(..)</code></td><td></td><td>What shows while open.</td></tr></tbody></table></div></div><h2>Onde o NSH difere</h2><ul lang="en"><li>`CollapsibleTrigger asChild` around a `Button` is the trigger with a button&#x27;s look: its `variant`, `size`, `icon` and `label` are `Button`&#x27;s (`button.tsx`&#x27;s classes); without a `variant` it has no look of its own. NSH gives a press to the innermost view that takes presses, so a trigger cannot wrap a button that presses itself.</li><li>Radix hides the closed content (`hidden`); here it is out of the layout while closed, so a `gap` around it leaves no room.</li><li>`nsh_base`&#x27;s `Collapsible` places the content in a view of its own: shadcn&#x27;s `className` of `CollapsibleContent`, which lays the content out, is the `content_class` prop (the element&#x27;s own classes style the region around it).</li></ul></div></div></main>
+</div>
+<footer>
+  <div class="container">
+    <span>nsh-shadcn 0.1.9 on <a href="https://nsh.dev">NSH</a> 0.11.1 · MIT · Componentes baseados no <a href="https://ui.shadcn.com">shadcn/ui</a>, sem afiliação com ele.</span>
+    <span><a href="https://github.com/caoxing9/nsh-shadcn">Código-fonte no GitHub</a> · <a href="https://crates.io/crates/nsh-shadcn">crates.io</a></span>
+  </div>
+</footer>
+<div class="cmdk" id="cmdk" hidden>
+  <div class="cmdk-backdrop" id="cmdk-backdrop"></div>
+  <div class="cmdk-panel" role="dialog" aria-modal="true" aria-label="Buscar componentes">
+    <div class="cmdk-input"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><input id="cmdk-q" placeholder="Buscar componentes…" autocomplete="off" spellcheck="false"><kbd>Esc</kbd></div>
+    <div class="cmdk-list" id="cmdk-list" role="listbox"></div>
+    <div class="cmdk-foot"><span><kbd>↑</kbd><kbd>↓</kbd> mover</span><span><kbd>↵</kbd> abrir</span></div>
+  </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<base href="../../">
+<title>Attachment : Attachment de shadcn/ui en Rust pour applications natives · nsh-shadcn</title>
+<meta name="description" content="Affiche un fichier ou une image en pièce jointe, avec média, métadonnées, état d’envoi et actions. Le composant Attachment de shadcn/ui en Rust sur NSH, avec les classes et les variantes de shadcn, dessiné avec des vues natives sur macOS, iOS, Android, Windows, Linux et le web.">
+<link rel="canonical" href="https://caoxing9.github.io/nsh-shadcn/fr/components/attachment/">
+<link rel="alternate" hreflang="en" href="https://caoxing9.github.io/nsh-shadcn/components/attachment/">
+<link rel="alternate" hreflang="zh-CN" href="https://caoxing9.github.io/nsh-shadcn/zh-CN/components/attachment/">
+<link rel="alternate" hreflang="ja" href="https://caoxing9.github.io/nsh-shadcn/ja/components/attachment/">
+<link rel="alternate" hreflang="ko" href="https://caoxing9.github.io/nsh-shadcn/ko/components/attachment/">
+<link rel="alternate" hreflang="ru" href="https://caoxing9.github.io/nsh-shadcn/ru/components/attachment/">
+<link rel="alternate" hreflang="de" href="https://caoxing9.github.io/nsh-shadcn/de/components/attachment/">
+<link rel="alternate" hreflang="fr" href="https://caoxing9.github.io/nsh-shadcn/fr/components/attachment/">
+<link rel="alternate" hreflang="es" href="https://caoxing9.github.io/nsh-shadcn/es/components/attachment/">
+<link rel="alternate" hreflang="pt-BR" href="https://caoxing9.github.io/nsh-shadcn/pt-BR/components/attachment/">
+<link rel="alternate" hreflang="x-default" href="https://caoxing9.github.io/nsh-shadcn/components/attachment/">
+<meta name="google-site-verification" content="IzGLW4eCwQ5q7MOkgwIXWCkoSwIvsZJQ42Gne-7BWeU">
+<meta name="msvalidate.01" content="462C260276890F8F309F82670EE64FF9">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="nsh-shadcn">
+<meta property="og:url" content="https://caoxing9.github.io/nsh-shadcn/fr/components/attachment/">
+<meta property="og:title" content="Attachment : Attachment de shadcn/ui en Rust pour applications natives · nsh-shadcn">
+<meta property="og:description" content="Affiche un fichier ou une image en pièce jointe, avec média, métadonnées, état d’envoi et actions. Le composant Attachment de shadcn/ui en Rust sur NSH, avec les classes et les variantes de shadcn, dessiné avec des vues natives sur macOS, iOS, Android, Windows, Linux et le web.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Attachment : Attachment de shadcn/ui en Rust pour applications natives · nsh-shadcn">
+<meta name="twitter:description" content="Affiche un fichier ou une image en pièce jointe, avec média, métadonnées, état d’envoi et actions. Le composant Attachment de shadcn/ui en Rust sur NSH, avec les classes et les variantes de shadcn, dessiné avec des vues natives sur macOS, iOS, Android, Windows, Linux et le web.">
+<link rel="alternate" type="text/plain" title="llms.txt" href="https://caoxing9.github.io/nsh-shadcn/llms.txt">
+<link rel="alternate" type="text/markdown" title="This page as Markdown" href="https://caoxing9.github.io/nsh-shadcn/components/attachment.md">
+<meta property="og:image" content="https://caoxing9.github.io/nsh-shadcn/thumbs/attachment-light.webp">
+<meta name="twitter:image" content="https://caoxing9.github.io/nsh-shadcn/thumbs/attachment-light.webp">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "Attachment : Attachment de shadcn/ui en Rust pour applications natives · nsh-shadcn", "description": "Affiche un fichier ou une image en pièce jointe, avec média, métadonnées, état d’envoi et actions. Le composant Attachment de shadcn/ui en Rust sur NSH, avec les classes et les variantes de shadcn, dessiné avec des vues natives sur macOS, iOS, Android, Windows, Linux et le web.", "url": "https://caoxing9.github.io/nsh-shadcn/fr/components/attachment/", "about": "Attachment", "inLanguage": "fr", "isPartOf": {"@type": "WebSite", "name": "nsh-shadcn", "url": "https://caoxing9.github.io/nsh-shadcn/fr/"}, "codeRepository": "https://github.com/caoxing9/nsh-shadcn"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Docs", "item": "https://caoxing9.github.io/nsh-shadcn/fr/"}, {"@type": "ListItem", "position": 2, "name": "Composants", "item": "https://caoxing9.github.io/nsh-shadcn/fr/components/"}, {"@type": "ListItem", "position": 3, "name": "Attachment", "item": "https://caoxing9.github.io/nsh-shadcn/fr/components/attachment/"}]}]}</script>
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script>
+(function () {
+  var saved = localStorage.getItem("docs:theme");
+  var dark = saved ? saved === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+  if (dark) document.documentElement.classList.add("dark");
+})();
+</script>
+<link rel="stylesheet" href="../page.css?v=5b1a59b6e881">
+<script defer blocking="render" src="locale.js?v=5b1a59b6e881"></script>
+<script defer blocking="render" src="../page.js?v=5b1a59b6e881"></script>
+</head>
+<body>
+<header class="site-header">
+  <div class="container header-inner">
+    <button class="icon-btn menu-btn" id="menu" aria-label="Ouvrir le menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+    <a class="logo" href="./"><svg viewBox="0 0 24 24" fill="currentColor"><path fill-rule="evenodd" d="M8 2h8a6 6 0 0 1 6 6v8a6 6 0 0 1-6 6H8a6 6 0 0 1-6-6V8a6 6 0 0 1 6-6ZM14.866 5.866a1.25 1.25 0 0 1 1.768 1.768l-9 9a1.25 1.25 0 0 1-1.768-1.768ZM16.366 11.866a1.25 1.25 0 0 1 1.768 1.768l-4.5 4.5a1.25 1.25 0 0 1-1.768-1.768Z"/></svg><span>nsh-shadcn</span></a>
+    <a class="version" href="https://github.com/caoxing9/nsh-shadcn/releases/tag/v0.1.9" title="nsh-shadcn 0.1.9 on NSH 0.11.1">v0.1.9</a>
+    <nav class="top-nav" aria-label="Site">
+      <a href="./" data-nav="docs">Docs</a>
+      <a href="components/" data-nav="components">Composants</a>
+      <a href="blocks/" data-nav="blocks">Blocs</a>
+      <a href="blog/" data-nav="blog">Blog</a>
+      <a href="https://github.com/caoxing9/nsh-shadcn/releases">Changelog</a>
+    </nav>
+    <div class="spacer"></div>
+    <button class="search-btn" id="open-search" aria-label="Rechercher des composants"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><span>Rechercher un composant…</span><kbd>⌘K</kbd></button>
+    <span class="header-divider"></span>
+    <span class="star-buddy"><a class="btn star-btn" href="https://github.com/caoxing9/nsh-shadcn" data-star aria-label="Mettre une étoile à nsh-shadcn sur GitHub"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 0-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.2.5-2.3 1.3-3.1-.2-.4-.6-1.6 0-3.2 0 0 1-.3 3.4 1.2a11.5 11.5 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.7 1.6.2 2.9.1 3.2.8.8 1.3 1.9 1.3 3.2 0 4.6-2.8 5.6-5.5 5.9.5.4.9 1.1.9 2.2v3.3c0 .3.1.7.8.6A12 12 0 0 0 12 .3"/></svg><span>Star</span><span class="star-count" id="star-count" hidden></span></a></span>
+    <span class="header-divider"></span>
+    <details class="languages">
+      <summary class="icon-btn" aria-label="Langue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 8 6 6M4 14l6-6 2-3M2 5h12M7 2h1M22 22l-5-10-5 10M14 18h6"/></svg></summary>
+      <nav aria-label="Langue"><a href="https://caoxing9.github.io/nsh-shadcn/components/attachment/" data-path="" lang="en" hreflang="en">English<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></a><a href="https://caoxing9.github.io/nsh-shadcn/zh-CN/components/attachment/" data-path="zh-CN/" lang="zh-CN" hreflang="zh-CN">简体中文<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></a><a href="https://caoxing9.github.io/nsh-shadcn/ja/components/attachment/" data-path="ja/" lang="ja" hreflang="ja">日本語<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></a><a href="https://caoxing9.github.io/nsh-shadcn/ko/components/attachment/" data-path="ko/" lang="ko" hreflang="ko">한국어<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></a><a href="https://caoxing9.github.io/nsh-shadcn/ru/components/attachment/" data-path="ru/" lang="ru" hreflang="ru">Русский<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></a><a href="https://caoxing9.github.io/nsh-shadcn/de/components/attachment/" data-path="de/" lang="de" hreflang="de">Deutsch<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></a><a href="https://caoxing9.github.io/nsh-shadcn/fr/components/attachment/" data-path="fr/" lang="fr" hreflang="fr" aria-current="true">Français<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></a><a href="https://caoxing9.github.io/nsh-shadcn/es/components/attachment/" data-path="es/" lang="es" hreflang="es">Español<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></a><a href="https://caoxing9.github.io/nsh-shadcn/pt-BR/components/attachment/" data-path="pt-BR/" lang="pt-BR" hreflang="pt-BR">Português (Brasil)<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></a></nav>
+    </details>
+    <button class="icon-btn" id="theme" aria-label="Changer de thème"><span class="sun-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M6.3 17.7l-1.4 1.4M19.1 4.9l-1.4 1.4"/></svg></span><span class="moon-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></span></button>
+  </div>
+</header>
+<div class="container layout">
+  <aside class="sidebar" id="sidebar" aria-label="Composants"><h4>Premiers pas</h4><a href="./">Introduction</a><a href="components/">Tous les composants</a><a href="blocks/">Blocs</a><a href="compare/">Comparé à shadcn/ui</a><a href="blog/">Blog</a><h4>Guides</h4><a href="guides/rust-desktop-app/">Créer une application de bureau Rust avec shadcn/ui</a><a href="guides/ai-chat-app/">Créer une application de chat IA native</a><h4>Actions</h4><a href="components/button/">Button</a><h4>Bases</h4><a href="components/badge/">Badge</a><a href="components/card/">Card</a><a href="components/separator/">Separator</a><a href="components/label/">Label</a><a href="components/kbd/">Kbd</a><a href="components/skeleton/">Skeleton</a><a href="components/spinner/">Spinner</a><a href="components/alert/">Alert</a><a href="components/avatar/">Avatar</a><a href="components/aspect-ratio/">Aspect Ratio</a><a href="components/empty/">Empty</a><a href="components/item/">Item</a><a href="components/breadcrumb/">Breadcrumb</a><a href="components/pagination/">Pagination</a><a href="components/progress/">Progress</a><a href="components/table/">Table</a><a href="components/data-table/">Data Table</a><a href="components/typography/">Typography</a><h4>Formulaires</h4><a href="components/input/">Input</a><a href="components/textarea/">Textarea</a><a href="components/checkbox/">Checkbox</a><a href="components/radio-group/">Radio Group</a><a href="components/switch/">Switch</a><a href="components/slider/">Slider</a><a href="components/toggle/">Toggle</a><a href="components/toggle-group/">Toggle Group</a><a href="components/button-group/">Button Group</a><a href="components/native-select/">Native Select</a><a href="components/input-otp/">Input OTP</a><a href="components/input-group/">Input Group</a><a href="components/field/">Field</a><h4>Superpositions</h4><a href="components/dialog/">Dialog</a><a href="components/alert-dialog/">Alert Dialog</a><a href="components/sheet/">Sheet</a><a href="components/drawer/">Drawer</a><a href="components/popover/">Popover</a><a href="components/hover-card/">Hover Card</a><a href="components/tooltip/">Tooltip</a><a href="components/sonner/">Sonner</a><h4>Menus</h4><a href="components/dropdown-menu/">Dropdown Menu</a><a href="components/context-menu/">Context Menu</a><a href="components/menubar/">Menubar</a><a href="components/select/">Select</a><a href="components/combobox/">Combobox</a><a href="components/command/">Command</a><a href="components/navigation-menu/">Navigation Menu</a><h4>Mise en page</h4><a href="components/tabs/">Tabs</a><a href="components/accordion/">Accordion</a><a href="components/collapsible/">Collapsible</a><a href="components/scroll-area/">Scroll Area</a><a href="components/resizable/">Resizable</a><a href="components/sidebar/">Sidebar</a><a href="components/carousel/">Carousel</a><a href="components/calendar/">Calendar</a><a href="components/date-picker/">Date Picker</a><a href="components/chart/">Chart</a><h4>Chat</h4><a href="components/message/">Message</a><a href="components/message-scroller/">Message Scroller</a><a href="components/bubble/">Bubble</a><a href="components/attachment/">Attachment</a><a href="components/marker/">Marker</a><a href="components/trace/">Trace</a><a href="components/code-block/">Code Block</a><a href="components/markdown/">Markdown</a><a href="components/questionnaire/">Questionnaire</a><a href="components/direction/">Direction</a></aside>
+  <div class="scrim" id="scrim"></div>
+  <main id="main"><div class="page"><div class="content"><p><a href="components/">Composants</a> / Chat</p><h1>Attachment</h1><p class="lead">Affiche un fichier ou une image en pièce jointe, avec média, métadonnées, état d’envoi et actions. Le composant Attachment de shadcn/ui en Rust sur NSH, avec les classes et les variantes de shadcn, dessiné avec des vues natives sur macOS, iOS, Android, Windows, Linux et le web.</p><p><a href="https://github.com/caoxing9/nsh-shadcn/blob/main/src/ui/chat/attachment.rs">Source</a> · <a href="https://ui.shadcn.com/docs/components/attachment">Docs shadcn/ui</a> · <a href="../components/attachment.md">Markdown</a></p><h2>Installation</h2><pre><code>cargo add nsh-shadcn</code></pre><h2>Rust</h2><pre><code>fn attachment() -&gt; View {
+    let state = |state: ui::AttachmentState, icon: IconName, title: &amp;&#x27;static str, description: &amp;&#x27;static str| {
+        ui::attachment()
+            .state(state)
+            .app_class(Some(SharedString::from(&quot;w-full&quot;)))
+            .child(ui::attachment_media().icon(Some(icon)))
+            .child(
+                ui::attachment_content()
+                    .child(ui::attachment_title(title))
+                    .child(ui::attachment_description(description)),
+            )
+    };
+    let remove = |name: &amp;&#x27;static str| ui::attachment_action(IconName::X, format!(&quot;Remove {name}&quot;));
+    let states = column(8.0)
+        .child(
+            state(ui::AttachmentState::Idle, IconName::Clock, &quot;selected-file.pdf&quot;, &quot;Ready to upload&quot;)
+                .child(ui::attachment_actions().child(remove(&quot;selected-file.pdf&quot;))),
+        )
+        .child(
+            state(ui::AttachmentState::Uploading, IconName::LoaderCircle, &quot;design-system.zip&quot;, &quot;Uploading · 64%&quot;)
+                .child(ui::attachment_actions().child(ui::attachment_action(IconName::X, &quot;Cancel upload&quot;))),
+        )
+        .child(
+            state(ui::AttachmentState::Processing, IconName::FileText, &quot;market-research.pdf&quot;, &quot;Processing document&quot;)
+                .child(ui::attachment_actions().child(remove(&quot;market-research.pdf&quot;))),
+        )
+        .child(
+            state(ui::AttachmentState::Error, IconName::FileWarning, &quot;financial-model.xlsx&quot;, &quot;Upload failed. Try again.&quot;)
+                .child(
+                    ui::attachment_actions()
+                        .child(ui::attachment_action(IconName::RefreshCw, &quot;Retry upload&quot;))
+                        .child(remove(&quot;financial-model.xlsx&quot;)),
+                ),
+        )
+        .child(
+            state(ui::AttachmentState::Done, IconName::Check, &quot;uploaded-report.pdf&quot;, &quot;Uploaded · 1.8 MB&quot;)
+                .child(ui::attachment_actions().child(remove(&quot;uploaded-report.pdf&quot;))),
+        );
+    let tile = |name: &amp;&#x27;static str, meta: &amp;&#x27;static str| {
+        ui::attachment()
+            .vertical()
+            .child(
+                ui::attachment_media()
+                    .variant(ui::AttachmentMediaVariant::Image)
+                    .src(Some(PHOTO.into()))
+                    .alt(Some(name.into())),
+            )
+            .child(
+                ui::attachment_content()
+                    .child(ui::attachment_title(name))
+                    .child(ui::attachment_description(meta)),
+            )
+    };
+    let demo = column(12.0)
+        .child(
+            ui::attachment_group()
+                .child(tile(&quot;workspace.png&quot;, &quot;PNG · 820 KB&quot;))
+                .child(tile(&quot;desk-reference.jpg&quot;, &quot;JPG · 1.1 MB&quot;))
+                .child(tile(&quot;office-reference.jpg&quot;, &quot;JPG · 940 KB&quot;)),
+        )
+        .child(
+            ui::attachment()
+                .app_class(Some(SharedString::from(&quot;w-full&quot;)))
+                .child(ui::attachment_media().icon(Some(IconName::FileCode)))
+                .child(
+                    ui::attachment_content()
+                        .child(ui::attachment_title(&quot;message-renderer.tsx&quot;))
+                        .child(ui::attachment_description(&quot;TypeScript · 12 KB&quot;)),
+                )
+                .child(ui::attachment_actions().child(remove(&quot;message-renderer.tsx&quot;))),
+        )
+        .child(
+            ui::attachment()
+                .sm()
+                .app_class(Some(SharedString::from(&quot;w-full&quot;)))
+                .child(ui::attachment_media().icon(Some(IconName::FileText)))
+                .child(
+                    ui::attachment_content()
+                        .child(ui::attachment_title(&quot;Small attachment&quot;))
+                        .child(ui::attachment_description(&quot;PDF · 2.4 MB&quot;)),
+                ),
+        )
+        .child(
+            ui::attachment()
+                .xs()
+                .app_class(Some(SharedString::from(&quot;w-full&quot;)))
+                .child(ui::attachment_media().icon(Some(IconName::FileText)))
+                .child(ui::attachment_content().child(ui::attachment_title(&quot;Extra small attachment&quot;))),
+        );
+    columns(states, demo)
+}</code></pre><h2>TSX</h2><pre><code>import {
+  Attachment,
+  AttachmentAction,
+  AttachmentActions,
+  AttachmentContent,
+  AttachmentDescription,
+  AttachmentGroup,
+  AttachmentMedia,
+  AttachmentTitle,
+} from &quot;nsh-shadcn&quot;;
+
+export function AttachmentExample() {
+  return (
+    &lt;AttachmentGroup&gt;
+      &lt;Attachment state=&quot;uploading&quot;&gt;
+        &lt;AttachmentMedia icon=&quot;file-text&quot; /&gt;
+        &lt;AttachmentContent&gt;
+          &lt;AttachmentTitle text=&quot;report.pdf&quot; /&gt;
+          &lt;AttachmentDescription text=&quot;Uploading · 64%&quot; /&gt;
+        &lt;/AttachmentContent&gt;
+        &lt;AttachmentActions&gt;
+          &lt;AttachmentAction icon=&quot;x&quot; accessibilityLabel=&quot;Cancel the upload&quot; /&gt;
+        &lt;/AttachmentActions&gt;
+      &lt;/Attachment&gt;
+    &lt;/AttachmentGroup&gt;
+  );
+}</code></pre><h2>Props et événements</h2><div lang="en"><h3>Attachment</h3><p>A file in a message or a composer: its icon or image, its name and details, its actions.</p><div class="table"><table><thead><tr><th>Prop</th><th>Type: TSX, Rust</th><th>Default</th><th>What it is</th></tr></thead><tbody><tr><td><code>state</code></td><td><code>"idle" | "uploading" | "processing" | "error" | "done"</code><br><code>AttachmentState</code></td><td><code>"done"</code></td><td><code>idle</code>, <code>uploading</code>, <code>processing</code>, <code>error</code> or <code>done</code>.</td></tr><tr><td><code>size</code></td><td><code>"default" | "sm" | "xs"</code><br><code>AttachmentSize</code></td><td><code>"default"</code></td><td><code>default</code>, <code>sm</code> or <code>xs</code>.</td></tr><tr><td><code>orientation</code></td><td><code>"horizontal" | "vertical"</code><br><code>AttachmentOrientation</code></td><td><code>"horizontal"</code></td><td><code>horizontal</code> or <code>vertical</code>.</td></tr><tr><td><code>children</code></td><td><code>JSX.Element</code><br><code>.child(..)</code></td><td></td><td>Its <code>AttachmentMedia</code>, <code>AttachmentContent</code>, <code>AttachmentActions</code> and <code>AttachmentTrigger</code>.</td></tr></tbody></table></div><h3>AttachmentMedia</h3><p>The file's icon or a preview of its image, in a square.</p><div class="table"><table><thead><tr><th>Prop</th><th>Type: TSX, Rust</th><th>Default</th><th>What it is</th></tr></thead><tbody><tr><td><code>variant</code></td><td><code>"icon" | "image"</code><br><code>AttachmentMediaVariant</code></td><td><code>"icon"</code></td><td><code>icon</code> or <code>image</code>.</td></tr><tr><td><code>icon</code></td><td><code>IconName | string (an image URI)</code><br><code>IconSource</code></td><td></td><td>An icon (the file's kind).</td></tr><tr><td><code>src</code></td><td><code>string | null</code><br><code>Option&lt;SharedString&gt;</code></td><td></td><td>The image of an <code>image</code> media: a URL, a <code>data:</code> URI.</td></tr><tr><td><code>alt</code></td><td><code>string | null</code><br><code>Option&lt;SharedString&gt;</code></td><td></td><td>What screen readers say for the image.</td></tr><tr><td><code>children</code></td><td><code>JSX.Element</code><br><code>.child(..)</code></td><td></td><td>Another glyph in place of <code>icon</code> (a spinner).</td></tr></tbody></table></div><h3>AttachmentContent</h3><p>The file's name and details.</p><div class="table"><table><thead><tr><th>Prop</th><th>Type: TSX, Rust</th><th>Default</th><th>What it is</th></tr></thead><tbody><tr><td><code>children</code></td><td><code>JSX.Element</code><br><code>.child(..)</code></td><td></td><td>An <code>AttachmentTitle</code> and an <code>AttachmentDescription</code>.</td></tr></tbody></table></div><h3>AttachmentTitle</h3><p>The file's name, on one line, cut with an ellipsis.</p><div class="table"><table><thead><tr><th>Prop</th><th>Type: TSX, Rust</th><th>Default</th><th>What it is</th></tr></thead><tbody><tr><td><code>text</code> (required)</td><td><code>string</code><br><code>SharedString</code></td><td></td><td>The file's name.</td></tr></tbody></table></div><h3>AttachmentDescription</h3><p>The file's details, muted, on one line.</p><div class="table"><table><thead><tr><th>Prop</th><th>Type: TSX, Rust</th><th>Default</th><th>What it is</th></tr></thead><tbody><tr><td><code>text</code> (required)</td><td><code>string</code><br><code>SharedString</code></td><td></td><td>Its kind and size, or how its upload goes.</td></tr></tbody></table></div><h3>AttachmentActions</h3><p>The attachment's buttons, at its end (over the corner of a tile), above its trigger.</p><div class="table"><table><thead><tr><th>Prop</th><th>Type: TSX, Rust</th><th>Default</th><th>What it is</th></tr></thead><tbody><tr><td><code>children</code></td><td><code>JSX.Element</code><br><code>.child(..)</code></td><td></td><td><code>AttachmentAction</code>s.</td></tr></tbody></table></div><h3>AttachmentAction</h3><p>An icon button of the attachment: remove, cancel, retry, download.</p><div class="table"><table><thead><tr><th>Prop</th><th>Type: TSX, Rust</th><th>Default</th><th>What it is</th></tr></thead><tbody><tr><td><code>icon</code></td><td><code>IconName | string (an image URI)</code><br><code>IconSource</code></td><td></td><td>Its icon.</td></tr><tr><td><code>accessibilityLabel</code></td><td><code>string | null</code><br><code>Option&lt;SharedString&gt;</code></td><td></td><td>What it does, which screen readers say: "Remove report.pdf".</td></tr><tr><td><code>variant</code></td><td><code>"default" | "destructive" | "outline" | "secondary" | "ghost" | "link"</code><br><code>ButtonVariant</code></td><td><code>"ghost"</code></td><td>A <code>crate::Button</code> variant; shadcn's default is <code>ghost</code>.</td></tr><tr><td><code>size</code></td><td><code>"default" | "xs" | "sm" | "lg" | "icon" | "icon-xs" | "icon-sm" | "icon-lg"</code><br><code>ButtonSize</code></td><td><code>"icon-xs"</code></td><td>A <code>crate::Button</code> size; shadcn's default is <code>icon-xs</code>.</td></tr></tbody></table></div><div class="table"><table><thead><tr><th>Event</th><th>Type: TSX, Rust</th><th>When</th></tr></thead><tbody><tr><td><code>onPress</code></td><td><code>() =&gt; void</code><br><code>.on_press(|| ..)</code></td><td>It was pressed.</td></tr></tbody></table></div><h3>AttachmentTrigger</h3><p>The whole attachment as one button (open, preview), under its actions.</p><div class="table"><table><thead><tr><th>Prop</th><th>Type: TSX, Rust</th><th>Default</th><th>What it is</th></tr></thead><tbody><tr><td><code>accessibilityLabel</code></td><td><code>string | null</code><br><code>Option&lt;SharedString&gt;</code></td><td></td><td>What a press does, which screen readers say: "Open report.pdf".</td></tr></tbody></table></div><div class="table"><table><thead><tr><th>Event</th><th>Type: TSX, Rust</th><th>When</th></tr></thead><tbody><tr><td><code>onPress</code></td><td><code>() =&gt; void</code><br><code>.on_press(|| ..)</code></td><td>It was pressed.</td></tr></tbody></table></div><h3>AttachmentGroup</h3><p>Attachments side by side, scrolling sideways when they do not fit.</p><div class="table"><table><thead><tr><th>Prop</th><th>Type: TSX, Rust</th><th>Default</th><th>What it is</th></tr></thead><tbody><tr><td><code>children</code></td><td><code>JSX.Element</code><br><code>.child(..)</code></td><td></td><td>The <code>Attachment</code>s, side by side.</td></tr></tbody></table></div></div><h2>Différences avec NSH</h2><ul lang="en"><li>`data-[state=…]:…`, `group-data-[state|size|orientation=…]/attachment:…` are `data-state-…:…` and `group-data-state-…/attachment:…` (NSH has the boolean `data-*` form only): an attachment projects `state-&lt;state&gt;`, `size-&lt;size&gt;` and `orientation-&lt;orientation&gt;`.</li><li>`has-data-[slot=attachment-content]:…`, `has-data-[slot=attachment-media]:…` and `has-[&gt;a,&gt;button]:…` are `data-has-content:…`, `data-has-media:…` and `data-has-trigger:…`: NSH has no `has-*` variants, so the [`AttachmentContent`], [`AttachmentMedia`] and [`AttachmentTrigger`] inside tell their attachment, which projects those.</li><li>`border` is `border border-border` (NSH has no global border color).</li><li>The content&#x27;s `flex-1` is `flex-auto`: NSH sizes a `w-fit` row from its children&#x27;s flex bases, so a `flex-1` content would add nothing to the attachment&#x27;s width and its title would be cut, where a browser fits the attachment to the whole title. In a full-width attachment both fill the room left the same.</li><li>A vertical attachment without content is `w-24` (96 points). In shadcn&#x27;s CSS the base&#x27;s `w-fit` comes after the orientation&#x27;s `w-24` (Tailwind orders the utilities of one property by name) and wins, so in a browser such a tile takes its image&#x27;s natural width (up to the container&#x27;s); NSH cannot size a `w-fit` box from a `w-full` image inside it (it collapses), so the later class, `w-24`, stays.</li><li>`[&amp;_svg…]:size-*` sizes the media&#x27;s `icon`; `*:[img]:…` its `src` image; `*:data-[slot=spinner]:size-6!` is left out (the spinner is the app&#x27;s child).</li><li>`shimmer` (the title while uploading and processing) has no NSH equivalent: NSH clips no background to text.</li><li>The group is a horizontal scroll view without a scroll bar (`overflow-x-auto scrollbar-none`); `snap-x snap-mandatory scroll-px-1` and `*:data-[slot=attachment]:snap-start` (snapping to each attachment), `scroll-fade-x` (a mask fading the edges) and `overscroll-x-contain` are left out.</li></ul></div></div></main>
+</div>
+<footer>
+  <div class="container">
+    <span>nsh-shadcn 0.1.9 on <a href="https://nsh.dev">NSH</a> 0.11.1 · MIT · Composants d’après <a href="https://ui.shadcn.com">shadcn/ui</a> ; projet non affilié.</span>
+    <span><a href="https://github.com/caoxing9/nsh-shadcn">Code source sur GitHub</a> · <a href="https://crates.io/crates/nsh-shadcn">crates.io</a></span>
+  </div>
+</footer>
+<div class="cmdk" id="cmdk" hidden>
+  <div class="cmdk-backdrop" id="cmdk-backdrop"></div>
+  <div class="cmdk-panel" role="dialog" aria-modal="true" aria-label="Rechercher des composants">
+    <div class="cmdk-input"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><input id="cmdk-q" placeholder="Rechercher un composant…" autocomplete="off" spellcheck="false"><kbd>Esc</kbd></div>
+    <div class="cmdk-list" id="cmdk-list" role="listbox"></div>
+    <div class="cmdk-foot"><span><kbd>↑</kbd><kbd>↓</kbd> naviguer</span><span><kbd>↵</kbd> ouvrir</span></div>
+  </div>
+</div>
+</body>
+</html>

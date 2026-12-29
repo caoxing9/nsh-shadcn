@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<base href="../../">
+<title>Toggle: shadcn/ui Toggle em Rust para apps nativos · nsh-shadcn</title>
+<meta name="description" content="Um botão de dois estados: ligado ou desligado. O Toggle do shadcn/ui em Rust com NSH, com as classes e variantes do shadcn, desenhado com views nativas no macOS, iOS, Android, Windows, Linux e na web.">
+<link rel="canonical" href="https://caoxing9.github.io/nsh-shadcn/pt-BR/components/toggle/">
+<link rel="alternate" hreflang="en" href="https://caoxing9.github.io/nsh-shadcn/components/toggle/">
+<link rel="alternate" hreflang="zh-CN" href="https://caoxing9.github.io/nsh-shadcn/zh-CN/components/toggle/">
+<link rel="alternate" hreflang="ja" href="https://caoxing9.github.io/nsh-shadcn/ja/components/toggle/">
+<link rel="alternate" hreflang="ko" href="https://caoxing9.github.io/nsh-shadcn/ko/components/toggle/">
+<link rel="alternate" hreflang="ru" href="https://caoxing9.github.io/nsh-shadcn/ru/components/toggle/">
+<link rel="alternate" hreflang="de" href="https://caoxing9.github.io/nsh-shadcn/de/components/toggle/">
+<link rel="alternate" hreflang="fr" href="https://caoxing9.github.io/nsh-shadcn/fr/components/toggle/">
+<link rel="alternate" hreflang="es" href="https://caoxing9.github.io/nsh-shadcn/es/components/toggle/">
+<link rel="alternate" hreflang="pt-BR" href="https://caoxing9.github.io/nsh-shadcn/pt-BR/components/toggle/">
+<link rel="alternate" hreflang="x-default" href="https://caoxing9.github.io/nsh-shadcn/components/toggle/">
+<meta name="google-site-verification" content="IzGLW4eCwQ5q7MOkgwIXWCkoSwIvsZJQ42Gne-7BWeU">
+<meta name="msvalidate.01" content="462C260276890F8F309F82670EE64FF9">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="nsh-shadcn">
+<meta property="og:url" content="https://caoxing9.github.io/nsh-shadcn/pt-BR/components/toggle/">
+<meta property="og:title" content="Toggle: shadcn/ui Toggle em Rust para apps nativos · nsh-shadcn">
+<meta property="og:description" content="Um botão de dois estados: ligado ou desligado. O Toggle do shadcn/ui em Rust com NSH, com as classes e variantes do shadcn, desenhado com views nativas no macOS, iOS, Android, Windows, Linux e na web.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Toggle: shadcn/ui Toggle em Rust para apps nativos · nsh-shadcn">
+<meta name="twitter:description" content="Um botão de dois estados: ligado ou desligado. O Toggle do shadcn/ui em Rust com NSH, com as classes e variantes do shadcn, desenhado com views nativas no macOS, iOS, Android, Windows, Linux e na web.">
+<link rel="alternate" type="text/plain" title="llms.txt" href="https://caoxing9.github.io/nsh-shadcn/llms.txt">
+<link rel="alternate" type="text/markdown" title="This page as Markdown" href="https://caoxing9.github.io/nsh-shadcn/components/toggle.md">
+<meta property="og:image" content="https://caoxing9.github.io/nsh-shadcn/thumbs/toggle-light.webp">
+<meta name="twitter:image" content="https://caoxing9.github.io/nsh-shadcn/thumbs/toggle-light.webp">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "Toggle: shadcn/ui Toggle em Rust para apps nativos · nsh-shadcn", "description": "Um botão de dois estados: ligado ou desligado. O Toggle do shadcn/ui em Rust com NSH, com as classes e variantes do shadcn, desenhado com views nativas no macOS, iOS, Android, Windows, Linux e na web.", "url": "https://caoxing9.github.io/nsh-shadcn/pt-BR/components/toggle/", "about": "Toggle", "inLanguage": "pt-BR", "isPartOf": {"@type": "WebSite", "name": "nsh-shadcn", "url": "https://caoxing9.github.io/nsh-shadcn/pt-BR/"}, "codeRepository": "https://github.com/caoxing9/nsh-shadcn"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Docs", "item": "https://caoxing9.github.io/nsh-shadcn/pt-BR/"}, {"@type": "ListItem", "position": 2, "name": "Componentes", "item": "https://caoxing9.github.io/nsh-shadcn/pt-BR/components/"}, {"@type": "ListItem", "position": 3, "name": "Toggle", "item": "https://caoxing9.github.io/nsh-shadcn/pt-BR/components/toggle/"}]}]}</script>
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script>
+(function () {
+  var saved = localStorage.getItem("docs:theme");
+  var dark = saved ? saved === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+  if (dark) document.documentElement.classList.add("dark");
+})();
+</script>
+<link rel="stylesheet" href="../page.css?v=16f4dbb85c43">
+<script defer blocking="render" src="locale.js?v=16f4dbb85c43"></script>
+<script defer blocking="render" src="../page.js?v=16f4dbb85c43"></script>
+</head>
+<body>
+<header class="site-header">
+  <div class="container header-inner">
+    <button class="icon-btn menu-btn" id="menu" aria-label="Abrir o menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+    <a class="logo" href="./"><svg viewBox="0 0 24 24" fill="currentColor"><path fill-rule="evenodd" d="M8 2h8a6 6 0 0 1 6 6v8a6 6 0 0 1-6 6H8a6 6 0 0 1-6-6V8a6 6 0 0 1 6-6ZM14.866 5.866a1.25 1.25 0 0 1 1.768 1.768l-9 9a1.25 1.25 0 0 1-1.768-1.768ZM16.366 11.866a1.25 1.25 0 0 1 1.768 1.768l-4.5 4.5a1.25 1.25 0 0 1-1.768-1.768Z"/></svg><span>nsh-shadcn</span></a>
+    <a class="version" href="https://github.com/caoxing9/nsh-shadcn/releases/tag/v0.1.9" title="nsh-shadcn 0.1.9 on NSH 0.11.1">v0.1.9</a>
+    <nav class="top-nav" aria-label="Site">
+      <a href="./" data-nav="docs">Docs</a>
+      <a href="components/" data-nav="components">Componentes</a>
+      <a href="blocks/" data-nav="blocks">Blocos</a>
+      <a href="blog/" data-nav="blog">Blog</a>
+      <a href="https://github.com/caoxing9/nsh-shadcn/releases">Changelog</a>
+    </nav>
+    <div class="spacer"></div>
+    <button class="search-btn" id="open-search" aria-label="Buscar componentes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><span>Buscar componentes…</span><kbd>⌘K</kbd></button>
+    <span class="header-divider"></span>
+    <span class="star-buddy"><a class="btn star-btn" href="https://github.com/caoxing9/nsh-shadcn" data-star aria-label="Dar uma estrela ao nsh-shadcn no GitHub"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 0-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.2.5-2.3 1.3-3.1-.2-.4-.6-1.6 0-3.2 0 0 1-.3 3.4 1.2a11.5 11.5 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.7 1.6.2 2.9.1 3.2.8.8 1.3 1.9 1.3 3.2 0 4.6-2.8 5.6-5.5 5.9.5.4.9 1.1.9 2.2v3.3c0 .3.1.7.8.6A12 12 0 0 0 12 .3"/></svg><span>Star</span><span class="star-count" id="star-count" hidden></span></a></span>
+    <span class="header-divider"></span>
+    <details class="languages">
+      <summary class="icon-btn" aria-label="Idioma"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 8 6 6M4 14l6-6 2-3M2 5h12M7 2h1M22 22l-5-10-5 10M14 18h6"/></svg></summary>
+      <nav aria-label="Idioma"><a href="https://caoxing9.github.io/nsh-shadcn/components/toggle/" data-path="" lang="en" hreflang="en">English<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></a><a href="https://caoxing9.github.io/nsh-shadcn/zh-CN/components/toggle/" data-path="zh-CN/" lang="zh-CN" hreflang="zh-CN">简体中文<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></a><a href="https://caoxing9.github.io/nsh-shadcn/ja/components/toggle/" data-path="ja/" lang="ja" hreflang="ja">日本語<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></a><a href="https://caoxing9.github.io/nsh-shadcn/ko/components/toggle/" data-path="ko/" lang="ko" hreflang="ko">한국어<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></a><a href="https://caoxing9.github.io/nsh-shadcn/ru/components/toggle/" data-path="ru/" lang="ru" hreflang="ru">Русский<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></a><a href="https://caoxing9.github.io/nsh-shadcn/de/components/toggle/" data-path="de/" lang="de" hreflang="de">Deutsch<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></a><a href="https://caoxing9.github.io/nsh-shadcn/fr/components/toggle/" data-path="fr/" lang="fr" hreflang="fr">Français<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></a><a href="https://caoxing9.github.io/nsh-shadcn/es/components/toggle/" data-path="es/" lang="es" hreflang="es">Español<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></a><a href="https://caoxing9.github.io/nsh-shadcn/pt-BR/components/toggle/" data-path="pt-BR/" lang="pt-BR" hreflang="pt-BR" aria-current="true">Português (Brasil)<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></a></nav>
+    </details>
+    <button class="icon-btn" id="theme" aria-label="Alternar o tema"><span class="sun-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M6.3 17.7l-1.4 1.4M19.1 4.9l-1.4 1.4"/></svg></span><span class="moon-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></span></button>
+  </div>
+</header>
+<div class="container layout">
+  <aside class="sidebar" id="sidebar" aria-label="Componentes"><h4>Primeiros passos</h4><a href="./">Introdução</a><a href="components/">Todos os componentes</a><a href="blocks/">Blocos</a><a href="compare/">Comparação com o shadcn/ui</a><a href="blog/">Blog</a><h4>Guias</h4><a href="guides/rust-desktop-app/">Crie um app desktop em Rust com shadcn/ui</a><a href="guides/ai-chat-app/">Crie um app nativo de chat com IA</a><h4>Ações</h4><a href="components/button/">Button</a><h4>Básicos</h4><a href="components/badge/">Badge</a><a href="components/card/">Card</a><a href="components/separator/">Separator</a><a href="components/label/">Label</a><a href="components/kbd/">Kbd</a><a href="components/skeleton/">Skeleton</a><a href="components/spinner/">Spinner</a><a href="components/alert/">Alert</a><a href="components/avatar/">Avatar</a><a href="components/aspect-ratio/">Aspect Ratio</a><a href="components/empty/">Empty</a><a href="components/item/">Item</a><a href="components/breadcrumb/">Breadcrumb</a><a href="components/pagination/">Pagination</a><a href="components/progress/">Progress</a><a href="components/table/">Table</a><a href="components/data-table/">Data Table</a><a href="components/typography/">Typography</a><h4>Formulários</h4><a href="components/input/">Input</a><a href="components/textarea/">Textarea</a><a href="components/checkbox/">Checkbox</a><a href="components/radio-group/">Radio Group</a><a href="components/switch/">Switch</a><a href="components/slider/">Slider</a><a href="components/toggle/">Toggle</a><a href="components/toggle-group/">Toggle Group</a><a href="components/button-group/">Button Group</a><a href="components/native-select/">Native Select</a><a href="components/input-otp/">Input OTP</a><a href="components/input-group/">Input Group</a><a href="components/field/">Field</a><h4>Overlays</h4><a href="components/dialog/">Dialog</a><a href="components/alert-dialog/">Alert Dialog</a><a href="components/sheet/">Sheet</a><a href="components/drawer/">Drawer</a><a href="components/popover/">Popover</a><a href="components/hover-card/">Hover Card</a><a href="components/tooltip/">Tooltip</a><a href="components/sonner/">Sonner</a><h4>Menus</h4><a href="components/dropdown-menu/">Dropdown Menu</a><a href="components/context-menu/">Context Menu</a><a href="components/menubar/">Menubar</a><a href="components/select/">Select</a><a href="components/combobox/">Combobox</a><a href="components/command/">Command</a><a href="components/navigation-menu/">Navigation Menu</a><h4>Layout</h4><a href="components/tabs/">Tabs</a><a href="components/accordion/">Accordion</a><a href="components/collapsible/">Collapsible</a><a href="components/scroll-area/">Scroll Area</a><a href="components/resizable/">Resizable</a><a href="components/sidebar/">Sidebar</a><a href="components/carousel/">Carousel</a><a href="components/calendar/">Calendar</a><a href="components/date-picker/">Date Picker</a><a href="components/chart/">Chart</a><h4>Chat</h4><a href="components/message/">Message</a><a href="components/message-scroller/">Message Scroller</a><a href="components/bubble/">Bubble</a><a href="components/attachment/">Attachment</a><a href="components/marker/">Marker</a><a href="components/trace/">Trace</a><a href="components/code-block/">Code Block</a><a href="components/markdown/">Markdown</a><a href="components/questionnaire/">Questionnaire</a><a href="components/direction/">Direction</a></aside>
+  <div class="scrim" id="scrim"></div>
+  <main id="main"><div class="page"><div class="content"><p><a href="components/">Componentes</a> / Formulários</p><h1>Toggle</h1><p class="lead">Um botão de dois estados: ligado ou desligado. O Toggle do shadcn/ui em Rust com NSH, com as classes e variantes do shadcn, desenhado com views nativas no macOS, iOS, Android, Windows, Linux e na web.</p><p><a href="https://github.com/caoxing9/nsh-shadcn/blob/main/src/ui/forms/toggle.rs">Código-fonte</a> · <a href="https://ui.shadcn.com/docs/components/toggle">Docs do shadcn/ui</a> · <a href="../components/toggle.md">Markdown</a></p><h2>Instalação</h2><pre><code>cargo add nsh-shadcn</code></pre><h2>Rust</h2><pre><code>fn toggle() -&gt; View {
+    let bookmarked = signal(false);
+    columns(
+        column()
+            .child(section(
+                &quot;Demo&quot;,
+                div(&quot;flex flex-row&quot;).child(
+                    ui::toggle()
+                        .outline()
+                        .sm()
+                        .pressed(move || Some(bookmarked.get()))
+                        .on_pressed_change(move |on: &amp;bool| bookmarked.set(*on))
+                        .accessibility_label(some(&quot;Toggle bookmark&quot;))
+                        .app_class(some(&quot;aria-pressed:bg-transparent&quot;))
+                        .child(dynamic(move || {
+                            if bookmarked.get() {
+                                blue_bookmark()
+                            } else {
+                                ui::icon(IconName::Bookmark).into_element()
+                            }
+                        }))
+                        .child(text(&quot;Bookmark&quot;)),
+                ),
+            ))
+            .child(section(
+                &quot;Outline&quot;,
+                div(&quot;flex flex-row&quot;).child(
+                    ui::toggle()
+                        .outline()
+                        .icon(Some(IconName::Italic))
+                        .accessibility_label(some(&quot;Toggle italic&quot;)),
+                ),
+            ))
+            .child(section(
+                &quot;With text&quot;,
+                div(&quot;flex flex-row&quot;).child(
+                    ui::toggle()
+                        .icon(Some(IconName::Italic))
+                        .label(some(&quot;Italic&quot;))
+                        .accessibility_label(some(&quot;Toggle italic&quot;)),
+                ),
+            ))
+            .child(status(move || {
+                format!(
+                    &quot;Bookmarked: {}&quot;,
+                    if bookmarked.get() { &quot;yes&quot; } else { &quot;no&quot; }
+                )
+            })),
+        column()
+            .child(section(
+                &quot;Sizes&quot;,
+                div(&quot;flex flex-row items-center gap-2&quot;)
+                    .child(
+                        ui::toggle()
+                            .sm()
+                            .icon(Some(IconName::Italic))
+                            .accessibility_label(some(&quot;Small&quot;)),
+                    )
+                    .child(
+                        ui::toggle()
+                            .icon(Some(IconName::Italic))
+                            .accessibility_label(some(&quot;Default&quot;)),
+                    )
+                    .child(
+                        ui::toggle()
+                            .lg()
+                            .icon(Some(IconName::Italic))
+                            .accessibility_label(some(&quot;Large&quot;)),
+                    ),
+            ))
+            .child(section(
+                &quot;On&quot;,
+                div(&quot;flex flex-row items-center gap-2&quot;)
+                    .child(
+                        ui::toggle()
+                            .default_pressed(true)
+                            .icon(Some(IconName::Bold))
+                            .accessibility_label(some(&quot;Bold on&quot;)),
+                    )
+                    .child(
+                        ui::toggle()
+                            .outline()
+                            .default_pressed(true)
+                            .icon(Some(IconName::Bold))
+                            .accessibility_label(some(&quot;Bold on outline&quot;)),
+                    ),
+            ))
+            .child(section(
+                &quot;Disabled&quot;,
+                div(&quot;flex flex-row&quot;).child(
+                    ui::toggle()
+                        .disabled(true)
+                        .icon(Some(IconName::Underline))
+                        .accessibility_label(some(&quot;Toggle underline&quot;)),
+                ),
+            )),
+    )
+}</code></pre><h2>TSX</h2><pre><code>import { signal, View } from &quot;nsh&quot;;
+import { Toggle } from &quot;nsh-shadcn&quot;;
+
+export function ToggleExample() {
+  const bold = signal(false);
+  return (
+    &lt;View class=&quot;flex-row gap-2&quot;&gt;
+      &lt;Toggle icon=&quot;bold&quot; pressed={bold()} onPressedChange={(e) =&gt; bold.set(e.pressed)} accessibilityLabel=&quot;Bold&quot; /&gt;
+      &lt;Toggle icon=&quot;bookmark&quot; label=&quot;Bookmark&quot; variant=&quot;outline&quot; size=&quot;sm&quot; /&gt;
+    &lt;/View&gt;
+  );
+}</code></pre><h2>Props e eventos</h2><div lang="en"><h3>Toggle</h3><p>shadcn's Toggle: <code>&lt;Toggle aria-label="Toggle italic"&gt;&lt;Italic /&gt;&lt;/Toggle&gt;</code>.</p><div class="table"><table><thead><tr><th>Prop</th><th>Type: TSX, Rust</th><th>Default</th><th>What it is</th></tr></thead><tbody><tr><td><code>pressed</code></td><td><code>boolean | null</code><br><code>Option&lt;bool&gt;</code></td><td></td><td>On or off (controlled): the app keeps the value and sets the one <code>onPressedChange</code> asks for. Without it the toggle keeps its own, from <code>defaultPressed</code>.</td></tr><tr><td><code>defaultPressed</code></td><td><code>boolean</code><br><code>bool</code></td><td><code>false</code></td><td>On at first, while <code>pressed</code> is not set.</td></tr><tr><td><code>variant</code></td><td><code>"default" | "outline"</code><br><code>ToggleVariant</code></td><td><code>"default"</code></td><td><code>default</code> or <code>outline</code>.</td></tr><tr><td><code>size</code></td><td><code>"default" | "sm" | "lg"</code><br><code>ToggleSize</code></td><td><code>"default"</code></td><td><code>default</code>, <code>sm</code> or <code>lg</code>.</td></tr><tr><td><code>icon</code></td><td><code>IconName | string (an image URI)</code><br><code>IconSource</code></td><td></td><td>An icon before the label.</td></tr><tr><td><code>label</code></td><td><code>string | null</code><br><code>Option&lt;SharedString&gt;</code></td><td></td><td>The text on the toggle.</td></tr><tr><td><code>disabled</code></td><td><code>boolean</code><br><code>bool</code></td><td><code>false</code></td><td>No presses, half opacity.</td></tr><tr><td><code>invalid</code></td><td><code>boolean</code><br><code>bool</code></td><td><code>false</code></td><td>A destructive border and ring (shadcn's <code>aria-invalid</code>).</td></tr><tr><td><code>accessibilityLabel</code></td><td><code>string | null</code><br><code>Option&lt;SharedString&gt;</code></td><td></td><td>What screen readers say: what the toggle turns on (an icon toggle's name).</td></tr><tr><td><code>children</code></td><td><code>JSX.Element</code><br><code>.child(..)</code></td><td></td><td>Content after the label (an icon of the app's own).</td></tr></tbody></table></div><div class="table"><table><thead><tr><th>Event</th><th>Type: TSX, Rust</th><th>When</th></tr></thead><tbody><tr><td><code>onPressedChange</code></td><td><code>(e: { pressed: boolean }) =&gt; void</code><br><code>.on_pressed_change(|pressed: &amp;bool| ..)</code></td><td>It was pressed: the value it asks for (Radix's <code>onPressedChange</code>).</td></tr></tbody></table></div></div><h2>Onde o NSH difere</h2><ul lang="en"><li>`data-[state=on]:` is `aria-pressed:`, NSH&#x27;s variant of a toggle button that is on.</li><li>`[&amp;_svg]:…` (the icon&#x27;s size) is the `icon` prop&#x27;s `size-4`.</li><li>`transition-[color,box-shadow]` (unknown to NSH) is `transition`.</li><li>`aria-invalid:` is the `invalid` prop&#x27;s: its classes apply while it is set (`nsh_base`&#x27;s toggle reports no invalid state).</li><li>`border` is `border border-input` already in shadcn.</li></ul></div></div></main>
+</div>
+<footer>
+  <div class="container">
+    <span>nsh-shadcn 0.1.9 on <a href="https://nsh.dev">NSH</a> 0.11.1 · MIT · Componentes baseados no <a href="https://ui.shadcn.com">shadcn/ui</a>, sem afiliação com ele.</span>
+    <span><a href="https://github.com/caoxing9/nsh-shadcn">Código-fonte no GitHub</a> · <a href="https://crates.io/crates/nsh-shadcn">crates.io</a></span>
+  </div>
+</footer>
+<div class="cmdk" id="cmdk" hidden>
+  <div class="cmdk-backdrop" id="cmdk-backdrop"></div>
+  <div class="cmdk-panel" role="dialog" aria-modal="true" aria-label="Buscar componentes">
+    <div class="cmdk-input"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><input id="cmdk-q" placeholder="Buscar componentes…" autocomplete="off" spellcheck="false"><kbd>Esc</kbd></div>
+    <div class="cmdk-list" id="cmdk-list" role="listbox"></div>
+    <div class="cmdk-foot"><span><kbd>↑</kbd><kbd>↓</kbd> mover</span><span><kbd>↵</kbd> abrir</span></div>
+  </div>
+</div>
+</body>
+</html>

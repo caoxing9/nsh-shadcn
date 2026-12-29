@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<base href="../../">
+<title>Créer une application de chat IA native · nsh-shadcn</title>
+<meta name="description" content="Un client de chat pour ordinateur et mobile, basé sur les composants de chat de shadcn/ui : réponses en streaming rendues en Markdown, réflexions, appels d’outils, questions à l’utilisateur, tout serveur doté de l’API chat d’OpenAI.">
+<link rel="canonical" href="https://caoxing9.github.io/nsh-shadcn/fr/guides/ai-chat-app/">
+<link rel="alternate" hreflang="en" href="https://caoxing9.github.io/nsh-shadcn/guides/ai-chat-app/">
+<link rel="alternate" hreflang="zh-CN" href="https://caoxing9.github.io/nsh-shadcn/zh-CN/guides/ai-chat-app/">
+<link rel="alternate" hreflang="ja" href="https://caoxing9.github.io/nsh-shadcn/ja/guides/ai-chat-app/">
+<link rel="alternate" hreflang="ko" href="https://caoxing9.github.io/nsh-shadcn/ko/guides/ai-chat-app/">
+<link rel="alternate" hreflang="ru" href="https://caoxing9.github.io/nsh-shadcn/ru/guides/ai-chat-app/">
+<link rel="alternate" hreflang="de" href="https://caoxing9.github.io/nsh-shadcn/de/guides/ai-chat-app/">
+<link rel="alternate" hreflang="fr" href="https://caoxing9.github.io/nsh-shadcn/fr/guides/ai-chat-app/">
+<link rel="alternate" hreflang="es" href="https://caoxing9.github.io/nsh-shadcn/es/guides/ai-chat-app/">
+<link rel="alternate" hreflang="pt-BR" href="https://caoxing9.github.io/nsh-shadcn/pt-BR/guides/ai-chat-app/">
+<link rel="alternate" hreflang="x-default" href="https://caoxing9.github.io/nsh-shadcn/guides/ai-chat-app/">
+<meta name="google-site-verification" content="IzGLW4eCwQ5q7MOkgwIXWCkoSwIvsZJQ42Gne-7BWeU">
+<meta name="msvalidate.01" content="462C260276890F8F309F82670EE64FF9">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="nsh-shadcn">
+<meta property="og:url" content="https://caoxing9.github.io/nsh-shadcn/fr/guides/ai-chat-app/">
+<meta property="og:title" content="Créer une application de chat IA native · nsh-shadcn">
+<meta property="og:description" content="Un client de chat pour ordinateur et mobile, basé sur les composants de chat de shadcn/ui : réponses en streaming rendues en Markdown, réflexions, appels d’outils, questions à l’utilisateur, tout serveur doté de l’API chat d’OpenAI.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Créer une application de chat IA native · nsh-shadcn">
+<meta name="twitter:description" content="Un client de chat pour ordinateur et mobile, basé sur les composants de chat de shadcn/ui : réponses en streaming rendues en Markdown, réflexions, appels d’outils, questions à l’utilisateur, tout serveur doté de l’API chat d’OpenAI.">
+<link rel="alternate" type="text/plain" title="llms.txt" href="https://caoxing9.github.io/nsh-shadcn/llms.txt">
+<link rel="alternate" type="text/markdown" title="This page as Markdown" href="https://caoxing9.github.io/nsh-shadcn/guides/ai-chat-app.md">
+<meta property="og:image" content="https://caoxing9.github.io/nsh-shadcn/og.png">
+<meta name="twitter:image" content="https://caoxing9.github.io/nsh-shadcn/og.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Créer une application de chat IA native", "description": "Un client de chat pour ordinateur et mobile, basé sur les composants de chat de shadcn/ui : réponses en streaming rendues en Markdown, réflexions, appels d’outils, questions à l’utilisateur, tout serveur doté de l’API chat d’OpenAI.", "url": "https://caoxing9.github.io/nsh-shadcn/fr/guides/ai-chat-app/", "inLanguage": "fr", "isPartOf": {"@type": "WebSite", "name": "nsh-shadcn", "url": "https://caoxing9.github.io/nsh-shadcn/fr/"}}</script>
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script>
+(function () {
+  var saved = localStorage.getItem("docs:theme");
+  var dark = saved ? saved === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+  if (dark) document.documentElement.classList.add("dark");
+})();
+</script>
+<link rel="stylesheet" href="../page.css?v=5b1a59b6e881">
+<script defer blocking="render" src="locale.js?v=5b1a59b6e881"></script>
+<script defer blocking="render" src="../page.js?v=5b1a59b6e881"></script>
+</head>
+<body>
+<header class="site-header">
+  <div class="container header-inner">
+    <button class="icon-btn menu-btn" id="menu" aria-label="Ouvrir le menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+    <a class="logo" href="./"><svg viewBox="0 0 24 24" fill="currentColor"><path fill-rule="evenodd" d="M8 2h8a6 6 0 0 1 6 6v8a6 6 0 0 1-6 6H8a6 6 0 0 1-6-6V8a6 6 0 0 1 6-6ZM14.866 5.866a1.25 1.25 0 0 1 1.768 1.768l-9 9a1.25 1.25 0 0 1-1.768-1.768ZM16.366 11.866a1.25 1.25 0 0 1 1.768 1.768l-4.5 4.5a1.25 1.25 0 0 1-1.768-1.768Z"/></svg><span>nsh-shadcn</span></a>
+    <a class="version" href="https://github.com/caoxing9/nsh-shadcn/releases/tag/v0.1.9" title="nsh-shadcn 0.1.9 on NSH 0.11.1">v0.1.9</a>
+    <nav class="top-nav" aria-label="Site">
+      <a href="./" data-nav="docs">Docs</a>
+      <a href="components/" data-nav="components">Composants</a>
+      <a href="blocks/" data-nav="blocks">Blocs</a>
+      <a href="blog/" data-nav="blog">Blog</a>
+      <a href="https://github.com/caoxing9/nsh-shadcn/releases">Changelog</a>
+    </nav>
+    <div class="spacer"></div>
+    <button class="search-btn" id="open-search" aria-label="Rechercher des composants"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><span>Rechercher un composant…</span><kbd>⌘K</kbd></button>
+    <span class="header-divider"></span>
+    <span class="star-buddy"><a class="btn star-btn" href="https://github.com/caoxing9/nsh-shadcn" data-star aria-label="Mettre une étoile à nsh-shadcn sur GitHub"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 0-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.2.5-2.3 1.3-3.1-.2-.4-.6-1.6 0-3.2 0 0 1-.3 3.4 1.2a11.5 11.5 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.7 1.6.2 2.9.1 3.2.8.8 1.3 1.9 1.3 3.2 0 4.6-2.8 5.6-5.5 5.9.5.4.9 1.1.9 2.2v3.3c0 .3.1.7.8.6A12 12 0 0 0 12 .3"/></svg><span>Star</span><span class="star-count" id="star-count" hidden></span></a></span>
+    <span class="header-divider"></span>
+    <details class="languages">
+      <summary class="icon-btn" aria-label="Langue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 8 6 6M4 14l6-6 2-3M2 5h12M7 2h1M22 22l-5-10-5 10M14 18h6"/></svg></summary>
+      <nav aria-label="Langue"><a href="https://caoxing9.github.io/nsh-shadcn/guides/ai-chat-app/" data-path="" lang="en" hreflang="en">English<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></a><a href="https://caoxing9.github.io/nsh-shadcn/zh-CN/guides/ai-chat-app/" data-path="zh-CN/" lang="zh-CN" hreflang="zh-CN">简体中文<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></a><a href="https://caoxing9.github.io/nsh-shadcn/ja/guides/ai-chat-app/" data-path="ja/" lang="ja" hreflang="ja">日本語<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></a><a href="https://caoxing9.github.io/nsh-shadcn/ko/guides/ai-chat-app/" data-path="ko/" lang="ko" hreflang="ko">한국어<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></a><a href="https://caoxing9.github.io/nsh-shadcn/ru/guides/ai-chat-app/" data-path="ru/" lang="ru" hreflang="ru">Русский<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></a><a href="https://caoxing9.github.io/nsh-shadcn/de/guides/ai-chat-app/" data-path="de/" lang="de" hreflang="de">Deutsch<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></a><a href="https://caoxing9.github.io/nsh-shadcn/fr/guides/ai-chat-app/" data-path="fr/" lang="fr" hreflang="fr" aria-current="true">Français<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></a><a href="https://caoxing9.github.io/nsh-shadcn/es/guides/ai-chat-app/" data-path="es/" lang="es" hreflang="es">Español<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></a><a href="https://caoxing9.github.io/nsh-shadcn/pt-BR/guides/ai-chat-app/" data-path="pt-BR/" lang="pt-BR" hreflang="pt-BR">Português (Brasil)<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></a></nav>
+    </details>
+    <button class="icon-btn" id="theme" aria-label="Changer de thème"><span class="sun-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M6.3 17.7l-1.4 1.4M19.1 4.9l-1.4 1.4"/></svg></span><span class="moon-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></span></button>
+  </div>
+</header>
+<div class="container layout">
+  <aside class="sidebar" id="sidebar" aria-label="Composants"><h4>Premiers pas</h4><a href="./">Introduction</a><a href="components/">Tous les composants</a><a href="blocks/">Blocs</a><a href="compare/">Comparé à shadcn/ui</a><a href="blog/">Blog</a><h4>Guides</h4><a href="guides/rust-desktop-app/">Créer une application de bureau Rust avec shadcn/ui</a><a href="guides/ai-chat-app/">Créer une application de chat IA native</a><h4>Actions</h4><a href="components/button/">Button</a><h4>Bases</h4><a href="components/badge/">Badge</a><a href="components/card/">Card</a><a href="components/separator/">Separator</a><a href="components/label/">Label</a><a href="components/kbd/">Kbd</a><a href="components/skeleton/">Skeleton</a><a href="components/spinner/">Spinner</a><a href="components/alert/">Alert</a><a href="components/avatar/">Avatar</a><a href="components/aspect-ratio/">Aspect Ratio</a><a href="components/empty/">Empty</a><a href="components/item/">Item</a><a href="components/breadcrumb/">Breadcrumb</a><a href="components/pagination/">Pagination</a><a href="components/progress/">Progress</a><a href="components/table/">Table</a><a href="components/data-table/">Data Table</a><a href="components/typography/">Typography</a><h4>Formulaires</h4><a href="components/input/">Input</a><a href="components/textarea/">Textarea</a><a href="components/checkbox/">Checkbox</a><a href="components/radio-group/">Radio Group</a><a href="components/switch/">Switch</a><a href="components/slider/">Slider</a><a href="components/toggle/">Toggle</a><a href="components/toggle-group/">Toggle Group</a><a href="components/button-group/">Button Group</a><a href="components/native-select/">Native Select</a><a href="components/input-otp/">Input OTP</a><a href="components/input-group/">Input Group</a><a href="components/field/">Field</a><h4>Superpositions</h4><a href="components/dialog/">Dialog</a><a href="components/alert-dialog/">Alert Dialog</a><a href="components/sheet/">Sheet</a><a href="components/drawer/">Drawer</a><a href="components/popover/">Popover</a><a href="components/hover-card/">Hover Card</a><a href="components/tooltip/">Tooltip</a><a href="components/sonner/">Sonner</a><h4>Menus</h4><a href="components/dropdown-menu/">Dropdown Menu</a><a href="components/context-menu/">Context Menu</a><a href="components/menubar/">Menubar</a><a href="components/select/">Select</a><a href="components/combobox/">Combobox</a><a href="components/command/">Command</a><a href="components/navigation-menu/">Navigation Menu</a><h4>Mise en page</h4><a href="components/tabs/">Tabs</a><a href="components/accordion/">Accordion</a><a href="components/collapsible/">Collapsible</a><a href="components/scroll-area/">Scroll Area</a><a href="components/resizable/">Resizable</a><a href="components/sidebar/">Sidebar</a><a href="components/carousel/">Carousel</a><a href="components/calendar/">Calendar</a><a href="components/date-picker/">Date Picker</a><a href="components/chart/">Chart</a><h4>Chat</h4><a href="components/message/">Message</a><a href="components/message-scroller/">Message Scroller</a><a href="components/bubble/">Bubble</a><a href="components/attachment/">Attachment</a><a href="components/marker/">Marker</a><a href="components/trace/">Trace</a><a href="components/code-block/">Code Block</a><a href="components/markdown/">Markdown</a><a href="components/questionnaire/">Questionnaire</a><a href="components/direction/">Direction</a></aside>
+  <div class="scrim" id="scrim"></div>
+  <main id="main"><div class="page"><div class="content"><h1>Créer une application de chat IA native</h1><p class="lead">Un client de chat pour ordinateur et mobile, basé sur les composants de chat de shadcn/ui : réponses en streaming rendues en Markdown, réflexions, appels d’outils, questions à l’utilisateur, tout serveur doté de l’API chat d’OpenAI.</p><div class="prose guide"><p>Ce guide part d’une application de chat qui fonctionne et montre où la modifier : le modèle auquel elle parle, les outils
+que le modèle peut appeler et l’affichage des réponses. L’application est écrite en TSX sur <a href="https://nsh.dev">NSH</a> ; ses
+composants sont des vues natives fournies par une crate Rust.</p>
+<p>Il vous faut <a href="https://rustup.rs">Rust</a> et la <a href="https://nsh.dev/docs/installation">CLI de NSH</a>.</p>
+<h2 id="démarrer-l-application">Démarrer l’application</h2>
+<pre data-lang="sh"><code>curl -fsSL https://caoxing9.github.io/nsh-shadcn/new.sh | sh -s my-chat chat
+cd my-chat &amp;&amp; nsh run</code></pre>
+<p>Elle répond à l’aide d’un modèle de démonstration qui n’a pas besoin du réseau, ce qui permet de tout essayer d’emblée :
+une réponse en streaming, les réflexions du modèle, un appel d’outil et une question qu’il vous pose.</p>
+<h2 id="connecter-un-modèle">Connecter un modèle</h2>
+<p>Ouvrez les réglages de l’application et choisissez un serveur doté de l’API chat d’OpenAI. Pour
+<a href="https://ollama.com">Ollama</a> sur la même machine, l’adresse est <code>http://localhost:11434/v1</code>. La clé reste uniquement en
+mémoire : elle disparaît à la fermeture de l’application. Pour la conserver, enregistrez-la là où votre plateforme range
+les secrets, pas dans les réglages de l’application.</p>
+<p>Un modèle est un objet dont <code>reply</code> produit des fragments de texte, des réflexions et des appels d’outils. Pour un modèle
+doté d’une autre API, créez dans <code>model/</code> un fichier qui respecte <code>Model</code>, défini dans <code>model/types.ts</code> :</p>
+<pre data-lang="tsx"><code>export type TextPart = { type: "text"; text: string };
+
+export type ThinkingPart = { type: "thinking"; text: string; seconds: number | null };
+
+export type ToolState = "running" | "waiting" | "done" | "error" | "stopped";
+
+export type ToolPart = {
+  type: "tool";
+  id: string;
+  name: string;
+  input: string;
+  output: string;
+  state: ToolState;
+};
+
+export type Part = TextPart | ThinkingPart | ToolPart;
+
+export type ChatMessage = {
+  id: string;
+  role: "user" | "assistant";
+  parts: Part[];
+  error?: string;
+};
+
+export type Chunk =
+  | { type: "text"; text: string }
+  | { type: "thinking"; text: string }
+  | { type: "tool"; id: string; name: string; input: string };
+
+export interface Model {
+  reply(history: ChatMessage[], signal: AbortSignal): AsyncIterable&lt;Chunk&gt;;
+}</code></pre>
+<h2 id="donner-un-outil-au-modèle">Donner un outil au modèle</h2>
+<p><code>model/tools.ts</code> contient ce que le modèle peut appeler : la description de chaque outil, ses paramètres sous forme de
+JSON Schema et la fonction qui l’exécute. L’application en a deux, <code>current_time</code> et <code>ask_user</code>. Le second n’exécute
+rien : l’application affiche ses questions avec <a href="components/questionnaire/">Questionnaire</a> et renvoie au modèle les
+réponses de l’utilisateur.</p>
+<p>Un outil qui modifie quelque chose, un fichier par exemple, devrait d’abord demander l’accord de l’utilisateur. Le texte
+que lit un modèle peut l’amener à faire un appel.</p>
+<h2 id="afficher-la-réponse">Afficher la réponse</h2>
+<p>Une réponse est une liste de parties, et chacune a son composant :</p>
+<div class="table"><table><thead><tr><th>Partie</th><th>Composant</th></tr></thead><tbody><tr><td>Texte</td><td><a href="components/markdown/">Markdown</a> : <code>streaming</code> pendant l’écriture</td></tr><tr><td>Réflexions et appels d’outils</td><td><a href="components/trace/">Trace</a> : une ligne qui se déplie</td></tr><tr><td>Une question</td><td><a href="components/questionnaire/">Questionnaire</a></td></tr><tr><td>Code dans le texte</td><td>Le style de <a href="components/code-block/">Code Block</a>, dans Markdown</td></tr></tbody></table></div>
+<pre data-lang="tsx"><code>&lt;Markdown
+  text={props.part.text}
+  streaming={props.streaming}
+  size="sm"
+  onLinkPress={(e) =&gt; open(e.url)}
+/&gt;</code></pre>
+<p>Un lien dans une réponse est un texte du modèle, pas le vôtre : l’application n’ouvre que les adresses <code>http</code> et <code>https</code>.</p>
+<p>La liste elle-même est un <a href="components/message-scroller/">Message Scroller</a> : elle suit la réponse à mesure qu’elle
+s’allonge, et cesse de la suivre quand le lecteur remonte.</p>
+<h2 id="la-tester">La tester</h2>
+<p><code>tests/app.test.tsx</code> exécute toute l’application avec le modèle de démonstration : une réponse en streaming, Stop, une
+question à laquelle on répond, une conversation supprimée. <code>nsh test</code> n’a besoin ni de réseau ni de clé.</p>
+<h2 id="en-rust">En Rust</h2>
+<p>Les composants sont les mêmes depuis Rust (<code>ui::markdown(..)</code>, <code>ui::trace()</code>, <code>ui::use_questionnaire()</code>). L’application
+est en TSX pour une seule raison : dans NSH 0.11, <code>fetch</code> en Rust renvoie le corps entier, et seul TSX permet de recevoir
+une réponse morceau par morceau. Une application Rust peut faire du streaming avec son propre client HTTP.</p>
+<h2 id="et-ensuite">Et ensuite</h2>
+<ul><li><a href="components/">Tous les composants</a>, exécutés en direct</li><li><a href="guides/rust-desktop-app/">Une application de bureau en Rust</a></li></ul></div></div></div></main>
+</div>
+<footer>
+  <div class="container">
+    <span>nsh-shadcn 0.1.9 on <a href="https://nsh.dev">NSH</a> 0.11.1 · MIT · Composants d’après <a href="https://ui.shadcn.com">shadcn/ui</a> ; projet non affilié.</span>
+    <span><a href="https://github.com/caoxing9/nsh-shadcn">Code source sur GitHub</a> · <a href="https://crates.io/crates/nsh-shadcn">crates.io</a></span>
+  </div>
+</footer>
+<div class="cmdk" id="cmdk" hidden>
+  <div class="cmdk-backdrop" id="cmdk-backdrop"></div>
+  <div class="cmdk-panel" role="dialog" aria-modal="true" aria-label="Rechercher des composants">
+    <div class="cmdk-input"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><input id="cmdk-q" placeholder="Rechercher un composant…" autocomplete="off" spellcheck="false"><kbd>Esc</kbd></div>
+    <div class="cmdk-list" id="cmdk-list" role="listbox"></div>
+    <div class="cmdk-foot"><span><kbd>↑</kbd><kbd>↓</kbd> naviguer</span><span><kbd>↵</kbd> ouvrir</span></div>
+  </div>
+</div>
+</body>
+</html>

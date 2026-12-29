@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<base href="../../">
+<title>Avatar: shadcn/ui Avatar in Rust für native Apps · nsh-shadcn</title>
+<meta name="description" content="Ein Bild, das den Benutzer darstellt, mit Fallback. Avatar von shadcn/ui in Rust auf NSH, mit den Klassen und Varianten von shadcn, gezeichnet mit nativen Views auf macOS, iOS, Android, Windows, Linux und im Web.">
+<link rel="canonical" href="https://caoxing9.github.io/nsh-shadcn/de/components/avatar/">
+<link rel="alternate" hreflang="en" href="https://caoxing9.github.io/nsh-shadcn/components/avatar/">
+<link rel="alternate" hreflang="zh-CN" href="https://caoxing9.github.io/nsh-shadcn/zh-CN/components/avatar/">
+<link rel="alternate" hreflang="ja" href="https://caoxing9.github.io/nsh-shadcn/ja/components/avatar/">
+<link rel="alternate" hreflang="ko" href="https://caoxing9.github.io/nsh-shadcn/ko/components/avatar/">
+<link rel="alternate" hreflang="ru" href="https://caoxing9.github.io/nsh-shadcn/ru/components/avatar/">
+<link rel="alternate" hreflang="de" href="https://caoxing9.github.io/nsh-shadcn/de/components/avatar/">
+<link rel="alternate" hreflang="fr" href="https://caoxing9.github.io/nsh-shadcn/fr/components/avatar/">
+<link rel="alternate" hreflang="es" href="https://caoxing9.github.io/nsh-shadcn/es/components/avatar/">
+<link rel="alternate" hreflang="pt-BR" href="https://caoxing9.github.io/nsh-shadcn/pt-BR/components/avatar/">
+<link rel="alternate" hreflang="x-default" href="https://caoxing9.github.io/nsh-shadcn/components/avatar/">
+<meta name="google-site-verification" content="IzGLW4eCwQ5q7MOkgwIXWCkoSwIvsZJQ42Gne-7BWeU">
+<meta name="msvalidate.01" content="462C260276890F8F309F82670EE64FF9">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="nsh-shadcn">
+<meta property="og:url" content="https://caoxing9.github.io/nsh-shadcn/de/components/avatar/">
+<meta property="og:title" content="Avatar: shadcn/ui Avatar in Rust für native Apps · nsh-shadcn">
+<meta property="og:description" content="Ein Bild, das den Benutzer darstellt, mit Fallback. Avatar von shadcn/ui in Rust auf NSH, mit den Klassen und Varianten von shadcn, gezeichnet mit nativen Views auf macOS, iOS, Android, Windows, Linux und im Web.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Avatar: shadcn/ui Avatar in Rust für native Apps · nsh-shadcn">
+<meta name="twitter:description" content="Ein Bild, das den Benutzer darstellt, mit Fallback. Avatar von shadcn/ui in Rust auf NSH, mit den Klassen und Varianten von shadcn, gezeichnet mit nativen Views auf macOS, iOS, Android, Windows, Linux und im Web.">
+<link rel="alternate" type="text/plain" title="llms.txt" href="https://caoxing9.github.io/nsh-shadcn/llms.txt">
+<link rel="alternate" type="text/markdown" title="This page as Markdown" href="https://caoxing9.github.io/nsh-shadcn/components/avatar.md">
+<meta property="og:image" content="https://caoxing9.github.io/nsh-shadcn/thumbs/avatar-light.webp">
+<meta name="twitter:image" content="https://caoxing9.github.io/nsh-shadcn/thumbs/avatar-light.webp">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "Avatar: shadcn/ui Avatar in Rust für native Apps · nsh-shadcn", "description": "Ein Bild, das den Benutzer darstellt, mit Fallback. Avatar von shadcn/ui in Rust auf NSH, mit den Klassen und Varianten von shadcn, gezeichnet mit nativen Views auf macOS, iOS, Android, Windows, Linux und im Web.", "url": "https://caoxing9.github.io/nsh-shadcn/de/components/avatar/", "about": "Avatar", "inLanguage": "de", "isPartOf": {"@type": "WebSite", "name": "nsh-shadcn", "url": "https://caoxing9.github.io/nsh-shadcn/de/"}, "codeRepository": "https://github.com/caoxing9/nsh-shadcn"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Doku", "item": "https://caoxing9.github.io/nsh-shadcn/de/"}, {"@type": "ListItem", "position": 2, "name": "Komponenten", "item": "https://caoxing9.github.io/nsh-shadcn/de/components/"}, {"@type": "ListItem", "position": 3, "name": "Avatar", "item": "https://caoxing9.github.io/nsh-shadcn/de/components/avatar/"}]}]}</script>
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script>
+(function () {
+  var saved = localStorage.getItem("docs:theme");
+  var dark = saved ? saved === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+  if (dark) document.documentElement.classList.add("dark");
+})();
+</script>
+<link rel="stylesheet" href="../page.css?v=04da1abd3df3">
+<script defer blocking="render" src="locale.js?v=04da1abd3df3"></script>
+<script defer blocking="render" src="../page.js?v=04da1abd3df3"></script>
+</head>
+<body>
+<header class="site-header">
+  <div class="container header-inner">
+    <button class="icon-btn menu-btn" id="menu" aria-label="Menü öffnen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+    <a class="logo" href="./"><svg viewBox="0 0 24 24" fill="currentColor"><path fill-rule="evenodd" d="M8 2h8a6 6 0 0 1 6 6v8a6 6 0 0 1-6 6H8a6 6 0 0 1-6-6V8a6 6 0 0 1 6-6ZM14.866 5.866a1.25 1.25 0 0 1 1.768 1.768l-9 9a1.25 1.25 0 0 1-1.768-1.768ZM16.366 11.866a1.25 1.25 0 0 1 1.768 1.768l-4.5 4.5a1.25 1.25 0 0 1-1.768-1.768Z"/></svg><span>nsh-shadcn</span></a>
+    <a class="version" href="https://github.com/caoxing9/nsh-shadcn/releases/tag/v0.1.9" title="nsh-shadcn 0.1.9 on NSH 0.11.1">v0.1.9</a>
+    <nav class="top-nav" aria-label="Website">
+      <a href="./" data-nav="docs">Doku</a>
+      <a href="components/" data-nav="components">Komponenten</a>
+      <a href="blocks/" data-nav="blocks">Blöcke</a>
+      <a href="blog/" data-nav="blog">Blog</a>
+      <a href="https://github.com/caoxing9/nsh-shadcn/releases">Changelog</a>
+    </nav>
+    <div class="spacer"></div>
+    <button class="search-btn" id="open-search" aria-label="Komponenten suchen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><span>Komponenten suchen…</span><kbd>⌘K</kbd></button>
+    <span class="header-divider"></span>
+    <span class="star-buddy"><a class="btn star-btn" href="https://github.com/caoxing9/nsh-shadcn" data-star aria-label="nsh-shadcn auf GitHub einen Star geben"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 0-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.2.5-2.3 1.3-3.1-.2-.4-.6-1.6 0-3.2 0 0 1-.3 3.4 1.2a11.5 11.5 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.7 1.6.2 2.9.1 3.2.8.8 1.3 1.9 1.3 3.2 0 4.6-2.8 5.6-5.5 5.9.5.4.9 1.1.9 2.2v3.3c0 .3.1.7.8.6A12 12 0 0 0 12 .3"/></svg><span>Star</span><span class="star-count" id="star-count" hidden></span></a></span>
+    <span class="header-divider"></span>
+    <details class="languages">
+      <summary class="icon-btn" aria-label="Sprache"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 8 6 6M4 14l6-6 2-3M2 5h12M7 2h1M22 22l-5-10-5 10M14 18h6"/></svg></summary>
+      <nav aria-label="Sprache"><a href="https://caoxing9.github.io/nsh-shadcn/components/avatar/" data-path="" lang="en" hreflang="en">English<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></a><a href="https://caoxing9.github.io/nsh-shadcn/zh-CN/components/avatar/" data-path="zh-CN/" lang="zh-CN" hreflang="zh-CN">简体中文<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></a><a href="https://caoxing9.github.io/nsh-shadcn/ja/components/avatar/" data-path="ja/" lang="ja" hreflang="ja">日本語<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></a><a href="https://caoxing9.github.io/nsh-shadcn/ko/components/avatar/" data-path="ko/" lang="ko" hreflang="ko">한국어<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></a><a href="https://caoxing9.github.io/nsh-shadcn/ru/components/avatar/" data-path="ru/" lang="ru" hreflang="ru">Русский<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></a><a href="https://caoxing9.github.io/nsh-shadcn/de/components/avatar/" data-path="de/" lang="de" hreflang="de" aria-current="true">Deutsch<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></a><a href="https://caoxing9.github.io/nsh-shadcn/fr/components/avatar/" data-path="fr/" lang="fr" hreflang="fr">Français<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></a><a href="https://caoxing9.github.io/nsh-shadcn/es/components/avatar/" data-path="es/" lang="es" hreflang="es">Español<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></a><a href="https://caoxing9.github.io/nsh-shadcn/pt-BR/components/avatar/" data-path="pt-BR/" lang="pt-BR" hreflang="pt-BR">Português (Brasil)<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></a></nav>
+    </details>
+    <button class="icon-btn" id="theme" aria-label="Theme umschalten"><span class="sun-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M6.3 17.7l-1.4 1.4M19.1 4.9l-1.4 1.4"/></svg></span><span class="moon-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></span></button>
+  </div>
+</header>
+<div class="container layout">
+  <aside class="sidebar" id="sidebar" aria-label="Komponenten"><h4>Erste Schritte</h4><a href="./">Einführung</a><a href="components/">Alle Komponenten</a><a href="blocks/">Blöcke</a><a href="compare/">Vergleich mit shadcn/ui</a><a href="blog/">Blog</a><h4>Anleitungen</h4><a href="guides/rust-desktop-app/">Eine Desktop-App in Rust mit shadcn/ui bauen</a><a href="guides/ai-chat-app/">Eine native KI-Chat-App bauen</a><h4>Aktionen</h4><a href="components/button/">Button</a><h4>Grundlagen</h4><a href="components/badge/">Badge</a><a href="components/card/">Card</a><a href="components/separator/">Separator</a><a href="components/label/">Label</a><a href="components/kbd/">Kbd</a><a href="components/skeleton/">Skeleton</a><a href="components/spinner/">Spinner</a><a href="components/alert/">Alert</a><a href="components/avatar/">Avatar</a><a href="components/aspect-ratio/">Aspect Ratio</a><a href="components/empty/">Empty</a><a href="components/item/">Item</a><a href="components/breadcrumb/">Breadcrumb</a><a href="components/pagination/">Pagination</a><a href="components/progress/">Progress</a><a href="components/table/">Table</a><a href="components/data-table/">Data Table</a><a href="components/typography/">Typography</a><h4>Formulare</h4><a href="components/input/">Input</a><a href="components/textarea/">Textarea</a><a href="components/checkbox/">Checkbox</a><a href="components/radio-group/">Radio Group</a><a href="components/switch/">Switch</a><a href="components/slider/">Slider</a><a href="components/toggle/">Toggle</a><a href="components/toggle-group/">Toggle Group</a><a href="components/button-group/">Button Group</a><a href="components/native-select/">Native Select</a><a href="components/input-otp/">Input OTP</a><a href="components/input-group/">Input Group</a><a href="components/field/">Field</a><h4>Overlays</h4><a href="components/dialog/">Dialog</a><a href="components/alert-dialog/">Alert Dialog</a><a href="components/sheet/">Sheet</a><a href="components/drawer/">Drawer</a><a href="components/popover/">Popover</a><a href="components/hover-card/">Hover Card</a><a href="components/tooltip/">Tooltip</a><a href="components/sonner/">Sonner</a><h4>Menüs</h4><a href="components/dropdown-menu/">Dropdown Menu</a><a href="components/context-menu/">Context Menu</a><a href="components/menubar/">Menubar</a><a href="components/select/">Select</a><a href="components/combobox/">Combobox</a><a href="components/command/">Command</a><a href="components/navigation-menu/">Navigation Menu</a><h4>Layout</h4><a href="components/tabs/">Tabs</a><a href="components/accordion/">Accordion</a><a href="components/collapsible/">Collapsible</a><a href="components/scroll-area/">Scroll Area</a><a href="components/resizable/">Resizable</a><a href="components/sidebar/">Sidebar</a><a href="components/carousel/">Carousel</a><a href="components/calendar/">Calendar</a><a href="components/date-picker/">Date Picker</a><a href="components/chart/">Chart</a><h4>Chat</h4><a href="components/message/">Message</a><a href="components/message-scroller/">Message Scroller</a><a href="components/bubble/">Bubble</a><a href="components/attachment/">Attachment</a><a href="components/marker/">Marker</a><a href="components/trace/">Trace</a><a href="components/code-block/">Code Block</a><a href="components/markdown/">Markdown</a><a href="components/questionnaire/">Questionnaire</a><a href="components/direction/">Direction</a></aside>
+  <div class="scrim" id="scrim"></div>
+  <main id="main"><div class="page"><div class="content"><p><a href="components/">Komponenten</a> / Grundlagen</p><h1>Avatar</h1><p class="lead">Ein Bild, das den Benutzer darstellt, mit Fallback. Avatar von shadcn/ui in Rust auf NSH, mit den Klassen und Varianten von shadcn, gezeichnet mit nativen Views auf macOS, iOS, Android, Windows, Linux und im Web.</p><p><a href="https://github.com/caoxing9/nsh-shadcn/blob/main/src/ui/basics/avatar.rs">Quellcode</a> · <a href="https://ui.shadcn.com/docs/components/avatar">Doku von shadcn/ui</a> · <a href="../components/avatar.md">Markdown</a></p><h2>Installation</h2><pre><code>cargo add nsh-shadcn</code></pre><h2>Rust</h2><pre><code>fn avatar() -&gt; View {
+    view()
+        .gap_8()
+        .child(section(
+            &quot;Demo&quot;,
+            view()
+                .app_class(cls(&quot;flex flex-row flex-wrap items-center gap-12&quot;))
+                .child(ui::avatar(&quot;CN&quot;).alt(&quot;@shadcn&quot;))
+                .child(
+                    ui::avatar(&quot;ER&quot;)
+                        .alt(&quot;@evilrabbit&quot;)
+                        .app_class(cls(&quot;rounded-lg&quot;)),
+                )
+                .child(
+                    ui::avatar_group()
+                        .app_class(cls(&quot;grayscale&quot;))
+                        .child(ui::avatar(&quot;CN&quot;).alt(&quot;@shadcn&quot;))
+                        .child(ui::avatar(&quot;LR&quot;).alt(&quot;@maxleiter&quot;))
+                        .child(ui::avatar(&quot;ER&quot;).alt(&quot;@evilrabbit&quot;)),
+                ),
+        ))
+        .child(section(
+            &quot;Sizes&quot;,
+            row()
+                .gap_4()
+                .child(ui::avatar(&quot;CN&quot;).alt(&quot;@shadcn&quot;).sm())
+                .child(ui::avatar(&quot;CN&quot;).alt(&quot;@shadcn&quot;))
+                .child(ui::avatar(&quot;CN&quot;).alt(&quot;@shadcn&quot;).lg()),
+        ))
+        .child(section(
+            &quot;Badge&quot;,
+            row()
+                .gap_6()
+                .child(
+                    ui::avatar(&quot;CN&quot;)
+                        .alt(&quot;@shadcn&quot;)
+                        .sm()
+                        .child(ui::avatar_badge()),
+                )
+                .child(
+                    ui::avatar(&quot;CN&quot;)
+                        .alt(&quot;@shadcn&quot;)
+                        .child(ui::avatar_badge().app_class(cls(&quot;bg-green-600 dark:bg-green-800&quot;))),
+                )
+                .child(
+                    ui::avatar(&quot;CN&quot;)
+                        .alt(&quot;@shadcn&quot;)
+                        .lg()
+                        .child(ui::avatar_badge().icon(Some(IconName::Plus))),
+                ),
+        ))
+        .child(section(
+            &quot;Group with count&quot;,
+            row().child(
+                ui::avatar_group()
+                    .child(ui::avatar(&quot;CN&quot;).alt(&quot;@shadcn&quot;))
+                    .child(ui::avatar(&quot;LR&quot;).alt(&quot;@maxleiter&quot;))
+                    .child(ui::avatar(&quot;ER&quot;).alt(&quot;@evilrabbit&quot;))
+                    .child(ui::avatar_group_count(&quot;+3&quot;)),
+            ),
+        ))
+}</code></pre><h2>TSX</h2><pre><code>import { View } from &quot;nsh&quot;;
+import { Avatar, AvatarGroup, AvatarGroupCount } from &quot;nsh-shadcn&quot;;
+
+export function AvatarExample() {
+  return (
+    &lt;View class=&quot;flex-row items-center gap-6&quot;&gt;
+      &lt;Avatar src=&quot;https://github.com/shadcn.png&quot; alt=&quot;@shadcn&quot; fallback=&quot;CN&quot; /&gt;
+      &lt;Avatar fallback=&quot;ER&quot; size=&quot;lg&quot; /&gt;
+      &lt;AvatarGroup accessibilityLabel=&quot;Members&quot;&gt;
+        &lt;Avatar fallback=&quot;CN&quot; /&gt;
+        &lt;Avatar fallback=&quot;LR&quot; /&gt;
+        &lt;AvatarGroupCount count=&quot;+3&quot; /&gt;
+      &lt;/AvatarGroup&gt;
+    &lt;/View&gt;
+  );
+}</code></pre><h2>Props und Events</h2><div lang="en"><h3>Avatar</h3><p>shadcn's Avatar: a round picture of a person, or their initials.</p><div class="table"><table><thead><tr><th>Prop</th><th>Type: TSX, Rust</th><th>Default</th><th>What it is</th></tr></thead><tbody><tr><td><code>src</code></td><td><code>string | ImageAsset | null</code><br><code>Option&lt;ImageSrc&gt;</code></td><td></td><td>The picture (shadcn's <code>AvatarImage</code> <code>src</code>): a URL, an <code>asset:/</code> URI, a <code>data:</code> URI. It shows once it has loaded.</td></tr><tr><td><code>alt</code></td><td><code>string | null</code><br><code>Option&lt;SharedString&gt;</code></td><td></td><td>Who it is (the image's <code>alt</code>): what screen readers say.</td></tr><tr><td><code>fallback</code></td><td><code>string | null</code><br><code>Option&lt;SharedString&gt;</code></td><td></td><td>What shows while the picture loads, when it fails and without one (shadcn's <code>AvatarFallback</code>): initials, "CN".</td></tr><tr><td><code>size</code></td><td><code>"default" | "sm" | "lg"</code><br><code>AvatarSize</code></td><td><code>"default"</code></td><td><code>default</code>, <code>sm</code> or <code>lg</code>.</td></tr><tr><td><code>imageClass</code></td><td><code>string | null</code><br><code>Option&lt;SharedString&gt;</code></td><td></td><td>The app's classes of the image (<code>AvatarImage</code>'s <code>className</code>).</td></tr><tr><td><code>fallbackClass</code></td><td><code>string | null</code><br><code>Option&lt;SharedString&gt;</code></td><td></td><td>The app's classes of the fallback (<code>AvatarFallback</code>'s <code>className</code>).</td></tr><tr><td><code>children</code></td><td><code>JSX.Element</code><br><code>.child(..)</code></td><td></td><td>What shows over the picture: an <code>AvatarBadge</code>.</td></tr></tbody></table></div><h3>AvatarBadge</h3><p>shadcn's AvatarBadge: a dot at the bottom right of the <code>Avatar</code> it is in (a presence, a count), sized by the avatar's size.</p><div class="table"><table><thead><tr><th>Prop</th><th>Type: TSX, Rust</th><th>Default</th><th>What it is</th></tr></thead><tbody><tr><td><code>icon</code></td><td><code>IconName | string (an image URI)</code><br><code>IconSource</code></td><td></td><td>An icon in the badge (none on a small avatar).</td></tr><tr><td><code>children</code></td><td><code>JSX.Element</code><br><code>.child(..)</code></td><td></td><td>Content of the badge.</td></tr></tbody></table></div><h3>AvatarGroup</h3><p>shadcn's AvatarGroup: avatars overlapping in a row, each ringed in the background color.</p><div class="table"><table><thead><tr><th>Prop</th><th>Type: TSX, Rust</th><th>Default</th><th>What it is</th></tr></thead><tbody><tr><td><code>accessibilityLabel</code></td><td><code>string | null</code><br><code>Option&lt;SharedString&gt;</code></td><td></td><td>What screen readers say of the group ("Ada, Grace and 5 others").</td></tr><tr><td><code>children</code></td><td><code>JSX.Element</code><br><code>.child(..)</code></td><td></td><td>The avatars, and an <code>AvatarGroupCount</code> last.</td></tr></tbody></table></div><h3>AvatarGroupCount</h3><p>shadcn's AvatarGroupCount: a round count of the people a group leaves out, after its avatars.</p><div class="table"><table><thead><tr><th>Prop</th><th>Type: TSX, Rust</th><th>Default</th><th>What it is</th></tr></thead><tbody><tr><td><code>count</code></td><td><code>string | null</code><br><code>Option&lt;SharedString&gt;</code></td><td></td><td>The count: "+3".</td></tr><tr><td><code>size</code></td><td><code>"default" | "sm" | "lg"</code><br><code>AvatarSize</code></td><td><code>"default"</code></td><td>The size of the group's avatars (shadcn reads it from them).</td></tr><tr><td><code>icon</code></td><td><code>IconName | string (an image URI)</code><br><code>IconSource</code></td><td></td><td>An icon in place of the count.</td></tr><tr><td><code>children</code></td><td><code>JSX.Element</code><br><code>.child(..)</code></td><td></td><td>Content after the count.</td></tr></tbody></table></div></div><h2>Abweichungen in NSH</h2><ul lang="en"><li>shadcn&#x27;s `AvatarImage` and `AvatarFallback` are parts `nsh_base`&#x27;s avatar draws itself: here they are the avatar&#x27;s `src` / `alt` and `fallback` props, their classes its image and fallback classes (`imageClass` and `fallbackClass` add the app&#x27;s, as their `className`).</li><li>`data-[size=lg]:size-10 data-[size=sm]:size-6` and the `group-data-[size=…]/avatar:` classes of the fallback and the badge follow the `size` prop (the avatar tells its badge its size: a context).</li><li>`AvatarGroup`&#x27;s `*:data-[slot=avatar]:ring-2 *:data-[slot=avatar]:ring-background` ring the avatars in it: the group tells them they are in one (a context), and they take the classes.</li><li>`AvatarGroupCount`&#x27;s `group-has-data-[size=…]/avatar-group:` classes follow its own `size` prop (NSH cannot look at its siblings), and its `[&amp;&gt;svg]:…` sizes the `icon` prop&#x27;s icon.</li><li>`AvatarBadge`&#x27;s `[&amp;&gt;svg]:…` sizes the `icon` prop&#x27;s icon.</li><li>`AvatarGroup` shows every avatar it holds (`nsh_base`&#x27;s group would show three by default).</li></ul></div></div></main>
+</div>
+<footer>
+  <div class="container">
+    <span>nsh-shadcn 0.1.9 on <a href="https://nsh.dev">NSH</a> 0.11.1 · MIT · Komponenten nach <a href="https://ui.shadcn.com">shadcn/ui</a>; keine Verbindung zum Originalprojekt.</span>
+    <span><a href="https://github.com/caoxing9/nsh-shadcn">Quellcode auf GitHub</a> · <a href="https://crates.io/crates/nsh-shadcn">crates.io</a></span>
+  </div>
+</footer>
+<div class="cmdk" id="cmdk" hidden>
+  <div class="cmdk-backdrop" id="cmdk-backdrop"></div>
+  <div class="cmdk-panel" role="dialog" aria-modal="true" aria-label="Komponenten suchen">
+    <div class="cmdk-input"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><input id="cmdk-q" placeholder="Komponenten suchen…" autocomplete="off" spellcheck="false"><kbd>Esc</kbd></div>
+    <div class="cmdk-list" id="cmdk-list" role="listbox"></div>
+    <div class="cmdk-foot"><span><kbd>↑</kbd><kbd>↓</kbd> navigieren</span><span><kbd>↵</kbd> öffnen</span></div>
+  </div>
+</div>
+</body>
+</html>

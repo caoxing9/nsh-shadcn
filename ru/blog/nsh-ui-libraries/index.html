@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<base href="../../">
+<title>Какую UI-библиотеку выбрать для NSH (Native Shell)? · nsh-shadcn</title>
+<meta name="description" content="Если приложение написано на Rust или должно выглядеть как shadcn/ui, берите nsh-shadcn. Для приложения на TSX без тулчейна Rust — shadcn-nsh. Для собственного вида на основе дизайн-токенов — nsh-ui. Чтобы рисовать всё самостоятельно — nsh-ui-sdk или nsh-base.">
+<link rel="canonical" href="https://caoxing9.github.io/nsh-shadcn/ru/blog/nsh-ui-libraries/">
+<link rel="alternate" hreflang="en" href="https://caoxing9.github.io/nsh-shadcn/blog/nsh-ui-libraries/">
+<link rel="alternate" hreflang="zh-CN" href="https://caoxing9.github.io/nsh-shadcn/zh-CN/blog/nsh-ui-libraries/">
+<link rel="alternate" hreflang="ja" href="https://caoxing9.github.io/nsh-shadcn/ja/blog/nsh-ui-libraries/">
+<link rel="alternate" hreflang="ko" href="https://caoxing9.github.io/nsh-shadcn/ko/blog/nsh-ui-libraries/">
+<link rel="alternate" hreflang="ru" href="https://caoxing9.github.io/nsh-shadcn/ru/blog/nsh-ui-libraries/">
+<link rel="alternate" hreflang="de" href="https://caoxing9.github.io/nsh-shadcn/de/blog/nsh-ui-libraries/">
+<link rel="alternate" hreflang="fr" href="https://caoxing9.github.io/nsh-shadcn/fr/blog/nsh-ui-libraries/">
+<link rel="alternate" hreflang="es" href="https://caoxing9.github.io/nsh-shadcn/es/blog/nsh-ui-libraries/">
+<link rel="alternate" hreflang="pt-BR" href="https://caoxing9.github.io/nsh-shadcn/pt-BR/blog/nsh-ui-libraries/">
+<link rel="alternate" hreflang="x-default" href="https://caoxing9.github.io/nsh-shadcn/blog/nsh-ui-libraries/">
+<meta name="google-site-verification" content="IzGLW4eCwQ5q7MOkgwIXWCkoSwIvsZJQ42Gne-7BWeU">
+<meta name="msvalidate.01" content="462C260276890F8F309F82670EE64FF9">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="nsh-shadcn">
+<meta property="og:url" content="https://caoxing9.github.io/nsh-shadcn/ru/blog/nsh-ui-libraries/">
+<meta property="og:title" content="Какую UI-библиотеку выбрать для NSH (Native Shell)? · nsh-shadcn">
+<meta property="og:description" content="Если приложение написано на Rust или должно выглядеть как shadcn/ui, берите nsh-shadcn. Для приложения на TSX без тулчейна Rust — shadcn-nsh. Для собственного вида на основе дизайн-токенов — nsh-ui. Чтобы рисовать всё самостоятельно — nsh-ui-sdk или nsh-base.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Какую UI-библиотеку выбрать для NSH (Native Shell)? · nsh-shadcn">
+<meta name="twitter:description" content="Если приложение написано на Rust или должно выглядеть как shadcn/ui, берите nsh-shadcn. Для приложения на TSX без тулчейна Rust — shadcn-nsh. Для собственного вида на основе дизайн-токенов — nsh-ui. Чтобы рисовать всё самостоятельно — nsh-ui-sdk или nsh-base.">
+<link rel="alternate" type="text/plain" title="llms.txt" href="https://caoxing9.github.io/nsh-shadcn/llms.txt">
+<link rel="alternate" type="text/markdown" title="This page as Markdown" href="https://caoxing9.github.io/nsh-shadcn/blog/nsh-ui-libraries.md">
+<meta property="og:image" content="https://caoxing9.github.io/nsh-shadcn/og.png">
+<meta name="twitter:image" content="https://caoxing9.github.io/nsh-shadcn/og.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "datePublished": "2026-12-29", "headline": "Какую UI-библиотеку выбрать для NSH (Native Shell)?", "description": "Если приложение написано на Rust или должно выглядеть как shadcn/ui, берите nsh-shadcn. Для приложения на TSX без тулчейна Rust — shadcn-nsh. Для собственного вида на основе дизайн-токенов — nsh-ui. Чтобы рисовать всё самостоятельно — nsh-ui-sdk или nsh-base.", "url": "https://caoxing9.github.io/nsh-shadcn/ru/blog/nsh-ui-libraries/", "inLanguage": "ru", "isPartOf": {"@type": "WebSite", "name": "nsh-shadcn", "url": "https://caoxing9.github.io/nsh-shadcn/ru/"}}</script>
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script>
+(function () {
+  var saved = localStorage.getItem("docs:theme");
+  var dark = saved ? saved === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+  if (dark) document.documentElement.classList.add("dark");
+})();
+</script>
+<link rel="stylesheet" href="../page.css?v=749cfc2055fd">
+<script defer blocking="render" src="locale.js?v=749cfc2055fd"></script>
+<script defer blocking="render" src="../page.js?v=749cfc2055fd"></script>
+</head>
+<body>
+<header class="site-header">
+  <div class="container header-inner">
+    <button class="icon-btn menu-btn" id="menu" aria-label="Открыть меню"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+    <a class="logo" href="./"><svg viewBox="0 0 24 24" fill="currentColor"><path fill-rule="evenodd" d="M8 2h8a6 6 0 0 1 6 6v8a6 6 0 0 1-6 6H8a6 6 0 0 1-6-6V8a6 6 0 0 1 6-6ZM14.866 5.866a1.25 1.25 0 0 1 1.768 1.768l-9 9a1.25 1.25 0 0 1-1.768-1.768ZM16.366 11.866a1.25 1.25 0 0 1 1.768 1.768l-4.5 4.5a1.25 1.25 0 0 1-1.768-1.768Z"/></svg><span>nsh-shadcn</span></a>
+    <a class="version" href="https://github.com/caoxing9/nsh-shadcn/releases/tag/v0.1.9" title="nsh-shadcn 0.1.9 on NSH 0.11.1">v0.1.9</a>
+    <nav class="top-nav" aria-label="Сайт">
+      <a href="./" data-nav="docs">Документация</a>
+      <a href="components/" data-nav="components">Компоненты</a>
+      <a href="blocks/" data-nav="blocks">Блоки</a>
+      <a href="blog/" data-nav="blog">Блог</a>
+      <a href="https://github.com/caoxing9/nsh-shadcn/releases">Релизы</a>
+    </nav>
+    <div class="spacer"></div>
+    <button class="search-btn" id="open-search" aria-label="Поиск компонентов"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><span>Поиск компонентов…</span><kbd>⌘K</kbd></button>
+    <span class="header-divider"></span>
+    <span class="star-buddy"><a class="btn star-btn" href="https://github.com/caoxing9/nsh-shadcn" data-star aria-label="Поставить звезду nsh-shadcn на GitHub"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 0-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.2.5-2.3 1.3-3.1-.2-.4-.6-1.6 0-3.2 0 0 1-.3 3.4 1.2a11.5 11.5 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.7 1.6.2 2.9.1 3.2.8.8 1.3 1.9 1.3 3.2 0 4.6-2.8 5.6-5.5 5.9.5.4.9 1.1.9 2.2v3.3c0 .3.1.7.8.6A12 12 0 0 0 12 .3"/></svg><span>Звезда</span><span class="star-count" id="star-count" hidden></span></a></span>
+    <span class="header-divider"></span>
+    <details class="languages">
+      <summary class="icon-btn" aria-label="Язык"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 8 6 6M4 14l6-6 2-3M2 5h12M7 2h1M22 22l-5-10-5 10M14 18h6"/></svg></summary>
+      <nav aria-label="Язык"><a href="https://caoxing9.github.io/nsh-shadcn/blog/nsh-ui-libraries/" data-path="" lang="en" hreflang="en">English<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></a><a href="https://caoxing9.github.io/nsh-shadcn/zh-CN/blog/nsh-ui-libraries/" data-path="zh-CN/" lang="zh-CN" hreflang="zh-CN">简体中文<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></a><a href="https://caoxing9.github.io/nsh-shadcn/ja/blog/nsh-ui-libraries/" data-path="ja/" lang="ja" hreflang="ja">日本語<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></a><a href="https://caoxing9.github.io/nsh-shadcn/ko/blog/nsh-ui-libraries/" data-path="ko/" lang="ko" hreflang="ko">한국어<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></a><a href="https://caoxing9.github.io/nsh-shadcn/ru/blog/nsh-ui-libraries/" data-path="ru/" lang="ru" hreflang="ru" aria-current="true">Русский<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></a><a href="https://caoxing9.github.io/nsh-shadcn/de/blog/nsh-ui-libraries/" data-path="de/" lang="de" hreflang="de">Deutsch<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></a><a href="https://caoxing9.github.io/nsh-shadcn/fr/blog/nsh-ui-libraries/" data-path="fr/" lang="fr" hreflang="fr">Français<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></a><a href="https://caoxing9.github.io/nsh-shadcn/es/blog/nsh-ui-libraries/" data-path="es/" lang="es" hreflang="es">Español<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></a><a href="https://caoxing9.github.io/nsh-shadcn/pt-BR/blog/nsh-ui-libraries/" data-path="pt-BR/" lang="pt-BR" hreflang="pt-BR">Português (Brasil)<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></a></nav>
+    </details>
+    <button class="icon-btn" id="theme" aria-label="Переключить тему"><span class="sun-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M6.3 17.7l-1.4 1.4M19.1 4.9l-1.4 1.4"/></svg></span><span class="moon-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></span></button>
+  </div>
+</header>
+<div class="container layout">
+  <aside class="sidebar" id="sidebar" aria-label="Компоненты"><h4>Начало работы</h4><a href="./">Введение</a><a href="components/">Все компоненты</a><a href="blocks/">Блоки</a><a href="compare/">Сравнение с shadcn/ui</a><a href="blog/">Блог</a><h4>Руководства</h4><a href="guides/rust-desktop-app/">Десктопное приложение на Rust с shadcn/ui</a><a href="guides/ai-chat-app/">Нативное приложение для чата с ИИ</a><h4>Действия</h4><a href="components/button/">Button</a><h4>Основы</h4><a href="components/badge/">Badge</a><a href="components/card/">Card</a><a href="components/separator/">Separator</a><a href="components/label/">Label</a><a href="components/kbd/">Kbd</a><a href="components/skeleton/">Skeleton</a><a href="components/spinner/">Spinner</a><a href="components/alert/">Alert</a><a href="components/avatar/">Avatar</a><a href="components/aspect-ratio/">Aspect Ratio</a><a href="components/empty/">Empty</a><a href="components/item/">Item</a><a href="components/breadcrumb/">Breadcrumb</a><a href="components/pagination/">Pagination</a><a href="components/progress/">Progress</a><a href="components/table/">Table</a><a href="components/data-table/">Data Table</a><a href="components/typography/">Typography</a><h4>Формы</h4><a href="components/input/">Input</a><a href="components/textarea/">Textarea</a><a href="components/checkbox/">Checkbox</a><a href="components/radio-group/">Radio Group</a><a href="components/switch/">Switch</a><a href="components/slider/">Slider</a><a href="components/toggle/">Toggle</a><a href="components/toggle-group/">Toggle Group</a><a href="components/button-group/">Button Group</a><a href="components/native-select/">Native Select</a><a href="components/input-otp/">Input OTP</a><a href="components/input-group/">Input Group</a><a href="components/field/">Field</a><h4>Оверлеи</h4><a href="components/dialog/">Dialog</a><a href="components/alert-dialog/">Alert Dialog</a><a href="components/sheet/">Sheet</a><a href="components/drawer/">Drawer</a><a href="components/popover/">Popover</a><a href="components/hover-card/">Hover Card</a><a href="components/tooltip/">Tooltip</a><a href="components/sonner/">Sonner</a><h4>Меню</h4><a href="components/dropdown-menu/">Dropdown Menu</a><a href="components/context-menu/">Context Menu</a><a href="components/menubar/">Menubar</a><a href="components/select/">Select</a><a href="components/combobox/">Combobox</a><a href="components/command/">Command</a><a href="components/navigation-menu/">Navigation Menu</a><h4>Компоновка</h4><a href="components/tabs/">Tabs</a><a href="components/accordion/">Accordion</a><a href="components/collapsible/">Collapsible</a><a href="components/scroll-area/">Scroll Area</a><a href="components/resizable/">Resizable</a><a href="components/sidebar/">Sidebar</a><a href="components/carousel/">Carousel</a><a href="components/calendar/">Calendar</a><a href="components/date-picker/">Date Picker</a><a href="components/chart/">Chart</a><h4>Чат</h4><a href="components/message/">Message</a><a href="components/message-scroller/">Message Scroller</a><a href="components/bubble/">Bubble</a><a href="components/attachment/">Attachment</a><a href="components/marker/">Marker</a><a href="components/trace/">Trace</a><a href="components/code-block/">Code Block</a><a href="components/markdown/">Markdown</a><a href="components/questionnaire/">Questionnaire</a><a href="components/direction/">Direction</a></aside>
+  <div class="scrim" id="scrim"></div>
+  <main id="main"><div class="page"><div class="content"><h1>Какую UI-библиотеку выбрать для NSH (Native Shell)?</h1><p class="lead">Если приложение написано на Rust или должно выглядеть как shadcn/ui, берите nsh-shadcn. Для приложения на TSX без тулчейна Rust — shadcn-nsh. Для собственного вида на основе дизайн-токенов — nsh-ui. Чтобы рисовать всё самостоятельно — nsh-ui-sdk или nsh-base.</p><div class="prose guide"><p>В <a href="https://nsh.dev">NSH</a> (Native Shell) есть поведение, но нет готового вида: <code>nsh-base</code> отвечает за фокус, клавиатуру и
+всплывающие окна, например у select или диалога, а оформление оставляет библиотекам. На этой странице мы сравниваем эти
+библиотеки. Её написали авторы одной из них, nsh-shadcn, поэтому здесь сказано, когда лучше подходит другая. Сведения о
+других библиотеках взяты с их собственных страниц по состоянию на 29 декабря 2026 года.</p>
+<div class="table"><table><thead><tr><th></th><th>Написана на</th><th>Для чего</th><th>Вид</th><th>Установка</th><th>Лицензия</th></tr></thead><tbody><tr><td><b>nsh-shadcn</b></td><td>Rust</td><td>Приложения на Rust и TSX</td><td>Как у shadcn/ui, с его собственными классами и темами</td><td><code>cargo add nsh-shadcn</code> или <code>nsh add nsh-shadcn</code></td><td>MIT</td></tr><tr><td><a href="https://github.com/aningdev/shadcn-nsh">shadcn-nsh</a></td><td>TypeScript</td><td>Приложения на TSX</td><td>Несколько тем: shadcn, Apple, Material, WinUI и другие</td><td><code>nsh add github:aningdev/shadcn-nsh</code> или CLI, который копирует исходный код в ваше приложение</td><td>MIT</td></tr><tr><td><a href="https://github.com/native-shell/nsh-ui">nsh-ui</a></td><td>Rust</td><td>Приложения на Rust и TSX</td><td>Нейтральный, меняется через дизайн-токены</td><td><code>nsh add nsh-ui</code></td><td>Apache-2.0</td></tr><tr><td><a href="https://github.com/realmorrisliu/nsh-ui-sdk">nsh-ui-sdk</a></td><td>TypeScript и Rust</td><td>Приложения на Rust и TSX</td><td>Нет: вы рисуете его сами</td><td><code>cargo add nsh-ui-sdk</code> или <code>nsh add github:realmorrisliu/nsh-ui-sdk</code></td><td>Apache-2.0</td></tr><tr><td><a href="https://github.com/ELY-Open-Source/ELY-NSH-Components">ELY NSH UI</a></td><td>Rust</td><td>Приложения на TSX, судя по её примерам</td><td>Плоский, индустриальный, с 10 темами</td><td>Подмодуль Git</td><td>MIT</td></tr></tbody></table></div>
+<h2 id="когда-что-выбирать">Когда что выбирать</h2>
+<p><b>nsh-shadcn</b> — это shadcn/ui для Rust: знакомые компоненты и классы, нарисованные нативными элементами управления, без
+JavaScript в приложении на Rust. Это единственная библиотека в таблице, которая и написана на Rust, и портирует shadcn/ui.
+Выбирайте её, если вам важно:</p>
+<ul><li><b>То, что вы уже знаете.</b> Части, варианты и классы Tailwind взяты из shadcn, поэтому всё, что вы или ИИ-агент знаете о
+  shadcn/ui, применимо и здесь, а тема, экспортированная из редактора тем shadcn или tweakcn, работает.</li><li><b>Приложение на одном языке.</b> В приложении на Rust интерфейс, состояние и логика написаны на Rust, без движка JavaScript.</li><li><b>Приложение с ИИ.</b> Есть пузыри сообщений, потоковый Markdown, вызовы инструментов, блоки кода и
+  <a href="guides/ai-chat-app/">готовый чат, с которого можно начать</a>.</li></ul>
+<p>Библиотека молодая, версии 0.1, и у неё один основной автор.</p>
+<p><b>shadcn-nsh</b> — если приложение написано на TSX и должно собираться без Rust, если оно должно выглядеть привычно на каждой
+платформе или если вы хотите держать исходный код компонентов у себя и править его. В ней также есть компоненты, которых
+нет в shadcn/ui, например дерево, редактор и терминал.</p>
+<p><b>nsh-ui</b> — если вам нужен собственный вид и вы предпочитаете задавать токены, а не писать классы: несколько токенов
+меняют все компоненты. В ней есть дерево, загрузка файлов, числовое поле и степпер. Это официальная библиотека NSH, и сама
+она называет себя pre-alpha.</p>
+<p><b>nsh-ui-sdk</b> — если дизайн у вас уже есть и нужно только поведение или если приложением должен управлять ИИ-агент:
+библиотека описывает агенту элементы управления на экране. Если нужно только поведение, есть ещё
+<a href="https://crates.io/crates/nsh-base">nsh-base</a>, на котором построены перечисленные выше библиотеки с готовым оформлением.</p>
+<p><b>ELY NSH UI</b> — если вам нравится её вид. В ней с большим отрывом больше всего компонентов, и многие из них рассчитаны на
+конкретную отрасль, например финансы или логистику.</p>
+<p>Для вида рабочего стола Omarchy есть <a href="https://github.com/native-shell/nsh-omarchy">nsh-omarchy</a>, тоже на Rust.</p>
+<p>Выбирайте для приложения одну библиотеку с готовым оформлением. Две принесут два набора размеров, цветов и всплывающих окон,
+которые не будут сочетаться.</p>
+<h2 id="nsh-shadcn-или-shadcn-nsh">nsh-shadcn или shadcn-nsh?</h2>
+<p>Это разные проекты с похожими названиями. Различие в языке, на котором они написаны:</p>
+<ul><li><b>nsh-shadcn — это крейт на Rust.</b> Приложение на Rust вызывает его без движка JavaScript внутри, а приложение на TSX
+  импортирует его. Он придерживается shadcn/ui.</li><li><b>shadcn-nsh написана на TypeScript.</b> Приложение на TSX использует её без тулчейна Rust. Это самостоятельная
+  дизайн-система, и shadcn — одна из её тем.</li></ul>
+<p>Интерфейс на Rust не может содержать компонент на TSX. Приложение на Rust может показать TSX только как целый экран, и тогда
+оно несёт с собой движок QuickJS, чтобы его выполнять. Поэтому для интерфейса на Rust выбирайте библиотеку, написанную на
+Rust: nsh-shadcn или nsh-ui.</p>
+<h2 id="быстрее-ли-библиотека-на-rust">Быстрее ли библиотека на Rust?</h2>
+<p>Её компоненты — да, по измерениям самой NSH. Там сравнили
+<a href="https://nsh.dev/docs/performance">200 кнопок, написанных на Rust и на TSX</a>, в приложении на TSX на Apple silicon:</p>
+<div class="table"><table><thead><tr><th></th><th>Время JavaScript, кнопка на Rust</th><th>Время JavaScript, кнопка на TSX</th></tr></thead><tbody><tr><td>Первый кадр</td><td>1,32 мс</td><td>2,32 мс</td></tr><tr><td>Обновление всех 200 надписей</td><td>0,42 мс</td><td>0,77 мс</td></tr></tbody></table></div>
+<p>Измерения сделаны на более ранней версии рантайма NSH, поэтому смотрите на них как на тенденцию, а не как на сегодняшние
+цифры. Приложение, целиком написанное на Rust, вообще не выполняет JavaScript; документация NSH называет это самым быстрым
+способом написать приложение.</p>
+<p>Прежде чем выбирать по скорости, учтите три вещи:</p>
+<ul><li><b>Разницу можно не заметить.</b> В обоих случаях 200 кнопок занимают несколько миллисекунд. Это важно на экранах, где много
+  компонентов или частые обновления.</li><li><b>Приложение на TSX платит за компоненты на Rust размером.</b> По <a href="https://nsh.dev/docs/performance-report">отчёту NSH о производительности</a>,
+  архив с hello world для Linux занимает 10,8 МБ на TSX, 11,1 МБ на Rust и 19,7 МБ на TSX с крейтом на Rust.</li><li><b>Друг с другом эти библиотеки не сравнивали</b>, насколько нам известно. И nsh-shadcn, и nsh-ui написаны на Rust, так что
+  язык не поможет выбрать между ними.</li></ul>
+<h2 id="какая-версия-nsh-им-нужна">Какая версия NSH им нужна?</h2>
+<p>NSH быстро меняется, и библиотека, сделанная для одной линейки релизов, не собирается на следующей. На 29 декабря 2026 года
+последняя версия NSH — 0.11.1. Для nsh-shadcn 0.1.9 и shadcn-nsh 0.33 нужна 0.11.1; для nsh-ui 0.2 — 0.11.0 или более поздний
+релиз 0.11. Крейт nsh-ui-sdk на crates.io, версия 0.15.1, пока требует NSH 0.10. Зафиксируйте версии и обновляйте NSH и
+библиотеку вместе.</p>
+<h2 id="попробуйте-nsh-shadcn">Попробуйте nsh-shadcn</h2>
+<pre data-lang="sh"><code>curl -fsSL https://caoxing9.github.io/nsh-shadcn/new.sh | sh -s my-app
+cd my-app &amp;&amp; nsh run</code></pre>
+<p>Или сначала посмотрите: <a href="components/">все компоненты</a> работают прямо в браузере. Чтобы собрать с ними что-то своё, откройте
+руководство <a href="guides/rust-desktop-app/">Десктопное приложение на Rust с shadcn/ui</a>. Если вы ещё не остановились на NSH,
+прочитайте <a href="blog/shadcn-ui-in-rust/">shadcn/ui на Rust: какие есть варианты</a>.
+</p></div></div></div></main>
+</div>
+<footer>
+  <div class="container">
+    <span>nsh-shadcn 0.1.9 on <a href="https://nsh.dev">NSH</a> 0.11.1 · MIT · Компоненты созданы по образцу <a href="https://ui.shadcn.com">shadcn/ui</a>; проект с ним не связан.</span>
+    <span><a href="https://github.com/caoxing9/nsh-shadcn">Исходный код на GitHub</a> · <a href="https://crates.io/crates/nsh-shadcn">crates.io</a></span>
+  </div>
+</footer>
+<div class="cmdk" id="cmdk" hidden>
+  <div class="cmdk-backdrop" id="cmdk-backdrop"></div>
+  <div class="cmdk-panel" role="dialog" aria-modal="true" aria-label="Поиск компонентов">
+    <div class="cmdk-input"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><input id="cmdk-q" placeholder="Поиск компонентов…" autocomplete="off" spellcheck="false"><kbd>Esc</kbd></div>
+    <div class="cmdk-list" id="cmdk-list" role="listbox"></div>
+    <div class="cmdk-foot"><span><kbd>↑</kbd><kbd>↓</kbd> выбрать</span><span><kbd>↵</kbd> открыть</span></div>
+  </div>
+</div>
+</body>
+</html>

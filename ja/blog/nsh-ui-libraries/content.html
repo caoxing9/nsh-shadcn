@@ -1,0 +1,29 @@
+<p><a href="https://nsh.dev">NSH</a>（Native Shell）は動作を提供しますが、見た目は提供しません。<code>nsh-base</code> がセレクトやダイアログのフォーカス、キーボード操作、ポップアップを受け持ち、スタイルはライブラリに任せています。このページでは、そうしたライブラリを比較します。筆者はその 1 つである nsh-shadcn の作者なので、ほかのライブラリのほうが合う場合はそう書いています。ほかのライブラリに関する記述は、2026 年 12 月 29 日に確認した各プロジェクトのページに基づきます。</p>
+<div class="table"><table><thead><tr><th></th><th>記述言語</th><th>対象</th><th>見た目</th><th>インストール</th><th>ライセンス</th></tr></thead><tbody><tr><td><b>nsh-shadcn</b></td><td>Rust</td><td>Rust と TSX のアプリ</td><td>shadcn/ui の見た目。クラスとテーマも shadcn/ui のもの</td><td><code>cargo add nsh-shadcn</code> または <code>nsh add nsh-shadcn</code></td><td>MIT</td></tr><tr><td><a href="https://github.com/aningdev/shadcn-nsh">shadcn-nsh</a></td><td>TypeScript</td><td>TSX アプリ</td><td>shadcn、Apple、Material、WinUI など複数のテーマ</td><td><code>nsh add github:aningdev/shadcn-nsh</code>、またはソースをアプリにコピーする CLI</td><td>MIT</td></tr><tr><td><a href="https://github.com/native-shell/nsh-ui">nsh-ui</a></td><td>Rust</td><td>Rust と TSX のアプリ</td><td>ニュートラル。デザイントークンで変更</td><td><code>nsh add nsh-ui</code></td><td>Apache-2.0</td></tr><tr><td><a href="https://github.com/realmorrisliu/nsh-ui-sdk">nsh-ui-sdk</a></td><td>TypeScript と Rust</td><td>Rust と TSX のアプリ</td><td>なし。自分で描画する</td><td><code>cargo add nsh-ui-sdk</code> または <code>nsh add github:realmorrisliu/nsh-ui-sdk</code></td><td>Apache-2.0</td></tr><tr><td><a href="https://github.com/ELY-Open-Source/ELY-NSH-Components">ELY NSH UI</a></td><td>Rust</td><td>TSX アプリ（公式の例による）</td><td>フラットでインダストリアル。10 種類のテーマ</td><td>Git サブモジュール</td><td>MIT</td></tr></tbody></table></div>
+<h2 id="どれをいつ選ぶか">どれをいつ選ぶか</h2>
+<p><b>nsh-shadcn</b> は Rust 版の shadcn/ui です。使い慣れたコンポーネントとクラスをネイティブコントロールで描画し、Rust アプリに JavaScript は入りません。表の中で、Rust で書かれていて、かつ shadcn/ui の移植でもあるライブラリはこれだけです。次のような場合に選んでください。</p>
+<ul><li><b>すでに知っていることを活かしたい。</b> パーツ、バリアント、Tailwind のクラスは shadcn と同じです。そのため、自分やコーディングエージェントが持つ shadcn/ui の知識をそのまま使え、shadcn のテーマエディターや tweakcn からエクスポートしたテーマも動きます。</li><li><b>1 つの言語でアプリを書きたい。</b> Rust アプリなら、UI、状態、ロジックをすべて Rust で書け、JavaScript エンジンは不要です。</li><li><b>AI アプリを作りたい。</b> チャットの吹き出し、Markdown のストリーミング表示、ツール呼び出し、コードブロックに加え、<a href="guides/ai-chat-app/">出発点になるチャットアプリ</a>があります。</li></ul>
+<p>まだ新しいライブラリで、バージョンは 0.1、主な作者は 1 人です。</p>
+<p><b>shadcn-nsh</b> は、アプリが TSX で、Rust なしでビルドしたい場合、各プラットフォームになじむ見た目にしたい場合、またはコンポーネントのソースをアプリに取り込んで編集したい場合に向いています。ツリー、エディター、ターミナルなど、shadcn/ui にないコンポーネントもあります。</p>
+<p><b>nsh-ui</b> は、独自の見た目にしたく、クラスを書くよりトークンを設定したい場合に向いています。少数のトークンを変えるだけで、すべてのコンポーネントの形が変わります。ツリー、ファイルアップロード、数値入力、ステッパーがあります。NSH の公式ライブラリで、自らをプレアルファと位置付けています。</p>
+<p><b>nsh-ui-sdk</b> は、デザインがすでにあって動作だけが必要な場合や、AI エージェントにアプリを操作させたい場合に向いています。画面上のコントロールをエージェントに説明する機能があります。動作だけなら <a href="https://crates.io/crates/nsh-base">nsh-base</a> もあり、上に挙げたスタイル付きのライブラリはこれを土台にしています。</p>
+<p><b>ELY NSH UI</b> は、その見た目が気に入った場合に向いています。コンポーネントの数は群を抜いて多く、金融や物流など特定の業界向けのものも多数あります。</p>
+<p>Omarchy デスクトップの見た目にするなら、同じく Rust で書かれた <a href="https://github.com/native-shell/nsh-omarchy">nsh-omarchy</a> があります。</p>
+<p>スタイル付きのライブラリは、1 つのアプリにつき 1 つだけ選んでください。2 つ使うと、サイズ、色、ポップアップが 2 組になり、見た目が揃いません。</p>
+<h2 id="nsh-shadcn-と-shadcn-nsh-のどちらを選ぶか">nsh-shadcn と shadcn-nsh のどちらを選ぶか</h2>
+<p>名前は似ていますが、別々のプロジェクトです。違いは記述言語にあります。</p>
+<ul><li><b>nsh-shadcn は Rust のクレートです。</b> Rust アプリは JavaScript エンジンなしで呼び出せ、TSX アプリは import して使えます。shadcn/ui に忠実です。</li><li><b>shadcn-nsh は TypeScript です。</b> TSX アプリから Rust ツールチェーンなしで使えます。独自のデザインシステムであり、shadcn はそのテーマの 1 つです。</li></ul>
+<p>Rust のビューに TSX コンポーネントを入れることはできません。Rust アプリで TSX を表示できるのは画面全体としてだけで、その場合は実行用の QuickJS エンジンを同梱することになります。したがって、UI を Rust で書くなら、Rust で書かれたライブラリ、つまり nsh-shadcn か nsh-ui を選んでください。</p>
+<h2 id="rust-のライブラリのほうが速いのか">Rust のライブラリのほうが速いのか</h2>
+<p>NSH 自身の測定によれば、コンポーネントは速くなります。NSH は、Apple シリコン上の TSX アプリで <a href="https://nsh.dev/docs/performance">Rust と TSX で書いた 200 個のボタン</a>を比較しました。</p>
+<div class="table"><table><thead><tr><th></th><th>JavaScript の時間（Rust のボタン）</th><th>JavaScript の時間（TSX のボタン）</th></tr></thead><tbody><tr><td>最初のフレーム</td><td>1.32 ms</td><td>2.32 ms</td></tr><tr><td>200 個のタイトルをすべて更新</td><td>0.42 ms</td><td>0.77 ms</td></tr></tbody></table></div>
+<p>これは NSH が以前のバージョンのランタイムで測定した値なので、現在の数値ではなく傾向として見てください。全体を Rust で書いたアプリでは JavaScript がまったく動きません。NSH のドキュメントは、これをアプリの最も速い書き方としています。</p>
+<p>速さを理由に選ぶ前に、知っておきたいことが 3 つあります。</p>
+<ul><li><b>違いを感じないかもしれません。</b> どちらでも、200 個のボタンにかかる時間は数ミリ秒です。差が効いてくるのは、コンポーネントが多い画面や更新が頻繁な画面です。</li><li><b>TSX アプリで Rust のコンポーネントを使うと、サイズが増えます。</b> NSH の<a href="https://nsh.dev/docs/performance-report">パフォーマンスレポート</a>では、Linux 向けの hello world のアーカイブは、TSX で 10.8 MB、Rust で 11.1 MB、Rust クレートを加えた TSX で 19.7 MB です。</li><li><b>これらのライブラリ同士を比較した測定は、私たちの知る限りありません。</b> nsh-shadcn と nsh-ui はどちらも Rust なので、言語では優劣が決まりません。</li></ul>
+<h2 id="必要な-nsh-のバージョン">必要な NSH のバージョン</h2>
+<p>NSH は変化が速く、あるリリース系列向けのライブラリは次の系列ではビルドできません。2026 年 12 月 29 日時点で、NSH の最新版は 0.11.1 です。nsh-shadcn 0.1.9 と shadcn-nsh 0.33 には 0.11.1 が必要で、nsh-ui 0.2 には 0.11.0 以降の 0.11 系が必要です。crates.io にある nsh-ui-sdk クレートの 0.15.1 は、まだ NSH 0.10 を要求します。バージョンを固定し、NSH とライブラリは一緒に更新してください。</p>
+<h2 id="nsh-shadcn-を試す">nsh-shadcn を試す</h2>
+<pre data-lang="sh"><code>curl -fsSL https://caoxing9.github.io/nsh-shadcn/new.sh | sh -s my-app
+cd my-app &amp;&amp; nsh run</code></pre>
+<p>先に見てみたい場合は、<a href="components/">すべてのコンポーネント</a>をブラウザーで実際に動かせます。何か作ってみるなら、<a href="guides/rust-desktop-app/">shadcn/ui で作る Rust デスクトップアプリ</a>に沿って進めてください。NSH を使うかどうかまだ決めていない場合は、<a href="blog/shadcn-ui-in-rust/">Rust で shadcn/ui を使う: 選択肢の比較</a>をご覧ください。
+</p>

@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<base href="../../">
+<title>Десктопное приложение на Rust с shadcn/ui · nsh-shadcn</title>
+<meta name="description" content="От пустой папки до нативного приложения на Rust для macOS, Windows или Linux, которое выглядит как shadcn/ui: боковая панель, страницы, диалог, тема, UI-тест и пакет.">
+<link rel="canonical" href="https://caoxing9.github.io/nsh-shadcn/ru/guides/rust-desktop-app/">
+<link rel="alternate" hreflang="en" href="https://caoxing9.github.io/nsh-shadcn/guides/rust-desktop-app/">
+<link rel="alternate" hreflang="zh-CN" href="https://caoxing9.github.io/nsh-shadcn/zh-CN/guides/rust-desktop-app/">
+<link rel="alternate" hreflang="ja" href="https://caoxing9.github.io/nsh-shadcn/ja/guides/rust-desktop-app/">
+<link rel="alternate" hreflang="ko" href="https://caoxing9.github.io/nsh-shadcn/ko/guides/rust-desktop-app/">
+<link rel="alternate" hreflang="ru" href="https://caoxing9.github.io/nsh-shadcn/ru/guides/rust-desktop-app/">
+<link rel="alternate" hreflang="de" href="https://caoxing9.github.io/nsh-shadcn/de/guides/rust-desktop-app/">
+<link rel="alternate" hreflang="fr" href="https://caoxing9.github.io/nsh-shadcn/fr/guides/rust-desktop-app/">
+<link rel="alternate" hreflang="es" href="https://caoxing9.github.io/nsh-shadcn/es/guides/rust-desktop-app/">
+<link rel="alternate" hreflang="pt-BR" href="https://caoxing9.github.io/nsh-shadcn/pt-BR/guides/rust-desktop-app/">
+<link rel="alternate" hreflang="x-default" href="https://caoxing9.github.io/nsh-shadcn/guides/rust-desktop-app/">
+<meta name="google-site-verification" content="IzGLW4eCwQ5q7MOkgwIXWCkoSwIvsZJQ42Gne-7BWeU">
+<meta name="msvalidate.01" content="462C260276890F8F309F82670EE64FF9">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="nsh-shadcn">
+<meta property="og:url" content="https://caoxing9.github.io/nsh-shadcn/ru/guides/rust-desktop-app/">
+<meta property="og:title" content="Десктопное приложение на Rust с shadcn/ui · nsh-shadcn">
+<meta property="og:description" content="От пустой папки до нативного приложения на Rust для macOS, Windows или Linux, которое выглядит как shadcn/ui: боковая панель, страницы, диалог, тема, UI-тест и пакет.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Десктопное приложение на Rust с shadcn/ui · nsh-shadcn">
+<meta name="twitter:description" content="От пустой папки до нативного приложения на Rust для macOS, Windows или Linux, которое выглядит как shadcn/ui: боковая панель, страницы, диалог, тема, UI-тест и пакет.">
+<link rel="alternate" type="text/plain" title="llms.txt" href="https://caoxing9.github.io/nsh-shadcn/llms.txt">
+<link rel="alternate" type="text/markdown" title="This page as Markdown" href="https://caoxing9.github.io/nsh-shadcn/guides/rust-desktop-app.md">
+<meta property="og:image" content="https://caoxing9.github.io/nsh-shadcn/og.png">
+<meta name="twitter:image" content="https://caoxing9.github.io/nsh-shadcn/og.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Десктопное приложение на Rust с shadcn/ui", "description": "От пустой папки до нативного приложения на Rust для macOS, Windows или Linux, которое выглядит как shadcn/ui: боковая панель, страницы, диалог, тема, UI-тест и пакет.", "url": "https://caoxing9.github.io/nsh-shadcn/ru/guides/rust-desktop-app/", "inLanguage": "ru", "isPartOf": {"@type": "WebSite", "name": "nsh-shadcn", "url": "https://caoxing9.github.io/nsh-shadcn/ru/"}}</script>
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script>
+(function () {
+  var saved = localStorage.getItem("docs:theme");
+  var dark = saved ? saved === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+  if (dark) document.documentElement.classList.add("dark");
+})();
+</script>
+<link rel="stylesheet" href="../page.css?v=749cfc2055fd">
+<script defer blocking="render" src="locale.js?v=749cfc2055fd"></script>
+<script defer blocking="render" src="../page.js?v=749cfc2055fd"></script>
+</head>
+<body>
+<header class="site-header">
+  <div class="container header-inner">
+    <button class="icon-btn menu-btn" id="menu" aria-label="Открыть меню"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+    <a class="logo" href="./"><svg viewBox="0 0 24 24" fill="currentColor"><path fill-rule="evenodd" d="M8 2h8a6 6 0 0 1 6 6v8a6 6 0 0 1-6 6H8a6 6 0 0 1-6-6V8a6 6 0 0 1 6-6ZM14.866 5.866a1.25 1.25 0 0 1 1.768 1.768l-9 9a1.25 1.25 0 0 1-1.768-1.768ZM16.366 11.866a1.25 1.25 0 0 1 1.768 1.768l-4.5 4.5a1.25 1.25 0 0 1-1.768-1.768Z"/></svg><span>nsh-shadcn</span></a>
+    <a class="version" href="https://github.com/caoxing9/nsh-shadcn/releases/tag/v0.1.9" title="nsh-shadcn 0.1.9 on NSH 0.11.1">v0.1.9</a>
+    <nav class="top-nav" aria-label="Сайт">
+      <a href="./" data-nav="docs">Документация</a>
+      <a href="components/" data-nav="components">Компоненты</a>
+      <a href="blocks/" data-nav="blocks">Блоки</a>
+      <a href="blog/" data-nav="blog">Блог</a>
+      <a href="https://github.com/caoxing9/nsh-shadcn/releases">Релизы</a>
+    </nav>
+    <div class="spacer"></div>
+    <button class="search-btn" id="open-search" aria-label="Поиск компонентов"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><span>Поиск компонентов…</span><kbd>⌘K</kbd></button>
+    <span class="header-divider"></span>
+    <span class="star-buddy"><a class="btn star-btn" href="https://github.com/caoxing9/nsh-shadcn" data-star aria-label="Поставить звезду nsh-shadcn на GitHub"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 0-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.2.5-2.3 1.3-3.1-.2-.4-.6-1.6 0-3.2 0 0 1-.3 3.4 1.2a11.5 11.5 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.7 1.6.2 2.9.1 3.2.8.8 1.3 1.9 1.3 3.2 0 4.6-2.8 5.6-5.5 5.9.5.4.9 1.1.9 2.2v3.3c0 .3.1.7.8.6A12 12 0 0 0 12 .3"/></svg><span>Звезда</span><span class="star-count" id="star-count" hidden></span></a></span>
+    <span class="header-divider"></span>
+    <details class="languages">
+      <summary class="icon-btn" aria-label="Язык"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 8 6 6M4 14l6-6 2-3M2 5h12M7 2h1M22 22l-5-10-5 10M14 18h6"/></svg></summary>
+      <nav aria-label="Язык"><a href="https://caoxing9.github.io/nsh-shadcn/guides/rust-desktop-app/" data-path="" lang="en" hreflang="en">English<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></a><a href="https://caoxing9.github.io/nsh-shadcn/zh-CN/guides/rust-desktop-app/" data-path="zh-CN/" lang="zh-CN" hreflang="zh-CN">简体中文<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></a><a href="https://caoxing9.github.io/nsh-shadcn/ja/guides/rust-desktop-app/" data-path="ja/" lang="ja" hreflang="ja">日本語<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></a><a href="https://caoxing9.github.io/nsh-shadcn/ko/guides/rust-desktop-app/" data-path="ko/" lang="ko" hreflang="ko">한국어<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></a><a href="https://caoxing9.github.io/nsh-shadcn/ru/guides/rust-desktop-app/" data-path="ru/" lang="ru" hreflang="ru" aria-current="true">Русский<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></a><a href="https://caoxing9.github.io/nsh-shadcn/de/guides/rust-desktop-app/" data-path="de/" lang="de" hreflang="de">Deutsch<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></a><a href="https://caoxing9.github.io/nsh-shadcn/fr/guides/rust-desktop-app/" data-path="fr/" lang="fr" hreflang="fr">Français<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></a><a href="https://caoxing9.github.io/nsh-shadcn/es/guides/rust-desktop-app/" data-path="es/" lang="es" hreflang="es">Español<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></a><a href="https://caoxing9.github.io/nsh-shadcn/pt-BR/guides/rust-desktop-app/" data-path="pt-BR/" lang="pt-BR" hreflang="pt-BR">Português (Brasil)<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></a></nav>
+    </details>
+    <button class="icon-btn" id="theme" aria-label="Переключить тему"><span class="sun-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M6.3 17.7l-1.4 1.4M19.1 4.9l-1.4 1.4"/></svg></span><span class="moon-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></span></button>
+  </div>
+</header>
+<div class="container layout">
+  <aside class="sidebar" id="sidebar" aria-label="Компоненты"><h4>Начало работы</h4><a href="./">Введение</a><a href="components/">Все компоненты</a><a href="blocks/">Блоки</a><a href="compare/">Сравнение с shadcn/ui</a><a href="blog/">Блог</a><h4>Руководства</h4><a href="guides/rust-desktop-app/">Десктопное приложение на Rust с shadcn/ui</a><a href="guides/ai-chat-app/">Нативное приложение для чата с ИИ</a><h4>Действия</h4><a href="components/button/">Button</a><h4>Основы</h4><a href="components/badge/">Badge</a><a href="components/card/">Card</a><a href="components/separator/">Separator</a><a href="components/label/">Label</a><a href="components/kbd/">Kbd</a><a href="components/skeleton/">Skeleton</a><a href="components/spinner/">Spinner</a><a href="components/alert/">Alert</a><a href="components/avatar/">Avatar</a><a href="components/aspect-ratio/">Aspect Ratio</a><a href="components/empty/">Empty</a><a href="components/item/">Item</a><a href="components/breadcrumb/">Breadcrumb</a><a href="components/pagination/">Pagination</a><a href="components/progress/">Progress</a><a href="components/table/">Table</a><a href="components/data-table/">Data Table</a><a href="components/typography/">Typography</a><h4>Формы</h4><a href="components/input/">Input</a><a href="components/textarea/">Textarea</a><a href="components/checkbox/">Checkbox</a><a href="components/radio-group/">Radio Group</a><a href="components/switch/">Switch</a><a href="components/slider/">Slider</a><a href="components/toggle/">Toggle</a><a href="components/toggle-group/">Toggle Group</a><a href="components/button-group/">Button Group</a><a href="components/native-select/">Native Select</a><a href="components/input-otp/">Input OTP</a><a href="components/input-group/">Input Group</a><a href="components/field/">Field</a><h4>Оверлеи</h4><a href="components/dialog/">Dialog</a><a href="components/alert-dialog/">Alert Dialog</a><a href="components/sheet/">Sheet</a><a href="components/drawer/">Drawer</a><a href="components/popover/">Popover</a><a href="components/hover-card/">Hover Card</a><a href="components/tooltip/">Tooltip</a><a href="components/sonner/">Sonner</a><h4>Меню</h4><a href="components/dropdown-menu/">Dropdown Menu</a><a href="components/context-menu/">Context Menu</a><a href="components/menubar/">Menubar</a><a href="components/select/">Select</a><a href="components/combobox/">Combobox</a><a href="components/command/">Command</a><a href="components/navigation-menu/">Navigation Menu</a><h4>Компоновка</h4><a href="components/tabs/">Tabs</a><a href="components/accordion/">Accordion</a><a href="components/collapsible/">Collapsible</a><a href="components/scroll-area/">Scroll Area</a><a href="components/resizable/">Resizable</a><a href="components/sidebar/">Sidebar</a><a href="components/carousel/">Carousel</a><a href="components/calendar/">Calendar</a><a href="components/date-picker/">Date Picker</a><a href="components/chart/">Chart</a><h4>Чат</h4><a href="components/message/">Message</a><a href="components/message-scroller/">Message Scroller</a><a href="components/bubble/">Bubble</a><a href="components/attachment/">Attachment</a><a href="components/marker/">Marker</a><a href="components/trace/">Trace</a><a href="components/code-block/">Code Block</a><a href="components/markdown/">Markdown</a><a href="components/questionnaire/">Questionnaire</a><a href="components/direction/">Direction</a></aside>
+  <div class="scrim" id="scrim"></div>
+  <main id="main"><div class="page"><div class="content"><h1>Десктопное приложение на Rust с shadcn/ui</h1><p class="lead">От пустой папки до нативного приложения на Rust для macOS, Windows или Linux, которое выглядит как shadcn/ui: боковая панель, страницы, диалог, тема, UI-тест и пакет.</p><div class="prose guide"><p>В этом руководстве вы создадите нативное приложение на Rust с компонентами shadcn/ui, добавите в него страницу,
+протестируете её и соберёте пакет. В приложении нет ни WebView, ни JavaScript: <a href="https://nsh.dev">NSH</a> рисует компоненты
+нативными элементами самой платформы.</p>
+<p>Понадобятся <a href="https://rustup.rs">Rust</a> и <a href="https://nsh.dev/docs/installation">NSH CLI</a>.</p>
+<h2 id="запустите-приложение">Запустите приложение</h2>
+<pre data-lang="sh"><code>curl -fsSL https://caoxing9.github.io/nsh-shadcn/new.sh | sh -s my-app
+cd my-app &amp;&amp; nsh run</code></pre>
+<p>Откроется окно с боковой панелью, страницей с карточками, списком задач и настройками, которые меняют тему. Приложение
+пересобирается по мере того, как вы правите код. Чаще всего вы будете менять:</p>
+<div class="table"><table><thead><tr><th>Где</th><th>Что</th></tr></thead><tbody><tr><td><code>src/lib.rs</code></td><td>Окно, боковая панель и страницы, которые оно показывает</td></tr><tr><td><code>src/pages/</code></td><td>По файлу на страницу</td></tr><tr><td><code>src/settings.rs</code></td><td>Светлая и тёмная тема, цвет темы; сохраняются между запусками</td></tr><tr><td><code>tests/</code></td><td>UI-тесты</td></tr></tbody></table></div>
+<h2 id="добавьте-страницу">Добавьте страницу</h2>
+<p>На странице хранятся заметки: кнопка открывает диалог, а Save добавляет введённый текст. Создайте её в файле
+<code>src/pages/notes.rs</code>:</p>
+<pre data-lang="rust"><code>use nsh_core::prelude::*;
+use nsh_shadcn::{self as ui, IconName};
+
+pub fn page(notes: Signal&lt;Vec&lt;SharedString&gt;&gt;) -&gt; View {
+    let open = signal(false);
+    let draft = signal(SharedString::default());
+    let save = move || {
+        notes.update(|notes| notes.push(draft.get_untracked()));
+        draft.set(SharedString::default());
+        open.set(false);
+        ui::toast("Note saved").show();
+    };
+    view()
+        .app_class("gap-4")
+        .child(
+            view().app_class("flex-row").child(
+                ui::button("New note").icon(Some(IconName::Plus)).on_press(move || open.set(true)),
+            ),
+        )
+        .child(each(notes, |note| note.clone(), |note, _| {
+            ui::card().child(ui::card_content().child(text(move || note.get()).app_class("text-sm")))
+        }))
+        .child(
+            ui::dialog()
+                .open(move || Some(open.get()))
+                .on_open_change(move |now: &amp;bool| open.set(*now))
+                .child(
+                    ui::dialog_content()
+                        .child(ui::dialog_header().child(ui::dialog_title("New note")))
+                        .child(
+                            ui::textarea()
+                                .placeholder(Some("What do you want to remember?".into()))
+                                .accessibility_label(Some("Note".into()))
+                                .value(move || Some(draft.get()))
+                                .on_change(move |value: &amp;SharedString| draft.set(value.clone())),
+                        )
+                        .child(ui::dialog_footer().child(
+                            ui::button("Save").disabled(move || draft.with(|d| d.trim().is_empty())).on_press(save),
+                        )),
+                ),
+        )
+}</code></pre>
+<p>Если вы знаете shadcn/ui, всё это вам знакомо: <code>DialogContent</code>, <code>DialogHeader</code> и <code>DialogFooter</code> — это <code>dialog_content()</code>,
+<code>dialog_header()</code> и <code>dialog_footer()</code>, проп — это сеттер, а <code>className</code> — это <code>.app_class("..")</code>. Состояние хранится в
+сигналах; замыкание, которое читает сигнал, следит за его изменениями.</p>
+<p>Теперь подключите страницу к приложению. В <code>src/pages/mod.rs</code>:</p>
+<pre data-lang="rust"><code>pub mod notes;</code></pre>
+<p>В <code>src/lib.rs</code> у <code>Page</code> появляется новый вариант, и компилятор укажет каждый <code>match</code>, в который нужно добавить строку:</p>
+<pre data-lang="rust"><code>enum Page { Home, Tasks, Notes, Settings }
+
+const ALL: [Page; 4] = [Page::Home, Page::Tasks, Page::Notes, Page::Settings];
+
+Page::Notes =&gt; "Notes",
+Page::Notes =&gt; IconName::File,
+Page::Notes =&gt; pages::notes::page(notes).into_element(),</code></pre>
+<p>Заметки хранятся в <code>App</code> рядом с задачами, поэтому не пропадают при переходе на другую страницу:</p>
+<pre data-lang="rust"><code>let notes = signal(Vec::new());</code></pre>
+<h2 id="протестируйте-её">Протестируйте её</h2>
+<p>UI-тест нажимает кнопки и вводит текст так же, как пользователь. В <code>tests/notes.test.tsx</code>:</p>
+<pre data-lang="tsx"><code>import { open, test } from "nsh/test";
+
+test("a saved note shows on the page", async () =&gt; {
+  const ui = await open("..", { width: 1024, height: 720 });
+  await ui.press("role:button[Notes]");
+  await ui.press("role:button[New note]");
+  await ui.type("label:Note", "Buy milk");
+  await ui.press("role:button[Save]");
+  await ui.waitFor("text:Buy milk");
+});</code></pre>
+<p><code>nsh test</code> запускает его, не открывая окна. <code>nsh test --target macos</code> (или <code>windows</code>, <code>linux</code>) запускает его с нативными
+элементами платформы.</p>
+<h2 id="настройте-вид">Настройте вид</h2>
+<p><code>ThemeConfig</code> принимает базовые цвета, акцентные темы и радиус из shadcn и меняет сразу все компоненты:</p>
+<pre data-lang="rust"><code>use nsh_shadcn::theme::{BaseColor, Radius, ThemeColor, ThemeConfig};
+
+ThemeConfig::new(BaseColor::Zinc).color(ThemeColor::Blue).radius(Radius::Large).apply();</code></pre>
+<p>Тема, экспортированная из редактора тем shadcn или tweakcn, работает как есть:
+<code>nsh_shadcn::theme::apply_css(include_str!("theme.css"))</code>.</p>
+<p>Отдельный компонент меняется классами: они идут после его собственных и поэтому имеют приоритет:</p>
+<pre data-lang="rust"><code>ui::button("Upgrade").app_class("rounded-full bg-blue-600 px-6 hover:bg-blue-700")</code></pre>
+<h2 id="соберите-пакет">Соберите пакет</h2>
+<pre data-lang="sh"><code>nsh package --target macos   # or windows, linux, web, ios, android</code></pre>
+<h2 id="что-дальше">Что дальше</h2>
+<ul><li><a href="components/">Все компоненты</a>, запущенные прямо на странице, с кодом на Rust и TSX</li><li><a href="guides/ai-chat-app/">Приложение для чата с ИИ</a> с потоковым выводом ответа модели</li><li><a href="blog/shadcn-ui-in-rust/">Другие способы получить вид shadcn/ui в Rust</a> и когда их выбирать</li></ul></div></div></div></main>
+</div>
+<footer>
+  <div class="container">
+    <span>nsh-shadcn 0.1.9 on <a href="https://nsh.dev">NSH</a> 0.11.1 · MIT · Компоненты созданы по образцу <a href="https://ui.shadcn.com">shadcn/ui</a>; проект с ним не связан.</span>
+    <span><a href="https://github.com/caoxing9/nsh-shadcn">Исходный код на GitHub</a> · <a href="https://crates.io/crates/nsh-shadcn">crates.io</a></span>
+  </div>
+</footer>
+<div class="cmdk" id="cmdk" hidden>
+  <div class="cmdk-backdrop" id="cmdk-backdrop"></div>
+  <div class="cmdk-panel" role="dialog" aria-modal="true" aria-label="Поиск компонентов">
+    <div class="cmdk-input"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><input id="cmdk-q" placeholder="Поиск компонентов…" autocomplete="off" spellcheck="false"><kbd>Esc</kbd></div>
+    <div class="cmdk-list" id="cmdk-list" role="listbox"></div>
+    <div class="cmdk-foot"><span><kbd>↑</kbd><kbd>↓</kbd> выбрать</span><span><kbd>↵</kbd> открыть</span></div>
+  </div>
+</div>
+</body>
+</html>

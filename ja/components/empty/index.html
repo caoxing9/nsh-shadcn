@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<base href="../../">
+<title>Empty: shadcn/ui の Empty をネイティブアプリ向けに Rust で · nsh-shadcn</title>
+<meta name="description" content="Empty コンポーネントで、データがない状態を表示します。 shadcn/ui の Empty を NSH 上の Rust で実装しました。shadcn のクラスとバリアントを使い、macOS、iOS、Android、Windows、Linux、Web でネイティブビューとして描画します。">
+<link rel="canonical" href="https://caoxing9.github.io/nsh-shadcn/ja/components/empty/">
+<link rel="alternate" hreflang="en" href="https://caoxing9.github.io/nsh-shadcn/components/empty/">
+<link rel="alternate" hreflang="zh-CN" href="https://caoxing9.github.io/nsh-shadcn/zh-CN/components/empty/">
+<link rel="alternate" hreflang="ja" href="https://caoxing9.github.io/nsh-shadcn/ja/components/empty/">
+<link rel="alternate" hreflang="ko" href="https://caoxing9.github.io/nsh-shadcn/ko/components/empty/">
+<link rel="alternate" hreflang="ru" href="https://caoxing9.github.io/nsh-shadcn/ru/components/empty/">
+<link rel="alternate" hreflang="de" href="https://caoxing9.github.io/nsh-shadcn/de/components/empty/">
+<link rel="alternate" hreflang="fr" href="https://caoxing9.github.io/nsh-shadcn/fr/components/empty/">
+<link rel="alternate" hreflang="es" href="https://caoxing9.github.io/nsh-shadcn/es/components/empty/">
+<link rel="alternate" hreflang="pt-BR" href="https://caoxing9.github.io/nsh-shadcn/pt-BR/components/empty/">
+<link rel="alternate" hreflang="x-default" href="https://caoxing9.github.io/nsh-shadcn/components/empty/">
+<meta name="google-site-verification" content="IzGLW4eCwQ5q7MOkgwIXWCkoSwIvsZJQ42Gne-7BWeU">
+<meta name="msvalidate.01" content="462C260276890F8F309F82670EE64FF9">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="nsh-shadcn">
+<meta property="og:url" content="https://caoxing9.github.io/nsh-shadcn/ja/components/empty/">
+<meta property="og:title" content="Empty: shadcn/ui の Empty をネイティブアプリ向けに Rust で · nsh-shadcn">
+<meta property="og:description" content="Empty コンポーネントで、データがない状態を表示します。 shadcn/ui の Empty を NSH 上の Rust で実装しました。shadcn のクラスとバリアントを使い、macOS、iOS、Android、Windows、Linux、Web でネイティブビューとして描画します。">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Empty: shadcn/ui の Empty をネイティブアプリ向けに Rust で · nsh-shadcn">
+<meta name="twitter:description" content="Empty コンポーネントで、データがない状態を表示します。 shadcn/ui の Empty を NSH 上の Rust で実装しました。shadcn のクラスとバリアントを使い、macOS、iOS、Android、Windows、Linux、Web でネイティブビューとして描画します。">
+<link rel="alternate" type="text/plain" title="llms.txt" href="https://caoxing9.github.io/nsh-shadcn/llms.txt">
+<link rel="alternate" type="text/markdown" title="This page as Markdown" href="https://caoxing9.github.io/nsh-shadcn/components/empty.md">
+<meta property="og:image" content="https://caoxing9.github.io/nsh-shadcn/thumbs/empty-light.webp">
+<meta name="twitter:image" content="https://caoxing9.github.io/nsh-shadcn/thumbs/empty-light.webp">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "Empty: shadcn/ui の Empty をネイティブアプリ向けに Rust で · nsh-shadcn", "description": "Empty コンポーネントで、データがない状態を表示します。 shadcn/ui の Empty を NSH 上の Rust で実装しました。shadcn のクラスとバリアントを使い、macOS、iOS、Android、Windows、Linux、Web でネイティブビューとして描画します。", "url": "https://caoxing9.github.io/nsh-shadcn/ja/components/empty/", "about": "Empty", "inLanguage": "ja", "isPartOf": {"@type": "WebSite", "name": "nsh-shadcn", "url": "https://caoxing9.github.io/nsh-shadcn/ja/"}, "codeRepository": "https://github.com/caoxing9/nsh-shadcn"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ドキュメント", "item": "https://caoxing9.github.io/nsh-shadcn/ja/"}, {"@type": "ListItem", "position": 2, "name": "コンポーネント", "item": "https://caoxing9.github.io/nsh-shadcn/ja/components/"}, {"@type": "ListItem", "position": 3, "name": "Empty", "item": "https://caoxing9.github.io/nsh-shadcn/ja/components/empty/"}]}]}</script>
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script>
+(function () {
+  var saved = localStorage.getItem("docs:theme");
+  var dark = saved ? saved === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+  if (dark) document.documentElement.classList.add("dark");
+})();
+</script>
+<link rel="stylesheet" href="../page.css?v=f78bb0945e7e">
+<script defer blocking="render" src="locale.js?v=f78bb0945e7e"></script>
+<script defer blocking="render" src="../page.js?v=f78bb0945e7e"></script>
+</head>
+<body>
+<header class="site-header">
+  <div class="container header-inner">
+    <button class="icon-btn menu-btn" id="menu" aria-label="メニューを開く"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+    <a class="logo" href="./"><svg viewBox="0 0 24 24" fill="currentColor"><path fill-rule="evenodd" d="M8 2h8a6 6 0 0 1 6 6v8a6 6 0 0 1-6 6H8a6 6 0 0 1-6-6V8a6 6 0 0 1 6-6ZM14.866 5.866a1.25 1.25 0 0 1 1.768 1.768l-9 9a1.25 1.25 0 0 1-1.768-1.768ZM16.366 11.866a1.25 1.25 0 0 1 1.768 1.768l-4.5 4.5a1.25 1.25 0 0 1-1.768-1.768Z"/></svg><span>nsh-shadcn</span></a>
+    <a class="version" href="https://github.com/caoxing9/nsh-shadcn/releases/tag/v0.1.9" title="nsh-shadcn 0.1.9 on NSH 0.11.1">v0.1.9</a>
+    <nav class="top-nav" aria-label="サイト">
+      <a href="./" data-nav="docs">ドキュメント</a>
+      <a href="components/" data-nav="components">コンポーネント</a>
+      <a href="blocks/" data-nav="blocks">ブロック</a>
+      <a href="blog/" data-nav="blog">ブログ</a>
+      <a href="https://github.com/caoxing9/nsh-shadcn/releases">変更履歴</a>
+    </nav>
+    <div class="spacer"></div>
+    <button class="search-btn" id="open-search" aria-label="コンポーネントを検索"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><span>コンポーネントを検索…</span><kbd>⌘K</kbd></button>
+    <span class="header-divider"></span>
+    <span class="star-buddy"><a class="btn star-btn" href="https://github.com/caoxing9/nsh-shadcn" data-star aria-label="GitHub で nsh-shadcn に Star を付ける"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 0-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.2.5-2.3 1.3-3.1-.2-.4-.6-1.6 0-3.2 0 0 1-.3 3.4 1.2a11.5 11.5 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.7 1.6.2 2.9.1 3.2.8.8 1.3 1.9 1.3 3.2 0 4.6-2.8 5.6-5.5 5.9.5.4.9 1.1.9 2.2v3.3c0 .3.1.7.8.6A12 12 0 0 0 12 .3"/></svg><span>Star</span><span class="star-count" id="star-count" hidden></span></a></span>
+    <span class="header-divider"></span>
+    <details class="languages">
+      <summary class="icon-btn" aria-label="言語"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 8 6 6M4 14l6-6 2-3M2 5h12M7 2h1M22 22l-5-10-5 10M14 18h6"/></svg></summary>
+      <nav aria-label="言語"><a href="https://caoxing9.github.io/nsh-shadcn/components/empty/" data-path="" lang="en" hreflang="en">English<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></a><a href="https://caoxing9.github.io/nsh-shadcn/zh-CN/components/empty/" data-path="zh-CN/" lang="zh-CN" hreflang="zh-CN">简体中文<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></a><a href="https://caoxing9.github.io/nsh-shadcn/ja/components/empty/" data-path="ja/" lang="ja" hreflang="ja" aria-current="true">日本語<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></a><a href="https://caoxing9.github.io/nsh-shadcn/ko/components/empty/" data-path="ko/" lang="ko" hreflang="ko">한국어<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></a><a href="https://caoxing9.github.io/nsh-shadcn/ru/components/empty/" data-path="ru/" lang="ru" hreflang="ru">Русский<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></a><a href="https://caoxing9.github.io/nsh-shadcn/de/components/empty/" data-path="de/" lang="de" hreflang="de">Deutsch<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></a><a href="https://caoxing9.github.io/nsh-shadcn/fr/components/empty/" data-path="fr/" lang="fr" hreflang="fr">Français<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></a><a href="https://caoxing9.github.io/nsh-shadcn/es/components/empty/" data-path="es/" lang="es" hreflang="es">Español<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></a><a href="https://caoxing9.github.io/nsh-shadcn/pt-BR/components/empty/" data-path="pt-BR/" lang="pt-BR" hreflang="pt-BR">Português (Brasil)<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></a></nav>
+    </details>
+    <button class="icon-btn" id="theme" aria-label="テーマを切り替える"><span class="sun-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M6.3 17.7l-1.4 1.4M19.1 4.9l-1.4 1.4"/></svg></span><span class="moon-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></span></button>
+  </div>
+</header>
+<div class="container layout">
+  <aside class="sidebar" id="sidebar" aria-label="コンポーネント"><h4>はじめに</h4><a href="./">概要</a><a href="components/">すべてのコンポーネント</a><a href="blocks/">ブロック</a><a href="compare/">shadcn/ui との比較</a><a href="blog/">ブログ</a><h4>ガイド</h4><a href="guides/rust-desktop-app/">shadcn/ui で作る Rust デスクトップアプリ</a><a href="guides/ai-chat-app/">ネイティブ AI チャットアプリを作る</a><h4>アクション</h4><a href="components/button/">Button</a><h4>基本</h4><a href="components/badge/">Badge</a><a href="components/card/">Card</a><a href="components/separator/">Separator</a><a href="components/label/">Label</a><a href="components/kbd/">Kbd</a><a href="components/skeleton/">Skeleton</a><a href="components/spinner/">Spinner</a><a href="components/alert/">Alert</a><a href="components/avatar/">Avatar</a><a href="components/aspect-ratio/">Aspect Ratio</a><a href="components/empty/">Empty</a><a href="components/item/">Item</a><a href="components/breadcrumb/">Breadcrumb</a><a href="components/pagination/">Pagination</a><a href="components/progress/">Progress</a><a href="components/table/">Table</a><a href="components/data-table/">Data Table</a><a href="components/typography/">Typography</a><h4>フォーム</h4><a href="components/input/">Input</a><a href="components/textarea/">Textarea</a><a href="components/checkbox/">Checkbox</a><a href="components/radio-group/">Radio Group</a><a href="components/switch/">Switch</a><a href="components/slider/">Slider</a><a href="components/toggle/">Toggle</a><a href="components/toggle-group/">Toggle Group</a><a href="components/button-group/">Button Group</a><a href="components/native-select/">Native Select</a><a href="components/input-otp/">Input OTP</a><a href="components/input-group/">Input Group</a><a href="components/field/">Field</a><h4>オーバーレイ</h4><a href="components/dialog/">Dialog</a><a href="components/alert-dialog/">Alert Dialog</a><a href="components/sheet/">Sheet</a><a href="components/drawer/">Drawer</a><a href="components/popover/">Popover</a><a href="components/hover-card/">Hover Card</a><a href="components/tooltip/">Tooltip</a><a href="components/sonner/">Sonner</a><h4>メニュー</h4><a href="components/dropdown-menu/">Dropdown Menu</a><a href="components/context-menu/">Context Menu</a><a href="components/menubar/">Menubar</a><a href="components/select/">Select</a><a href="components/combobox/">Combobox</a><a href="components/command/">Command</a><a href="components/navigation-menu/">Navigation Menu</a><h4>レイアウト</h4><a href="components/tabs/">Tabs</a><a href="components/accordion/">Accordion</a><a href="components/collapsible/">Collapsible</a><a href="components/scroll-area/">Scroll Area</a><a href="components/resizable/">Resizable</a><a href="components/sidebar/">Sidebar</a><a href="components/carousel/">Carousel</a><a href="components/calendar/">Calendar</a><a href="components/date-picker/">Date Picker</a><a href="components/chart/">Chart</a><h4>チャット</h4><a href="components/message/">Message</a><a href="components/message-scroller/">Message Scroller</a><a href="components/bubble/">Bubble</a><a href="components/attachment/">Attachment</a><a href="components/marker/">Marker</a><a href="components/trace/">Trace</a><a href="components/code-block/">Code Block</a><a href="components/markdown/">Markdown</a><a href="components/questionnaire/">Questionnaire</a><a href="components/direction/">Direction</a></aside>
+  <div class="scrim" id="scrim"></div>
+  <main id="main"><div class="page"><div class="content"><p><a href="components/">コンポーネント</a> / 基本</p><h1>Empty</h1><p class="lead">Empty コンポーネントで、データがない状態を表示します。 shadcn/ui の Empty を NSH 上の Rust で実装しました。shadcn のクラスとバリアントを使い、macOS、iOS、Android、Windows、Linux、Web でネイティブビューとして描画します。</p><p><a href="https://github.com/caoxing9/nsh-shadcn/blob/main/src/ui/basics/empty.rs">ソース</a> · <a href="https://ui.shadcn.com/docs/components/empty">shadcn/ui のドキュメント</a> · <a href="../components/empty.md">Markdown</a></p><h2>インストール</h2><pre><code>cargo add nsh-shadcn</code></pre><h2>Rust</h2><pre><code>fn empty() -&gt; View {
+    view()
+        .app_class(cls(&quot;flex flex-row gap-6&quot;))
+        .child(
+            ui::empty()
+                .child(
+                    ui::empty_header()
+                        .child(
+                            ui::empty_media()
+                                .variant(ui::EmptyMediaVariant::Icon)
+                                .icon(Some(IconName::FolderCode)),
+                        )
+                        .child(ui::empty_title(&quot;No Projects Yet&quot;))
+                        .child(ui::empty_description(
+                            &quot;You haven&#x27;t created any projects yet. Get started by creating your first project.&quot;,
+                        )),
+                )
+                .child(
+                    ui::empty_content().child(
+                        view()
+                            .app_class(cls(&quot;flex flex-row gap-2&quot;))
+                            .child(ui::button(&quot;Create Project&quot;))
+                            .child(ui::button(&quot;Import Project&quot;).outline()),
+                    ),
+                )
+                .child(
+                    ui::button(&quot;Learn More&quot;)
+                        .link()
+                        .sm()
+                        .app_class(cls(&quot;text-muted-foreground px-2.5&quot;))
+                        .child(ui::icon(IconName::ArrowUpRight)),
+                ),
+        )
+        .child(
+            ui::empty()
+                .app_class(cls(&quot;border border-dashed border-border&quot;))
+                .child(
+                    ui::empty_header()
+                        .child(
+                            ui::empty_media()
+                                .variant(ui::EmptyMediaVariant::Icon)
+                                .icon(Some(IconName::Cloud)),
+                        )
+                        .child(ui::empty_title(&quot;Cloud Storage Empty&quot;))
+                        .child(ui::empty_description(
+                            &quot;Upload files to your cloud storage to access them anywhere.&quot;,
+                        )),
+                )
+                .child(ui::empty_content().child(ui::button(&quot;Upload Files&quot;).outline().sm())),
+        )
+}</code></pre><h2>TSX</h2><pre><code>import { Button, Empty, EmptyContent, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from &quot;nsh-shadcn&quot;;
+
+export function EmptyExample() {
+  return (
+    &lt;Empty&gt;
+      &lt;EmptyHeader&gt;
+        &lt;EmptyMedia variant=&quot;icon&quot; icon=&quot;folder-code&quot; /&gt;
+        &lt;EmptyTitle title=&quot;No Projects Yet&quot; /&gt;
+        &lt;EmptyDescription description=&quot;Get started by creating your first project.&quot; /&gt;
+      &lt;/EmptyHeader&gt;
+      &lt;EmptyContent&gt;
+        &lt;Button label=&quot;Create Project&quot; /&gt;
+      &lt;/EmptyContent&gt;
+    &lt;/Empty&gt;
+  );
+}</code></pre><h2>props とイベント</h2><div lang="en"><h3>Empty</h3><p>shadcn's Empty: a centered column saying there is nothing here yet, and what to do about it.</p><div class="table"><table><thead><tr><th>Prop</th><th>Type: TSX, Rust</th><th>Default</th><th>What it is</th></tr></thead><tbody><tr><td><code>children</code></td><td><code>JSX.Element</code><br><code>.child(..)</code></td><td></td><td>What the part holds.</td></tr></tbody></table></div><h3>EmptyHeader</h3><p>shadcn's EmptyHeader: the media, title and description.</p><div class="table"><table><thead><tr><th>Prop</th><th>Type: TSX, Rust</th><th>Default</th><th>What it is</th></tr></thead><tbody><tr><td><code>children</code></td><td><code>JSX.Element</code><br><code>.child(..)</code></td><td></td><td>What the part holds.</td></tr></tbody></table></div><h3>EmptyMedia</h3><p>shadcn's EmptyMedia: the picture above the title.</p><div class="table"><table><thead><tr><th>Prop</th><th>Type: TSX, Rust</th><th>Default</th><th>What it is</th></tr></thead><tbody><tr><td><code>variant</code></td><td><code>"default" | "icon"</code><br><code>EmptyMediaVariant</code></td><td><code>"default"</code></td><td><code>default</code> or <code>icon</code> (a tile).</td></tr><tr><td><code>icon</code></td><td><code>IconName | string (an image URI)</code><br><code>IconSource</code></td><td></td><td>An icon: 24 points on the <code>icon</code> tile.</td></tr><tr><td><code>children</code></td><td><code>JSX.Element</code><br><code>.child(..)</code></td><td></td><td>Other media: an avatar, an image.</td></tr></tbody></table></div><h3>EmptyTitle</h3><p>shadcn's EmptyTitle.</p><div class="table"><table><thead><tr><th>Prop</th><th>Type: TSX, Rust</th><th>Default</th><th>What it is</th></tr></thead><tbody><tr><td><code>title</code></td><td><code>string | null</code><br><code>Option&lt;SharedString&gt;</code></td><td></td><td>The title.</td></tr><tr><td><code>children</code></td><td><code>JSX.Element</code><br><code>.child(..)</code></td><td></td><td>Content after the title.</td></tr></tbody></table></div><h3>EmptyDescription</h3><p>shadcn's EmptyDescription: muted text under the title.</p><div class="table"><table><thead><tr><th>Prop</th><th>Type: TSX, Rust</th><th>Default</th><th>What it is</th></tr></thead><tbody><tr><td><code>description</code></td><td><code>string | null</code><br><code>Option&lt;SharedString&gt;</code></td><td></td><td>The description.</td></tr><tr><td><code>children</code></td><td><code>JSX.Element</code><br><code>.child(..)</code></td><td></td><td>Content after the description (a link).</td></tr></tbody></table></div><h3>EmptyContent</h3><p>shadcn's EmptyContent: the actions under the header.</p><div class="table"><table><thead><tr><th>Prop</th><th>Type: TSX, Rust</th><th>Default</th><th>What it is</th></tr></thead><tbody><tr><td><code>children</code></td><td><code>JSX.Element</code><br><code>.child(..)</code></td><td></td><td>What the part holds.</td></tr></tbody></table></div></div><h2>NSH での違い</h2><ul lang="en"><li>`EmptyMedia`&#x27;s `[&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0` and the icon variant&#x27;s `[&amp;_svg:not([class*=&#x27;size-&#x27;])]:size-6` size an icon in it; NSH has no descendant selectors, so the `icon` prop&#x27;s icon takes them.</li><li>`EmptyDescription`&#x27;s `[&amp;&gt;a]:underline [&amp;&gt;a]:underline-offset-4 [&amp;&gt;a:hover]:text-primary` style a link in it; a link there takes them as the app&#x27;s classes.</li><li>`Empty` adds `text-base`: text in it with no size of its own inherits the page&#x27;s 16px / 1.5 in shadcn; NSH&#x27;s default text is 14 points.</li><li>`text-balance` lays lines out as NSH wraps any text: NSH has no balanced wrapping, so a description breaks where it fills its line.</li><li>An `Empty` with a border (shadcn&#x27;s examples add `border border-dashed`) names its color too: `border border-dashed border-border`.</li></ul></div></div></main>
+</div>
+<footer>
+  <div class="container">
+    <span>nsh-shadcn 0.1.9 on <a href="https://nsh.dev">NSH</a> 0.11.1 · MIT · コンポーネントは <a href="https://ui.shadcn.com">shadcn/ui</a> をもとにしていますが、shadcn/ui とは提携していません。</span>
+    <span><a href="https://github.com/caoxing9/nsh-shadcn">GitHub のソース</a> · <a href="https://crates.io/crates/nsh-shadcn">crates.io</a></span>
+  </div>
+</footer>
+<div class="cmdk" id="cmdk" hidden>
+  <div class="cmdk-backdrop" id="cmdk-backdrop"></div>
+  <div class="cmdk-panel" role="dialog" aria-modal="true" aria-label="コンポーネントを検索">
+    <div class="cmdk-input"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><input id="cmdk-q" placeholder="コンポーネントを検索…" autocomplete="off" spellcheck="false"><kbd>Esc</kbd></div>
+    <div class="cmdk-list" id="cmdk-list" role="listbox"></div>
+    <div class="cmdk-foot"><span><kbd>↑</kbd><kbd>↓</kbd> で移動</span><span><kbd>↵</kbd> で開く</span></div>
+  </div>
+</div>
+</body>
+</html>

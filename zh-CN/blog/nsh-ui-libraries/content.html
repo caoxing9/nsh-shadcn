@@ -1,0 +1,29 @@
+<p><a href="https://nsh.dev">NSH</a>（Native Shell）自带交互行为，但不带外观：它的 <code>nsh-base</code> 处理下拉框、对话框这些组件的焦点、键盘和弹层，样式要靠组件库。本文对比这些组件库。我们是其中 nsh-shadcn 的作者，所以也会写清楚什么时候该选别人。其他库的信息都来自它们自己的页面，查阅日期是 2026 年 12 月 29 日。</p>
+<div class="table"><table><thead><tr><th></th><th>用什么写的</th><th>给谁用</th><th>外观</th><th>安装</th><th>许可证</th></tr></thead><tbody><tr><td><b>nsh-shadcn</b></td><td>Rust</td><td>Rust 和 TSX 应用</td><td>shadcn/ui 的外观，用它自己的类名和主题</td><td><code>cargo add nsh-shadcn</code> 或 <code>nsh add nsh-shadcn</code></td><td>MIT</td></tr><tr><td><a href="https://github.com/aningdev/shadcn-nsh">shadcn-nsh</a></td><td>TypeScript</td><td>TSX 应用</td><td>多套主题：shadcn、Apple、Material、WinUI 等</td><td><code>nsh add github:aningdev/shadcn-nsh</code>，或用 CLI 把源码复制进你的应用</td><td>MIT</td></tr><tr><td><a href="https://github.com/native-shell/nsh-ui">nsh-ui</a></td><td>Rust</td><td>Rust 和 TSX 应用</td><td>中性风格，用设计 token 调整</td><td><code>nsh add nsh-ui</code></td><td>Apache-2.0</td></tr><tr><td><a href="https://github.com/realmorrisliu/nsh-ui-sdk">nsh-ui-sdk</a></td><td>TypeScript 和 Rust</td><td>Rust 和 TSX 应用</td><td>没有，自己画</td><td><code>cargo add nsh-ui-sdk</code> 或 <code>nsh add github:realmorrisliu/nsh-ui-sdk</code></td><td>Apache-2.0</td></tr><tr><td><a href="https://github.com/ELY-Open-Source/ELY-NSH-Components">ELY NSH UI</a></td><td>Rust</td><td>官方示例是 TSX 应用</td><td>扁平工业风，10 套主题</td><td>Git submodule</td><td>MIT</td></tr></tbody></table></div>
+<h2 id="分别适合什么情况">分别适合什么情况</h2>
+<p><b>nsh-shadcn</b> 就是 Rust 版的 shadcn/ui：你熟悉的组件和类名，用原生视图画出来，Rust 应用里没有 JavaScript。上表里，既用 Rust 写、又移植自 shadcn/ui 的只有它。适合这几种情况：</p>
+<ul><li><b>想直接用上已有的经验。</b> 组件结构、variant 和 Tailwind 类名都是 shadcn 的，你和 AI 编程工具对 shadcn/ui 的了解可以直接用上，从 shadcn 主题编辑器或 tweakcn 导出的主题也能用。</li><li><b>想整个应用只用一种语言。</b> Rust 应用的界面、状态和逻辑都用 Rust 写，不带 JavaScript 引擎。</li><li><b>要做 AI 应用。</b> 对话气泡、流式 Markdown、工具调用和代码块都有，还有<a href="guides/ai-chat-app/">现成的聊天应用可以作为起点</a>。</li></ul>
+<p>它还很年轻，版本是 0.1，主要作者只有一位。</p>
+<p><b>shadcn-nsh</b>：应用用 TSX 写，构建时不想依赖 Rust；或者希望在每个平台上都像系统自带的；或者想把组件源码放进自己的应用里改。它还有一些 shadcn/ui 没有的组件，比如树、编辑器和终端。</p>
+<p><b>nsh-ui</b>：想要自己的风格，而且更愿意调 token，不想写类名。改几个 token，所有组件都会跟着变。它有树、文件上传、数字输入和步骤条。这是 NSH 的官方组件库，目前自称 pre-alpha。</p>
+<p><b>nsh-ui-sdk</b>：已经有设计稿，只缺交互行为；或者想让 AI agent 操作你的应用，它能把屏幕上的控件描述给 agent。只要行为的话，也可以直接用 <a href="https://crates.io/crates/nsh-base">nsh-base</a>，上面几个带样式的库都建在它上面。</p>
+<p><b>ELY NSH UI</b>：喜欢它的风格就选它。组件数量远超其他几个，很多是给金融、物流这类具体行业做的。</p>
+<p>想要 Omarchy 桌面的外观，可以用 <a href="https://github.com/native-shell/nsh-omarchy">nsh-omarchy</a>，它也是用 Rust 写的。</p>
+<p>一个应用只选一套带样式的库。两套混用，就会有两套尺寸、颜色和弹层，彼此对不上。</p>
+<h2 id="nsh-shadcn-还是-shadcn-nsh">nsh-shadcn 还是 shadcn-nsh？</h2>
+<p>名字很像，但是两个独立的项目，区别在于用什么语言写：</p>
+<ul><li><b>nsh-shadcn 是 Rust crate。</b> Rust 应用直接调用，应用里不需要 JavaScript 引擎；TSX 应用也能 import。它忠于 shadcn/ui。</li><li><b>shadcn-nsh 是 TypeScript。</b> TSX 应用不装 Rust 工具链就能用。它有自己的设计体系，shadcn 是其中一套主题。</li></ul>
+<p>Rust 写的界面里放不进 TSX 组件。Rust 应用只能整屏显示 TSX，而且要带上 QuickJS 引擎来运行它。所以界面用 Rust 写，就选 Rust 写的库：nsh-shadcn 或 nsh-ui。</p>
+<h2 id="rust-写的组件库更快吗">Rust 写的组件库更快吗？</h2>
+<p>按 NSH 官方的测量，组件本身更快。他们在 Apple 芯片上的一个 TSX 应用里，对比了<a href="https://nsh.dev/docs/performance">用 Rust 和用 TSX 写的 200 个按钮</a>：</p>
+<div class="table"><table><thead><tr><th></th><th>Rust 按钮的 JavaScript 耗时</th><th>TSX 按钮的 JavaScript 耗时</th></tr></thead><tbody><tr><td>首帧</td><td>1.32 ms</td><td>2.32 ms</td></tr><tr><td>更新全部 200 个标题</td><td>0.42 ms</td><td>0.77 ms</td></tr></tbody></table></div>
+<p>这组数据是 NSH 在旧版运行时上测的，看趋势就好，别当成现在的数字。如果整个应用都用 Rust 写，就完全不跑 JavaScript，NSH 文档说这是写应用最快的方式。</p>
+<p>如果想按速度来选，先了解三点：</p>
+<ul><li><b>你可能感觉不到。</b> 两种写法画 200 个按钮都只要几毫秒，组件很多或者更新很频繁的界面才有差别。</li><li><b>TSX 应用用 Rust 组件，体积会变大。</b> 按 NSH 的<a href="https://nsh.dev/docs/performance-report">性能报告</a>，Linux 上的 hello world 压缩包，纯 TSX 是 10.8 MB，纯 Rust 是 11.1 MB，TSX 加一个 Rust crate 是 19.7 MB。</li><li><b>据我们所知，还没有人横向测过这几个库。</b> nsh-shadcn 和 nsh-ui 都是 Rust 写的，在它们之间选，语言不是决定因素。</li></ul>
+<h2 id="它们需要哪个版本的-nsh">它们需要哪个版本的 NSH？</h2>
+<p>NSH 更新很快，给某个版本线做的库，到下一个版本线就编译不过。2026 年 12 月 29 日，NSH 的最新版本是 0.11.1。nsh-shadcn 0.1.9 和 shadcn-nsh 0.33 需要 0.11.1；nsh-ui 0.2 需要 0.11.0 或之后的 0.11.x；crates.io 上的 nsh-ui-sdk 0.15.1 还依赖 NSH 0.10。建议锁定版本，NSH 和组件库一起升级。</p>
+<h2 id="试一下-nsh-shadcn">试一下 nsh-shadcn</h2>
+<pre data-lang="sh"><code>curl -fsSL https://caoxing9.github.io/nsh-shadcn/new.sh | sh -s my-app
+cd my-app &amp;&amp; nsh run</code></pre>
+<p>也可以先看看效果：<a href="components/">全部组件</a>都能在浏览器里在线运行。想用它做点东西，可以跟着<a href="guides/rust-desktop-app/">用 shadcn/ui 构建 Rust 桌面应用</a>做一遍。如果还没决定用 NSH，可以读<a href="blog/shadcn-ui-in-rust/">在 Rust 中使用 shadcn/ui：有哪些方案</a>。
+</p>

@@ -1,0 +1,31 @@
+<p>shadcn/ui besteht aus React-Komponenten für den Browser. Für eine Rust-App, die so aussehen soll, gibt es vier
+Hauptwege. Diese Seite stammt von den Autoren eines davon, nsh-shadcn, und sagt deshalb auch, wann ein anderer besser
+passt. Die Angaben zu den anderen stammen von deren eigenen Seiten, Stand Dezember 2026.</p>
+<div class="table"><table><thead><tr><th></th><th>Zeichnet mit</th><th>Läuft auf</th><th>Sie schreiben</th><th>shadcn/ui</th></tr></thead><tbody><tr><td><b>nsh-shadcn</b> auf <a href="https://github.com/longbridge/nsh">NSH</a></td><td>Native Views: AppKit, UIKit, Android, Win32, GTK 4; im Web HTML</td><td>macOS, Windows, Linux, iOS, Android, Web</td><td>Rust oder TSX</td><td>Eine Portierung: Klassen, Teile, Props und Themes von shadcn</td></tr><tr><td><a href="https://github.com/longbridge/gpui-component">GPUI Kit</a> (gpui-component)</td><td>GPUI, auf der GPU</td><td>macOS, Windows, Linux, WebAssembly</td><td>Rust</td><td>"UI design based on shadcn/ui"</td></tr><tr><td><a href="https://github.com/DioxusLabs/components">Dioxus components</a></td><td>Eine WebView; experimentell WGPU oder Freya</td><td>Web, macOS, Windows, Linux, iOS, Android</td><td>Rust (<code>rsx!</code>)</td><td>"a shadcn style component library"</td></tr><tr><td><a href="https://github.com/tauri-apps/tauri">Tauri</a> mit shadcn/ui selbst</td><td>Die WebView des Systems</td><td>Windows, macOS, Linux, iOS, Android</td><td>TypeScript für die UI, dahinter Rust</td><td>Das Original</td></tr></tbody></table></div>
+<h2 id="wann-was-passt">Wann was passt</h2>
+<p><b>nsh-shadcn</b>, wenn die App native Views und den Look von shadcn haben soll, auf dem Desktop und auf Smartphones, oder
+wenn das Team (oder sein Coding-Agent) shadcn/ui kennt: Klassenstrings und Teile sind dieselben. Es ist jung und steht bei
+Version 0.1, und auch NSH ist jung: Rechnen Sie mit Änderungen zwischen den Versionen.</p>
+<p><b>GPUI Kit</b>, für eine Desktop-App, die viel zeichnet, etwa einen Editor oder eine Trading-Oberfläche. GPUI zeichnet jedes
+Pixel selbst. Die App sieht deshalb überall gleich aus und verwendet nicht die Steuerelemente der Plattform.</p>
+<p><b>Dioxus</b>, wenn die App hauptsächlich eine Website ist oder wenn Sie das Modell von React in Rust möchten, mit HTML und
+CSS darunter.</p>
+<p><b>Tauri</b>, wenn Sie schon eine React-App mit shadcn/ui haben oder eine Web-Bibliothek brauchen, für die es in Rust kein
+Gegenstück gibt. Sie bekommen das echte shadcn/ui und damit auch eine WebView.</p>
+<h2 id="ohne-den-look-von-shadcn">Ohne den Look von shadcn</h2>
+<p><a href="https://github.com/emilk/egui">egui</a>, <a href="https://github.com/iced-rs/iced">iced</a> und <a href="https://github.com/slint-ui/slint">Slint</a>
+sind etablierte GUI-Bibliotheken für Rust mit eigenem Look. Nehmen Sie eine davon, wenn shadcn/ui keine Voraussetzung ist:
+egui für Tools und Debug-Panels, iced für eine App im Stil von Elm, Slint für eine UI in einer eigenen Markup-Sprache, auch
+auf Embedded-Geräten.</p>
+<p>Für Leptos und Yew gab es eine <a href="https://github.com/RustForWeb/shadcn-ui">Portierung von shadcn/ui</a>; ihr Repository wurde im
+Februar 2026 archiviert.</p>
+<h2 id="wie-nah-ist-nsh-shadcn-am-original">Wie nah ist nsh-shadcn am Original?</h2>
+<p>Jede Komponente wird neben dem Markup von shadcn im Browser gezeichnet, hell und dunkel, und verglichen. Wo NSH nicht kann,
+was CSS kann, nennt die Seite der Komponente den Unterschied unter „Abweichungen in NSH“. Was fehlt: <code>form</code>, ein Wrapper um
+react-hook-form.</p>
+<h2 id="ausprobieren">Ausprobieren</h2>
+<pre data-lang="sh"><code>curl -fsSL https://caoxing9.github.io/nsh-shadcn/new.sh | sh -s my-app
+cd my-app &amp;&amp; nsh run</code></pre>
+<p>Oder sehen Sie sich erst um: <a href="components/">Alle Komponenten</a> laufen live im Browser. Wenn Sie etwas damit bauen möchten,
+folgen Sie der Anleitung <a href="guides/rust-desktop-app/">Eine Desktop-App in Rust mit shadcn/ui bauen</a>.
+</p>

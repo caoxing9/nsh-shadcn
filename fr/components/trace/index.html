@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<base href="../../">
+<title>Trace : Trace de shadcn/ui en Rust pour applications natives · nsh-shadcn</title>
+<meta name="description" content="La brique de base pour le raisonnement, les appels d’outils, les sources et plus. Le composant Trace de shadcn/ui en Rust sur NSH, avec les classes et les variantes de shadcn, dessiné avec des vues natives sur macOS, iOS, Android, Windows, Linux et le web.">
+<link rel="canonical" href="https://caoxing9.github.io/nsh-shadcn/fr/components/trace/">
+<link rel="alternate" hreflang="en" href="https://caoxing9.github.io/nsh-shadcn/components/trace/">
+<link rel="alternate" hreflang="zh-CN" href="https://caoxing9.github.io/nsh-shadcn/zh-CN/components/trace/">
+<link rel="alternate" hreflang="ja" href="https://caoxing9.github.io/nsh-shadcn/ja/components/trace/">
+<link rel="alternate" hreflang="ko" href="https://caoxing9.github.io/nsh-shadcn/ko/components/trace/">
+<link rel="alternate" hreflang="ru" href="https://caoxing9.github.io/nsh-shadcn/ru/components/trace/">
+<link rel="alternate" hreflang="de" href="https://caoxing9.github.io/nsh-shadcn/de/components/trace/">
+<link rel="alternate" hreflang="fr" href="https://caoxing9.github.io/nsh-shadcn/fr/components/trace/">
+<link rel="alternate" hreflang="es" href="https://caoxing9.github.io/nsh-shadcn/es/components/trace/">
+<link rel="alternate" hreflang="pt-BR" href="https://caoxing9.github.io/nsh-shadcn/pt-BR/components/trace/">
+<link rel="alternate" hreflang="x-default" href="https://caoxing9.github.io/nsh-shadcn/components/trace/">
+<meta name="google-site-verification" content="IzGLW4eCwQ5q7MOkgwIXWCkoSwIvsZJQ42Gne-7BWeU">
+<meta name="msvalidate.01" content="462C260276890F8F309F82670EE64FF9">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="nsh-shadcn">
+<meta property="og:url" content="https://caoxing9.github.io/nsh-shadcn/fr/components/trace/">
+<meta property="og:title" content="Trace : Trace de shadcn/ui en Rust pour applications natives · nsh-shadcn">
+<meta property="og:description" content="La brique de base pour le raisonnement, les appels d’outils, les sources et plus. Le composant Trace de shadcn/ui en Rust sur NSH, avec les classes et les variantes de shadcn, dessiné avec des vues natives sur macOS, iOS, Android, Windows, Linux et le web.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Trace : Trace de shadcn/ui en Rust pour applications natives · nsh-shadcn">
+<meta name="twitter:description" content="La brique de base pour le raisonnement, les appels d’outils, les sources et plus. Le composant Trace de shadcn/ui en Rust sur NSH, avec les classes et les variantes de shadcn, dessiné avec des vues natives sur macOS, iOS, Android, Windows, Linux et le web.">
+<link rel="alternate" type="text/plain" title="llms.txt" href="https://caoxing9.github.io/nsh-shadcn/llms.txt">
+<link rel="alternate" type="text/markdown" title="This page as Markdown" href="https://caoxing9.github.io/nsh-shadcn/components/trace.md">
+<meta property="og:image" content="https://caoxing9.github.io/nsh-shadcn/thumbs/trace-light.webp">
+<meta name="twitter:image" content="https://caoxing9.github.io/nsh-shadcn/thumbs/trace-light.webp">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "Trace : Trace de shadcn/ui en Rust pour applications natives · nsh-shadcn", "description": "La brique de base pour le raisonnement, les appels d’outils, les sources et plus. Le composant Trace de shadcn/ui en Rust sur NSH, avec les classes et les variantes de shadcn, dessiné avec des vues natives sur macOS, iOS, Android, Windows, Linux et le web.", "url": "https://caoxing9.github.io/nsh-shadcn/fr/components/trace/", "about": "Trace", "inLanguage": "fr", "isPartOf": {"@type": "WebSite", "name": "nsh-shadcn", "url": "https://caoxing9.github.io/nsh-shadcn/fr/"}, "codeRepository": "https://github.com/caoxing9/nsh-shadcn"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Docs", "item": "https://caoxing9.github.io/nsh-shadcn/fr/"}, {"@type": "ListItem", "position": 2, "name": "Composants", "item": "https://caoxing9.github.io/nsh-shadcn/fr/components/"}, {"@type": "ListItem", "position": 3, "name": "Trace", "item": "https://caoxing9.github.io/nsh-shadcn/fr/components/trace/"}]}]}</script>
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script>
+(function () {
+  var saved = localStorage.getItem("docs:theme");
+  var dark = saved ? saved === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+  if (dark) document.documentElement.classList.add("dark");
+})();
+</script>
+<link rel="stylesheet" href="../page.css?v=5b1a59b6e881">
+<script defer blocking="render" src="locale.js?v=5b1a59b6e881"></script>
+<script defer blocking="render" src="../page.js?v=5b1a59b6e881"></script>
+</head>
+<body>
+<header class="site-header">
+  <div class="container header-inner">
+    <button class="icon-btn menu-btn" id="menu" aria-label="Ouvrir le menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+    <a class="logo" href="./"><svg viewBox="0 0 24 24" fill="currentColor"><path fill-rule="evenodd" d="M8 2h8a6 6 0 0 1 6 6v8a6 6 0 0 1-6 6H8a6 6 0 0 1-6-6V8a6 6 0 0 1 6-6ZM14.866 5.866a1.25 1.25 0 0 1 1.768 1.768l-9 9a1.25 1.25 0 0 1-1.768-1.768ZM16.366 11.866a1.25 1.25 0 0 1 1.768 1.768l-4.5 4.5a1.25 1.25 0 0 1-1.768-1.768Z"/></svg><span>nsh-shadcn</span></a>
+    <a class="version" href="https://github.com/caoxing9/nsh-shadcn/releases/tag/v0.1.9" title="nsh-shadcn 0.1.9 on NSH 0.11.1">v0.1.9</a>
+    <nav class="top-nav" aria-label="Site">
+      <a href="./" data-nav="docs">Docs</a>
+      <a href="components/" data-nav="components">Composants</a>
+      <a href="blocks/" data-nav="blocks">Blocs</a>
+      <a href="blog/" data-nav="blog">Blog</a>
+      <a href="https://github.com/caoxing9/nsh-shadcn/releases">Changelog</a>
+    </nav>
+    <div class="spacer"></div>
+    <button class="search-btn" id="open-search" aria-label="Rechercher des composants"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><span>Rechercher un composant…</span><kbd>⌘K</kbd></button>
+    <span class="header-divider"></span>
+    <span class="star-buddy"><a class="btn star-btn" href="https://github.com/caoxing9/nsh-shadcn" data-star aria-label="Mettre une étoile à nsh-shadcn sur GitHub"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 0-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.2.5-2.3 1.3-3.1-.2-.4-.6-1.6 0-3.2 0 0 1-.3 3.4 1.2a11.5 11.5 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.7 1.6.2 2.9.1 3.2.8.8 1.3 1.9 1.3 3.2 0 4.6-2.8 5.6-5.5 5.9.5.4.9 1.1.9 2.2v3.3c0 .3.1.7.8.6A12 12 0 0 0 12 .3"/></svg><span>Star</span><span class="star-count" id="star-count" hidden></span></a></span>
+    <span class="header-divider"></span>
+    <details class="languages">
+      <summary class="icon-btn" aria-label="Langue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 8 6 6M4 14l6-6 2-3M2 5h12M7 2h1M22 22l-5-10-5 10M14 18h6"/></svg></summary>
+      <nav aria-label="Langue"><a href="https://caoxing9.github.io/nsh-shadcn/components/trace/" data-path="" lang="en" hreflang="en">English<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></a><a href="https://caoxing9.github.io/nsh-shadcn/zh-CN/components/trace/" data-path="zh-CN/" lang="zh-CN" hreflang="zh-CN">简体中文<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></a><a href="https://caoxing9.github.io/nsh-shadcn/ja/components/trace/" data-path="ja/" lang="ja" hreflang="ja">日本語<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></a><a href="https://caoxing9.github.io/nsh-shadcn/ko/components/trace/" data-path="ko/" lang="ko" hreflang="ko">한국어<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></a><a href="https://caoxing9.github.io/nsh-shadcn/ru/components/trace/" data-path="ru/" lang="ru" hreflang="ru">Русский<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></a><a href="https://caoxing9.github.io/nsh-shadcn/de/components/trace/" data-path="de/" lang="de" hreflang="de">Deutsch<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></a><a href="https://caoxing9.github.io/nsh-shadcn/fr/components/trace/" data-path="fr/" lang="fr" hreflang="fr" aria-current="true">Français<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></a><a href="https://caoxing9.github.io/nsh-shadcn/es/components/trace/" data-path="es/" lang="es" hreflang="es">Español<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></a><a href="https://caoxing9.github.io/nsh-shadcn/pt-BR/components/trace/" data-path="pt-BR/" lang="pt-BR" hreflang="pt-BR">Português (Brasil)<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></a></nav>
+    </details>
+    <button class="icon-btn" id="theme" aria-label="Changer de thème"><span class="sun-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M6.3 17.7l-1.4 1.4M19.1 4.9l-1.4 1.4"/></svg></span><span class="moon-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></span></button>
+  </div>
+</header>
+<div class="container layout">
+  <aside class="sidebar" id="sidebar" aria-label="Composants"><h4>Premiers pas</h4><a href="./">Introduction</a><a href="components/">Tous les composants</a><a href="blocks/">Blocs</a><a href="compare/">Comparé à shadcn/ui</a><a href="blog/">Blog</a><h4>Guides</h4><a href="guides/rust-desktop-app/">Créer une application de bureau Rust avec shadcn/ui</a><a href="guides/ai-chat-app/">Créer une application de chat IA native</a><h4>Actions</h4><a href="components/button/">Button</a><h4>Bases</h4><a href="components/badge/">Badge</a><a href="components/card/">Card</a><a href="components/separator/">Separator</a><a href="components/label/">Label</a><a href="components/kbd/">Kbd</a><a href="components/skeleton/">Skeleton</a><a href="components/spinner/">Spinner</a><a href="components/alert/">Alert</a><a href="components/avatar/">Avatar</a><a href="components/aspect-ratio/">Aspect Ratio</a><a href="components/empty/">Empty</a><a href="components/item/">Item</a><a href="components/breadcrumb/">Breadcrumb</a><a href="components/pagination/">Pagination</a><a href="components/progress/">Progress</a><a href="components/table/">Table</a><a href="components/data-table/">Data Table</a><a href="components/typography/">Typography</a><h4>Formulaires</h4><a href="components/input/">Input</a><a href="components/textarea/">Textarea</a><a href="components/checkbox/">Checkbox</a><a href="components/radio-group/">Radio Group</a><a href="components/switch/">Switch</a><a href="components/slider/">Slider</a><a href="components/toggle/">Toggle</a><a href="components/toggle-group/">Toggle Group</a><a href="components/button-group/">Button Group</a><a href="components/native-select/">Native Select</a><a href="components/input-otp/">Input OTP</a><a href="components/input-group/">Input Group</a><a href="components/field/">Field</a><h4>Superpositions</h4><a href="components/dialog/">Dialog</a><a href="components/alert-dialog/">Alert Dialog</a><a href="components/sheet/">Sheet</a><a href="components/drawer/">Drawer</a><a href="components/popover/">Popover</a><a href="components/hover-card/">Hover Card</a><a href="components/tooltip/">Tooltip</a><a href="components/sonner/">Sonner</a><h4>Menus</h4><a href="components/dropdown-menu/">Dropdown Menu</a><a href="components/context-menu/">Context Menu</a><a href="components/menubar/">Menubar</a><a href="components/select/">Select</a><a href="components/combobox/">Combobox</a><a href="components/command/">Command</a><a href="components/navigation-menu/">Navigation Menu</a><h4>Mise en page</h4><a href="components/tabs/">Tabs</a><a href="components/accordion/">Accordion</a><a href="components/collapsible/">Collapsible</a><a href="components/scroll-area/">Scroll Area</a><a href="components/resizable/">Resizable</a><a href="components/sidebar/">Sidebar</a><a href="components/carousel/">Carousel</a><a href="components/calendar/">Calendar</a><a href="components/date-picker/">Date Picker</a><a href="components/chart/">Chart</a><h4>Chat</h4><a href="components/message/">Message</a><a href="components/message-scroller/">Message Scroller</a><a href="components/bubble/">Bubble</a><a href="components/attachment/">Attachment</a><a href="components/marker/">Marker</a><a href="components/trace/">Trace</a><a href="components/code-block/">Code Block</a><a href="components/markdown/">Markdown</a><a href="components/questionnaire/">Questionnaire</a><a href="components/direction/">Direction</a></aside>
+  <div class="scrim" id="scrim"></div>
+  <main id="main"><div class="page"><div class="content"><p><a href="components/">Composants</a> / Chat</p><h1>Trace</h1><p class="lead">La brique de base pour le raisonnement, les appels d’outils, les sources et plus. Le composant Trace de shadcn/ui en Rust sur NSH, avec les classes et les variantes de shadcn, dessiné avec des vues natives sur macOS, iOS, Android, Windows, Linux et le web.</p><p><a href="https://github.com/caoxing9/nsh-shadcn/blob/main/src/ui/chat/trace.rs">Source</a> · <a href="https://ui.shadcn.com/docs/components/trace">Docs shadcn/ui</a> · <a href="../components/trace.md">Markdown</a></p><h2>Installation</h2><pre><code>cargo add nsh-shadcn</code></pre><h2>Rust</h2><pre><code>fn trace() -&gt; View {
+    let presses = signal(0_u32);
+    let press = move || presses.update(|n| *n += 1);
+    let run = column(0.0).child(
+        ui::trace()
+            .child(
+                ui::trace_collapsible()
+                    .default_open(true)
+                    .child(
+                        ui::trace_collapsible_trigger().child(step(IconName::CircleCheck, &quot;Thought for 5s&quot;)),
+                    )
+                    .child(ui::trace_collapsible_content().text(Some(REASONING.into()))),
+            )
+            .child(
+                ui::trace_collapsible()
+                    .child(
+                        ui::trace_collapsible_trigger()
+                            .child(step(IconName::CircleCheck, &quot;Ran pnpm --version&quot;)),
+                    )
+                    .child(
+                        ui::trace_collapsible_content()
+                            .child(ui::code_block().sm().child(ui::code_block_content(&quot;10.18.0&quot;).wrap(true))),
+                    ),
+            )
+            .child(
+                ui::trace_collapsible()
+                    .default_open(true)
+                    .child(ui::trace_collapsible_trigger().child(
+                        step(IconName::CircleAlert, &quot;Failed to run pnpm install --frozen-lockfile&quot;).error(),
+                    ))
+                    .child(ui::trace_collapsible_content().child(
+                        ui::code_block().sm().destructive().child(
+                            ui::code_block_content(LOCKFILE_ERROR)
+                                .wrap(true)
+                                .app_class(Some(SharedString::from(&quot;max-h-64&quot;))),
+                        ),
+                    )),
+            )
+            .child(
+                ui::trace_collapsible()
+                    .default_open(true)
+                    .child(ui::trace_collapsible_trigger().child(step(IconName::Globe, &quot;Used 2 sources&quot;)))
+                    .child(
+                        ui::trace_collapsible_content().child(
+                            ui::trace()
+                                .child(
+                                    step(IconName::Globe, &quot;pnpm install | pnpm.io&quot;)
+                                        .link(true)
+                                        .on_press(press)
+                                        .child(ui::trace_icon(IconName::ArrowUpRight).trailing(true)),
+                                )
+                                .child(
+                                    step(IconName::Globe, &quot;Continuous Integration | pnpm.io&quot;)
+                                        .link(true)
+                                        .on_press(press)
+                                        .child(ui::trace_icon(IconName::ArrowUpRight).trailing(true)),
+                                ),
+                        ),
+                    ),
+            ),
+    );
+    let statuses = column(32.0)
+        .child(
+            ui::trace()
+                .child(step(IconName::CircleCheck, &quot;Ran pnpm install&quot;))
+                .child(step(IconName::CircleAlert, &quot;Failed to run pnpm lint&quot;).error())
+                .child(step(IconName::LoaderCircle, &quot;Running pnpm build&quot;).running())
+                .child(step(IconName::Circle, &quot;Run pnpm test&quot;).pending()),
+        )
+        .child(
+            ui::trace()
+                .child(step(IconName::Search, &quot;Searched the docs&quot;).child(ui::trace_description(&quot;4 results&quot;)))
+                .child(step(IconName::Terminal, &quot;Ran node --version&quot;).child(ui::trace_description(&quot;0.2s&quot;)))
+                .child(step(
+                    IconName::FileText,
+                    &quot;Read a file whose very long name does not fit on the line it is on.md&quot;,
+                )),
+        )
+        .child(
+            ui::trace().child(
+                step(IconName::FolderCode, &quot;Edited 3 files&quot;)
+                    .pressable(true)
+                    .on_press(press)
+                    .child(ui::trace_icon(IconName::ChevronRight).trailing(true)),
+            ),
+        )
+        .child(note(&quot;&quot;).child(text(move || format!(&quot;Pressed: {}&quot;, presses.get()))));
+    columns(run, statuses)
+}</code></pre><h2>TSX</h2><pre><code>import {
+  Trace,
+  TraceCollapsible,
+  TraceCollapsibleContent,
+  TraceCollapsibleTrigger,
+  TraceDescription,
+  TraceIcon,
+  TraceLine,
+  TraceTitle,
+} from &quot;nsh-shadcn&quot;;
+
+export function TraceExample() {
+  return (
+    &lt;Trace&gt;
+      &lt;TraceCollapsible&gt;
+        &lt;TraceCollapsibleTrigger&gt;
+          &lt;TraceLine&gt;
+            &lt;TraceIcon icon=&quot;terminal&quot; /&gt;
+            &lt;TraceTitle text=&quot;Ran node --version&quot; /&gt;
+            &lt;TraceDescription text=&quot;0.2s&quot; /&gt;
+          &lt;/TraceLine&gt;
+        &lt;/TraceCollapsibleTrigger&gt;
+        &lt;TraceCollapsibleContent text=&quot;v24.18.0&quot; /&gt;
+      &lt;/TraceCollapsible&gt;
+      &lt;TraceLine status=&quot;running&quot;&gt;
+        &lt;TraceIcon icon=&quot;loader-circle&quot; /&gt;
+        &lt;TraceTitle text=&quot;Running pnpm build&quot; /&gt;
+      &lt;/TraceLine&gt;
+    &lt;/Trace&gt;
+  );
+}</code></pre><h2>Props et événements</h2><div lang="en"><h3>Trace</h3><p>The steps an agent took, a line each.</p><div class="table"><table><thead><tr><th>Prop</th><th>Type: TSX, Rust</th><th>Default</th><th>What it is</th></tr></thead><tbody><tr><td><code>children</code></td><td><code>JSX.Element</code><br><code>.child(..)</code></td><td></td><td><code>TraceLine</code>s and <code>TraceCollapsible</code>s.</td></tr></tbody></table></div><h3>TraceLine</h3><p>A step: what the agent did, and how it went.</p><div class="table"><table><thead><tr><th>Prop</th><th>Type: TSX, Rust</th><th>Default</th><th>What it is</th></tr></thead><tbody><tr><td><code>status</code></td><td><code>"running" | "error" | "pending" | null</code><br><code>Option&lt;TraceStatus&gt;</code></td><td></td><td><code>running</code>, <code>error</code> or <code>pending</code>; none: done.</td></tr><tr><td><code>pressable</code></td><td><code>boolean</code><br><code>bool</code></td><td><code>false</code></td><td>Takes presses, as shadcn's line in a <code>&lt;button&gt;</code>: opens a dialog, a sheet. Read when the line is made.</td></tr><tr><td><code>link</code></td><td><code>boolean</code><br><code>bool</code></td><td><code>false</code></td><td>Takes presses and is a link to screen readers, as shadcn's line in an <code>&lt;a&gt;</code>. Read when the line is made.</td></tr><tr><td><code>accessibilityLabel</code></td><td><code>string | null</code><br><code>Option&lt;SharedString&gt;</code></td><td></td><td>What screen readers say for a pressable line, in place of its texts.</td></tr><tr><td><code>children</code></td><td><code>JSX.Element</code><br><code>.child(..)</code></td><td></td><td>A <code>TraceIcon</code>, a <code>TraceTitle</code>, a <code>TraceDescription</code>.</td></tr></tbody></table></div><div class="table"><table><thead><tr><th>Event</th><th>Type: TSX, Rust</th><th>When</th></tr></thead><tbody><tr><td><code>onPress</code></td><td><code>() =&gt; void</code><br><code>.on_press(|| ..)</code></td><td>A pressable or link line was pressed.</td></tr></tbody></table></div><h3>TraceIcon</h3><p>A line's icon, hidden from screen readers.</p><div class="table"><table><thead><tr><th>Prop</th><th>Type: TSX, Rust</th><th>Default</th><th>What it is</th></tr></thead><tbody><tr><td><code>icon</code></td><td><code>IconName | string (an image URI)</code><br><code>IconSource</code></td><td></td><td>An icon, 16 points.</td></tr><tr><td><code>trailing</code></td><td><code>boolean</code><br><code>bool</code></td><td><code>false</code></td><td>It comes after the title (an arrow, a chevron): closer to it.</td></tr><tr><td><code>children</code></td><td><code>JSX.Element</code><br><code>.child(..)</code></td><td></td><td>Another 16-point glyph in place of <code>icon</code>: a spinner.</td></tr></tbody></table></div><h3>TraceTitle</h3><p>A line's title, on one line, cut with an ellipsis; it pulses while the line runs.</p><div class="table"><table><thead><tr><th>Prop</th><th>Type: TSX, Rust</th><th>Default</th><th>What it is</th></tr></thead><tbody><tr><td><code>text</code> (required)</td><td><code>string</code><br><code>SharedString</code></td><td></td><td>What the agent did: "Ran pnpm install".</td></tr></tbody></table></div><h3>TraceDescription</h3><p>A detail after a line's title, fainter.</p><div class="table"><table><thead><tr><th>Prop</th><th>Type: TSX, Rust</th><th>Default</th><th>What it is</th></tr></thead><tbody><tr><td><code>text</code> (required)</td><td><code>string</code><br><code>SharedString</code></td><td></td><td>A detail: "2.1s", "4 results".</td></tr></tbody></table></div><h3>TraceCollapsible</h3><p>A step that expands: its trigger a <code>TraceLine</code>, its content the details (text, a code block, a <code>Trace</code> of its own steps).</p><div class="table"><table><thead><tr><th>Prop</th><th>Type: TSX, Rust</th><th>Default</th><th>What it is</th></tr></thead><tbody><tr><td><code>open</code></td><td><code>boolean | null</code><br><code>Option&lt;bool&gt;</code></td><td></td><td>Open, held by the app; without it the line keeps its own, from <code>defaultOpen</code>.</td></tr><tr><td><code>defaultOpen</code></td><td><code>boolean</code><br><code>bool</code></td><td><code>false</code></td><td>Open at first, while <code>open</code> is not set.</td></tr><tr><td><code>children</code></td><td><code>JSX.Element</code><br><code>.child(..)</code></td><td></td><td>A <code>TraceCollapsibleTrigger</code> and a <code>TraceCollapsibleContent</code>.</td></tr></tbody></table></div><div class="table"><table><thead><tr><th>Event</th><th>Type: TSX, Rust</th><th>When</th></tr></thead><tbody><tr><td><code>onOpenChange</code></td><td><code>(e: { open: boolean }) =&gt; void</code><br><code>.on_open_change(|open: &amp;bool| ..)</code></td><td>The trigger was pressed: whether it is open now.</td></tr></tbody></table></div><h3>TraceCollapsibleTrigger</h3><p>The line that opens and closes its <code>TraceCollapsible</code>, a chevron after it.</p><div class="table"><table><thead><tr><th>Prop</th><th>Type: TSX, Rust</th><th>Default</th><th>What it is</th></tr></thead><tbody><tr><td><code>accessibilityLabel</code></td><td><code>string | null</code><br><code>Option&lt;SharedString&gt;</code></td><td></td><td>What screen readers say, in place of its texts.</td></tr><tr><td><code>children</code></td><td><code>JSX.Element</code><br><code>.child(..)</code></td><td></td><td>The <code>TraceLine</code>.</td></tr></tbody></table></div><h3>TraceCollapsibleContent</h3><p>What a step expands to, along a rule under its icon.</p><div class="table"><table><thead><tr><th>Prop</th><th>Type: TSX, Rust</th><th>Default</th><th>What it is</th></tr></thead><tbody><tr><td><code>text</code></td><td><code>string | null</code><br><code>Option&lt;SharedString&gt;</code></td><td></td><td>The details, when they are a text.</td></tr><tr><td><code>contentClass</code></td><td><code>string | null</code><br><code>Option&lt;SharedString&gt;</code></td><td></td><td>The classes of the view the content is laid out in (shadcn's <code>className</code>).</td></tr><tr><td><code>children</code></td><td><code>JSX.Element</code><br><code>.child(..)</code></td><td></td><td>The details, after <code>text</code>.</td></tr></tbody></table></div></div><h2>Différences avec NSH</h2><ul lang="en"><li>A line in an `&lt;a&gt;` or a `&lt;button&gt;` is a [`TraceLine`] with the `link` or `pressable` prop: `in-[a,button]:cursor-pointer`, `in-[a:hover,button:hover]:text-foreground` and the classes [`Trace`] gives such a child (`*:has-[&gt;[data-slot=trace-line]]:…`: the rounding and the focus ring) are the line&#x27;s own.</li><li>`data-[status=…]:` classes follow the `status` prop, and `has-[[data-status=error]]:text-destructive` of the collapsible&#x27;s trigger a line telling its trigger about its status.</li><li>`shimmer` on the title of a running line (an animated gradient clipped to the text) is `animate-pulse`: NSH has no keyframes of an app&#x27;s own.</li><li>`[[data-slot=trace-title]~&amp;]:-ml-1` (an icon after the title) is the icon&#x27;s `trailing` prop: NSH cannot look at its siblings.</li><li>`animate-accordion-down` / `-up` is `nsh_base`&#x27;s reveal: a clipped height that springs open and shut.</li><li>`ml-[calc(--spacing(2)-1px)]` is the `ml-[7px]` it computes to, `border-l` names its color, `wrap-break-word` is left out.</li><li>shadcn passes `TraceCollapsibleContent`&#x27;s `className` to the inner `div`; here that is the `content_class` prop.</li></ul></div></div></main>
+</div>
+<footer>
+  <div class="container">
+    <span>nsh-shadcn 0.1.9 on <a href="https://nsh.dev">NSH</a> 0.11.1 · MIT · Composants d’après <a href="https://ui.shadcn.com">shadcn/ui</a> ; projet non affilié.</span>
+    <span><a href="https://github.com/caoxing9/nsh-shadcn">Code source sur GitHub</a> · <a href="https://crates.io/crates/nsh-shadcn">crates.io</a></span>
+  </div>
+</footer>
+<div class="cmdk" id="cmdk" hidden>
+  <div class="cmdk-backdrop" id="cmdk-backdrop"></div>
+  <div class="cmdk-panel" role="dialog" aria-modal="true" aria-label="Rechercher des composants">
+    <div class="cmdk-input"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><input id="cmdk-q" placeholder="Rechercher un composant…" autocomplete="off" spellcheck="false"><kbd>Esc</kbd></div>
+    <div class="cmdk-list" id="cmdk-list" role="listbox"></div>
+    <div class="cmdk-foot"><span><kbd>↑</kbd><kbd>↓</kbd> naviguer</span><span><kbd>↵</kbd> ouvrir</span></div>
+  </div>
+</div>
+</body>
+</html>

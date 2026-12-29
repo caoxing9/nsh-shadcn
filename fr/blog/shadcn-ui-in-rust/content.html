@@ -1,0 +1,31 @@
+<p>shadcn/ui, ce sont des composants React pour le navigateur. Une application Rust qui doit lui ressembler a quatre grandes
+options. Cette page est écrite par les auteurs de l’une d’elles, nsh-shadcn, et indique donc quand une autre convient
+mieux. Ce qu’elle dit des autres vient de leurs propres pages, consultées en décembre 2026.</p>
+<div class="table"><table><thead><tr><th></th><th>Dessine avec</th><th>Tourne sur</th><th>Vous écrivez</th><th>shadcn/ui</th></tr></thead><tbody><tr><td><b>nsh-shadcn</b> sur <a href="https://github.com/longbridge/nsh">NSH</a></td><td>Vues natives : AppKit, UIKit, Android, Win32, GTK 4 ; HTML sur le web</td><td>macOS, Windows, Linux, iOS, Android, web</td><td>Rust ou TSX</td><td>Un portage : les classes, parties, props et thèmes de shadcn</td></tr><tr><td><a href="https://github.com/longbridge/gpui-component">GPUI Kit</a> (gpui-component)</td><td>GPUI, sur le GPU</td><td>macOS, Windows, Linux, WebAssembly</td><td>Rust</td><td>« UI design based on shadcn/ui »</td></tr><tr><td><a href="https://github.com/DioxusLabs/components">Dioxus components</a></td><td>Une web view ; WGPU ou Freya à titre expérimental</td><td>Web, macOS, Windows, Linux, iOS, Android</td><td>Rust (<code>rsx!</code>)</td><td>« a shadcn style component library »</td></tr><tr><td><a href="https://github.com/tauri-apps/tauri">Tauri</a> avec shadcn/ui lui-même</td><td>La web view du système</td><td>Windows, macOS, Linux, iOS, Android</td><td>TypeScript pour l’UI, Rust derrière</td><td>L’original</td></tr></tbody></table></div>
+<h2 id="laquelle-choisir-et-quand">Laquelle choisir, et quand</h2>
+<p><b>nsh-shadcn</b>, quand l’application doit avoir des vues natives et le style de shadcn, sur ordinateur et sur téléphone, ou
+quand l’équipe (ou son agent de code) connaît shadcn/ui : les chaînes de classes et les parties sont les mêmes. Elle est
+jeune, en version 0.1, et NSH aussi : attendez-vous à des changements d’une version à l’autre.</p>
+<p><b>GPUI Kit</b>, pour une application de bureau qui dessine beaucoup, comme un éditeur ou un écran de trading. GPUI dessine
+lui-même chaque pixel : l’application a donc la même apparence partout et n’utilise pas les contrôles de la plateforme.</p>
+<p><b>Dioxus</b>, quand l’application est surtout un site web, ou quand vous voulez le modèle de React en Rust, avec du HTML et
+du CSS en dessous.</p>
+<p><b>Tauri</b>, quand vous avez déjà une application React avec shadcn/ui, ou besoin d’une bibliothèque web sans équivalent en
+Rust. Vous avez le vrai shadcn/ui, et une web view avec.</p>
+<h2 id="sans-le-style-de-shadcn">Sans le style de shadcn</h2>
+<p><a href="https://github.com/emilk/egui">egui</a>, <a href="https://github.com/iced-rs/iced">iced</a> et <a href="https://github.com/slint-ui/slint">Slint</a>
+sont des bibliothèques d’interface graphique Rust bien établies, chacune avec son propre style. Choisissez l’une d’elles si
+shadcn/ui n’est pas une exigence : egui pour des outils et des panneaux de débogage, iced pour une application dans le
+style d’Elm, Slint pour une UI décrite dans son propre langage de balisage, y compris sur des appareils embarqués.</p>
+<p>Pour Leptos et Yew, il existait un <a href="https://github.com/RustForWeb/shadcn-ui">portage de shadcn/ui</a> ; son dépôt a été
+archivé en février 2026.</p>
+<h2 id="à-quel-point-nsh-shadcn-est-elle-fidèle">À quel point nsh-shadcn est-elle fidèle ?</h2>
+<p>Chaque composant est affiché à côté du balisage de shadcn dans un navigateur, en clair et en sombre, puis comparé. Là où
+NSH ne peut pas faire ce que fait CSS, la page du composant indique la différence sous « Différences avec NSH ». Ce qui
+manque : <code>form</code>, qui est une surcouche de react-hook-form.</p>
+<h2 id="essayer">Essayer</h2>
+<pre data-lang="sh"><code>curl -fsSL https://caoxing9.github.io/nsh-shadcn/new.sh | sh -s my-app
+cd my-app &amp;&amp; nsh run</code></pre>
+<p>Ou regardez d’abord : <a href="components/">tous les composants</a> s’exécutent en direct dans le navigateur. Pour construire quelque
+chose avec, suivez <a href="guides/rust-desktop-app/">Créer une application de bureau Rust avec shadcn/ui</a>.
+</p>

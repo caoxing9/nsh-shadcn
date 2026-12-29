@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<base href="../../">
+<title>Sidebar: 네이티브 앱을 위한 Rust용 shadcn/ui Sidebar · nsh-shadcn</title>
+<meta name="description" content="조합하고, 테마를 적용하고, 원하는 대로 바꿀 수 있는 사이드바 컴포넌트입니다. NSH 기반 Rust로 만든 shadcn/ui Sidebar입니다. shadcn의 클래스와 variant를 그대로 쓰며 macOS, iOS, Android, Windows, Linux, 웹에서 네이티브 뷰로 그립니다.">
+<link rel="canonical" href="https://caoxing9.github.io/nsh-shadcn/ko/components/sidebar/">
+<link rel="alternate" hreflang="en" href="https://caoxing9.github.io/nsh-shadcn/components/sidebar/">
+<link rel="alternate" hreflang="zh-CN" href="https://caoxing9.github.io/nsh-shadcn/zh-CN/components/sidebar/">
+<link rel="alternate" hreflang="ja" href="https://caoxing9.github.io/nsh-shadcn/ja/components/sidebar/">
+<link rel="alternate" hreflang="ko" href="https://caoxing9.github.io/nsh-shadcn/ko/components/sidebar/">
+<link rel="alternate" hreflang="ru" href="https://caoxing9.github.io/nsh-shadcn/ru/components/sidebar/">
+<link rel="alternate" hreflang="de" href="https://caoxing9.github.io/nsh-shadcn/de/components/sidebar/">
+<link rel="alternate" hreflang="fr" href="https://caoxing9.github.io/nsh-shadcn/fr/components/sidebar/">
+<link rel="alternate" hreflang="es" href="https://caoxing9.github.io/nsh-shadcn/es/components/sidebar/">
+<link rel="alternate" hreflang="pt-BR" href="https://caoxing9.github.io/nsh-shadcn/pt-BR/components/sidebar/">
+<link rel="alternate" hreflang="x-default" href="https://caoxing9.github.io/nsh-shadcn/components/sidebar/">
+<meta name="google-site-verification" content="IzGLW4eCwQ5q7MOkgwIXWCkoSwIvsZJQ42Gne-7BWeU">
+<meta name="msvalidate.01" content="462C260276890F8F309F82670EE64FF9">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="nsh-shadcn">
+<meta property="og:url" content="https://caoxing9.github.io/nsh-shadcn/ko/components/sidebar/">
+<meta property="og:title" content="Sidebar: 네이티브 앱을 위한 Rust용 shadcn/ui Sidebar · nsh-shadcn">
+<meta property="og:description" content="조합하고, 테마를 적용하고, 원하는 대로 바꿀 수 있는 사이드바 컴포넌트입니다. NSH 기반 Rust로 만든 shadcn/ui Sidebar입니다. shadcn의 클래스와 variant를 그대로 쓰며 macOS, iOS, Android, Windows, Linux, 웹에서 네이티브 뷰로 그립니다.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Sidebar: 네이티브 앱을 위한 Rust용 shadcn/ui Sidebar · nsh-shadcn">
+<meta name="twitter:description" content="조합하고, 테마를 적용하고, 원하는 대로 바꿀 수 있는 사이드바 컴포넌트입니다. NSH 기반 Rust로 만든 shadcn/ui Sidebar입니다. shadcn의 클래스와 variant를 그대로 쓰며 macOS, iOS, Android, Windows, Linux, 웹에서 네이티브 뷰로 그립니다.">
+<link rel="alternate" type="text/plain" title="llms.txt" href="https://caoxing9.github.io/nsh-shadcn/llms.txt">
+<link rel="alternate" type="text/markdown" title="This page as Markdown" href="https://caoxing9.github.io/nsh-shadcn/components/sidebar.md">
+<meta property="og:image" content="https://caoxing9.github.io/nsh-shadcn/thumbs/sidebar-light.webp">
+<meta name="twitter:image" content="https://caoxing9.github.io/nsh-shadcn/thumbs/sidebar-light.webp">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "Sidebar: 네이티브 앱을 위한 Rust용 shadcn/ui Sidebar · nsh-shadcn", "description": "조합하고, 테마를 적용하고, 원하는 대로 바꿀 수 있는 사이드바 컴포넌트입니다. NSH 기반 Rust로 만든 shadcn/ui Sidebar입니다. shadcn의 클래스와 variant를 그대로 쓰며 macOS, iOS, Android, Windows, Linux, 웹에서 네이티브 뷰로 그립니다.", "url": "https://caoxing9.github.io/nsh-shadcn/ko/components/sidebar/", "about": "Sidebar", "inLanguage": "ko", "isPartOf": {"@type": "WebSite", "name": "nsh-shadcn", "url": "https://caoxing9.github.io/nsh-shadcn/ko/"}, "codeRepository": "https://github.com/caoxing9/nsh-shadcn"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "문서", "item": "https://caoxing9.github.io/nsh-shadcn/ko/"}, {"@type": "ListItem", "position": 2, "name": "컴포넌트", "item": "https://caoxing9.github.io/nsh-shadcn/ko/components/"}, {"@type": "ListItem", "position": 3, "name": "Sidebar", "item": "https://caoxing9.github.io/nsh-shadcn/ko/components/sidebar/"}]}]}</script>
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script>
+(function () {
+  var saved = localStorage.getItem("docs:theme");
+  var dark = saved ? saved === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+  if (dark) document.documentElement.classList.add("dark");
+})();
+</script>
+<link rel="stylesheet" href="../page.css?v=f5d68780cfc6">
+<script defer blocking="render" src="locale.js?v=f5d68780cfc6"></script>
+<script defer blocking="render" src="../page.js?v=f5d68780cfc6"></script>
+</head>
+<body>
+<header class="site-header">
+  <div class="container header-inner">
+    <button class="icon-btn menu-btn" id="menu" aria-label="메뉴 열기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+    <a class="logo" href="./"><svg viewBox="0 0 24 24" fill="currentColor"><path fill-rule="evenodd" d="M8 2h8a6 6 0 0 1 6 6v8a6 6 0 0 1-6 6H8a6 6 0 0 1-6-6V8a6 6 0 0 1 6-6ZM14.866 5.866a1.25 1.25 0 0 1 1.768 1.768l-9 9a1.25 1.25 0 0 1-1.768-1.768ZM16.366 11.866a1.25 1.25 0 0 1 1.768 1.768l-4.5 4.5a1.25 1.25 0 0 1-1.768-1.768Z"/></svg><span>nsh-shadcn</span></a>
+    <a class="version" href="https://github.com/caoxing9/nsh-shadcn/releases/tag/v0.1.9" title="nsh-shadcn 0.1.9 on NSH 0.11.1">v0.1.9</a>
+    <nav class="top-nav" aria-label="사이트">
+      <a href="./" data-nav="docs">문서</a>
+      <a href="components/" data-nav="components">컴포넌트</a>
+      <a href="blocks/" data-nav="blocks">블록</a>
+      <a href="blog/" data-nav="blog">블로그</a>
+      <a href="https://github.com/caoxing9/nsh-shadcn/releases">변경 내역</a>
+    </nav>
+    <div class="spacer"></div>
+    <button class="search-btn" id="open-search" aria-label="컴포넌트 검색"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><span>컴포넌트 검색…</span><kbd>⌘K</kbd></button>
+    <span class="header-divider"></span>
+    <span class="star-buddy"><a class="btn star-btn" href="https://github.com/caoxing9/nsh-shadcn" data-star aria-label="GitHub에서 nsh-shadcn에 Star 누르기"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 0-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.2.5-2.3 1.3-3.1-.2-.4-.6-1.6 0-3.2 0 0 1-.3 3.4 1.2a11.5 11.5 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.7 1.6.2 2.9.1 3.2.8.8 1.3 1.9 1.3 3.2 0 4.6-2.8 5.6-5.5 5.9.5.4.9 1.1.9 2.2v3.3c0 .3.1.7.8.6A12 12 0 0 0 12 .3"/></svg><span>Star</span><span class="star-count" id="star-count" hidden></span></a></span>
+    <span class="header-divider"></span>
+    <details class="languages">
+      <summary class="icon-btn" aria-label="언어"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 8 6 6M4 14l6-6 2-3M2 5h12M7 2h1M22 22l-5-10-5 10M14 18h6"/></svg></summary>
+      <nav aria-label="언어"><a href="https://caoxing9.github.io/nsh-shadcn/components/sidebar/" data-path="" lang="en" hreflang="en">English<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></a><a href="https://caoxing9.github.io/nsh-shadcn/zh-CN/components/sidebar/" data-path="zh-CN/" lang="zh-CN" hreflang="zh-CN">简体中文<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></a><a href="https://caoxing9.github.io/nsh-shadcn/ja/components/sidebar/" data-path="ja/" lang="ja" hreflang="ja">日本語<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></a><a href="https://caoxing9.github.io/nsh-shadcn/ko/components/sidebar/" data-path="ko/" lang="ko" hreflang="ko" aria-current="true">한국어<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></a><a href="https://caoxing9.github.io/nsh-shadcn/ru/components/sidebar/" data-path="ru/" lang="ru" hreflang="ru">Русский<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></a><a href="https://caoxing9.github.io/nsh-shadcn/de/components/sidebar/" data-path="de/" lang="de" hreflang="de">Deutsch<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></a><a href="https://caoxing9.github.io/nsh-shadcn/fr/components/sidebar/" data-path="fr/" lang="fr" hreflang="fr">Français<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></a><a href="https://caoxing9.github.io/nsh-shadcn/es/components/sidebar/" data-path="es/" lang="es" hreflang="es">Español<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></a><a href="https://caoxing9.github.io/nsh-shadcn/pt-BR/components/sidebar/" data-path="pt-BR/" lang="pt-BR" hreflang="pt-BR">Português (Brasil)<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></a></nav>
+    </details>
+    <button class="icon-btn" id="theme" aria-label="테마 전환"><span class="sun-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M6.3 17.7l-1.4 1.4M19.1 4.9l-1.4 1.4"/></svg></span><span class="moon-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></span></button>
+  </div>
+</header>
+<div class="container layout">
+  <aside class="sidebar" id="sidebar" aria-label="컴포넌트"><h4>시작하기</h4><a href="./">소개</a><a href="components/">모든 컴포넌트</a><a href="blocks/">블록</a><a href="compare/">shadcn/ui와 비교</a><a href="blog/">블로그</a><h4>가이드</h4><a href="guides/rust-desktop-app/">shadcn/ui로 Rust 데스크톱 앱 만들기</a><a href="guides/ai-chat-app/">네이티브 AI 채팅 앱 만들기</a><h4>액션</h4><a href="components/button/">Button</a><h4>기본</h4><a href="components/badge/">Badge</a><a href="components/card/">Card</a><a href="components/separator/">Separator</a><a href="components/label/">Label</a><a href="components/kbd/">Kbd</a><a href="components/skeleton/">Skeleton</a><a href="components/spinner/">Spinner</a><a href="components/alert/">Alert</a><a href="components/avatar/">Avatar</a><a href="components/aspect-ratio/">Aspect Ratio</a><a href="components/empty/">Empty</a><a href="components/item/">Item</a><a href="components/breadcrumb/">Breadcrumb</a><a href="components/pagination/">Pagination</a><a href="components/progress/">Progress</a><a href="components/table/">Table</a><a href="components/data-table/">Data Table</a><a href="components/typography/">Typography</a><h4>폼</h4><a href="components/input/">Input</a><a href="components/textarea/">Textarea</a><a href="components/checkbox/">Checkbox</a><a href="components/radio-group/">Radio Group</a><a href="components/switch/">Switch</a><a href="components/slider/">Slider</a><a href="components/toggle/">Toggle</a><a href="components/toggle-group/">Toggle Group</a><a href="components/button-group/">Button Group</a><a href="components/native-select/">Native Select</a><a href="components/input-otp/">Input OTP</a><a href="components/input-group/">Input Group</a><a href="components/field/">Field</a><h4>오버레이</h4><a href="components/dialog/">Dialog</a><a href="components/alert-dialog/">Alert Dialog</a><a href="components/sheet/">Sheet</a><a href="components/drawer/">Drawer</a><a href="components/popover/">Popover</a><a href="components/hover-card/">Hover Card</a><a href="components/tooltip/">Tooltip</a><a href="components/sonner/">Sonner</a><h4>메뉴</h4><a href="components/dropdown-menu/">Dropdown Menu</a><a href="components/context-menu/">Context Menu</a><a href="components/menubar/">Menubar</a><a href="components/select/">Select</a><a href="components/combobox/">Combobox</a><a href="components/command/">Command</a><a href="components/navigation-menu/">Navigation Menu</a><h4>레이아웃</h4><a href="components/tabs/">Tabs</a><a href="components/accordion/">Accordion</a><a href="components/collapsible/">Collapsible</a><a href="components/scroll-area/">Scroll Area</a><a href="components/resizable/">Resizable</a><a href="components/sidebar/">Sidebar</a><a href="components/carousel/">Carousel</a><a href="components/calendar/">Calendar</a><a href="components/date-picker/">Date Picker</a><a href="components/chart/">Chart</a><h4>채팅</h4><a href="components/message/">Message</a><a href="components/message-scroller/">Message Scroller</a><a href="components/bubble/">Bubble</a><a href="components/attachment/">Attachment</a><a href="components/marker/">Marker</a><a href="components/trace/">Trace</a><a href="components/code-block/">Code Block</a><a href="components/markdown/">Markdown</a><a href="components/questionnaire/">Questionnaire</a><a href="components/direction/">Direction</a></aside>
+  <div class="scrim" id="scrim"></div>
+  <main id="main"><div class="page"><div class="content"><p><a href="components/">컴포넌트</a> / 레이아웃</p><h1>Sidebar</h1><p class="lead">조합하고, 테마를 적용하고, 원하는 대로 바꿀 수 있는 사이드바 컴포넌트입니다. NSH 기반 Rust로 만든 shadcn/ui Sidebar입니다. shadcn의 클래스와 variant를 그대로 쓰며 macOS, iOS, Android, Windows, Linux, 웹에서 네이티브 뷰로 그립니다.</p><p><a href="https://github.com/caoxing9/nsh-shadcn/blob/main/src/ui/layout/sidebar.rs">소스</a> · <a href="https://ui.shadcn.com/docs/components/sidebar">shadcn/ui 문서</a> · <a href="../components/sidebar.md">Markdown</a></p><h2>설치</h2><pre><code>cargo add nsh-shadcn</code></pre><h2>Rust</h2><pre><code>fn sidebar_page() -&gt; View {
+    use ui::IconName as I;
+    let items = [
+        (&quot;Home&quot;, I::House),
+        (&quot;Inbox&quot;, I::Inbox),
+        (&quot;Calendar&quot;, I::Calendar),
+        (&quot;Search&quot;, I::Search),
+        (&quot;Settings&quot;, I::Settings),
+    ];
+    let mut menu = ui::sidebar_menu();
+    for (i, (label, icon)) in items.into_iter().enumerate() {
+        let mut item = ui::sidebar_menu_item().child(
+            ui::sidebar_menu_button(label)
+                .icon(Some(icon))
+                .is_active(i == 0)
+                .tooltip(Some(label.into())),
+        );
+        if label == &quot;Inbox&quot; {
+            item = item.child(ui::sidebar_menu_badge(&quot;24&quot;));
+        }
+        menu = menu.child(item);
+    }
+    let sidebar = ui::sidebar()
+        .variant(ui::SidebarVariant::Inset)
+        .collapsible(ui::SidebarCollapsible::Icon)
+        .child(
+            ui::sidebar_header().child(
+                ui::sidebar_menu().child(
+                    ui::sidebar_menu_item().child(
+                        ui::sidebar_menu_button(&quot;Acme Inc&quot;)
+                            .label(None)
+                            .size(ui::SidebarMenuButtonSize::Lg)
+                            .child(
+                                div(
+                                    &quot;flex aspect-square size-8 items-center justify-center rounded-lg \
+                                     bg-sidebar-primary text-sidebar-primary-foreground&quot;,
+                                )
+                                .child(ui::icon(I::GalleryVerticalEnd)),
+                            )
+                            .child(
+                                div(&quot;flex flex-1 flex-col text-left text-sm leading-tight&quot;)
+                                    .child(span(&quot;Acme Inc&quot;, &quot;truncate font-medium&quot;))
+                                    .child(span(&quot;Enterprise&quot;, &quot;truncate text-xs&quot;)),
+                            )
+                            .child(ui::icon(I::ChevronsUpDown).app_class(Some(&quot;ml-auto&quot;.into()))),
+                    ),
+                ),
+            ),
+        )
+        .child(
+            ui::sidebar_content().child(
+                ui::sidebar_group()
+                    .child(ui::sidebar_group_label(&quot;Application&quot;))
+                    .child(ui::sidebar_group_content().child(menu)),
+            ),
+        )
+        .child(ui::sidebar_separator())
+        .child(
+            ui::sidebar_footer().child(
+                ui::sidebar_menu().child(
+                    ui::sidebar_menu_item()
+                        .child(ui::sidebar_menu_button(&quot;shadcn&quot;).icon(Some(I::User))),
+                ),
+            ),
+        );
+    let inset = ui::sidebar_inset()
+        .child(
+            div(&quot;flex h-16 shrink-0 items-center gap-2 px-4&quot;)
+                .child(ui::sidebar_trigger().app_class(Some(&quot;-ml-1 size-7&quot;.into())))
+                .child(div(&quot;mr-2 h-4 w-px shrink-0 bg-border&quot;))
+                .child(span(&quot;Dashboard&quot;, &quot;text-sm text-foreground&quot;)),
+        )
+        .child(
+            div(&quot;flex flex-1 flex-col gap-4 p-4 pt-0&quot;)
+                .child(
+                    div(&quot;grid auto-rows-min gap-4 grid-cols-3&quot;)
+                        .child(div(&quot;aspect-video rounded-xl bg-muted/50&quot;))
+                        .child(div(&quot;aspect-video rounded-xl bg-muted/50&quot;))
+                        .child(div(&quot;aspect-video rounded-xl bg-muted/50&quot;)),
+                )
+                .child(div(&quot;flex-1 rounded-xl bg-muted/50&quot;)),
+        );
+    view().child(
+        ui::sidebar_provider()
+            .app_class(Some(&quot;!min-h-0 h-[508px] rounded-lg border border-border&quot;.into()))
+            .child(sidebar)
+            .child(inset),
+    )
+}</code></pre><h2>TSX</h2><pre><code>import { signal, Text, View } from &quot;nsh&quot;;
+import {
+  Sidebar,
+  SidebarContent,
+  SidebarGroup,
+  SidebarGroupContent,
+  SidebarGroupLabel,
+  SidebarInset,
+  SidebarMenu,
+  SidebarMenuButton,
+  SidebarMenuItem,
+  SidebarProvider,
+  SidebarTrigger,
+} from &quot;nsh-shadcn&quot;;
+
+const pages = [
+  { title: &quot;Home&quot;, icon: &quot;house&quot; },
+  { title: &quot;Inbox&quot;, icon: &quot;inbox&quot; },
+  { title: &quot;Settings&quot;, icon: &quot;settings&quot; },
+] as const;
+
+export function SidebarExample() {
+  const page = signal(&quot;Home&quot;);
+  return (
+    &lt;SidebarProvider&gt;
+      &lt;Sidebar collapsible=&quot;icon&quot;&gt;
+        &lt;SidebarContent&gt;
+          &lt;SidebarGroup&gt;
+            &lt;SidebarGroupLabel label=&quot;Application&quot; /&gt;
+            &lt;SidebarGroupContent&gt;
+              &lt;SidebarMenu&gt;
+                &lt;Each of={pages}&gt;
+                  {(item) =&gt; (
+                    &lt;SidebarMenuItem&gt;
+                      &lt;SidebarMenuButton
+                        label={item().title}
+                        icon={item().icon}
+                        tooltip={item().title}
+                        isActive={page() === item().title}
+                        onPress={() =&gt; page.set(item().title)}
+                      /&gt;
+                    &lt;/SidebarMenuItem&gt;
+                  )}
+                &lt;/Each&gt;
+              &lt;/SidebarMenu&gt;
+            &lt;/SidebarGroupContent&gt;
+          &lt;/SidebarGroup&gt;
+        &lt;/SidebarContent&gt;
+      &lt;/Sidebar&gt;
+      &lt;SidebarInset&gt;
+        &lt;View class=&quot;h-16 flex-row items-center gap-2 px-4&quot;&gt;
+          &lt;SidebarTrigger /&gt;
+          &lt;Text class=&quot;text-sm&quot;&gt;{page()}&lt;/Text&gt;
+        &lt;/View&gt;
+      &lt;/SidebarInset&gt;
+    &lt;/SidebarProvider&gt;
+  );
+}</code></pre><h2>Props와 이벤트</h2><div lang="en"><h3>SidebarProvider</h3><p>shadcn's SidebarProvider: the sidebar's state, and the row of the sidebar and the content beside it. <code>mod+b</code> toggles it.</p><div class="table"><table><thead><tr><th>Prop</th><th>Type: TSX, Rust</th><th>Default</th><th>What it is</th></tr></thead><tbody><tr><td><code>open</code></td><td><code>boolean | null</code><br><code>Option&lt;bool&gt;</code></td><td></td><td>Open (expanded), held by the app; without it the provider keeps its own, from <code>defaultOpen</code>.</td></tr><tr><td><code>defaultOpen</code></td><td><code>boolean</code><br><code>bool</code></td><td><code>true</code></td><td>Open at first (default true).</td></tr><tr><td><code>sidebarWidth</code></td><td><code>number</code><br><code>Points</code></td><td><code>WIDTH</code></td><td>How wide the open sidebar is, in points (shadcn's <code>--sidebar-width</code>; default 256). The mobile sheet keeps its 288.</td></tr><tr><td><code>children</code></td><td><code>JSX.Element</code><br><code>.child(..)</code></td><td></td><td>The <code>Sidebar</code> and the <code>SidebarInset</code>.</td></tr></tbody></table></div><div class="table"><table><thead><tr><th>Event</th><th>Type: TSX, Rust</th><th>When</th></tr></thead><tbody><tr><td><code>onOpenChange</code></td><td><code>(e: { open: boolean }) =&gt; void</code><br><code>.on_open_change(|open: &amp;bool| ..)</code></td><td>The sidebar opened or collapsed.</td></tr></tbody></table></div><h3>Sidebar</h3><p>shadcn's Sidebar: the panel at the edge of its <code>SidebarProvider</code>.</p><div class="table"><table><thead><tr><th>Prop</th><th>Type: TSX, Rust</th><th>Default</th><th>What it is</th></tr></thead><tbody><tr><td><code>side</code></td><td><code>"left" | "right"</code><br><code>SidebarSide</code></td><td><code>"left"</code></td><td><code>left</code> (the default) or <code>right</code>.</td></tr><tr><td><code>variant</code></td><td><code>"sidebar" | "floating" | "inset"</code><br><code>SidebarVariant</code></td><td><code>"sidebar"</code></td><td><code>sidebar</code> (the default), <code>floating</code> or <code>inset</code>.</td></tr><tr><td><code>collapsible</code></td><td><code>"offcanvas" | "icon" | "none"</code><br><code>SidebarCollapsible</code></td><td><code>"offcanvas"</code></td><td><code>offcanvas</code> (the default), <code>icon</code> or <code>none</code>.</td></tr><tr><td><code>children</code></td><td><code>JSX.Element</code><br><code>.child(..)</code></td><td></td><td>Its header, content and footer (made again when the window gets narrower or wider than 768 points).</td></tr></tbody></table></div><h3>SidebarHeader</h3><p>shadcn's SidebarHeader: the top of the sidebar.</p><div class="table"><table><thead><tr><th>Prop</th><th>Type: TSX, Rust</th><th>Default</th><th>What it is</th></tr></thead><tbody><tr><td><code>children</code></td><td><code>JSX.Element</code><br><code>.child(..)</code></td><td></td><td>The content.</td></tr></tbody></table></div><h3>SidebarFooter</h3><p>shadcn's SidebarFooter: the bottom of the sidebar.</p><div class="table"><table><thead><tr><th>Prop</th><th>Type: TSX, Rust</th><th>Default</th><th>What it is</th></tr></thead><tbody><tr><td><code>children</code></td><td><code>JSX.Element</code><br><code>.child(..)</code></td><td></td><td>The content.</td></tr></tbody></table></div><h3>SidebarContent</h3><p>shadcn's SidebarContent: the groups between the header and the footer, which scroll (<code>overflow-auto</code>).</p><div class="table"><table><thead><tr><th>Prop</th><th>Type: TSX, Rust</th><th>Default</th><th>What it is</th></tr></thead><tbody><tr><td><code>children</code></td><td><code>JSX.Element</code><br><code>.child(..)</code></td><td></td><td>The content.</td></tr></tbody></table></div><h3>SidebarGroup</h3><p>shadcn's SidebarGroup: a section of the sidebar.</p><div class="table"><table><thead><tr><th>Prop</th><th>Type: TSX, Rust</th><th>Default</th><th>What it is</th></tr></thead><tbody><tr><td><code>children</code></td><td><code>JSX.Element</code><br><code>.child(..)</code></td><td></td><td>The content.</td></tr></tbody></table></div><h3>SidebarGroupLabel</h3><p>shadcn's SidebarGroupLabel: a group's title, hidden while collapsed to icons.</p><div class="table"><table><thead><tr><th>Prop</th><th>Type: TSX, Rust</th><th>Default</th><th>What it is</th></tr></thead><tbody><tr><td><code>label</code></td><td><code>string</code><br><code>SharedString</code></td><td></td><td>Its text.</td></tr><tr><td><code>children</code></td><td><code>JSX.Element</code><br><code>.child(..)</code></td><td></td><td>Content after the text (the chevron of a group that collapses).</td></tr></tbody></table></div><h3>SidebarGroupContent</h3><p>shadcn's SidebarGroupContent: a group's menu.</p><div class="table"><table><thead><tr><th>Prop</th><th>Type: TSX, Rust</th><th>Default</th><th>What it is</th></tr></thead><tbody><tr><td><code>children</code></td><td><code>JSX.Element</code><br><code>.child(..)</code></td><td></td><td>The content.</td></tr></tbody></table></div><h3>SidebarMenu</h3><p>shadcn's SidebarMenu: a list of items.</p><div class="table"><table><thead><tr><th>Prop</th><th>Type: TSX, Rust</th><th>Default</th><th>What it is</th></tr></thead><tbody><tr><td><code>children</code></td><td><code>JSX.Element</code><br><code>.child(..)</code></td><td></td><td>The content.</td></tr></tbody></table></div><h3>SidebarMenuItem</h3><p>shadcn's SidebarMenuItem: an item of a <code>SidebarMenu</code>.</p><div class="table"><table><thead><tr><th>Prop</th><th>Type: TSX, Rust</th><th>Default</th><th>What it is</th></tr></thead><tbody><tr><td><code>children</code></td><td><code>JSX.Element</code><br><code>.child(..)</code></td><td></td><td>The content.</td></tr></tbody></table></div><h3>SidebarMenuButton</h3><p>shadcn's SidebarMenuButton: an item's button, its icon and label.</p><div class="table"><table><thead><tr><th>Prop</th><th>Type: TSX, Rust</th><th>Default</th><th>What it is</th></tr></thead><tbody><tr><td><code>label</code></td><td><code>string | null</code><br><code>Option&lt;SharedString&gt;</code></td><td></td><td>Its text.</td></tr><tr><td><code>icon</code></td><td><code>IconName | string (an image URI)</code><br><code>IconSource</code></td><td></td><td>An icon before the text (all that shows while collapsed to icons).</td></tr><tr><td><code>isActive</code></td><td><code>boolean</code><br><code>bool</code></td><td><code>false</code></td><td>The page it leads to is the one shown (<code>isActive</code>).</td></tr><tr><td><code>variant</code></td><td><code>"default" | "outline"</code><br><code>SidebarMenuButtonVariant</code></td><td><code>"default"</code></td><td><code>default</code> or <code>outline</code>.</td></tr><tr><td><code>size</code></td><td><code>"default" | "sm" | "lg"</code><br><code>SidebarMenuButtonSize</code></td><td><code>"default"</code></td><td><code>default</code>, <code>sm</code> or <code>lg</code>.</td></tr><tr><td><code>disabled</code></td><td><code>boolean</code><br><code>bool</code></td><td><code>false</code></td><td>No presses, half opacity.</td></tr><tr><td><code>inTrigger</code></td><td><code>boolean</code><br><code>bool</code></td><td><code>false</code></td><td>Laid in another component's trigger (shadcn's <code>&lt;CollapsibleTrigger asChild&gt;</code> or <code>&lt;DropdownMenuTrigger asChild&gt;</code> around it): it takes no presses and is no button for screen readers, so the trigger around it gets them. Read once, when it is made.</td></tr><tr><td><code>tooltip</code></td><td><code>string | null</code><br><code>Option&lt;SharedString&gt;</code></td><td></td><td>What it says beside itself, under the pointer, while the sidebar is collapsed to icons.</td></tr><tr><td><code>children</code></td><td><code>JSX.Element</code><br><code>.child(..)</code></td><td></td><td>Content after the label.</td></tr></tbody></table></div><div class="table"><table><thead><tr><th>Event</th><th>Type: TSX, Rust</th><th>When</th></tr></thead><tbody><tr><td><code>onPress</code></td><td><code>() =&gt; void</code><br><code>.on_press(|| ..)</code></td><td>It was pressed.</td></tr></tbody></table></div><h3>SidebarSeparator</h3><p>shadcn's SidebarSeparator: a line between the sidebar's parts.</p><div class="table"><table><thead><tr><th>Prop</th><th>Type: TSX, Rust</th><th>Default</th><th>What it is</th></tr></thead><tbody><tr><td><code>children</code></td><td><code>JSX.Element</code><br><code>.child(..)</code></td><td></td><td>The content.</td></tr></tbody></table></div><h3>SidebarTrigger</h3><p>shadcn's SidebarTrigger: a ghost icon button that opens and collapses the sidebar.</p><div class="table"><table><thead><tr><th>Prop</th><th>Type: TSX, Rust</th><th>Default</th><th>What it is</th></tr></thead><tbody><tr><td><code>accessibilityLabel</code></td><td><code>string | null</code><br><code>Option&lt;SharedString&gt;</code></td><td></td><td>What screen readers say (shadcn's <code>sr-only</code> text).</td></tr></tbody></table></div><h3>SidebarMenuAction</h3><p>shadcn's SidebarMenuAction: a small button at the end of an item's button, hidden while the sidebar is collapsed to icons.</p><div class="table"><table><thead><tr><th>Prop</th><th>Type: TSX, Rust</th><th>Default</th><th>What it is</th></tr></thead><tbody><tr><td><code>showOnHover</code></td><td><code>boolean</code><br><code>bool</code></td><td><code>false</code></td><td>Hidden until the pointer is over its item or the item has the keyboard focus (<code>showOnHover</code>).</td></tr><tr><td><code>icon</code></td><td><code>IconName | string (an image URI)</code><br><code>IconSource</code></td><td></td><td>An icon.</td></tr><tr><td><code>accessibilityLabel</code></td><td><code>string | null</code><br><code>Option&lt;SharedString&gt;</code></td><td></td><td>What screen readers say (shadcn's <code>sr-only</code> text).</td></tr><tr><td><code>children</code></td><td><code>JSX.Element</code><br><code>.child(..)</code></td><td></td><td>Content after the icon: a menu whose trigger is the icon.</td></tr></tbody></table></div><div class="table"><table><thead><tr><th>Event</th><th>Type: TSX, Rust</th><th>When</th></tr></thead><tbody><tr><td><code>onPress</code></td><td><code>() =&gt; void</code><br><code>.on_press(|| ..)</code></td><td>It was pressed.</td></tr></tbody></table></div><h3>SidebarMenuBadge</h3><p>shadcn's SidebarMenuBadge: a count at the end of an item's button, hidden while the sidebar is collapsed to icons.</p><div class="table"><table><thead><tr><th>Prop</th><th>Type: TSX, Rust</th><th>Default</th><th>What it is</th></tr></thead><tbody><tr><td><code>label</code></td><td><code>string | null</code><br><code>Option&lt;SharedString&gt;</code></td><td></td><td>Its text, a count.</td></tr><tr><td><code>children</code></td><td><code>JSX.Element</code><br><code>.child(..)</code></td><td></td><td>Content after the text.</td></tr></tbody></table></div><h3>SidebarMenuSkeleton</h3><p>shadcn's SidebarMenuSkeleton: an item that loads.</p><div class="table"><table><thead><tr><th>Prop</th><th>Type: TSX, Rust</th><th>Default</th><th>What it is</th></tr></thead><tbody><tr><td><code>showIcon</code></td><td><code>boolean</code><br><code>bool</code></td><td><code>false</code></td><td>A block where the icon goes (<code>showIcon</code>).</td></tr><tr><td><code>width</code></td><td><code>number</code><br><code>f32</code></td><td><code>70</code></td><td>How much of the row its text takes at most, in percent (default 70; random from 50 to 90 in shadcn).</td></tr></tbody></table></div><h3>SidebarGroupAction</h3><p>shadcn's SidebarGroupAction: a small button beside a group's title, hidden while the sidebar is collapsed to icons.</p><div class="table"><table><thead><tr><th>Prop</th><th>Type: TSX, Rust</th><th>Default</th><th>What it is</th></tr></thead><tbody><tr><td><code>icon</code></td><td><code>IconName | string (an image URI)</code><br><code>IconSource</code></td><td></td><td>An icon.</td></tr><tr><td><code>accessibilityLabel</code></td><td><code>string | null</code><br><code>Option&lt;SharedString&gt;</code></td><td></td><td>What screen readers say (shadcn's <code>sr-only</code> text).</td></tr><tr><td><code>children</code></td><td><code>JSX.Element</code><br><code>.child(..)</code></td><td></td><td>Content after the icon.</td></tr></tbody></table></div><div class="table"><table><thead><tr><th>Event</th><th>Type: TSX, Rust</th><th>When</th></tr></thead><tbody><tr><td><code>onPress</code></td><td><code>() =&gt; void</code><br><code>.on_press(|| ..)</code></td><td>It was pressed.</td></tr></tbody></table></div><h3>SidebarInput</h3><p>shadcn's SidebarInput: a field in the sidebar's header, to search.</p><div class="table"><table><thead><tr><th>Prop</th><th>Type: TSX, Rust</th><th>Default</th><th>What it is</th></tr></thead><tbody><tr><td><code>value</code></td><td><code>string | null</code><br><code>Option&lt;SharedString&gt;</code></td><td></td><td>The text (controlled): the app keeps it and sets the one <code>onChange</code> reports. Without it the field keeps its own.</td></tr><tr><td><code>placeholder</code></td><td><code>string | null</code><br><code>Option&lt;SharedString&gt;</code></td><td></td><td>Shown while the field is empty.</td></tr><tr><td><code>disabled</code></td><td><code>boolean</code><br><code>bool</code></td><td><code>false</code></td><td>No focus, no editing, half opacity.</td></tr><tr><td><code>accessibilityLabel</code></td><td><code>string | null</code><br><code>Option&lt;SharedString&gt;</code></td><td></td><td>What screen readers say.</td></tr></tbody></table></div><div class="table"><table><thead><tr><th>Event</th><th>Type: TSX, Rust</th><th>When</th></tr></thead><tbody><tr><td><code>onChange</code></td><td><code>(e: { value: string }) =&gt; void</code><br><code>.on_change(|value: &amp;SharedString| ..)</code></td><td>The user changed the text: the text now.</td></tr><tr><td><code>onSubmit</code></td><td><code>(e: { value: string }) =&gt; void</code><br><code>.on_submit(|value: &amp;SharedString| ..)</code></td><td>Return was pressed: its text.</td></tr></tbody></table></div><h3>SidebarMenuSub</h3><p>shadcn's SidebarMenuSub: the items under an item, hidden while the sidebar is collapsed to icons.</p><div class="table"><table><thead><tr><th>Prop</th><th>Type: TSX, Rust</th><th>Default</th><th>What it is</th></tr></thead><tbody><tr><td><code>children</code></td><td><code>JSX.Element</code><br><code>.child(..)</code></td><td></td><td>The content.</td></tr></tbody></table></div><h3>SidebarMenuSubItem</h3><p>shadcn's SidebarMenuSubItem: an item of a <code>SidebarMenuSub</code>.</p><div class="table"><table><thead><tr><th>Prop</th><th>Type: TSX, Rust</th><th>Default</th><th>What it is</th></tr></thead><tbody><tr><td><code>children</code></td><td><code>JSX.Element</code><br><code>.child(..)</code></td><td></td><td>The content.</td></tr></tbody></table></div><h3>SidebarMenuSubButton</h3><p>shadcn's SidebarMenuSubButton: a link of a <code>SidebarMenuSubItem</code>.</p><div class="table"><table><thead><tr><th>Prop</th><th>Type: TSX, Rust</th><th>Default</th><th>What it is</th></tr></thead><tbody><tr><td><code>label</code></td><td><code>string | null</code><br><code>Option&lt;SharedString&gt;</code></td><td></td><td>Its text.</td></tr><tr><td><code>icon</code></td><td><code>IconName | string (an image URI)</code><br><code>IconSource</code></td><td></td><td>An icon before the text.</td></tr><tr><td><code>size</code></td><td><code>"sm" | "md"</code><br><code>SidebarMenuSubButtonSize</code></td><td><code>"md"</code></td><td><code>sm</code> or <code>md</code> (the default).</td></tr><tr><td><code>isActive</code></td><td><code>boolean</code><br><code>bool</code></td><td><code>false</code></td><td>The page it leads to is the one shown (<code>isActive</code>).</td></tr><tr><td><code>disabled</code></td><td><code>boolean</code><br><code>bool</code></td><td><code>false</code></td><td>No presses, half opacity.</td></tr><tr><td><code>children</code></td><td><code>JSX.Element</code><br><code>.child(..)</code></td><td></td><td>Content after the label.</td></tr></tbody></table></div><div class="table"><table><thead><tr><th>Event</th><th>Type: TSX, Rust</th><th>When</th></tr></thead><tbody><tr><td><code>onPress</code></td><td><code>() =&gt; void</code><br><code>.on_press(|| ..)</code></td><td>It was pressed.</td></tr></tbody></table></div><h3>SidebarRail</h3><p>shadcn's SidebarRail: a thin strip along the sidebar's inner edge that opens and collapses it, its line shown under the pointer.</p><div class="table"><table><thead><tr><th>Prop</th><th>Type: TSX, Rust</th><th>Default</th><th>What it is</th></tr></thead><tbody><tr><td><code>children</code></td><td><code>JSX.Element</code><br><code>.child(..)</code></td><td></td><td>The content.</td></tr></tbody></table></div><h3>SidebarInset</h3><p>shadcn's SidebarInset: the content beside an <code>inset</code> sidebar (the page beside any other).</p><div class="table"><table><thead><tr><th>Prop</th><th>Type: TSX, Rust</th><th>Default</th><th>What it is</th></tr></thead><tbody><tr><td><code>children</code></td><td><code>JSX.Element</code><br><code>.child(..)</code></td><td></td><td>The content.</td></tr></tbody></table></div></div><h2>NSH에서 다른 점</h2><ul lang="en"><li>`group-data-[collapsible=…]`, `group-data-[variant=…]`, `group-data-[side=…]` and `peer-data-[…]` read the sidebar&#x27;s state, which its parts know through context: each picks the classes of the state it is in.</li><li>The CSS variables are written out (NSH has no `calc()`): `w-(--sidebar-width)` is `w-[256px]` (16rem), or the provider&#x27;s `sidebar_width` (shadcn&#x27;s `style={{ &quot;--sidebar-width&quot;: &quot;18rem&quot; }}`), `--sidebar-width-icon` 48 points, `calc(var(--sidebar-width-icon)+(--spacing(4)))` 64 and its `+2px` 66, `left-[calc(var(--sidebar-width)*-1)]` `left-[-256px]`.</li><li>The sidebar&#x27;s container is `fixed inset-y-0 h-svh` in shadcn: placed in the window. Here it is `absolute inset-y-0` in the sidebar, so the sidebar sits where its provider is laid out, and the provider clips (`overflow-hidden`) the sidebar that slides off the canvas.</li><li>`md:block` / `md:flex` (the desktop layout) and `isMobile` follow the window&#x27;s width (`window()`), wherever the sidebar is in it. The mobile sheet is `nsh_base::Sheet` with the classes shadcn&#x27;s `Sheet` and `SheetContent` have; its `sr-only` title is the sheet&#x27;s label. Its parts look as in an open sidebar: shadcn&#x27;s `group-data-*` find no sidebar around them there.</li><li>`transition-[width]`, `transition-[left,right,width]`, `transition-[margin,opacity]` and `transition-[width,height,padding]`: NSH&#x27;s transitions do not animate layout, so the widths, margins and paddings change at once; the label&#x27;s `opacity` fades (`transition`).</li><li>`size-8!`, `p-2!`, `p-0!` of a collapsed sidebar&#x27;s buttons are these classes&#x27; `!` forms.</li><li>`border` (the global border color) is `border-border`.</li><li>`[&amp;&gt;svg]:size-4` and `[&amp;&gt;span:last-child]:truncate` are the button&#x27;s `icon` (`size-4 shrink-0`) and its label&#x27;s `truncate` (with `min-w-0 shrink`: NSH&#x27;s flex items do not shrink by default).</li><li>`SidebarMenuButton`&#x27;s `tooltip` is its text; it is `nsh_base::Tooltip` with the classes of shadcn&#x27;s `TooltipContent` (`side=&quot;right&quot;`), shown only while collapsed.</li><li>`SidebarMenuBadge`&#x27;s `peer-data-[size=…]` and `peer-data-[active=true]` follow the item&#x27;s button, as `SidebarMenuAction`&#x27;s; `peer-hover/menu-button:…` is left out.</li><li>`SidebarMenuSkeleton`&#x27;s random width (50 to 90%) is its `width` prop, 70% by default. It and [`SidebarInput`] are drawn with Skeleton&#x27;s classes and with Input.</li><li>`peer`, `peer/menu-button` are left out: NSH has no `peer-*` variants (the parts read the state instead). A [`SidebarMenuItem`] tells its button and action about each other: the button&#x27;s `group-has-data-[sidebar=menu-action]/menu-item:pr-8` applies while an action is in its item, and the action&#x27;s `peer-data-[size=…]/menu-button:top-*` and `peer-data-[active=true]/menu-button:text-sidebar-accent-foreground` follow the button&#x27;s `size` and `isActive`. `peer-hover/menu-button:text-sidebar-accent-foreground` is left out.</li><li>`SidebarMenuAction`: `md:opacity-0` (`showOnHover`) is `opacity-0`, written before the `group-focus-within/menu-item:` and `group-hover/menu-item:opacity-100` it gives way to (in CSS those win by specificity); `data-[state=open]:opacity-100` (its menu open) is the app&#x27;s class; `after:absolute after:-inset-2 md:after:hidden` (a hit area on phones) is left out. Its content is its children: an `icon`, or a menu whose trigger is the icon (shadcn&#x27;s `&lt;DropdownMenuTrigger asChild&gt;&lt;SidebarMenuAction&gt;`): the menu&#x27;s trigger takes the presses inside it.</li><li>`SidebarMenuButton`&#x27;s `in_trigger` is shadcn&#x27;s `&lt;CollapsibleTrigger asChild&gt;` / `&lt;DropdownMenuTrigger asChild&gt;` around it: NSH gives a press to the innermost view that takes presses, so a button inside a trigger takes none (and is no button for screen readers): the trigger around it does. Its `data-[state=open]:` looks are the app&#x27;s classes, from the menu&#x27;s open state.</li><li>`SidebarMenuSubButton` is an `&lt;a&gt;`: a view with the link role and a `press` event; `aria-disabled:` is `disabled:`. `[&amp;&gt;svg]:…` is its `icon`, `[&amp;&gt;span:last-child]:truncate` its label&#x27;s.</li><li>`SidebarRail`: `hidden … sm:flex` is `flex`; its `after:` line is a view inside it, shown on hover through `group-hover/rail:` (the rail is `group/rail`); `in-data-[side=…]:cursor-*` and the `[[data-side=…][data-state=collapsed]_&amp;]:cursor-*` / `[[data-side=…][data-collapsible=offcanvas]_&amp;]:…` selectors read the sidebar&#x27;s state. The rail straddles the sidebar&#x27;s edge; NSH (as AppKit) takes presses only inside the sidebar, so the half over the content does not take them.</li><li>`min-h-svh` is the provider&#x27;s, as shadcn&#x27;s; an app that places it in a box gives it the box&#x27;s height (`.app_class(&quot;!min-h-0 h-full&quot;)`: a later `min-h-0` alone does not win over `min-h-svh` in NSH).</li></ul></div></div></main>
+</div>
+<footer>
+  <div class="container">
+    <span>nsh-shadcn 0.1.9 on <a href="https://nsh.dev">NSH</a> 0.11.1 · MIT · <a href="https://ui.shadcn.com">shadcn/ui</a>를 본떠 만든 컴포넌트이며, shadcn/ui와 제휴 관계는 없습니다.</span>
+    <span><a href="https://github.com/caoxing9/nsh-shadcn">GitHub에서 소스 보기</a> · <a href="https://crates.io/crates/nsh-shadcn">crates.io</a></span>
+  </div>
+</footer>
+<div class="cmdk" id="cmdk" hidden>
+  <div class="cmdk-backdrop" id="cmdk-backdrop"></div>
+  <div class="cmdk-panel" role="dialog" aria-modal="true" aria-label="컴포넌트 검색">
+    <div class="cmdk-input"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><input id="cmdk-q" placeholder="컴포넌트 검색…" autocomplete="off" spellcheck="false"><kbd>Esc</kbd></div>
+    <div class="cmdk-list" id="cmdk-list" role="listbox"></div>
+    <div class="cmdk-foot"><span><kbd>↑</kbd><kbd>↓</kbd> 이동</span><span><kbd>↵</kbd> 열기</span></div>
+  </div>
+</div>
+</body>
+</html>

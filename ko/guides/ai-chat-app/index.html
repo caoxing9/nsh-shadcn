@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<base href="../../">
+<title>네이티브 AI 채팅 앱 만들기 · nsh-shadcn</title>
+<meta name="description" content="shadcn/ui의 채팅 컴포넌트로 만드는 데스크톱 및 모바일 채팅 클라이언트입니다. 답변을 Markdown으로 스트리밍하고, 생각 과정과 도구 호출, 사용자에게 하는 질문을 표시하며, OpenAI 채팅 API를 제공하는 모든 서버에 연결할 수 있습니다.">
+<link rel="canonical" href="https://caoxing9.github.io/nsh-shadcn/ko/guides/ai-chat-app/">
+<link rel="alternate" hreflang="en" href="https://caoxing9.github.io/nsh-shadcn/guides/ai-chat-app/">
+<link rel="alternate" hreflang="zh-CN" href="https://caoxing9.github.io/nsh-shadcn/zh-CN/guides/ai-chat-app/">
+<link rel="alternate" hreflang="ja" href="https://caoxing9.github.io/nsh-shadcn/ja/guides/ai-chat-app/">
+<link rel="alternate" hreflang="ko" href="https://caoxing9.github.io/nsh-shadcn/ko/guides/ai-chat-app/">
+<link rel="alternate" hreflang="ru" href="https://caoxing9.github.io/nsh-shadcn/ru/guides/ai-chat-app/">
+<link rel="alternate" hreflang="de" href="https://caoxing9.github.io/nsh-shadcn/de/guides/ai-chat-app/">
+<link rel="alternate" hreflang="fr" href="https://caoxing9.github.io/nsh-shadcn/fr/guides/ai-chat-app/">
+<link rel="alternate" hreflang="es" href="https://caoxing9.github.io/nsh-shadcn/es/guides/ai-chat-app/">
+<link rel="alternate" hreflang="pt-BR" href="https://caoxing9.github.io/nsh-shadcn/pt-BR/guides/ai-chat-app/">
+<link rel="alternate" hreflang="x-default" href="https://caoxing9.github.io/nsh-shadcn/guides/ai-chat-app/">
+<meta name="google-site-verification" content="IzGLW4eCwQ5q7MOkgwIXWCkoSwIvsZJQ42Gne-7BWeU">
+<meta name="msvalidate.01" content="462C260276890F8F309F82670EE64FF9">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="nsh-shadcn">
+<meta property="og:url" content="https://caoxing9.github.io/nsh-shadcn/ko/guides/ai-chat-app/">
+<meta property="og:title" content="네이티브 AI 채팅 앱 만들기 · nsh-shadcn">
+<meta property="og:description" content="shadcn/ui의 채팅 컴포넌트로 만드는 데스크톱 및 모바일 채팅 클라이언트입니다. 답변을 Markdown으로 스트리밍하고, 생각 과정과 도구 호출, 사용자에게 하는 질문을 표시하며, OpenAI 채팅 API를 제공하는 모든 서버에 연결할 수 있습니다.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="네이티브 AI 채팅 앱 만들기 · nsh-shadcn">
+<meta name="twitter:description" content="shadcn/ui의 채팅 컴포넌트로 만드는 데스크톱 및 모바일 채팅 클라이언트입니다. 답변을 Markdown으로 스트리밍하고, 생각 과정과 도구 호출, 사용자에게 하는 질문을 표시하며, OpenAI 채팅 API를 제공하는 모든 서버에 연결할 수 있습니다.">
+<link rel="alternate" type="text/plain" title="llms.txt" href="https://caoxing9.github.io/nsh-shadcn/llms.txt">
+<link rel="alternate" type="text/markdown" title="This page as Markdown" href="https://caoxing9.github.io/nsh-shadcn/guides/ai-chat-app.md">
+<meta property="og:image" content="https://caoxing9.github.io/nsh-shadcn/og.png">
+<meta name="twitter:image" content="https://caoxing9.github.io/nsh-shadcn/og.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "네이티브 AI 채팅 앱 만들기", "description": "shadcn/ui의 채팅 컴포넌트로 만드는 데스크톱 및 모바일 채팅 클라이언트입니다. 답변을 Markdown으로 스트리밍하고, 생각 과정과 도구 호출, 사용자에게 하는 질문을 표시하며, OpenAI 채팅 API를 제공하는 모든 서버에 연결할 수 있습니다.", "url": "https://caoxing9.github.io/nsh-shadcn/ko/guides/ai-chat-app/", "inLanguage": "ko", "isPartOf": {"@type": "WebSite", "name": "nsh-shadcn", "url": "https://caoxing9.github.io/nsh-shadcn/ko/"}}</script>
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script>
+(function () {
+  var saved = localStorage.getItem("docs:theme");
+  var dark = saved ? saved === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+  if (dark) document.documentElement.classList.add("dark");
+})();
+</script>
+<link rel="stylesheet" href="../page.css?v=f5d68780cfc6">
+<script defer blocking="render" src="locale.js?v=f5d68780cfc6"></script>
+<script defer blocking="render" src="../page.js?v=f5d68780cfc6"></script>
+</head>
+<body>
+<header class="site-header">
+  <div class="container header-inner">
+    <button class="icon-btn menu-btn" id="menu" aria-label="메뉴 열기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+    <a class="logo" href="./"><svg viewBox="0 0 24 24" fill="currentColor"><path fill-rule="evenodd" d="M8 2h8a6 6 0 0 1 6 6v8a6 6 0 0 1-6 6H8a6 6 0 0 1-6-6V8a6 6 0 0 1 6-6ZM14.866 5.866a1.25 1.25 0 0 1 1.768 1.768l-9 9a1.25 1.25 0 0 1-1.768-1.768ZM16.366 11.866a1.25 1.25 0 0 1 1.768 1.768l-4.5 4.5a1.25 1.25 0 0 1-1.768-1.768Z"/></svg><span>nsh-shadcn</span></a>
+    <a class="version" href="https://github.com/caoxing9/nsh-shadcn/releases/tag/v0.1.9" title="nsh-shadcn 0.1.9 on NSH 0.11.1">v0.1.9</a>
+    <nav class="top-nav" aria-label="사이트">
+      <a href="./" data-nav="docs">문서</a>
+      <a href="components/" data-nav="components">컴포넌트</a>
+      <a href="blocks/" data-nav="blocks">블록</a>
+      <a href="blog/" data-nav="blog">블로그</a>
+      <a href="https://github.com/caoxing9/nsh-shadcn/releases">변경 내역</a>
+    </nav>
+    <div class="spacer"></div>
+    <button class="search-btn" id="open-search" aria-label="컴포넌트 검색"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><span>컴포넌트 검색…</span><kbd>⌘K</kbd></button>
+    <span class="header-divider"></span>
+    <span class="star-buddy"><a class="btn star-btn" href="https://github.com/caoxing9/nsh-shadcn" data-star aria-label="GitHub에서 nsh-shadcn에 Star 누르기"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 0-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.2.5-2.3 1.3-3.1-.2-.4-.6-1.6 0-3.2 0 0 1-.3 3.4 1.2a11.5 11.5 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.7 1.6.2 2.9.1 3.2.8.8 1.3 1.9 1.3 3.2 0 4.6-2.8 5.6-5.5 5.9.5.4.9 1.1.9 2.2v3.3c0 .3.1.7.8.6A12 12 0 0 0 12 .3"/></svg><span>Star</span><span class="star-count" id="star-count" hidden></span></a></span>
+    <span class="header-divider"></span>
+    <details class="languages">
+      <summary class="icon-btn" aria-label="언어"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 8 6 6M4 14l6-6 2-3M2 5h12M7 2h1M22 22l-5-10-5 10M14 18h6"/></svg></summary>
+      <nav aria-label="언어"><a href="https://caoxing9.github.io/nsh-shadcn/guides/ai-chat-app/" data-path="" lang="en" hreflang="en">English<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></a><a href="https://caoxing9.github.io/nsh-shadcn/zh-CN/guides/ai-chat-app/" data-path="zh-CN/" lang="zh-CN" hreflang="zh-CN">简体中文<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></a><a href="https://caoxing9.github.io/nsh-shadcn/ja/guides/ai-chat-app/" data-path="ja/" lang="ja" hreflang="ja">日本語<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></a><a href="https://caoxing9.github.io/nsh-shadcn/ko/guides/ai-chat-app/" data-path="ko/" lang="ko" hreflang="ko" aria-current="true">한국어<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></a><a href="https://caoxing9.github.io/nsh-shadcn/ru/guides/ai-chat-app/" data-path="ru/" lang="ru" hreflang="ru">Русский<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></a><a href="https://caoxing9.github.io/nsh-shadcn/de/guides/ai-chat-app/" data-path="de/" lang="de" hreflang="de">Deutsch<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></a><a href="https://caoxing9.github.io/nsh-shadcn/fr/guides/ai-chat-app/" data-path="fr/" lang="fr" hreflang="fr">Français<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></a><a href="https://caoxing9.github.io/nsh-shadcn/es/guides/ai-chat-app/" data-path="es/" lang="es" hreflang="es">Español<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></a><a href="https://caoxing9.github.io/nsh-shadcn/pt-BR/guides/ai-chat-app/" data-path="pt-BR/" lang="pt-BR" hreflang="pt-BR">Português (Brasil)<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></a></nav>
+    </details>
+    <button class="icon-btn" id="theme" aria-label="테마 전환"><span class="sun-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M6.3 17.7l-1.4 1.4M19.1 4.9l-1.4 1.4"/></svg></span><span class="moon-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></span></button>
+  </div>
+</header>
+<div class="container layout">
+  <aside class="sidebar" id="sidebar" aria-label="컴포넌트"><h4>시작하기</h4><a href="./">소개</a><a href="components/">모든 컴포넌트</a><a href="blocks/">블록</a><a href="compare/">shadcn/ui와 비교</a><a href="blog/">블로그</a><h4>가이드</h4><a href="guides/rust-desktop-app/">shadcn/ui로 Rust 데스크톱 앱 만들기</a><a href="guides/ai-chat-app/">네이티브 AI 채팅 앱 만들기</a><h4>액션</h4><a href="components/button/">Button</a><h4>기본</h4><a href="components/badge/">Badge</a><a href="components/card/">Card</a><a href="components/separator/">Separator</a><a href="components/label/">Label</a><a href="components/kbd/">Kbd</a><a href="components/skeleton/">Skeleton</a><a href="components/spinner/">Spinner</a><a href="components/alert/">Alert</a><a href="components/avatar/">Avatar</a><a href="components/aspect-ratio/">Aspect Ratio</a><a href="components/empty/">Empty</a><a href="components/item/">Item</a><a href="components/breadcrumb/">Breadcrumb</a><a href="components/pagination/">Pagination</a><a href="components/progress/">Progress</a><a href="components/table/">Table</a><a href="components/data-table/">Data Table</a><a href="components/typography/">Typography</a><h4>폼</h4><a href="components/input/">Input</a><a href="components/textarea/">Textarea</a><a href="components/checkbox/">Checkbox</a><a href="components/radio-group/">Radio Group</a><a href="components/switch/">Switch</a><a href="components/slider/">Slider</a><a href="components/toggle/">Toggle</a><a href="components/toggle-group/">Toggle Group</a><a href="components/button-group/">Button Group</a><a href="components/native-select/">Native Select</a><a href="components/input-otp/">Input OTP</a><a href="components/input-group/">Input Group</a><a href="components/field/">Field</a><h4>오버레이</h4><a href="components/dialog/">Dialog</a><a href="components/alert-dialog/">Alert Dialog</a><a href="components/sheet/">Sheet</a><a href="components/drawer/">Drawer</a><a href="components/popover/">Popover</a><a href="components/hover-card/">Hover Card</a><a href="components/tooltip/">Tooltip</a><a href="components/sonner/">Sonner</a><h4>메뉴</h4><a href="components/dropdown-menu/">Dropdown Menu</a><a href="components/context-menu/">Context Menu</a><a href="components/menubar/">Menubar</a><a href="components/select/">Select</a><a href="components/combobox/">Combobox</a><a href="components/command/">Command</a><a href="components/navigation-menu/">Navigation Menu</a><h4>레이아웃</h4><a href="components/tabs/">Tabs</a><a href="components/accordion/">Accordion</a><a href="components/collapsible/">Collapsible</a><a href="components/scroll-area/">Scroll Area</a><a href="components/resizable/">Resizable</a><a href="components/sidebar/">Sidebar</a><a href="components/carousel/">Carousel</a><a href="components/calendar/">Calendar</a><a href="components/date-picker/">Date Picker</a><a href="components/chart/">Chart</a><h4>채팅</h4><a href="components/message/">Message</a><a href="components/message-scroller/">Message Scroller</a><a href="components/bubble/">Bubble</a><a href="components/attachment/">Attachment</a><a href="components/marker/">Marker</a><a href="components/trace/">Trace</a><a href="components/code-block/">Code Block</a><a href="components/markdown/">Markdown</a><a href="components/questionnaire/">Questionnaire</a><a href="components/direction/">Direction</a></aside>
+  <div class="scrim" id="scrim"></div>
+  <main id="main"><div class="page"><div class="content"><h1>네이티브 AI 채팅 앱 만들기</h1><p class="lead">shadcn/ui의 채팅 컴포넌트로 만드는 데스크톱 및 모바일 채팅 클라이언트입니다. 답변을 Markdown으로 스트리밍하고, 생각 과정과 도구 호출, 사용자에게 하는 질문을 표시하며, OpenAI 채팅 API를 제공하는 모든 서버에 연결할 수 있습니다.</p><div class="prose guide"><p>이 가이드는 이미 동작하는 채팅 앱에서 출발해, 연결할 모델, 모델이 호출할 수 있는 도구, 답변을 그리는 방식을 어디서 바꾸는지 설명합니다. 앱은 <a href="https://nsh.dev">NSH</a> 기반 TSX로 작성되어 있고, 컴포넌트는 Rust 크레이트가 제공하는 네이티브 뷰입니다.</p>
+<p><a href="https://rustup.rs">Rust</a>와 <a href="https://nsh.dev/docs/installation">NSH CLI</a>가 필요합니다.</p>
+<h2 id="앱-시작하기">앱 시작하기</h2>
+<pre data-lang="sh"><code>curl -fsSL https://caoxing9.github.io/nsh-shadcn/new.sh | sh -s my-chat chat
+cd my-chat &amp;&amp; nsh run</code></pre>
+<p>처음에는 네트워크가 필요 없는 데모 모델이 답하므로 모든 기능을 바로 써 볼 수 있습니다. 스트리밍되는 답변, 모델의 생각 과정, 도구 호출, 모델이 사용자에게 하는 질문이 모두 나옵니다.</p>
+<h2 id="모델-연결하기">모델 연결하기</h2>
+<p>앱에서 설정을 열고 OpenAI 채팅 API를 제공하는 서버를 선택하세요. 같은 컴퓨터에서 실행 중인 <a href="https://ollama.com">Ollama</a>라면 주소는 <code>http://localhost:11434/v1</code>입니다. 키는 메모리에만 보관되며 앱을 닫으면 사라집니다. 키를 저장해 두려면 앱 설정이 아니라 플랫폼이 비밀 정보를 보관하는 곳에 저장하세요.</p>
+<p>모델은 <code>reply</code>가 텍스트, 생각 과정, 도구 호출을 조각 단위로 내보내는 객체입니다. 다른 API를 쓰는 모델은 <code>model/types.ts</code>의 <code>Model</code>을 따르는 파일을 <code>model/</code>에 추가하면 됩니다.</p>
+<pre data-lang="tsx"><code>export type TextPart = { type: "text"; text: string };
+
+export type ThinkingPart = { type: "thinking"; text: string; seconds: number | null };
+
+export type ToolState = "running" | "waiting" | "done" | "error" | "stopped";
+
+export type ToolPart = {
+  type: "tool";
+  id: string;
+  name: string;
+  input: string;
+  output: string;
+  state: ToolState;
+};
+
+export type Part = TextPart | ThinkingPart | ToolPart;
+
+export type ChatMessage = {
+  id: string;
+  role: "user" | "assistant";
+  parts: Part[];
+  error?: string;
+};
+
+export type Chunk =
+  | { type: "text"; text: string }
+  | { type: "thinking"; text: string }
+  | { type: "tool"; id: string; name: string; input: string };
+
+export interface Model {
+  reply(history: ChatMessage[], signal: AbortSignal): AsyncIterable&lt;Chunk&gt;;
+}</code></pre>
+<h2 id="모델에-도구-제공하기">모델에 도구 제공하기</h2>
+<p><code>model/tools.ts</code>에는 모델이 호출할 수 있는 도구가 있습니다. 도구마다 설명, JSON Schema로 쓴 매개변수, 실행할 함수를 정의합니다. 앱에는 <code>current_time</code>과 <code>ask_user</code> 두 가지가 있습니다. 두 번째 도구는 아무것도 실행하지 않습니다. 앱이 <a href="components/questionnaire/">Questionnaire</a>로 질문을 그리고 사용자의 답을 모델에 돌려줍니다.</p>
+<p>파일처럼 무언가를 변경하는 도구는 먼저 사용자에게 확인을 받아야 합니다. 모델은 자신이 읽은 텍스트에 속아 도구를 호출할 수 있습니다.</p>
+<h2 id="답변-그리기">답변 그리기</h2>
+<p>답변은 여러 부분으로 이루어진 목록이고, 부분마다 담당하는 컴포넌트가 있습니다.</p>
+<div class="table"><table><thead><tr><th>부분</th><th>컴포넌트</th></tr></thead><tbody><tr><td>텍스트</td><td><a href="components/markdown/">Markdown</a>: 작성되는 동안 <code>streaming</code></td></tr><tr><td>생각 과정과 도구 호출</td><td><a href="components/trace/">Trace</a>: 펼칠 수 있는 한 줄</td></tr><tr><td>질문</td><td><a href="components/questionnaire/">Questionnaire</a></td></tr><tr><td>텍스트 안의 코드</td><td>Markdown 안에서 <a href="components/code-block/">Code Block</a>의 모양으로 표시</td></tr></tbody></table></div>
+<pre data-lang="tsx"><code>&lt;Markdown
+  text={props.part.text}
+  streaming={props.streaming}
+  size="sm"
+  onLinkPress={(e) =&gt; open(e.url)}
+/&gt;</code></pre>
+<p>답변에 있는 링크는 여러분이 아니라 모델이 쓴 텍스트입니다. 그래서 앱은 <code>http</code>와 <code>https</code> 주소만 엽니다.</p>
+<p>목록 자체는 <a href="components/message-scroller/">Message Scroller</a>입니다. 답변이 길어지면 따라 내려가고, 읽는 사람이 위로 스크롤하면 따라가기를 멈춥니다.</p>
+<h2 id="테스트하기">테스트하기</h2>
+<p><code>tests/app.test.tsx</code>는 데모 모델로 앱 전체를 실행합니다. 스트리밍되는 답변, 중지, 질문에 답하기, 대화 삭제를 확인합니다. <code>nsh test</code>에는 네트워크도 키도 필요 없습니다.</p>
+<h2 id="rust에서">Rust에서</h2>
+<p>컴포넌트는 Rust에서도 같습니다(<code>ui::markdown(..)</code>, <code>ui::trace()</code>, <code>ui::use_questionnaire()</code>). 앱을 TSX로 작성한 이유는 하나입니다. NSH 0.11에서 Rust의 <code>fetch</code>는 본문 전체를 한꺼번에 돌려주고, TSX에서만 답변을 조각조각 받을 수 있기 때문입니다. Rust 앱에서는 별도의 HTTP 클라이언트로 스트리밍할 수 있습니다.</p>
+<h2 id="다음-단계">다음 단계</h2>
+<ul><li><a href="components/">모든 컴포넌트</a>: 바로 실행해 볼 수 있습니다</li><li><a href="guides/rust-desktop-app/">Rust 데스크톱 앱</a></li></ul></div></div></div></main>
+</div>
+<footer>
+  <div class="container">
+    <span>nsh-shadcn 0.1.9 on <a href="https://nsh.dev">NSH</a> 0.11.1 · MIT · <a href="https://ui.shadcn.com">shadcn/ui</a>를 본떠 만든 컴포넌트이며, shadcn/ui와 제휴 관계는 없습니다.</span>
+    <span><a href="https://github.com/caoxing9/nsh-shadcn">GitHub에서 소스 보기</a> · <a href="https://crates.io/crates/nsh-shadcn">crates.io</a></span>
+  </div>
+</footer>
+<div class="cmdk" id="cmdk" hidden>
+  <div class="cmdk-backdrop" id="cmdk-backdrop"></div>
+  <div class="cmdk-panel" role="dialog" aria-modal="true" aria-label="컴포넌트 검색">
+    <div class="cmdk-input"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><input id="cmdk-q" placeholder="컴포넌트 검색…" autocomplete="off" spellcheck="false"><kbd>Esc</kbd></div>
+    <div class="cmdk-list" id="cmdk-list" role="listbox"></div>
+    <div class="cmdk-foot"><span><kbd>↑</kbd><kbd>↓</kbd> 이동</span><span><kbd>↵</kbd> 열기</span></div>
+  </div>
+</div>
+</body>
+</html>

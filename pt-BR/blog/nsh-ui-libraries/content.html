@@ -1,0 +1,62 @@
+<p>O <a href="https://nsh.dev">NSH</a> (Native Shell) traz comportamento, mas não um visual: o <code>nsh-base</code> cuida do foco, do teclado e
+dos popups de um select ou de um diálogo e deixa o estilo para uma biblioteca. Esta página compara essas bibliotecas. Ela
+foi escrita pelos autores de uma delas, o nsh-shadcn, e por isso diz quando outra é mais adequada. O que ela diz sobre as
+outras vem das páginas delas, lidas em 29 de dezembro de 2026.</p>
+<div class="table"><table><thead><tr><th></th><th>Escrita em</th><th>Para</th><th>Visual</th><th>Instalação</th><th>Licença</th></tr></thead><tbody><tr><td><b>nsh-shadcn</b></td><td>Rust</td><td>Apps em Rust e TSX</td><td>O do shadcn/ui, com as próprias classes e temas dele</td><td><code>cargo add nsh-shadcn</code> ou <code>nsh add nsh-shadcn</code></td><td>MIT</td></tr><tr><td><a href="https://github.com/aningdev/shadcn-nsh">shadcn-nsh</a></td><td>TypeScript</td><td>Apps em TSX</td><td>Vários temas: shadcn, Apple, Material, WinUI e mais</td><td><code>nsh add github:aningdev/shadcn-nsh</code>, ou uma CLI que copia o código-fonte para o seu app</td><td>MIT</td></tr><tr><td><a href="https://github.com/native-shell/nsh-ui">nsh-ui</a></td><td>Rust</td><td>Apps em Rust e TSX</td><td>Neutro, alterado por design tokens</td><td><code>nsh add nsh-ui</code></td><td>Apache-2.0</td></tr><tr><td><a href="https://github.com/realmorrisliu/nsh-ui-sdk">nsh-ui-sdk</a></td><td>TypeScript e Rust</td><td>Apps em Rust e TSX</td><td>Nenhum: você desenha</td><td><code>cargo add nsh-ui-sdk</code> ou <code>nsh add github:realmorrisliu/nsh-ui-sdk</code></td><td>Apache-2.0</td></tr><tr><td><a href="https://github.com/ELY-Open-Source/ELY-NSH-Components">ELY NSH UI</a></td><td>Rust</td><td>Apps em TSX, nos próprios exemplos</td><td>Plano e industrial, com 10 temas</td><td>Um submódulo do Git</td><td>MIT</td></tr></tbody></table></div>
+<h2 id="quando-escolher-cada-uma">Quando escolher cada uma</h2>
+<p><b>nsh-shadcn</b> é o shadcn/ui para Rust: os componentes e as classes que você conhece, desenhados com controles nativos,
+sem JavaScript em um app em Rust. É a única biblioteca da tabela que é, ao mesmo tempo, escrita em Rust e um port do
+shadcn/ui. Escolha-a por estes motivos:</p>
+<ul><li><b>O que você já sabe.</b> As partes, as variantes e as classes Tailwind são as do shadcn. Assim, o que você ou um agente
+  de código sabe sobre o shadcn/ui continua valendo, e um tema exportado do editor de temas do shadcn ou do tweakcn
+  funciona.</li><li><b>Um app em uma só linguagem.</b> Um app em Rust tem a interface, o estado e a lógica em Rust, e nenhum motor de
+  JavaScript.</li><li><b>Um app de IA.</b> Ela tem balões de chat, Markdown em streaming, chamadas de ferramentas e blocos de código, além de
+  <a href="guides/ai-chat-app/">um app de chat como ponto de partida</a>.</li></ul>
+<p>É uma biblioteca jovem, na versão 0.1, e tem um autor principal.</p>
+<p><b>shadcn-nsh</b>, quando o app é em TSX e deve ser compilado sem Rust, quando deve ter um visual natural em cada plataforma ou
+quando você quer o código-fonte dos componentes no seu app para editar. Ela também tem componentes que o shadcn/ui não
+tem, como uma árvore, um editor e um terminal.</p>
+<p><b>nsh-ui</b>, quando você quer um visual próprio e prefere definir tokens a escrever classes: alguns deles já remodelam
+todos os componentes. Ela tem uma árvore, um upload de arquivos, um campo numérico e um stepper. É a biblioteca oficial
+do NSH e se descreve como pre-alpha.</p>
+<p><b>nsh-ui-sdk</b>, quando você já tem um design e só precisa do comportamento, ou quando um agente de IA deve operar o app:
+ela descreve ao agente os controles que estão na tela. Só para o comportamento, há também o
+<a href="https://crates.io/crates/nsh-base">nsh-base</a>, sobre o qual são feitas as bibliotecas com estilo citadas acima.</p>
+<p><b>ELY NSH UI</b>, quando você gosta do visual dela. É, de longe, a que tem mais componentes, muitos deles para um setor
+específico, como finanças ou logística.</p>
+<p>Para o visual do desktop Omarchy, há o <a href="https://github.com/native-shell/nsh-omarchy">nsh-omarchy</a>, também em Rust.</p>
+<p>Escolha uma só biblioteca com estilo por app. Duas trazem dois conjuntos de tamanhos, cores e popups, que não vão
+combinar.</p>
+<h2 id="nsh-shadcn-ou-shadcn-nsh">nsh-shadcn ou shadcn-nsh?</h2>
+<p>São projetos separados com nomes parecidos. A diferença está na linguagem em que são escritos:</p>
+<ul><li><b>O nsh-shadcn é uma crate em Rust.</b> Um app em Rust a chama sem nenhum motor de JavaScript no app, e um app em TSX a
+  importa. Ela segue o shadcn/ui.</li><li><b>O shadcn-nsh é TypeScript.</b> Um app em TSX o usa sem a toolchain do Rust. É um design system próprio, e o shadcn é um
+  dos temas dele.</li></ul>
+<p>Uma view em Rust não pode conter um componente em TSX. Um app em Rust só pode mostrar TSX como uma tela inteira e, nesse
+caso, leva junto o motor QuickJS para executá-lo. Portanto, para uma interface escrita em Rust, escolha uma biblioteca
+escrita em Rust: nsh-shadcn ou nsh-ui.</p>
+<h2 id="uma-biblioteca-em-rust-é-mais-rápida">Uma biblioteca em Rust é mais rápida?</h2>
+<p>Os componentes dela são, segundo as medições do próprio NSH. O NSH comparou
+<a href="https://nsh.dev/docs/performance">200 botões escritos em Rust e em TSX</a>, em um app em TSX no Apple silicon:</p>
+<div class="table"><table><thead><tr><th></th><th>Tempo de JavaScript, botão em Rust</th><th>Tempo de JavaScript, botão em TSX</th></tr></thead><tbody><tr><td>Primeiro frame</td><td>1,32 ms</td><td>2,32 ms</td></tr><tr><td>Atualização dos 200 títulos</td><td>0,42 ms</td><td>0,77 ms</td></tr></tbody></table></div>
+<p>O NSH mediu isso em uma versão anterior do runtime, então leia os números como uma tendência, não como os valores de
+hoje. Um app escrito em Rust de ponta a ponta não executa nenhum JavaScript; segundo a documentação do NSH,
+essa é a forma mais rápida de escrever um app.</p>
+<p>Três coisas a saber antes de escolher pela velocidade:</p>
+<ul><li><b>Talvez você não perceba.</b> Nos dois casos, 200 botões levam poucos milissegundos. A diferença conta em telas com
+  muitos componentes ou atualizações frequentes.</li><li><b>Um app em TSX paga pelos componentes em Rust em tamanho.</b> No
+  <a href="https://nsh.dev/docs/performance-report">relatório de desempenho</a> do NSH, um hello world para Linux é um arquivo
+  compactado de 10,8 MB em TSX, 11,1 MB em Rust e 19,7 MB em TSX com uma crate em Rust.</li><li><b>Estas bibliotecas não foram medidas umas contra as outras</b>, até onde sabemos. O nsh-shadcn e o nsh-ui são ambos em
+  Rust, então a linguagem não decide entre os dois.</li></ul>
+<h2 id="de-qual-versão-do-nsh-elas-precisam">De qual versão do NSH elas precisam?</h2>
+<p>O NSH muda rápido, e uma biblioteca feita para uma linha de versões não compila na seguinte. Em 29 de dezembro de 2026, a
+versão mais recente do NSH é a 0.11.1. O nsh-shadcn 0.1.9 e o shadcn-nsh 0.33 precisam da 0.11.1; o nsh-ui 0.2 precisa da
+0.11.0 ou de uma versão 0.11 posterior. A crate nsh-ui-sdk no crates.io, na versão 0.15.1, ainda pede o NSH 0.10. Fixe as
+versões e atualize o NSH e a biblioteca juntos.</p>
+<h2 id="experimente-o-nsh-shadcn">Experimente o nsh-shadcn</h2>
+<pre data-lang="sh"><code>curl -fsSL https://caoxing9.github.io/nsh-shadcn/new.sh | sh -s my-app
+cd my-app &amp;&amp; nsh run</code></pre>
+<p>Ou veja antes: <a href="components/">todos os componentes</a> rodam ao vivo no navegador. Para construir algo com eles, siga
+<a href="guides/rust-desktop-app/">Crie um app desktop em Rust com shadcn/ui</a>. Se você ainda não se decidiu pelo NSH, leia
+<a href="blog/shadcn-ui-in-rust/">shadcn/ui em Rust: as opções</a>.
+</p>

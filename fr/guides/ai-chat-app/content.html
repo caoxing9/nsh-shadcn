@@ -1,0 +1,76 @@
+<p>Ce guide part d’une application de chat qui fonctionne et montre où la modifier : le modèle auquel elle parle, les outils
+que le modèle peut appeler et l’affichage des réponses. L’application est écrite en TSX sur <a href="https://nsh.dev">NSH</a> ; ses
+composants sont des vues natives fournies par une crate Rust.</p>
+<p>Il vous faut <a href="https://rustup.rs">Rust</a> et la <a href="https://nsh.dev/docs/installation">CLI de NSH</a>.</p>
+<h2 id="démarrer-l-application">Démarrer l’application</h2>
+<pre data-lang="sh"><code>curl -fsSL https://caoxing9.github.io/nsh-shadcn/new.sh | sh -s my-chat chat
+cd my-chat &amp;&amp; nsh run</code></pre>
+<p>Elle répond à l’aide d’un modèle de démonstration qui n’a pas besoin du réseau, ce qui permet de tout essayer d’emblée :
+une réponse en streaming, les réflexions du modèle, un appel d’outil et une question qu’il vous pose.</p>
+<h2 id="connecter-un-modèle">Connecter un modèle</h2>
+<p>Ouvrez les réglages de l’application et choisissez un serveur doté de l’API chat d’OpenAI. Pour
+<a href="https://ollama.com">Ollama</a> sur la même machine, l’adresse est <code>http://localhost:11434/v1</code>. La clé reste uniquement en
+mémoire : elle disparaît à la fermeture de l’application. Pour la conserver, enregistrez-la là où votre plateforme range
+les secrets, pas dans les réglages de l’application.</p>
+<p>Un modèle est un objet dont <code>reply</code> produit des fragments de texte, des réflexions et des appels d’outils. Pour un modèle
+doté d’une autre API, créez dans <code>model/</code> un fichier qui respecte <code>Model</code>, défini dans <code>model/types.ts</code> :</p>
+<pre data-lang="tsx"><code>export type TextPart = { type: "text"; text: string };
+
+export type ThinkingPart = { type: "thinking"; text: string; seconds: number | null };
+
+export type ToolState = "running" | "waiting" | "done" | "error" | "stopped";
+
+export type ToolPart = {
+  type: "tool";
+  id: string;
+  name: string;
+  input: string;
+  output: string;
+  state: ToolState;
+};
+
+export type Part = TextPart | ThinkingPart | ToolPart;
+
+export type ChatMessage = {
+  id: string;
+  role: "user" | "assistant";
+  parts: Part[];
+  error?: string;
+};
+
+export type Chunk =
+  | { type: "text"; text: string }
+  | { type: "thinking"; text: string }
+  | { type: "tool"; id: string; name: string; input: string };
+
+export interface Model {
+  reply(history: ChatMessage[], signal: AbortSignal): AsyncIterable&lt;Chunk&gt;;
+}</code></pre>
+<h2 id="donner-un-outil-au-modèle">Donner un outil au modèle</h2>
+<p><code>model/tools.ts</code> contient ce que le modèle peut appeler : la description de chaque outil, ses paramètres sous forme de
+JSON Schema et la fonction qui l’exécute. L’application en a deux, <code>current_time</code> et <code>ask_user</code>. Le second n’exécute
+rien : l’application affiche ses questions avec <a href="components/questionnaire/">Questionnaire</a> et renvoie au modèle les
+réponses de l’utilisateur.</p>
+<p>Un outil qui modifie quelque chose, un fichier par exemple, devrait d’abord demander l’accord de l’utilisateur. Le texte
+que lit un modèle peut l’amener à faire un appel.</p>
+<h2 id="afficher-la-réponse">Afficher la réponse</h2>
+<p>Une réponse est une liste de parties, et chacune a son composant :</p>
+<div class="table"><table><thead><tr><th>Partie</th><th>Composant</th></tr></thead><tbody><tr><td>Texte</td><td><a href="components/markdown/">Markdown</a> : <code>streaming</code> pendant l’écriture</td></tr><tr><td>Réflexions et appels d’outils</td><td><a href="components/trace/">Trace</a> : une ligne qui se déplie</td></tr><tr><td>Une question</td><td><a href="components/questionnaire/">Questionnaire</a></td></tr><tr><td>Code dans le texte</td><td>Le style de <a href="components/code-block/">Code Block</a>, dans Markdown</td></tr></tbody></table></div>
+<pre data-lang="tsx"><code>&lt;Markdown
+  text={props.part.text}
+  streaming={props.streaming}
+  size="sm"
+  onLinkPress={(e) =&gt; open(e.url)}
+/&gt;</code></pre>
+<p>Un lien dans une réponse est un texte du modèle, pas le vôtre : l’application n’ouvre que les adresses <code>http</code> et <code>https</code>.</p>
+<p>La liste elle-même est un <a href="components/message-scroller/">Message Scroller</a> : elle suit la réponse à mesure qu’elle
+s’allonge, et cesse de la suivre quand le lecteur remonte.</p>
+<h2 id="la-tester">La tester</h2>
+<p><code>tests/app.test.tsx</code> exécute toute l’application avec le modèle de démonstration : une réponse en streaming, Stop, une
+question à laquelle on répond, une conversation supprimée. <code>nsh test</code> n’a besoin ni de réseau ni de clé.</p>
+<h2 id="en-rust">En Rust</h2>
+<p>Les composants sont les mêmes depuis Rust (<code>ui::markdown(..)</code>, <code>ui::trace()</code>, <code>ui::use_questionnaire()</code>). L’application
+est en TSX pour une seule raison : dans NSH 0.11, <code>fetch</code> en Rust renvoie le corps entier, et seul TSX permet de recevoir
+une réponse morceau par morceau. Une application Rust peut faire du streaming avec son propre client HTTP.</p>
+<h2 id="et-ensuite">Et ensuite</h2>
+<ul><li><a href="components/">Tous les composants</a>, exécutés en direct</li><li><a href="guides/rust-desktop-app/">Une application de bureau en Rust</a></li></ul>

@@ -1,0 +1,89 @@
+<p>这篇指南用 shadcn/ui 的组件和 Rust 做一个原生应用，给它加一个页面，测试这个页面，最后打包。应用里没有 web view，也没有 JavaScript：<a href="https://nsh.dev">NSH</a> 用平台自己的视图来绘制组件。</p>
+<p>你需要安装 <a href="https://rustup.rs">Rust</a> 和 <a href="https://nsh.dev/docs/installation">NSH CLI</a>。</p>
+<h2 id="启动应用">启动应用</h2>
+<pre data-lang="sh"><code>curl -fsSL https://caoxing9.github.io/nsh-shadcn/new.sh | sh -s my-app
+cd my-app &amp;&amp; nsh run</code></pre>
+<p>运行后会打开一个窗口，里面有侧边栏、一个卡片页面、一个任务列表，以及可以更改主题的设置。修改代码后会自动重新构建。你最常改动的是这些地方：</p>
+<div class="table"><table><thead><tr><th>位置</th><th>内容</th></tr></thead><tbody><tr><td><code>src/lib.rs</code></td><td>窗口、侧边栏和其中显示的页面</td></tr><tr><td><code>src/pages/</code></td><td>每个页面一个文件</td></tr><tr><td><code>src/settings.rs</code></td><td>浅色和深色、主题颜色，重启后仍然保留</td></tr><tr><td><code>tests/</code></td><td>UI 测试</td></tr></tbody></table></div>
+<h2 id="添加页面">添加页面</h2>
+<p>这个页面用来记笔记：点击按钮打开对话框，点 Save 就把输入的内容加进去。代码写在 <code>src/pages/notes.rs</code> 里：</p>
+<pre data-lang="rust"><code>use nsh_core::prelude::*;
+use nsh_shadcn::{self as ui, IconName};
+
+pub fn page(notes: Signal&lt;Vec&lt;SharedString&gt;&gt;) -&gt; View {
+    let open = signal(false);
+    let draft = signal(SharedString::default());
+    let save = move || {
+        notes.update(|notes| notes.push(draft.get_untracked()));
+        draft.set(SharedString::default());
+        open.set(false);
+        ui::toast("Note saved").show();
+    };
+    view()
+        .app_class("gap-4")
+        .child(
+            view().app_class("flex-row").child(
+                ui::button("New note").icon(Some(IconName::Plus)).on_press(move || open.set(true)),
+            ),
+        )
+        .child(each(notes, |note| note.clone(), |note, _| {
+            ui::card().child(ui::card_content().child(text(move || note.get()).app_class("text-sm")))
+        }))
+        .child(
+            ui::dialog()
+                .open(move || Some(open.get()))
+                .on_open_change(move |now: &amp;bool| open.set(*now))
+                .child(
+                    ui::dialog_content()
+                        .child(ui::dialog_header().child(ui::dialog_title("New note")))
+                        .child(
+                            ui::textarea()
+                                .placeholder(Some("What do you want to remember?".into()))
+                                .accessibility_label(Some("Note".into()))
+                                .value(move || Some(draft.get()))
+                                .on_change(move |value: &amp;SharedString| draft.set(value.clone())),
+                        )
+                        .child(ui::dialog_footer().child(
+                            ui::button("Save").disabled(move || draft.with(|d| d.trim().is_empty())).on_press(save),
+                        )),
+                ),
+        )
+}</code></pre>
+<p>如果你熟悉 shadcn/ui，这段代码应该不陌生：<code>DialogContent</code>、<code>DialogHeader</code> 和 <code>DialogFooter</code> 对应 <code>dialog_content()</code>、<code>dialog_header()</code> 和 <code>dialog_footer()</code>，prop 对应 setter，<code>className</code> 对应 <code>.app_class("..")</code>。状态放在 signal 里，读取 signal 的闭包会随它更新。</p>
+<p>接下来把页面接入应用。在 <code>src/pages/mod.rs</code> 里：</p>
+<pre data-lang="rust"><code>pub mod notes;</code></pre>
+<p>在 <code>src/lib.rs</code> 里，给 <code>Page</code> 加一个变体，编译器会指出每个需要补一行的 <code>match</code>：</p>
+<pre data-lang="rust"><code>enum Page { Home, Tasks, Notes, Settings }
+
+const ALL: [Page; 4] = [Page::Home, Page::Tasks, Page::Notes, Page::Settings];
+
+Page::Notes =&gt; "Notes",
+Page::Notes =&gt; IconName::File,
+Page::Notes =&gt; pages::notes::page(notes).into_element(),</code></pre>
+<p>笔记和任务一样放在 <code>App</code> 里，这样用户切换页面时不会丢失：</p>
+<pre data-lang="rust"><code>let notes = signal(Vec::new());</code></pre>
+<h2 id="测试">测试</h2>
+<p>UI 测试像用户一样点击和输入。在 <code>tests/notes.test.tsx</code> 里：</p>
+<pre data-lang="tsx"><code>import { open, test } from "nsh/test";
+
+test("a saved note shows on the page", async () =&gt; {
+  const ui = await open("..", { width: 1024, height: 720 });
+  await ui.press("role:button[Notes]");
+  await ui.press("role:button[New note]");
+  await ui.type("label:Note", "Buy milk");
+  await ui.press("role:button[Save]");
+  await ui.waitFor("text:Buy milk");
+});</code></pre>
+<p><code>nsh test</code> 运行测试时不打开窗口。<code>nsh test --target macos</code>（或 <code>windows</code>、<code>linux</code>）会在平台自己的视图中运行。</p>
+<h2 id="改成自己的风格">改成自己的风格</h2>
+<p><code>ThemeConfig</code> 接受 shadcn 的基础色、强调色主题和圆角，一次改变所有组件：</p>
+<pre data-lang="rust"><code>use nsh_shadcn::theme::{BaseColor, Radius, ThemeColor, ThemeConfig};
+
+ThemeConfig::new(BaseColor::Zinc).color(ThemeColor::Blue).radius(Radius::Large).apply();</code></pre>
+<p>从 shadcn 主题编辑器或 tweakcn 导出的主题可以直接使用：<code>nsh_shadcn::theme::apply_css(include_str!("theme.css"))</code>。</p>
+<p>单个组件用类名修改，这些类名排在组件自己的类名之后，所以优先生效：</p>
+<pre data-lang="rust"><code>ui::button("Upgrade").app_class("rounded-full bg-blue-600 px-6 hover:bg-blue-700")</code></pre>
+<h2 id="打包">打包</h2>
+<pre data-lang="sh"><code>nsh package --target macos   # or windows, linux, web, ios, android</code></pre>
+<h2 id="下一步">下一步</h2>
+<ul><li><a href="components/">全部组件</a>，可在线运行，附 Rust 和 TSX 代码</li><li><a href="guides/ai-chat-app/">AI 聊天应用</a>，流式显示模型的回复</li><li><a href="blog/shadcn-ui-in-rust/">在 Rust 中实现 shadcn/ui 外观的其他方案</a>，以及什么时候选它们</li></ul>

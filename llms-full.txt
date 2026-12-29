@@ -168,7 +168,7 @@ Three things to know before you choose on speed:
 ## Which NSH version do they need?
 
 NSH changes quickly, and a library made for one release line does not build on the next. On 29 December 2026 the newest
-NSH is 0.11.1. nsh-shadcn 0.1.8 and shadcn-nsh 0.33 need 0.11.1; nsh-ui 0.2 needs 0.11.0 or a later 0.11 release. The
+NSH is 0.11.1. nsh-shadcn 0.1.9 and shadcn-nsh 0.33 need 0.11.1; nsh-ui 0.2 needs 0.11.0 or a later 0.11 release. The
 nsh-ui-sdk crate on crates.io, 0.15.1, still asks for NSH 0.10. Pin the versions, and update NSH and the library
 together.
 

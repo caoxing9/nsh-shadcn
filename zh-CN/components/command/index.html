@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<base href="../../">
+<title>Command：shadcn/ui Command 的 Rust 实现，用于原生应用 · nsh-shadcn</title>
+<meta name="description" content="用于搜索和快捷操作的命令菜单。 shadcn/ui 的 Command 组件，用 Rust 在 NSH 上实现，沿用 shadcn 的类名和 variant，在 macOS、iOS、Android、Windows、Linux 和 Web 上用原生视图绘制。">
+<link rel="canonical" href="https://caoxing9.github.io/nsh-shadcn/zh-CN/components/command/">
+<link rel="alternate" hreflang="en" href="https://caoxing9.github.io/nsh-shadcn/components/command/">
+<link rel="alternate" hreflang="zh-CN" href="https://caoxing9.github.io/nsh-shadcn/zh-CN/components/command/">
+<link rel="alternate" hreflang="ja" href="https://caoxing9.github.io/nsh-shadcn/ja/components/command/">
+<link rel="alternate" hreflang="ko" href="https://caoxing9.github.io/nsh-shadcn/ko/components/command/">
+<link rel="alternate" hreflang="ru" href="https://caoxing9.github.io/nsh-shadcn/ru/components/command/">
+<link rel="alternate" hreflang="de" href="https://caoxing9.github.io/nsh-shadcn/de/components/command/">
+<link rel="alternate" hreflang="fr" href="https://caoxing9.github.io/nsh-shadcn/fr/components/command/">
+<link rel="alternate" hreflang="es" href="https://caoxing9.github.io/nsh-shadcn/es/components/command/">
+<link rel="alternate" hreflang="pt-BR" href="https://caoxing9.github.io/nsh-shadcn/pt-BR/components/command/">
+<link rel="alternate" hreflang="x-default" href="https://caoxing9.github.io/nsh-shadcn/components/command/">
+<meta name="google-site-verification" content="IzGLW4eCwQ5q7MOkgwIXWCkoSwIvsZJQ42Gne-7BWeU">
+<meta name="msvalidate.01" content="462C260276890F8F309F82670EE64FF9">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="nsh-shadcn">
+<meta property="og:url" content="https://caoxing9.github.io/nsh-shadcn/zh-CN/components/command/">
+<meta property="og:title" content="Command：shadcn/ui Command 的 Rust 实现，用于原生应用 · nsh-shadcn">
+<meta property="og:description" content="用于搜索和快捷操作的命令菜单。 shadcn/ui 的 Command 组件，用 Rust 在 NSH 上实现，沿用 shadcn 的类名和 variant，在 macOS、iOS、Android、Windows、Linux 和 Web 上用原生视图绘制。">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Command：shadcn/ui Command 的 Rust 实现，用于原生应用 · nsh-shadcn">
+<meta name="twitter:description" content="用于搜索和快捷操作的命令菜单。 shadcn/ui 的 Command 组件，用 Rust 在 NSH 上实现，沿用 shadcn 的类名和 variant，在 macOS、iOS、Android、Windows、Linux 和 Web 上用原生视图绘制。">
+<link rel="alternate" type="text/plain" title="llms.txt" href="https://caoxing9.github.io/nsh-shadcn/llms.txt">
+<link rel="alternate" type="text/markdown" title="This page as Markdown" href="https://caoxing9.github.io/nsh-shadcn/components/command.md">
+<meta property="og:image" content="https://caoxing9.github.io/nsh-shadcn/thumbs/command-light.webp">
+<meta name="twitter:image" content="https://caoxing9.github.io/nsh-shadcn/thumbs/command-light.webp">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "Command：shadcn/ui Command 的 Rust 实现，用于原生应用 · nsh-shadcn", "description": "用于搜索和快捷操作的命令菜单。 shadcn/ui 的 Command 组件，用 Rust 在 NSH 上实现，沿用 shadcn 的类名和 variant，在 macOS、iOS、Android、Windows、Linux 和 Web 上用原生视图绘制。", "url": "https://caoxing9.github.io/nsh-shadcn/zh-CN/components/command/", "about": "Command", "inLanguage": "zh-CN", "isPartOf": {"@type": "WebSite", "name": "nsh-shadcn", "url": "https://caoxing9.github.io/nsh-shadcn/zh-CN/"}, "codeRepository": "https://github.com/caoxing9/nsh-shadcn"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "文档", "item": "https://caoxing9.github.io/nsh-shadcn/zh-CN/"}, {"@type": "ListItem", "position": 2, "name": "组件", "item": "https://caoxing9.github.io/nsh-shadcn/zh-CN/components/"}, {"@type": "ListItem", "position": 3, "name": "Command", "item": "https://caoxing9.github.io/nsh-shadcn/zh-CN/components/command/"}]}]}</script>
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script>
+(function () {
+  var saved = localStorage.getItem("docs:theme");
+  var dark = saved ? saved === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+  if (dark) document.documentElement.classList.add("dark");
+})();
+</script>
+<link rel="stylesheet" href="../page.css?v=d971d861df18">
+<script defer blocking="render" src="locale.js?v=d971d861df18"></script>
+<script defer blocking="render" src="../page.js?v=d971d861df18"></script>
+</head>
+<body>
+<header class="site-header">
+  <div class="container header-inner">
+    <button class="icon-btn menu-btn" id="menu" aria-label="打开菜单"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+    <a class="logo" href="./"><svg viewBox="0 0 24 24" fill="currentColor"><path fill-rule="evenodd" d="M8 2h8a6 6 0 0 1 6 6v8a6 6 0 0 1-6 6H8a6 6 0 0 1-6-6V8a6 6 0 0 1 6-6ZM14.866 5.866a1.25 1.25 0 0 1 1.768 1.768l-9 9a1.25 1.25 0 0 1-1.768-1.768ZM16.366 11.866a1.25 1.25 0 0 1 1.768 1.768l-4.5 4.5a1.25 1.25 0 0 1-1.768-1.768Z"/></svg><span>nsh-shadcn</span></a>
+    <a class="version" href="https://github.com/caoxing9/nsh-shadcn/releases/tag/v0.1.9" title="nsh-shadcn 0.1.9 on NSH 0.11.1">v0.1.9</a>
+    <nav class="top-nav" aria-label="站点">
+      <a href="./" data-nav="docs">文档</a>
+      <a href="components/" data-nav="components">组件</a>
+      <a href="blocks/" data-nav="blocks">区块</a>
+      <a href="blog/" data-nav="blog">博客</a>
+      <a href="https://github.com/caoxing9/nsh-shadcn/releases">更新日志</a>
+    </nav>
+    <div class="spacer"></div>
+    <button class="search-btn" id="open-search" aria-label="搜索组件"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><span>搜索组件…</span><kbd>⌘K</kbd></button>
+    <span class="header-divider"></span>
+    <span class="star-buddy"><a class="btn star-btn" href="https://github.com/caoxing9/nsh-shadcn" data-star aria-label="在 GitHub 上给 nsh-shadcn 点 Star"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 0-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.2.5-2.3 1.3-3.1-.2-.4-.6-1.6 0-3.2 0 0 1-.3 3.4 1.2a11.5 11.5 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.7 1.6.2 2.9.1 3.2.8.8 1.3 1.9 1.3 3.2 0 4.6-2.8 5.6-5.5 5.9.5.4.9 1.1.9 2.2v3.3c0 .3.1.7.8.6A12 12 0 0 0 12 .3"/></svg><span>Star</span><span class="star-count" id="star-count" hidden></span></a></span>
+    <span class="header-divider"></span>
+    <details class="languages">
+      <summary class="icon-btn" aria-label="语言"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 8 6 6M4 14l6-6 2-3M2 5h12M7 2h1M22 22l-5-10-5 10M14 18h6"/></svg></summary>
+      <nav aria-label="语言"><a href="https://caoxing9.github.io/nsh-shadcn/components/command/" data-path="" lang="en" hreflang="en">English<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></a><a href="https://caoxing9.github.io/nsh-shadcn/zh-CN/components/command/" data-path="zh-CN/" lang="zh-CN" hreflang="zh-CN" aria-current="true">简体中文<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></a><a href="https://caoxing9.github.io/nsh-shadcn/ja/components/command/" data-path="ja/" lang="ja" hreflang="ja">日本語<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></a><a href="https://caoxing9.github.io/nsh-shadcn/ko/components/command/" data-path="ko/" lang="ko" hreflang="ko">한국어<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></a><a href="https://caoxing9.github.io/nsh-shadcn/ru/components/command/" data-path="ru/" lang="ru" hreflang="ru">Русский<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></a><a href="https://caoxing9.github.io/nsh-shadcn/de/components/command/" data-path="de/" lang="de" hreflang="de">Deutsch<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></a><a href="https://caoxing9.github.io/nsh-shadcn/fr/components/command/" data-path="fr/" lang="fr" hreflang="fr">Français<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></a><a href="https://caoxing9.github.io/nsh-shadcn/es/components/command/" data-path="es/" lang="es" hreflang="es">Español<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></a><a href="https://caoxing9.github.io/nsh-shadcn/pt-BR/components/command/" data-path="pt-BR/" lang="pt-BR" hreflang="pt-BR">Português (Brasil)<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></a></nav>
+    </details>
+    <button class="icon-btn" id="theme" aria-label="切换主题"><span class="sun-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M6.3 17.7l-1.4 1.4M19.1 4.9l-1.4 1.4"/></svg></span><span class="moon-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></span></button>
+  </div>
+</header>
+<div class="container layout">
+  <aside class="sidebar" id="sidebar" aria-label="组件"><h4>快速开始</h4><a href="./">简介</a><a href="components/">全部组件</a><a href="blocks/">区块</a><a href="compare/">与 shadcn/ui 对比</a><a href="blog/">博客</a><h4>指南</h4><a href="guides/rust-desktop-app/">用 shadcn/ui 构建 Rust 桌面应用</a><a href="guides/ai-chat-app/">构建原生 AI 聊天应用</a><h4>操作</h4><a href="components/button/">Button</a><h4>基础</h4><a href="components/badge/">Badge</a><a href="components/card/">Card</a><a href="components/separator/">Separator</a><a href="components/label/">Label</a><a href="components/kbd/">Kbd</a><a href="components/skeleton/">Skeleton</a><a href="components/spinner/">Spinner</a><a href="components/alert/">Alert</a><a href="components/avatar/">Avatar</a><a href="components/aspect-ratio/">Aspect Ratio</a><a href="components/empty/">Empty</a><a href="components/item/">Item</a><a href="components/breadcrumb/">Breadcrumb</a><a href="components/pagination/">Pagination</a><a href="components/progress/">Progress</a><a href="components/table/">Table</a><a href="components/data-table/">Data Table</a><a href="components/typography/">Typography</a><h4>表单</h4><a href="components/input/">Input</a><a href="components/textarea/">Textarea</a><a href="components/checkbox/">Checkbox</a><a href="components/radio-group/">Radio Group</a><a href="components/switch/">Switch</a><a href="components/slider/">Slider</a><a href="components/toggle/">Toggle</a><a href="components/toggle-group/">Toggle Group</a><a href="components/button-group/">Button Group</a><a href="components/native-select/">Native Select</a><a href="components/input-otp/">Input OTP</a><a href="components/input-group/">Input Group</a><a href="components/field/">Field</a><h4>浮层</h4><a href="components/dialog/">Dialog</a><a href="components/alert-dialog/">Alert Dialog</a><a href="components/sheet/">Sheet</a><a href="components/drawer/">Drawer</a><a href="components/popover/">Popover</a><a href="components/hover-card/">Hover Card</a><a href="components/tooltip/">Tooltip</a><a href="components/sonner/">Sonner</a><h4>菜单</h4><a href="components/dropdown-menu/">Dropdown Menu</a><a href="components/context-menu/">Context Menu</a><a href="components/menubar/">Menubar</a><a href="components/select/">Select</a><a href="components/combobox/">Combobox</a><a href="components/command/">Command</a><a href="components/navigation-menu/">Navigation Menu</a><h4>布局</h4><a href="components/tabs/">Tabs</a><a href="components/accordion/">Accordion</a><a href="components/collapsible/">Collapsible</a><a href="components/scroll-area/">Scroll Area</a><a href="components/resizable/">Resizable</a><a href="components/sidebar/">Sidebar</a><a href="components/carousel/">Carousel</a><a href="components/calendar/">Calendar</a><a href="components/date-picker/">Date Picker</a><a href="components/chart/">Chart</a><h4>聊天</h4><a href="components/message/">Message</a><a href="components/message-scroller/">Message Scroller</a><a href="components/bubble/">Bubble</a><a href="components/attachment/">Attachment</a><a href="components/marker/">Marker</a><a href="components/trace/">Trace</a><a href="components/code-block/">Code Block</a><a href="components/markdown/">Markdown</a><a href="components/questionnaire/">Questionnaire</a><a href="components/direction/">Direction</a></aside>
+  <div class="scrim" id="scrim"></div>
+  <main id="main"><div class="page"><div class="content"><p><a href="components/">组件</a> / 菜单</p><h1>Command</h1><p class="lead">用于搜索和快捷操作的命令菜单。 shadcn/ui 的 Command 组件，用 Rust 在 NSH 上实现，沿用 shadcn 的类名和 variant，在 macOS、iOS、Android、Windows、Linux 和 Web 上用原生视图绘制。</p><p><a href="https://github.com/caoxing9/nsh-shadcn/blob/main/src/ui/menus/command.rs">源码</a> · <a href="https://ui.shadcn.com/docs/components/command">shadcn/ui 文档</a> · <a href="../components/command.md">Markdown</a></p><h2>安装</h2><pre><code>cargo add nsh-shadcn</code></pre><h2>Rust</h2><pre><code>fn command() -&gt; View {
+    use ui::{CommandItem, IconName};
+    let last = signal(SharedString::from(&quot;none&quot;));
+    let items = vec![
+        CommandItem::new(&quot;calendar&quot;, &quot;Calendar&quot;).icon(IconName::Calendar).group(&quot;Suggestions&quot;),
+        CommandItem::new(&quot;emoji&quot;, &quot;Search Emoji&quot;).icon(IconName::Smile).group(&quot;Suggestions&quot;),
+        CommandItem::new(&quot;calculator&quot;, &quot;Calculator&quot;)
+            .icon(IconName::Calculator)
+            .group(&quot;Suggestions&quot;)
+            .disabled(true),
+        CommandItem::new(&quot;profile&quot;, &quot;Profile&quot;).icon(IconName::User).shortcut(&quot;⌘P&quot;).group(&quot;Settings&quot;),
+        CommandItem::new(&quot;billing&quot;, &quot;Billing&quot;)
+            .icon(IconName::CreditCard)
+            .shortcut(&quot;⌘B&quot;)
+            .group(&quot;Settings&quot;),
+        CommandItem::new(&quot;settings&quot;, &quot;Settings&quot;)
+            .icon(IconName::Settings)
+            .shortcut(&quot;⌘S&quot;)
+            .group(&quot;Settings&quot;),
+    ];
+    view()
+        .gap_4()
+        .items_start()
+        .child(
+            ui::command(items)
+                .placeholder(&quot;Type a command or search...&quot;)
+                .empty(&quot;No results found.&quot;)
+                .accessibility_label(&quot;Commands&quot;)
+                .app_class(Some(SharedString::from(
+                    &quot;rounded-lg border border-border shadow-md md:min-w-[450px]&quot;,
+                )))
+                .on_select(move |id: &amp;SharedString| last.set(id.clone())),
+        )
+        .child(chosen(last))
+}</code></pre><h2>TSX</h2><pre><code>import { signal } from &quot;nsh&quot;;
+import { Command } from &quot;nsh-shadcn&quot;;
+
+export function CommandExample() {
+  const chosen = signal(&quot;&quot;);
+  return (
+    &lt;Command
+      class=&quot;max-w-md rounded-lg border border-border shadow-md&quot;
+      placeholder=&quot;Type a command or search...&quot;
+      empty=&quot;No results found.&quot;
+      items={[
+        { id: &quot;calendar&quot;, label: &quot;Calendar&quot;, icon: &quot;calendar&quot;, group: &quot;Suggestions&quot; },
+        { id: &quot;emoji&quot;, label: &quot;Search Emoji&quot;, icon: &quot;smile&quot;, group: &quot;Suggestions&quot; },
+        { id: &quot;profile&quot;, label: &quot;Profile&quot;, icon: &quot;user&quot;, shortcut: &quot;⌘P&quot;, group: &quot;Settings&quot; },
+      ]}
+      onSelect={(e) =&gt; chosen.set(e.id)}
+    /&gt;
+  );
+}</code></pre><h2>Props 和事件</h2><div lang="en"><h3>Command</h3><p>shadcn's Command: a search field over a list of commands.</p><div class="table"><table><thead><tr><th>Prop</th><th>Type: TSX, Rust</th><th>Default</th><th>What it is</th></tr></thead><tbody><tr><td><code>items</code></td><td><code>CommandItem[]</code><br><code>Vec&lt;CommandItem&gt;</code></td><td></td><td>The items, in order.</td></tr><tr><td><code>placeholder</code></td><td><code>string | null</code><br><code>Option&lt;SharedString&gt;</code></td><td></td><td><code>CommandInput</code>'s placeholder.</td></tr><tr><td><code>empty</code></td><td><code>string | null</code><br><code>Option&lt;SharedString&gt;</code></td><td></td><td><code>CommandEmpty</code>'s text, while no item matches.</td></tr><tr><td><code>renderItem</code></td><td><code>(item: CommandEntry) =&gt; JSX.Element</code><br><code>Option&lt;Renderer&lt;CommandEntry&gt;&gt;</code></td><td></td><td>What a row shows in place of its item's icon, label and shortcut, once per item (the children of shadcn's <code>CommandItem</code>). The query still matches the label and keywords, and screen readers say the label.</td></tr><tr><td><code>autoFocus</code></td><td><code>boolean</code><br><code>bool</code></td><td><code>false</code></td><td>The search field takes the keyboard focus once shown.</td></tr><tr><td><code>accessibilityLabel</code></td><td><code>string | null</code><br><code>Option&lt;SharedString&gt;</code></td><td></td><td>What screen readers call the list.</td></tr></tbody></table></div><div class="table"><table><thead><tr><th>Event</th><th>Type: TSX, Rust</th><th>When</th></tr></thead><tbody><tr><td><code>onSelect</code></td><td><code>(e: { id: string }) =&gt; void</code><br><code>.on_select(|id: &amp;SharedString| ..)</code></td><td>The user chose an item: its id.</td></tr><tr><td><code>onQueryChange</code></td><td><code>(e: { query: string }) =&gt; void</code><br><code>.on_query_change(|query: &amp;SharedString| ..)</code></td><td>The user typed in the search field: the query.</td></tr></tbody></table></div></div><h2>NSH 的不同之处</h2><ul lang="en"><li>nsh-base&#x27;s list has its rows flat (a heading, items, a separator), with no view per group: `CommandGroup`&#x27;s `p-1` is `mx-1` on each row, `mt-1` on a heading and a separator (the space above a group and below the one before) and `pb-1` on the list (below the last group); `[&amp;_[cmdk-group-heading]]:…` are the heading&#x27;s own classes. The separator&#x27;s `-mx-1` is left out: the list&#x27;s rows already span it.</li><li>`data-[selected=true]:` (cmdk&#x27;s highlighted item) is `focus:`, which nsh-base projects on the highlighted row while the field keeps the keyboard focus; `data-[disabled=true]:` is `disabled:`.</li><li>`[&amp;_svg]:…` size and color an item&#x27;s icon; the search icon&#x27;s classes are its own. A row adds `flex-col items-stretch` so the content nsh-base renders in it fills the row (its own view is the row&#x27;s `flex items-center gap-2`), which a shortcut&#x27;s `ml-auto` needs.</li><li>The list&#x27;s `scroll-py-1 overflow-x-hidden overflow-y-auto` are nsh-base&#x27;s scroll view (NSH has no `scroll-py-*`); `max-h-[300px]` stays.</li><li>The input adds `shrink`: a CSS flex item shrinks by default, an NSH one does not, and the input&#x27;s `w-full` beside the search icon would run past the bar.</li><li>The root&#x27;s `h-full` is left out: NSH resolves a percentage height against a parent its content sizes (as Yoga does), so the command grew its list to its `max-h-[300px]` where a browser keeps it at its rows&#x27; height. An app sizes it with `h-*` where it should fill.</li><li>`CommandDialog` is not part of this family (it is a `Dialog`, the overlays family&#x27;s): put a `Command` in one.</li></ul></div></div></main>
+</div>
+<footer>
+  <div class="container">
+    <span>nsh-shadcn 0.1.9 on <a href="https://nsh.dev">NSH</a> 0.11.1 · MIT · 组件参照 <a href="https://ui.shadcn.com">shadcn/ui</a> 实现，与其官方无关联。</span>
+    <span><a href="https://github.com/caoxing9/nsh-shadcn">GitHub 源码</a> · <a href="https://crates.io/crates/nsh-shadcn">crates.io</a></span>
+  </div>
+</footer>
+<div class="cmdk" id="cmdk" hidden>
+  <div class="cmdk-backdrop" id="cmdk-backdrop"></div>
+  <div class="cmdk-panel" role="dialog" aria-modal="true" aria-label="搜索组件">
+    <div class="cmdk-input"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><input id="cmdk-q" placeholder="搜索组件…" autocomplete="off" spellcheck="false"><kbd>Esc</kbd></div>
+    <div class="cmdk-list" id="cmdk-list" role="listbox"></div>
+    <div class="cmdk-foot"><span><kbd>↑</kbd><kbd>↓</kbd> 移动</span><span><kbd>↵</kbd> 打开</span></div>
+  </div>
+</div>
+</body>
+</html>

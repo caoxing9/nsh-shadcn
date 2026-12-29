@@ -1,0 +1,17 @@
+<p>shadcn/ui は、ブラウザー向けの React コンポーネントです。Rust アプリを同じ見た目にするには、主に 4 つの方法があります。筆者はその 1 つである nsh-shadcn の作者なので、ほかの方法のほうが合う場合はそう書いています。ほかのプロジェクトに関する記述は、2026 年 12 月に確認した各プロジェクトのページに基づきます。</p>
+<div class="table"><table><thead><tr><th></th><th>描画方法</th><th>動作環境</th><th>書く言語</th><th>shadcn/ui との関係</th></tr></thead><tbody><tr><td><a href="https://github.com/longbridge/nsh">NSH</a> 上の <b>nsh-shadcn</b></td><td>ネイティブビュー: AppKit、UIKit、Android、Win32、GTK 4。Web では HTML</td><td>macOS、Windows、Linux、iOS、Android、Web</td><td>Rust または TSX</td><td>移植。クラス、パーツ、props、テーマは shadcn のもの</td></tr><tr><td><a href="https://github.com/longbridge/gpui-component">GPUI Kit</a>（gpui-component）</td><td>GPUI（GPU で描画）</td><td>macOS、Windows、Linux、WebAssembly</td><td>Rust</td><td>"UI design based on shadcn/ui"</td></tr><tr><td><a href="https://github.com/DioxusLabs/components">Dioxus components</a></td><td>WebView。WGPU と Freya は実験的</td><td>Web、macOS、Windows、Linux、iOS、Android</td><td>Rust（<code>rsx!</code>）</td><td>"a shadcn style component library"</td></tr><tr><td><a href="https://github.com/tauri-apps/tauri">Tauri</a> と shadcn/ui 本体</td><td>システムの WebView</td><td>Windows、macOS、Linux、iOS、Android</td><td>UI は TypeScript、その裏側は Rust</td><td>本家</td></tr></tbody></table></div>
+<h2 id="どれをいつ選ぶか">どれをいつ選ぶか</h2>
+<p><b>nsh-shadcn</b> は、デスクトップでもスマートフォンでも、ネイティブビューと shadcn の見た目を両立させたい場合に向いています。チームやコーディングエージェントが shadcn/ui を知っている場合にも適しています。クラス文字列とパーツが同じだからです。まだ新しく、バージョンは 0.1 です。NSH も同様に新しいため、バージョン間で変更があるものと考えてください。</p>
+<p><b>GPUI Kit</b> は、エディターやトレーディング画面のように描画量の多いデスクトップアプリに向いています。GPUI はすべてのピクセルを自分で描画するため、アプリはどの環境でも同じ見た目になり、プラットフォームのコントロールは使いません。</p>
+<p><b>Dioxus</b> は、アプリの大部分が Web サイトの場合や、HTML と CSS を土台に React のモデルを Rust で使いたい場合に向いています。</p>
+<p><b>Tauri</b> は、shadcn/ui を使った React アプリがすでにある場合や、Rust に相当するものがない Web ライブラリが必要な場合に向いています。本物の shadcn/ui を使えますが、WebView も付いてきます。</p>
+<h2 id="shadcn-の見た目が不要な場合">shadcn の見た目が不要な場合</h2>
+<p><a href="https://github.com/emilk/egui">egui</a>、<a href="https://github.com/iced-rs/iced">iced</a>、<a href="https://github.com/slint-ui/slint">Slint</a> は、独自の見た目を持つ、実績のある Rust の GUI ライブラリです。shadcn/ui が必須でなければ、この中から選んでください。egui はツールやデバッグパネルに、iced は Elm スタイルのアプリに、Slint は独自のマークアップ言語で書く UI に向いており、Slint は組み込み機器でも使えます。</p>
+<p>Leptos と Yew 向けには <a href="https://github.com/RustForWeb/shadcn-ui">shadcn/ui の移植</a>がありましたが、リポジトリは 2026 年 2 月にアーカイブされました。</p>
+<h2 id="nsh-shadcn-はどこまで近いか">nsh-shadcn はどこまで近いか</h2>
+<p>各コンポーネントを、ブラウザーで描画した shadcn 自身のマークアップと並べ、ライトとダークの両方で比較しています。CSS でできることが NSH でできない場合は、コンポーネントのページの「NSH での違い」に記載しています。含まれていないのは <code>form</code> で、これは react-hook-form のラッパーです。</p>
+<h2 id="試してみる">試してみる</h2>
+<pre data-lang="sh"><code>curl -fsSL https://caoxing9.github.io/nsh-shadcn/new.sh | sh -s my-app
+cd my-app &amp;&amp; nsh run</code></pre>
+<p>先に見てみたい場合は、<a href="components/">すべてのコンポーネント</a>をブラウザーで実際に動かせます。何か作ってみるなら、<a href="guides/rust-desktop-app/">shadcn/ui で作る Rust デスクトップアプリ</a>に沿って進めてください。
+</p>

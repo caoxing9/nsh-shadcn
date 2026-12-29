@@ -1,0 +1,61 @@
+<p>このガイドでは、すでに動くチャットアプリを出発点に、接続するモデル、モデルが呼び出せるツール、応答の描画方法をどこで変更するかを説明します。アプリは <a href="https://nsh.dev">NSH</a> 上の TSX で書かれており、コンポーネントは Rust のクレートが提供するネイティブビューです。</p>
+<p><a href="https://rustup.rs">Rust</a> と <a href="https://nsh.dev/docs/installation">NSH CLI</a> が必要です。</p>
+<h2 id="アプリを作成する">アプリを作成する</h2>
+<pre data-lang="sh"><code>curl -fsSL https://caoxing9.github.io/nsh-shadcn/new.sh | sh -s my-chat chat
+cd my-chat &amp;&amp; nsh run</code></pre>
+<p>最初は、ネットワークを必要としないデモモデルが応答します。そのため、応答のストリーミング、モデルの思考過程、ツール呼び出し、モデルからユーザーへの質問をすぐにすべて試せます。</p>
+<h2 id="モデルに接続する">モデルに接続する</h2>
+<p>アプリの設定を開き、OpenAI のチャット API を備えたサーバーを選びます。同じマシンで動く <a href="https://ollama.com">Ollama</a> の場合、アドレスは <code>http://localhost:11434/v1</code> です。キーはメモリにのみ保持され、アプリを閉じると消えます。キーを保存する場合は、アプリの設定ではなく、プラットフォームが機密情報を保管する場所に保存してください。</p>
+<p>モデルは、<code>reply</code> がテキスト、思考過程、ツール呼び出しのチャンクを順に返すオブジェクトです。別の API を使うモデルは、<code>model/types.ts</code> の <code>Model</code> に従うファイルとして <code>model/</code> に追加します。</p>
+<pre data-lang="tsx"><code>export type TextPart = { type: "text"; text: string };
+
+export type ThinkingPart = { type: "thinking"; text: string; seconds: number | null };
+
+export type ToolState = "running" | "waiting" | "done" | "error" | "stopped";
+
+export type ToolPart = {
+  type: "tool";
+  id: string;
+  name: string;
+  input: string;
+  output: string;
+  state: ToolState;
+};
+
+export type Part = TextPart | ThinkingPart | ToolPart;
+
+export type ChatMessage = {
+  id: string;
+  role: "user" | "assistant";
+  parts: Part[];
+  error?: string;
+};
+
+export type Chunk =
+  | { type: "text"; text: string }
+  | { type: "thinking"; text: string }
+  | { type: "tool"; id: string; name: string; input: string };
+
+export interface Model {
+  reply(history: ChatMessage[], signal: AbortSignal): AsyncIterable&lt;Chunk&gt;;
+}</code></pre>
+<h2 id="モデルにツールを渡す">モデルにツールを渡す</h2>
+<p>モデルが呼び出せるものは <code>model/tools.ts</code> にあります。各ツールの説明、JSON Schema 形式のパラメーター、ツールを実行する関数です。このアプリには <code>current_time</code> と <code>ask_user</code> の 2 つがあります。後者は何も実行しません。アプリが <a href="components/questionnaire/">Questionnaire</a> で質問を表示し、ユーザーの回答をモデルに返します。</p>
+<p>ファイルなど、何かを変更するツールは、実行前にユーザーに確認する必要があります。モデルは、読み込んだテキストに誘導されてツールを呼び出してしまうことがあります。</p>
+<h2 id="応答を描画する">応答を描画する</h2>
+<p>応答はパートのリストで、パートごとに対応するコンポーネントがあります。</p>
+<div class="table"><table><thead><tr><th>パート</th><th>コンポーネント</th></tr></thead><tbody><tr><td>テキスト</td><td><a href="components/markdown/">Markdown</a>。書き込み中は <code>streaming</code> を指定します</td></tr><tr><td>思考過程とツール呼び出し</td><td><a href="components/trace/">Trace</a>。1 行で表示し、開くと詳細が見られます</td></tr><tr><td>質問</td><td><a href="components/questionnaire/">Questionnaire</a></td></tr><tr><td>テキスト内のコード</td><td><a href="components/code-block/">Code Block</a> の見た目で、Markdown の中に表示します</td></tr></tbody></table></div>
+<pre data-lang="tsx"><code>&lt;Markdown
+  text={props.part.text}
+  streaming={props.streaming}
+  size="sm"
+  onLinkPress={(e) =&gt; open(e.url)}
+/&gt;</code></pre>
+<p>応答に含まれるリンクは、アプリの作者ではなくモデルが書いたテキストです。そのため、アプリは <code>http</code> と <code>https</code> のアドレスだけを開きます。</p>
+<p>リスト自体は <a href="components/message-scroller/">Message Scroller</a> です。応答が伸びるのに合わせてスクロールし、読んでいる人が上にスクロールすると追従を止めます。</p>
+<h2 id="テストする">テストする</h2>
+<p><code>tests/app.test.tsx</code> は、デモモデルを使ってアプリ全体を動かします。応答のストリーミング、停止、質問への回答、会話の削除を確認します。<code>nsh test</code> にはネットワークもキーも必要ありません。</p>
+<h2 id="rust-で書く場合">Rust で書く場合</h2>
+<p>Rust からも同じコンポーネントを使えます（<code>ui::markdown(..)</code>、<code>ui::trace()</code>、<code>ui::use_questionnaire()</code>）。このアプリが TSX で書かれている理由は 1 つです。NSH 0.11 の <code>fetch</code> は、Rust では本文全体をまとめて返し、応答を少しずつ受け取れるのは TSX だけだからです。Rust アプリでも、独自の HTTP クライアントを使えばストリーミングできます。</p>
+<h2 id="次のステップ">次のステップ</h2>
+<ul><li><a href="components/">すべてのコンポーネント</a>: 実際に動かせます</li><li><a href="guides/rust-desktop-app/">Rust で作るデスクトップアプリ</a></li></ul>

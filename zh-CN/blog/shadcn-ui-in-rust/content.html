@@ -1,0 +1,17 @@
+<p>shadcn/ui 是给浏览器用的 React 组件。想让 Rust 应用拥有它的外观，主要有四条路。我们是其中 nsh-shadcn 的作者，所以也会写清楚什么时候该选别人。其他方案的信息都来自它们自己的页面，查阅时间是 2026 年 12 月。</p>
+<div class="table"><table><thead><tr><th></th><th>用什么绘制</th><th>运行平台</th><th>你写什么</th><th>与 shadcn/ui 的关系</th></tr></thead><tbody><tr><td><b>nsh-shadcn</b>，基于 <a href="https://github.com/longbridge/nsh">NSH</a></td><td>原生视图：AppKit、UIKit、Android、Win32、GTK 4；Web 上是 HTML</td><td>macOS、Windows、Linux、iOS、Android、Web</td><td>Rust 或 TSX</td><td>移植版：沿用 shadcn 自己的类名、组件结构、props 和主题</td></tr><tr><td><a href="https://github.com/longbridge/gpui-component">GPUI Kit</a>（gpui-component）</td><td>GPUI，在 GPU 上绘制</td><td>macOS、Windows、Linux、WebAssembly</td><td>Rust</td><td>"UI design based on shadcn/ui"</td></tr><tr><td><a href="https://github.com/DioxusLabs/components">Dioxus components</a></td><td>web view；WGPU 或 Freya 为实验性支持</td><td>Web、macOS、Windows、Linux、iOS、Android</td><td>Rust（<code>rsx!</code>）</td><td>"a shadcn style component library"</td></tr><tr><td><a href="https://github.com/tauri-apps/tauri">Tauri</a> 加 shadcn/ui 原版</td><td>系统的 web view</td><td>Windows、macOS、Linux、iOS、Android</td><td>UI 用 TypeScript，背后用 Rust</td><td>原版</td></tr></tbody></table></div>
+<h2 id="分别适合什么情况">分别适合什么情况</h2>
+<p><b>nsh-shadcn</b>：想要原生视图加 shadcn 的外观，桌面和手机都要支持；或者团队（或团队用的 AI 编程工具）熟悉 shadcn/ui，因为类名和组件结构都一样。它还很年轻，版本是 0.1，NSH 也一样，版本之间会有变动。</p>
+<p><b>GPUI Kit</b>：适合绘制量大的桌面应用，比如编辑器或交易界面。GPUI 自己绘制每个像素，所以应用在各个平台上看起来都一样，也不使用平台的控件。</p>
+<p><b>Dioxus</b>：应用主要是网站；或者想在 Rust 里用 React 的模型，底层是 HTML 和 CSS。</p>
+<p><b>Tauri</b>：已经有用 shadcn/ui 的 React 应用，或者需要某个没有 Rust 替代品的 Web 库。你用到的是真正的 shadcn/ui，同时也带上了 web view。</p>
+<h2 id="不需要-shadcn-的外观">不需要 shadcn 的外观</h2>
+<p><a href="https://github.com/emilk/egui">egui</a>、<a href="https://github.com/iced-rs/iced">iced</a> 和 <a href="https://github.com/slint-ui/slint">Slint</a> 都是成熟的 Rust GUI 库，各有自己的外观。如果不是非要 shadcn/ui，可以从中选一个：egui 适合工具和调试面板，iced 适合 Elm 风格的应用，Slint 用自己的标记语言写 UI，也能用在嵌入式设备上。</p>
+<p>Leptos 和 Yew 曾经有一个 <a href="https://github.com/RustForWeb/shadcn-ui">shadcn/ui 移植版</a>，仓库已在 2026 年 2 月归档。</p>
+<h2 id="nsh-shadcn-有多接近原版">nsh-shadcn 有多接近原版？</h2>
+<p>每个组件都和浏览器里 shadcn 自己的标记并排绘制，在浅色和深色下逐一对比。CSS 能做到而 NSH 做不到的地方，组件页面会在“NSH 的不同之处”里列出。目前没有的是 <code>form</code>，它是对 react-hook-form 的封装。</p>
+<h2 id="试一下">试一下</h2>
+<pre data-lang="sh"><code>curl -fsSL https://caoxing9.github.io/nsh-shadcn/new.sh | sh -s my-app
+cd my-app &amp;&amp; nsh run</code></pre>
+<p>也可以先看看效果：<a href="components/">全部组件</a>都能在浏览器里在线运行。想用它做点东西，可以跟着<a href="guides/rust-desktop-app/">用 shadcn/ui 构建 Rust 桌面应用</a>做一遍。
+</p>
