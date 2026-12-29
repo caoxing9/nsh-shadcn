@@ -2,6 +2,7 @@
 """Writes site/og.png: the 1200 x 630 image a link to the docs site shows on
 social sites and chats (Open Graph, Twitter cards). The name and the line on the
 left, a column of component cards (site/thumbs/, tools/thumbs.py) on the right.
+Also site/apple-touch-icon.png, the logo (`LOGO` in tools/preview.py) as a home screen icon.
 
 Needs Pillow: `uv run --no-project --with pillow python3 tools/og.py`
 (tools/site.sh runs it so, after tools/thumbs.py).
@@ -33,6 +34,20 @@ def font(paths, size, style=None):
     return ImageFont.load_default(size)
 
 
+def logo(size, background="#ffffff", radius=0.3):
+    scale = size * 4 / 20
+    big = Image.new("RGB", (size * 4, size * 4), background)
+    draw = ImageDraw.Draw(big)
+    draw.rounded_rectangle((0, 0, size * 4 - 1, size * 4 - 1), radius * size * 4, fill="#0a0a0a")
+    half = 1.25 * scale
+    for ends in [((13.75, 4.75), (4.75, 13.75)), ((15.25, 10.75), (10.75, 15.25))]:
+        ends = [(x * scale, y * scale) for x, y in ends]
+        draw.line(ends, fill="#ffffff", width=round(half * 2))
+        for x, y in ends:
+            draw.ellipse((x - half, y - half, x + half, y + half), fill="#ffffff")
+    return big.resize((size, size), Image.LANCZOS)
+
+
 def main():
     img = Image.new("RGB", SIZE, "#ffffff")
     draw = ImageDraw.Draw(img)
@@ -53,9 +68,7 @@ def main():
         img.paste(card, (x, y), mask)
 
     left = 72
-    draw.rounded_rectangle((left, 84, left + 56, 140), 14, outline="#171717", width=5)
-    draw.line([(left + 17, 101), (left + 27, 112), (left + 17, 123)], fill="#171717", width=5, joint="curve")
-    draw.line([(left + 32, 123), (left + 42, 123)], fill="#171717", width=5)
+    img.paste(logo(56), (left, 84))
     draw.text((left + 76, 112), "nsh-shadcn", font=font(FONTS, 36, "Semibold"), fill="#0a0a0a", anchor="lm")
     title = font(FONTS, 66, "Bold")
     draw.text((left, 210), "shadcn/ui,", font=title, fill="#0a0a0a")
@@ -67,6 +80,7 @@ def main():
     draw.rounded_rectangle((left, 500, left + 330, 556), 10, fill="#f5f5f5", outline="#e5e5e5", width=2)
     draw.text((left + 22, 528), "cargo add nsh-shadcn", font=mono, fill="#171717", anchor="lm")
     img.save(os.path.join(SITE, "og.png"), optimize=True)
+    logo(180, "#0a0a0a", 0).save(os.path.join(SITE, "apple-touch-icon.png"), optimize=True)
     print(os.path.join(SITE, "og.png"))
 
 
