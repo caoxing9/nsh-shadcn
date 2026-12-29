@@ -37,6 +37,7 @@ kbd {
 }
 .version:hover { color: var(--foreground); }
 .star-btn { margin-right: 4px; }
+.star-count { padding-left: 8px; border-left: 1px solid var(--border); color: var(--muted-foreground); font-variant-numeric: tabular-nums; }
 .menu-btn { display: none; margin-right: 4px; }
 .icon-btn > span { display: inline-flex; }
 .dark .sun-icon, html:not(.dark) .moon-icon { display: none; }
