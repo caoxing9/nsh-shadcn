@@ -202,9 +202,10 @@ Not ported: `form` (a react-hook-form wrapper; Field covers the layout).
 ## Blocks
 
 [`examples/blocks`](https://github.com/caoxing9/nsh-shadcn/tree/main/examples/blocks): shadcn/ui's blocks, full-window
-templates built with these components only: `login-01` (a login form) and `sidebar-07` (an app shell whose sidebar
-collapses to icons, with a team switcher, collapsible navigation, project actions and a user menu). `cd examples/blocks
-&& nsh run`; `mod+]` shows the next block.
+templates built with these components: `dashboard-01` (a sidebar, metric cards, a chart and a data table), `login-01` to
+`login-05`, `signup-01` to `signup-05`, and five sidebars (`sidebar-07`, `sidebar-11` to `sidebar-14`). See them on the
+[Blocks page](https://caoxing9.github.io/nsh-shadcn/blocks/), or `cd examples/blocks && nsh run`; `mod+]` shows the next
+block.
 
 Compositions, as in shadcn (no component of their own; the gallery shows them): Date Picker (Popover and
 Calendar), Typography (classes on text).

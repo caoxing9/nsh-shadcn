@@ -3,6 +3,8 @@
 made from the gallery's screenshots (screenshots/<id>-<scheme>.png). Each is the
 page's content below its header, cropped to what it draws and centered on the
 page's background, so a small component and a large one both fill their card.
+Then site/thumbs/blocks/<id>-<light|dark>.webp, the blocks' whole windows, from
+screenshots/blocks/.
 
 Needs Pillow: `uv run --no-project --with pillow python3 tools/thumbs.py`
 (tools/site.sh runs it so).
@@ -21,6 +23,7 @@ CONTENT = (12, 172, 1748, 1268)
 SIZE = (800, 500)
 PAD = 56
 THRESHOLD = 10
+BLOCK_SIZE = (1280, 800)
 
 
 def thumb(path):
@@ -52,6 +55,12 @@ def main():
         thumb(os.path.join(SHOTS, name)).save(
             os.path.join(OUT, name[:-4] + ".webp"), "WEBP", quality=82, method=6
         )
+        count += 1
+    blocks = os.path.join(SHOTS, "blocks")
+    os.makedirs(os.path.join(OUT, "blocks"), exist_ok=True)
+    for name in sorted(os.listdir(blocks)):
+        window = Image.open(os.path.join(blocks, name)).convert("RGBA").resize(BLOCK_SIZE, Image.LANCZOS)
+        window.save(os.path.join(OUT, "blocks", name[:-4] + ".webp"), "WEBP", quality=82, method=6)
         count += 1
     print(f"{OUT}: {count} thumbnails")
 

@@ -1,4 +1,5 @@
 const DATA = __DATA__;
+const BLOCKS = __BLOCKS__;
 const FAMILIES = __FAMILIES__;
 const REPO = "__REPO__";
 const PREFIX = "__PREFIX__";
@@ -6,6 +7,7 @@ const ICON = __ICONS_JSON__;
 const TITLES = {
   intro: __TITLE_INTRO__,
   components: __TITLE_COMPONENTS__,
+  blocks: __TITLE_BLOCKS__,
   component: (c) => `${c.title}: shadcn/ui ${c.title} in Rust for native apps · nsh-shadcn`,
 };
 const $ = (s, el = document) => el.querySelector(s);

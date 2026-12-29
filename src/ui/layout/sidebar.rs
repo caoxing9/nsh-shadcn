@@ -18,9 +18,11 @@
 //!   which its parts know through context: each picks the classes of the
 //!   state it is in.
 //! - The CSS variables are written out (NSH has no `calc()`):
-//!   `w-(--sidebar-width)` is `w-[256px]` (16rem), `--sidebar-width-icon`
-//!   48 points, `calc(var(--sidebar-width-icon)+(--spacing(4)))` 64 and
-//!   its `+2px` 66, `left-[calc(var(--sidebar-width)*-1)]` `left-[-256px]`.
+//!   `w-(--sidebar-width)` is `w-[256px]` (16rem), or the provider's
+//!   `sidebar_width` (shadcn's `style={{ "--sidebar-width": "18rem" }}`),
+//!   `--sidebar-width-icon` 48 points,
+//!   `calc(var(--sidebar-width-icon)+(--spacing(4)))` 64 and its `+2px` 66,
+//!   `left-[calc(var(--sidebar-width)*-1)]` `left-[-256px]`.
 //! - The sidebar's container is `fixed inset-y-0 h-svh` in shadcn: placed
 //!   in the window. Here it is `absolute inset-y-0` in the sidebar, so the
 //!   sidebar sits where its provider is laid out, and the provider clips
@@ -178,8 +180,10 @@ struct SidebarContext {
     collapsible: Signal<SidebarCollapsible>,
     is_mobile: Memo<bool>,
     open_mobile: Signal<bool>,
+    width: Prop<Points>,
 }
 
+const WIDTH: Points = Points(256.0);
 const MOBILE_BREAKPOINT: f32 = 768.0;
 
 impl SidebarContext {
@@ -269,12 +273,25 @@ struct MenuItemContext {
     active: Signal<bool>,
 }
 
-#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+#[derive(Clone, Copy, Debug, PartialEq)]
 pub(crate) struct State {
     pub(crate) open: bool,
     pub(crate) side: SidebarSide,
     pub(crate) variant: SidebarVariant,
     pub(crate) collapsible: SidebarCollapsible,
+    pub(crate) width: Points,
+}
+
+impl Default for State {
+    fn default() -> Self {
+        Self {
+            open: false,
+            side: SidebarSide::default(),
+            variant: SidebarVariant::default(),
+            collapsible: SidebarCollapsible::default(),
+            width: WIDTH,
+        }
+    }
 }
 
 impl State {
@@ -301,6 +318,7 @@ fn state(ctx: &Option<SidebarContext>) -> State {
         if c.is_mobile.get() && c.collapsible.get() != SidebarCollapsible::None {
             return State {
                 side: c.side.get(),
+                width: c.width.get(),
                 ..open
             };
         }
@@ -309,6 +327,7 @@ fn state(ctx: &Option<SidebarContext>) -> State {
             side: c.side.get(),
             variant: c.variant.get(),
             collapsible: c.collapsible.get(),
+            width: c.width.get(),
         }
     })
 }
@@ -320,7 +339,10 @@ pub(crate) fn wrapper_classes(state: State) -> SharedString {
     ])
 }
 
-pub(crate) const STATIC: &str = "flex h-full w-[256px] flex-col bg-sidebar text-sidebar-foreground";
+pub(crate) fn static_classes(state: State) -> SharedString {
+    let width = format!("w-[{}px]", state.width.0);
+    cn(["flex h-full", &width, "flex-col bg-sidebar text-sidebar-foreground"])
+}
 pub(crate) const OUTER: &str = "group block text-sidebar-foreground relative";
 
 pub(crate) fn sheet_classes(side: SidebarSide) -> SharedString {
@@ -381,8 +403,11 @@ pub(crate) fn menu_badge_classes(
 }
 
 pub(crate) fn gap_classes(state: State) -> SharedString {
+    let width = format!("w-[{}px]", state.width.0);
     cn([
-        "relative w-[256px] bg-transparent duration-200 ease-linear",
+        "relative",
+        &width,
+        "bg-transparent duration-200 ease-linear",
         if state.offcanvas() { "w-0" } else { "" },
         match (state.icon(), state.boxed()) {
             (true, true) => "w-[64px]",
@@ -393,14 +418,21 @@ pub(crate) fn gap_classes(state: State) -> SharedString {
 }
 
 pub(crate) fn container_classes(state: State) -> SharedString {
+    let width = format!("w-[{}px]", state.width.0);
+    let edge = match state.side {
+        SidebarSide::Left => "left",
+        SidebarSide::Right => "right",
+    };
+    let place = if state.offcanvas() {
+        format!("{edge}-[-{}px]", state.width.0)
+    } else {
+        format!("{edge}-0")
+    };
     cn([
-        "absolute inset-y-0 z-10 h-full w-[256px] duration-200 ease-linear flex",
-        match (state.side, state.offcanvas()) {
-            (SidebarSide::Left, false) => "left-0",
-            (SidebarSide::Left, true) => "left-[-256px]",
-            (SidebarSide::Right, false) => "right-0",
-            (SidebarSide::Right, true) => "right-[-256px]",
-        },
+        "absolute inset-y-0 z-10 h-full",
+        &width,
+        "duration-200 ease-linear flex",
+        &place,
         match (state.boxed(), state.icon(), state.side) {
             (true, true, _) => "p-2 w-[66px]",
             (true, false, _) => "p-2",
@@ -603,6 +635,10 @@ pub struct SidebarProviderProps {
     /// Open at first (default true).
     #[prop(default = true)]
     pub default_open: Prop<bool>,
+    /// How wide the open sidebar is, in points (shadcn's `--sidebar-width`;
+    /// default 256). The mobile sheet keeps its 288.
+    #[prop(default = WIDTH)]
+    pub sidebar_width: Prop<Points>,
     /// The [`Sidebar`] and the [`SidebarInset`].
     pub children: Prop<Children>,
 }
@@ -633,6 +669,7 @@ pub fn SidebarProvider(props: SidebarProviderProps, cx: Scope<SidebarProviderEve
         collapsible: signal(SidebarCollapsible::Offcanvas),
         is_mobile: computed(|| window().width.0 < MOBILE_BREAKPOINT),
         open_mobile: signal(false),
+        width: props.sidebar_width,
     };
     provide_context(ctx.clone());
     let keys = ctx.clone();
@@ -672,7 +709,7 @@ pub fn Sidebar(props: SidebarProps, _cx: Scope<NoEvent>) -> impl IntoElement {
     }
     if props.collapsible.get_untracked() == SidebarCollapsible::None {
         return view()
-            .app_class(Some(SharedString::from(STATIC)))
+            .app_class(move || Some(static_classes(state(&ctx))))
             .child(props.children)
             .into_element();
     }
@@ -778,6 +815,8 @@ pub struct SidebarGroupLabelProps {
     /// Its text.
     #[prop(default)]
     pub label: Prop<SharedString>,
+    /// Content after the text (the chevron of a group that collapses).
+    pub children: Prop<Children>,
 }
 
 /// shadcn's SidebarGroupLabel: a group's title, hidden while collapsed to
@@ -788,6 +827,7 @@ pub fn SidebarGroupLabel(props: SidebarGroupLabelProps, _cx: Scope<NoEvent>) -> 
     view()
         .app_class(move || Some(group_label_classes(state(&ctx))))
         .child(text(move || props.label.get()))
+        .child(props.children)
 }
 
 /// shadcn's SidebarGroupContent: a group's menu.
@@ -1329,7 +1369,6 @@ mod tests {
             MENU_SKELETON,
             MENU_SKELETON_ICON,
             MENU_SKELETON_TEXT,
-            STATIC,
             OUTER,
             HEADER,
             FOOTER,
@@ -1345,6 +1384,7 @@ mod tests {
         .into_iter()
         .map(SharedString::from)
         .collect();
+        all.push(static_classes(State::default()));
         for open in [true, false] {
             for side in [SidebarSide::Left, SidebarSide::Right] {
                 for variant in [SidebarVariant::Sidebar, SidebarVariant::Floating, SidebarVariant::Inset] {
@@ -1353,7 +1393,7 @@ mod tests {
                         SidebarCollapsible::Icon,
                         SidebarCollapsible::None,
                     ] {
-                        let s = State { open, side, variant, collapsible };
+                        let s = State { open, side, variant, collapsible, ..State::default() };
                         all.extend([
                             wrapper_classes(s),
                             gap_classes(s),
@@ -1413,5 +1453,17 @@ mod tests {
         assert!(menu_sub_classes(icons).ends_with("hidden"));
         assert!(!menu_sub_classes(open).contains("hidden"));
         assert!(menu_sub_button_classes(SidebarMenuSubButtonSize::Md, false, icons).ends_with("hidden"));
+    }
+
+    #[test]
+    fn the_providers_width_is_the_open_sidebars() {
+        let wide = State { open: true, width: Points(288.0), ..State::default() };
+        assert!(gap_classes(wide).contains("w-[288px]"));
+        assert!(container_classes(wide).contains("w-[288px]"));
+        assert!(static_classes(wide).contains("w-[288px]"));
+        let closed = State { open: false, ..wide };
+        assert!(container_classes(closed).contains("left-[-288px]"));
+        assert!(crate::cn::unknown_classes(&container_classes(closed)).is_empty());
+        assert!(container_classes(State { side: SidebarSide::Right, ..closed }).contains("right-[-288px]"));
     }
 }

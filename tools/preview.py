@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Writes the docs site's pages in site/: index.html, components/index.html and
+"""Writes the docs site's pages in site/: index.html, blocks/index.html (a picture
+of each block of examples/blocks and its source), components/index.html and
 components/<id>/index.html, one page per component, each with its own title,
 description, canonical link and structured data, and its text in the HTML for
 readers without the script (search engines, AI crawlers); then sitemap.xml,
@@ -41,6 +42,7 @@ GOOGLE_SITE_VERIFICATION = "IzGLW4eCwQ5q7MOkgwIXWCkoSwIvsZJQ42Gne-7BWeU"
 BING_SITE_VERIFICATION = "462C260276890F8F309F82670EE64FF9"
 TITLE_INTRO = "nsh-shadcn: shadcn/ui for Rust and native apps"
 TITLE_COMPONENTS = "Components: every shadcn/ui component in Rust · nsh-shadcn"
+TITLE_BLOCKS = "Blocks: shadcn/ui's dashboard, login and sidebar blocks in Rust · nsh-shadcn"
 
 FAMILIES = [
     ("button", "Actions"),
@@ -171,8 +173,26 @@ def head(*, base, url, title, description, image, ld, md=None):
     return "\n".join(lines)
 
 
+def blocks():
+    described = json.load(open(os.path.join(HERE, "blocks.json")))
+    src = open(os.path.join(ROOT, "examples/blocks/src/blocks/mod.rs")).read()
+    found = []
+    for block_id, module in re.findall(r'id:\s*"([a-z0-9-]+)",\s*body:\s*(\w+)::page', src):
+        one_file = f"examples/blocks/src/blocks/{module}.rs"
+        path = one_file if os.path.exists(os.path.join(ROOT, one_file)) else one_file.removesuffix(".rs")
+        kind = "blob" if path.endswith(".rs") else "tree"
+        found.append({"id": block_id, "description": described[block_id], "source": f"{REPO}/{kind}/main/{path}"})
+    return found
+
+
+def static_blocks():
+    return "<ul>" + "".join(
+        f'<li><a href="{html.escape(b["source"])}">{b["id"]}</a>: {html.escape(b["description"])}</li>'
+        for b in blocks()) + "</ul>"
+
+
 def static_sidebar(data):
-    out = ['<h4>Getting started</h4><a href="./">Introduction</a><a href="components/">All components</a>']
+    out = ['<h4>Getting started</h4><a href="./">Introduction</a><a href="components/">All components</a><a href="blocks/">Blocks</a>']
     for _, label in FAMILIES:
         out.append(f"<h4>{html.escape(label)}</h4>")
         out += [f'<a href="components/{c["id"]}/">{html.escape(c["title"])}</a>' for c in data if c["family"] == label]
@@ -196,6 +216,10 @@ def static_main(kind, data, c=None, props=""):
         return (f'<div class="page"><div class="content"><h1>Components</h1>'
                 f'<p class="lead">{len(data)} components of shadcn/ui\'s new-york-v4 in Rust, each running live on its page.</p>'
                 f"{static_list(data)}</div></div>")
+    if kind == "blocks":
+        return (f'<div class="page"><div class="content"><h1>Blocks</h1>'
+                f'<p class="lead">shadcn/ui\'s blocks in Rust, built with nsh-shadcn\'s components.</p>'
+                f"{static_blocks()}</div></div>")
     notes = ("<h2>Where NSH differs</h2><ul>" + "".join(f"<li>{e(n)}</li>" for n in c["notes"]) + "</ul>") if c["notes"] else ""
     usage = f"<h2>Rust</h2><pre><code>{e(c['usage'])}</code></pre>" if c["usage"] else ""
     partial = f"<p>{e(c['partial'])}</p>" if c["partial"] else ""
@@ -239,7 +263,7 @@ https://github.com/native-shell/nsh-icon). In TSX `import {{ Rocket }} from "nsh
 
 
 def write_seo_files(out, data, crate, nsh, md):
-    urls = [SITE, SITE + "components/"] + [f"{SITE}components/{c['id']}/" for c in data]
+    urls = [SITE, SITE + "components/", SITE + "blocks/"] + [f"{SITE}components/{c['id']}/" for c in data]
     with open(os.path.join(out, f"{INDEXNOW_KEY}.txt"), "w") as f:
         f.write(INDEXNOW_KEY)
     with open(os.path.join(out, "sitemap.xml"), "w") as f:
@@ -285,6 +309,7 @@ def write_seo_files(out, data, crate, nsh, md):
 - [Introduction]({SITE}): install, use from Rust and TSX, theme, differences from the browser
 - [README]({REPO}/blob/main/README.md): overview and component list
 - [DESIGN.md]({REPO}/blob/main/DESIGN.md): how a component is ported and checked against shadcn's rendering
+- [Blocks]({REPO}/tree/main/examples/blocks): whole windows to start from (a dashboard, logins, sign-ups, sidebars)
 - [Built-in icons]({SITE}icons.md): their names, and how to use other icons
 - [Full text for LLMs]({SITE}llms-full.txt): a whole app, then every page below in one file; long, so prefer the pages
 
@@ -337,6 +362,7 @@ def main():
     crate, nsh = versions()
     page = (page_template().replace("__DATA__", json.dumps(data, ensure_ascii=False))
             .replace("__FAMILIES__", json.dumps([label for _, label in FAMILIES]))
+            .replace("__BLOCKS__", json.dumps(blocks(), ensure_ascii=False))
             .replace("__REPO__", html.escape(REPO))
             .replace("__VERSION__", crate)
             .replace("__NSH__", nsh)
@@ -346,6 +372,7 @@ def main():
             .replace("__PREFIX__", f"nsh:{app_id}:"))
     page = (page.replace("__TITLE_INTRO__", json.dumps(TITLE_INTRO))
             .replace("__TITLE_COMPONENTS__", json.dumps(TITLE_COMPONENTS))
+            .replace("__TITLE_BLOCKS__", json.dumps(TITLE_BLOCKS))
             .replace("__SIDEBAR__", static_sidebar(data)))
     image = lambda c: f"{SITE}thumbs/{c['id']}-light.webp" if c["thumb"] else og
     software = {
@@ -371,6 +398,10 @@ def main():
     write("components", "../", "components", TITLE_COMPONENTS,
           f"All {len(data)} shadcn/ui components ported to Rust on NSH, each running live: buttons, forms, dialogs, menus, charts and more.",
           {"@type": "CollectionPage", "name": "Components", "url": SITE + "components/", "isPartOf": software},
+          img=og)
+    write("blocks", "../", "blocks", TITLE_BLOCKS,
+          "shadcn/ui's blocks ported to Rust on NSH: a dashboard, login and sign-up pages and sidebars, with their source.",
+          {"@type": "CollectionPage", "name": "Blocks", "url": SITE + "blocks/", "isPartOf": software},
           img=og)
     for c in data:
         url = f"{SITE}components/{c['id']}/"
@@ -415,8 +446,8 @@ ICONS = {
 
 
 PAGE = os.path.join(HERE, "page")
-STYLES = ["tokens", "header", "layout", "type", "buttons", "preview", "notes", "pager", "landing", "command-palette", "small-screens"]
-SCRIPTS = ["shared", "routes", "highlight", "sidebar", "cards", "pages", "live-demo", "events", "command-palette"]
+STYLES = ["tokens", "header", "layout", "type", "buttons", "preview", "notes", "pager", "landing", "blocks", "command-palette", "small-screens"]
+SCRIPTS = ["shared", "routes", "highlight", "sidebar", "cards", "blocks", "pages", "live-demo", "events", "command-palette"]
 
 
 def page_part(*path):

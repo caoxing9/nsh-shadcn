@@ -2289,6 +2289,9 @@ dependencies = [
  "env_logger",
  "nsh-base",
  "nsh-core",
+ "nsh-icon",
+ "nsh-icon-lucide",
+ "nsh-icon-tabler",
  "nsh-platform-linux",
  "nsh-platform-macos",
  "nsh-platform-windows",
@@ -2422,6 +2425,35 @@ name = "nsh-i18n"
 version = "0.11.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "e5ba63a0fae666ac73f4555e7aa253e562839bc7ebd00e12c880175c98a1ac0b"
+
+[[package]]
+name = "nsh-icon"
+version = "0.2.6"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "706260762cf2f8160fbbcb63ee2af6ca8396ad118337844c446c7ba31a161004"
+dependencies = [
+ "nsh-core",
+]
+
+[[package]]
+name = "nsh-icon-lucide"
+version = "0.2.6"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "32a6a4051ced517f624a938b486a449019c02c10aa2d427666cff272f145dec9"
+dependencies = [
+ "nsh-core",
+ "nsh-icon",
+]
+
+[[package]]
+name = "nsh-icon-tabler"
+version = "0.2.6"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "6b170ca13c0477e3fe249dfdb1f046b78093b1ac01871a8eae04ec67d3d12880"
+dependencies = [
+ "nsh-core",
+ "nsh-icon",
+]
 
 [[package]]
 name = "nsh-js"
