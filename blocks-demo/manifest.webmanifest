@@ -1,0 +1,11 @@
+{
+  "id": "io.github.caoxing9.nsh-shadcn.blocks",
+  "name": "nsh-shadcn blocks",
+  "short_name": "nsh-shadcn blocks",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#ffffff",
+  "icons": []
+}

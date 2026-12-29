@@ -2,10 +2,13 @@ const DATA = [{"id": "button", "title": "Button", "family": "Actions", "descript
 const SHARED = LANG === "en" ? "" : "../";
 const GUIDES = ARTICLES.filter((a) => a.section === "guides");
 const POSTS = ARTICLES.filter((a) => a.section === "blog");
-const BLOCKS = [{"id": "dashboard-01", "description": "A dashboard: an inset sidebar, metric cards, an area chart by date range, and a table whose rows are selected, paged, reordered by dragging and opened in a drawer.", "source": "https://github.com/caoxing9/nsh-shadcn/tree/main/examples/blocks/src/blocks/dashboard_01"}, {"id": "login-01", "description": "A login form in a card.", "source": "https://github.com/caoxing9/nsh-shadcn/blob/main/examples/blocks/src/blocks/login_01.rs"}, {"id": "login-02", "description": "A login form beside a cover image.", "source": "https://github.com/caoxing9/nsh-shadcn/blob/main/examples/blocks/src/blocks/login_02.rs"}, {"id": "login-03", "description": "A login form in a card on a muted page, with Apple and Google.", "source": "https://github.com/caoxing9/nsh-shadcn/blob/main/examples/blocks/src/blocks/login_03.rs"}, {"id": "login-04", "description": "A login form and an image in one card.", "source": "https://github.com/caoxing9/nsh-shadcn/blob/main/examples/blocks/src/blocks/login_04.rs"}, {"id": "login-05", "description": "An email-only login.", "source": "https://github.com/caoxing9/nsh-shadcn/blob/main/examples/blocks/src/blocks/login_05.rs"}, {"id": "sidebar-07", "description": "A sidebar that collapses to icons, with a team switcher, projects and a user menu.", "source": "https://github.com/caoxing9/nsh-shadcn/blob/main/examples/blocks/src/blocks/sidebar_07.rs"}, {"id": "sidebar-11", "description": "A sidebar with a collapsible file tree and the changed files.", "source": "https://github.com/caoxing9/nsh-shadcn/blob/main/examples/blocks/src/blocks/sidebar_11.rs"}, {"id": "sidebar-12", "description": "A sidebar with a calendar and groups of calendars.", "source": "https://github.com/caoxing9/nsh-shadcn/blob/main/examples/blocks/src/blocks/sidebar_12.rs"}, {"id": "sidebar-13", "description": "A settings dialog with a sidebar.", "source": "https://github.com/caoxing9/nsh-shadcn/blob/main/examples/blocks/src/blocks/sidebar_13.rs"}, {"id": "sidebar-14", "description": "A sidebar on the right with a table of contents.", "source": "https://github.com/caoxing9/nsh-shadcn/blob/main/examples/blocks/src/blocks/sidebar_14.rs"}, {"id": "signup-01", "description": "A sign-up form in a card.", "source": "https://github.com/caoxing9/nsh-shadcn/blob/main/examples/blocks/src/blocks/signup_01.rs"}, {"id": "signup-02", "description": "A sign-up form beside a cover image.", "source": "https://github.com/caoxing9/nsh-shadcn/blob/main/examples/blocks/src/blocks/signup_02.rs"}, {"id": "signup-03", "description": "A sign-up form in a card on a muted page.", "source": "https://github.com/caoxing9/nsh-shadcn/blob/main/examples/blocks/src/blocks/signup_03.rs"}, {"id": "signup-04", "description": "A sign-up form and an image in one card.", "source": "https://github.com/caoxing9/nsh-shadcn/blob/main/examples/blocks/src/blocks/signup_04.rs"}, {"id": "signup-05", "description": "An email-only sign-up.", "source": "https://github.com/caoxing9/nsh-shadcn/blob/main/examples/blocks/src/blocks/signup_05.rs"}];
+const BLOCKS = [{"id": "blocks/dashboard", "name": "dashboard", "title": "Dashboard", "family": "Blocks", "description": "A dashboard: an inset sidebar, metric cards, an area chart by date range, and a table whose rows are selected, paged, reordered by dragging and opened in a drawer.", "shadcn": "dashboard-01", "module": "dashboard", "crates": ["nsh-shadcn", "nsh-base", "nsh-icon", "nsh-icon-tabler"], "thumb": true, "source": "https://github.com/caoxing9/nsh-shadcn/tree/main/examples/blocks/src/blocks/dashboard"}, {"id": "blocks/login-card", "name": "login-card", "title": "Login card", "family": "Blocks", "description": "A login form in a card.", "shadcn": "login-01", "module": "login_card", "crates": ["nsh-shadcn", "nsh-base"], "thumb": true, "source": "https://github.com/caoxing9/nsh-shadcn/blob/main/examples/blocks/src/blocks/login_card.rs"}, {"id": "blocks/login-split", "name": "login-split", "title": "Login beside a photo", "family": "Blocks", "description": "A login form beside a cover image.", "shadcn": "login-02", "module": "login_split", "crates": ["nsh-shadcn", "nsh-base"], "thumb": true, "source": "https://github.com/caoxing9/nsh-shadcn/blob/main/examples/blocks/src/blocks/login_split.rs"}, {"id": "blocks/login-muted", "name": "login-muted", "title": "Login on a muted page", "family": "Blocks", "description": "A login form in a card on a muted page, with Apple and Google.", "shadcn": "login-03", "module": "login_muted", "crates": ["nsh-shadcn", "nsh-base"], "thumb": true, "source": "https://github.com/caoxing9/nsh-shadcn/blob/main/examples/blocks/src/blocks/login_muted.rs"}, {"id": "blocks/login-photo-card", "name": "login-photo-card", "title": "Login card with a photo", "family": "Blocks", "description": "A login form and an image in one card.", "shadcn": "login-04", "module": "login_photo_card", "crates": ["nsh-shadcn", "nsh-base"], "thumb": true, "source": "https://github.com/caoxing9/nsh-shadcn/blob/main/examples/blocks/src/blocks/login_photo_card.rs"}, {"id": "blocks/login-email", "name": "login-email", "title": "Email-only login", "family": "Blocks", "description": "An email-only login.", "shadcn": "login-05", "module": "login_email", "crates": ["nsh-shadcn", "nsh-base"], "thumb": true, "source": "https://github.com/caoxing9/nsh-shadcn/blob/main/examples/blocks/src/blocks/login_email.rs"}, {"id": "blocks/sidebar-collapsible", "name": "sidebar-collapsible", "title": "Collapsible sidebar", "family": "Blocks", "description": "A sidebar that collapses to icons, with a team switcher, projects and a user menu.", "shadcn": "sidebar-07", "module": "sidebar_collapsible", "crates": ["nsh-shadcn"], "thumb": true, "source": "https://github.com/caoxing9/nsh-shadcn/blob/main/examples/blocks/src/blocks/sidebar_collapsible.rs"}, {"id": "blocks/sidebar-file-tree", "name": "sidebar-file-tree", "title": "File tree sidebar", "family": "Blocks", "description": "A sidebar with a collapsible file tree and the changed files.", "shadcn": "sidebar-11", "module": "sidebar_file_tree", "crates": ["nsh-shadcn"], "thumb": true, "source": "https://github.com/caoxing9/nsh-shadcn/blob/main/examples/blocks/src/blocks/sidebar_file_tree.rs"}, {"id": "blocks/sidebar-calendar", "name": "sidebar-calendar", "title": "Calendar sidebar", "family": "Blocks", "description": "A sidebar with a calendar and groups of calendars.", "shadcn": "sidebar-12", "module": "sidebar_calendar", "crates": ["nsh-shadcn", "nsh-base"], "thumb": true, "source": "https://github.com/caoxing9/nsh-shadcn/blob/main/examples/blocks/src/blocks/sidebar_calendar.rs"}, {"id": "blocks/sidebar-right", "name": "sidebar-right", "title": "Right sidebar", "family": "Blocks", "description": "A sidebar on the right with a table of contents.", "shadcn": "sidebar-14", "module": "sidebar_right", "crates": ["nsh-shadcn"], "thumb": true, "source": "https://github.com/caoxing9/nsh-shadcn/blob/main/examples/blocks/src/blocks/sidebar_right.rs"}, {"id": "blocks/settings-dialog", "name": "settings-dialog", "title": "Settings dialog", "family": "Blocks", "description": "A settings dialog with a sidebar.", "shadcn": "sidebar-13", "module": "settings_dialog", "crates": ["nsh-shadcn", "nsh-icon", "nsh-icon-lucide"], "thumb": true, "source": "https://github.com/caoxing9/nsh-shadcn/blob/main/examples/blocks/src/blocks/settings_dialog.rs"}, {"id": "blocks/signup-card", "name": "signup-card", "title": "Sign-up card", "family": "Blocks", "description": "A sign-up form in a card.", "shadcn": "signup-01", "module": "signup_card", "crates": ["nsh-shadcn"], "thumb": true, "source": "https://github.com/caoxing9/nsh-shadcn/blob/main/examples/blocks/src/blocks/signup_card.rs"}, {"id": "blocks/signup-split", "name": "signup-split", "title": "Sign-up beside a photo", "family": "Blocks", "description": "A sign-up form beside a cover image.", "shadcn": "signup-02", "module": "signup_split", "crates": ["nsh-shadcn", "nsh-base"], "thumb": true, "source": "https://github.com/caoxing9/nsh-shadcn/blob/main/examples/blocks/src/blocks/signup_split.rs"}, {"id": "blocks/signup-muted", "name": "signup-muted", "title": "Sign-up on a muted page", "family": "Blocks", "description": "A sign-up form in a card on a muted page.", "shadcn": "signup-03", "module": "signup_muted", "crates": ["nsh-shadcn", "nsh-base"], "thumb": true, "source": "https://github.com/caoxing9/nsh-shadcn/blob/main/examples/blocks/src/blocks/signup_muted.rs"}, {"id": "blocks/signup-photo-card", "name": "signup-photo-card", "title": "Sign-up card with a photo", "family": "Blocks", "description": "A sign-up form and an image in one card.", "shadcn": "signup-04", "module": "signup_photo_card", "crates": ["nsh-shadcn"], "thumb": true, "source": "https://github.com/caoxing9/nsh-shadcn/blob/main/examples/blocks/src/blocks/signup_photo_card.rs"}, {"id": "blocks/signup-email", "name": "signup-email", "title": "Email-only sign-up", "family": "Blocks", "description": "An email-only sign-up.", "shadcn": "signup-05", "module": "signup_email", "crates": ["nsh-shadcn", "nsh-base"], "thumb": true, "source": "https://github.com/caoxing9/nsh-shadcn/blob/main/examples/blocks/src/blocks/signup_email.rs"}].map((b) => ({ ...b, title: tr(b.title) }));
 const FAMILIES = ["Actions", "Basics", "Forms", "Overlays", "Menus", "Layout", "Chat"];
 const REPO = "https://github.com/caoxing9/nsh-shadcn";
-const PREFIX = "nsh:io.github.caoxing9.nsh-shadcn:";
+const DEMOS = {
+  components: { page: "demo/index.html", storage: "nsh:io.github.caoxing9.nsh-shadcn:", key: "page" },
+  blocks: { page: "blocks-demo/index.html", storage: "nsh:io.github.caoxing9.nsh-shadcn.blocks:", key: "block" },
+};
 const ICON = {"logo": "<svg viewBox=\"0 0 24 24\" fill=\"currentColor\"><path fill-rule=\"evenodd\" d=\"M8 2h8a6 6 0 0 1 6 6v8a6 6 0 0 1-6 6H8a6 6 0 0 1-6-6V8a6 6 0 0 1 6-6ZM14.866 5.866a1.25 1.25 0 0 1 1.768 1.768l-9 9a1.25 1.25 0 0 1-1.768-1.768ZM16.366 11.866a1.25 1.25 0 0 1 1.768 1.768l-4.5 4.5a1.25 1.25 0 0 1-1.768-1.768Z\"/></svg>", "search": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"11\" cy=\"11\" r=\"7\"/><path d=\"m21 21-4.3-4.3\"/></svg>", "github": "<svg viewBox=\"0 0 24 24\" fill=\"currentColor\"><path d=\"M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 0-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.2.5-2.3 1.3-3.1-.2-.4-.6-1.6 0-3.2 0 0 1-.3 3.4 1.2a11.5 11.5 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.7 1.6.2 2.9.1 3.2.8.8 1.3 1.9 1.3 3.2 0 4.6-2.8 5.6-5.5 5.9.5.4.9 1.1.9 2.2v3.3c0 .3.1.7.8.6A12 12 0 0 0 12 .3\"/></svg>", "star": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8-6.2-3.2L5.8 21 7 14.2 2 9.3l6.9-1L12 2Z\"/></svg>", "sun": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"4\"/><path d=\"M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M6.3 17.7l-1.4 1.4M19.1 4.9l-1.4 1.4\"/></svg>", "moon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z\"/></svg>", "languages": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m5 8 6 6M4 14l6-6 2-3M2 5h12M7 2h1M22 22l-5-10-5 10M14 18h6\"/></svg>", "menu": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 6h16M4 12h16M4 18h16\"/></svg>", "copy": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"8\" y=\"8\" width=\"14\" height=\"14\" rx=\"2\"/><path d=\"M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2\"/></svg>", "check": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M20 6 9 17l-5-5\"/></svg>", "external": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6\"/></svg>", "refresh": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 12a9 9 0 0 1 15-6.7L21 8M21 3v5h-5M21 12a9 9 0 0 1-15 6.7L3 16M3 21v-5h5\"/></svg>", "left": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m15 18-6-6 6-6\"/></svg>", "right": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m9 18 6-6-6-6\"/></svg>", "arrow": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 12h14M12 5l7 7-7 7\"/></svg>", "info": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M12 16v-4M12 8h.01\"/></svg>", "classes": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m16 18 6-6-6-6M8 6l-6 6 6 6\"/></svg>", "native": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"2\" y=\"3\" width=\"20\" height=\"14\" rx=\"2\"/><path d=\"M8 21h8M12 17v4\"/></svg>", "rust": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 2 2 7l10 5 10-5-10-5Z\"/><path d=\"m2 17 10 5 10-5M2 12l10 5 10-5\"/></svg>", "live": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M22 12h-4l-3 9L9 3l-3 9H2\"/></svg>"};
 function tr(text, values = {}) {
   const english = text.replace(/\s+/g, " ").trim();
@@ -19,19 +22,22 @@ const TITLES = {
   compare: tr("nsh-shadcn compared with shadcn/ui: every component side by side"),
   blog: tr("Blog: native UI in Rust, and how the libraries compare · nsh-shadcn"),
   component: (c) => tr("{title}: shadcn/ui {title} in Rust for native apps · nsh-shadcn", { title: c.title }),
+  block: (b) => tr("{title}: a shadcn/ui block in Rust for native apps · nsh-shadcn", { title: b.title }),
 };
 const $ = (s, el = document) => el.querySelector(s);
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const inline = (s) => esc(String(s).replace(/\[`([^`]+)`\](?:\([^)]*\))?/g, "`$1`")).replace(/`([^`]+)`/g, "<code>$1</code>");
-const state = { route: null, tab: "preview", filter: "All" };
+const isBlock = (c) => BLOCKS.includes(c);
+const state = { route: null, live: null, tab: "preview", filter: "All" };
 const isDark = () => document.documentElement.classList.contains("dark");
 const ROOT_PATH = new URL(document.baseURI).pathname;
 const INDEXES = ["components", "blocks", "compare", "blog"];
-const link = (id) => !id || id === "intro" ? "./" : INDEXES.includes(id) || ARTICLES.some((a) => a.id === id) ? `${id}/` : `components/${id}/`;
+const hasOwnAddress = (id) => INDEXES.includes(id) || [...ARTICLES, ...BLOCKS].some((page) => page.id === id);
+const link = (id) => !id || id === "intro" ? "./" : hasOwnAddress(id) ? `${id}/` : `components/${id}/`;
 function routeFromLocation() {
   const rest = location.pathname.startsWith(ROOT_PATH) ? location.pathname.slice(ROOT_PATH.length) : "";
   const page = rest.replace(/(\/index\.html|\/)$/, "");
-  if (INDEXES.includes(page) || ARTICLES.some((a) => a.id === page)) return page;
+  if (hasOwnAddress(page)) return page;
   const m = rest.match(/^components\/([a-z0-9-]+)\/?(?:index\.html)?$/);
   return m && DATA.some((d) => d.id === m[1]) ? m[1] : "intro";
 }
@@ -105,6 +111,9 @@ function renderSidebar() {
     <a href="compare/" class="${current === "compare" ? "active" : ""}">${tr("Compared with shadcn/ui")}</a>
     <a href="blog/" class="${current === "blog" ? "active" : ""}">${tr("Blog")}</a>`;
   html += `<h4>${tr("Guides")}</h4>${GUIDES.map((g) => `<a href="${link(g.id)}" class="${g.id === current ? "active" : ""}">${esc(g.title)}</a>`).join("")}`;
+  if (/^blocks\b/.test(current)) {
+    html += `<h4>${tr("Blocks")}</h4>${BLOCKS.map((b) => `<a href="${link(b.id)}" class="${b.id === current ? "active" : ""}">${esc(b.title)}</a>`).join("")}`;
+  }
   for (const family of FAMILIES) {
     const items = DATA.filter((c) => c.family === family);
     html += `<h4>${tr(family)}</h4>`;
@@ -128,20 +137,78 @@ function card(c) {
   return `<a class="card" href="${link(c.id)}"><div class="shot">${shots(c, "lazy")}</div>
     <div class="meta"><div><b>${esc(c.title)}</b><small>${esc(tr(c.family))}</small></div><p>${esc(tr(c.description))}</p></div></a>`;
 }
-function blockCard(b) {
-  const shot = (scheme, className) =>
-    `<img class="${className}" src="${SHARED}thumbs/blocks/${b.id}-${scheme}.webp" alt="${esc(b.id)}" loading="lazy" decoding="async">`;
-  return `<a class="card" href="${b.source}"><div class="shot">${shot("light", "light")}${shot("dark", "dark-img")}</div>
-    <div class="meta"><div><b>${esc(b.id)}</b><small>${tr("Source")}</small></div><p>${esc(tr(b.description))}</p></div></a>`;
+function livePreview(c) {
+  return `<div class="preview">
+    <div class="preview-bar"><span class="live-dot"></span><span>${tr("Live on NSH's web runtime")}</span><span class="spacer"></span>
+      <button class="icon-btn" id="reload" aria-label="${tr("Reload the preview")}" title="${tr("Reload")}">${ICON.refresh}</button>
+      <a class="icon-btn" id="popout" href="${SHARED}${demoOf(c).page}" target="_blank" rel="noopener" aria-label="${tr("Open in a new tab")}" title="${tr("Open in a new tab")}">${ICON.external}</a></div>
+    <div class="stage${isBlock(c) ? " window" : ""}"><iframe id="demo" title="${tr("The live component")}"></iframe>
+      <div class="loading" id="loading">${shots(c, "eager")}<p><span class="spinner"></span>${tr("Starting NSH…")}</p></div></div>
+  </div>`;
 }
+
+function tabbedPanels(panels) {
+  const tabs = Object.entries(panels);
+  return `<div class="tabs" role="tablist" id="preview">${tabs.map(([id, [label]]) =>
+    `<button class="tab" role="tab" data-tab="${id}" aria-selected="${state.tab === id}">${label}</button>`).join("")}</div>
+    ${tabs.map(([id, [, content]]) => `<div class="panel" id="panel-${id}" ${state.tab === id ? "" : "hidden"}>${content}</div>`).join("")}`;
+}
+
+function neighbors(id) {
+  const list = [DATA, BLOCKS].find((pages) => pages.some((page) => page.id === id)) ?? [];
+  const i = list.findIndex((page) => page.id === id);
+  return { prev: list[i - 1], next: list[i + 1] };
+}
+
+function pager(c) {
+  const { prev, next } = neighbors(c.id);
+  return `<nav class="pager">
+    ${prev ? `<a href="${link(prev.id)}"><small>${ICON.left} ${tr("Previous")}</small><span>${esc(prev.title)}</span></a>` : ""}
+    ${next ? `<a class="next" href="${link(next.id)}"><small>${tr("Next")} ${ICON.right}</small><span>${esc(next.title)}</span></a>` : ""}
+  </nav>`;
+}
+const copyBlock = (b, className = "") =>
+  `<button class="btn sm ${className}" data-copy-file="${SHARED}${b.id}.rs">${ICON.copy} ${tr("Copy code")}</button>`;
+
+function blockCard(b) {
+  return `<div class="card"><a class="shot" href="${link(b.id)}" aria-label="${esc(b.title)}">${shots(b, "lazy")}</a>
+    <div class="meta"><div><a href="${link(b.id)}"><b>${esc(b.title)}</b></a>${copyBlock(b)}</div><p>${esc(tr(b.description))}</p></div></div>`;
+}
+
 function blocksPage() {
   return `<div class="page wide"><div class="content">
     <div class="crumbs"><a href="./">${tr("Docs")}</a>${ICON.right}<span>${tr("Blocks")}</span></div>
     <h1>${tr("Blocks")}</h1>
-    <p class="lead">${tr("shadcn/ui's blocks, built with these components: whole windows to copy into an app. Each links to its Rust.")}</p>
-    <div class="actions"><a class="btn sm" href="${REPO}/tree/main/examples/blocks">${ICON.github} ${tr("Run them")}</a>
+    <p class="lead">${tr(`shadcn/ui's blocks, built with these components: whole windows to copy into an app. Open one to use it live;
+      its code is one Rust file.`)}</p>
+    <div class="actions"><a class="btn sm" href="${REPO}/tree/main/examples/blocks">${ICON.github} ${tr("Source")}</a>
       <a class="btn sm" href="https://ui.shadcn.com/blocks">${tr("shadcn/ui's blocks")} ${ICON.external}</a></div>
     <div class="grid blocks">${BLOCKS.map(blockCard).join("")}</div>
+  </div></div>`;
+}
+
+function blockPage(b) {
+  const file = `src/${b.module}.rs`;
+  const code = `<div id="block-code" data-for="${b.id}"><p class="prose">${tr("Loading the code…")}</p></div>`;
+  return `<div class="page wide"><div class="content">
+    <div class="crumbs"><a href="blocks/">${tr("Blocks")}</a>${ICON.right}<span>${esc(b.title)}</span></div>
+    <h1>${esc(b.title)}</h1>
+    <p class="lead">${esc(tr(b.description))}</p>
+    <div class="actions">
+      ${copyBlock(b, "primary")}
+      <a class="btn sm" href="${b.source}">${ICON.github} ${tr("Source")}</a>
+      <a class="btn sm" href="https://ui.shadcn.com/view/new-york-v4/${b.shadcn}">${tr("shadcn/ui's {name}", { name: b.shadcn })} ${ICON.external}</a>
+    </div>
+    ${tabbedPanels({ preview: [tr("Preview"), livePreview(b)], code: [tr("Code"), code] })}
+    <h2 id="use">${tr("Use it")}</h2>
+    <div class="prose">
+      <p>${tr("Copy the code into <code>{file}</code>, or fetch it there, and add the crates it uses:", { file })}</p>
+      ${codeblock(`curl -fsSL ${new URL(`${SHARED}${b.id}.rs`, document.baseURI)} -o ${file}\ncargo add ${b.crates.join(" ")}`, { lang: "sh" })}
+      <p>${tr("Then draw it as the content of a window:")}</p>
+      ${codeblock(`mod ${b.module};\n\nview().flex_1().child(${b.module}::page())`)}
+    </div>
+    ${starAsk()}
+    ${pager(b)}
   </div></div>`;
 }
 const DRAWN_BY = { browser: tr("shadcn/ui in a browser"), native: tr("nsh-shadcn in a macOS window") };
@@ -328,8 +395,6 @@ function componentsPage() {
 }
 
 function componentPage(c) {
-  const i = DATA.indexOf(c);
-  const prev = DATA[i - 1], next = DATA[i + 1];
   const notes = c.notes.length ? `<h2 id="differs">${tr("Where NSH differs")}</h2>
     <p class="prose" style="color:var(--muted-foreground)">${tr("The component uses shadcn's own classes; these are the places NSH needs something else.")}</p>
     <ul class="notes" lang="en">${c.notes.map((n) => `<li>${inline(n)}</li>`).join("")}</ul>` : "";
@@ -343,35 +408,17 @@ function componentPage(c) {
     <div class="actions">
       <a class="btn sm" href="${c.source}">${ICON.github} ${tr("Source")}</a>
       <a class="btn sm" href="${c.shadcn}">${tr("shadcn/ui docs")} ${ICON.external}</a>
-      <button class="btn sm" id="copy-page" title="${tr("Copy this page as Markdown, for a coding agent")}">${ICON.copy} ${tr("Copy page")}</button>
+      <button class="btn sm" data-copy-file="${SHARED}components/${c.id}.md" title="${tr("Copy this page as Markdown, for a coding agent")}">${ICON.copy} ${tr("Copy page")}</button>
       <a class="btn sm" href="${SHARED}components/${c.id}.md">Markdown</a>
       ${c.partial ? `<span class="badge warn" title="${esc(c.partial)}">${esc(c.partial)}</span>` : ""}
     </div>
-    <div class="tabs" role="tablist" id="preview">
-      <button class="tab" role="tab" data-tab="preview" aria-selected="${state.tab === "preview"}">${tr("Preview")}</button>
-      <button class="tab" role="tab" data-tab="code" aria-selected="${state.tab === "code"}">Rust</button>
-      <button class="tab" role="tab" data-tab="tsx" aria-selected="${state.tab === "tsx"}">TSX</button>
-    </div>
-    <div class="panel" id="panel-preview" ${state.tab === "preview" ? "" : "hidden"}>
-      <div class="preview">
-        <div class="preview-bar"><span class="live-dot"></span><span>${tr("Live on NSH's web runtime")}</span><span class="spacer"></span>
-          <button class="icon-btn" id="reload" aria-label="${tr("Reload the preview")}" title="${tr("Reload")}">${ICON.refresh}</button>
-          <a class="icon-btn" id="popout" href="${SHARED}demo/index.html" target="_blank" rel="noopener" aria-label="${tr("Open in a new tab")}" title="${tr("Open in a new tab")}">${ICON.external}</a></div>
-        <div class="stage"><iframe id="demo" title="${tr("The live component")}"></iframe>
-          <div class="loading" id="loading">${shots(c, "eager")}<p><span class="spinner"></span>${tr("Starting NSH…")}</p></div></div>
-      </div>
-    </div>
-    <div class="panel" id="panel-code" ${state.tab === "code" ? "" : "hidden"}>${code}</div>
-    <div class="panel" id="panel-tsx" ${state.tab === "tsx" ? "" : "hidden"}>${codeblock(c.tsx)}</div>
+    ${tabbedPanels({ preview: [tr("Preview"), livePreview(c)], code: ["Rust", code], tsx: ["TSX", codeblock(c.tsx)] })}
     <h2 id="install">${tr("Installation")}</h2>
     ${codeblock("cargo add nsh-shadcn   # a Rust app\nnsh add nsh-shadcn     # any NSH app, TSX included", { lang: "sh" })}
     <div id="props" class="props" data-for="${c.id}"></div>
     ${notes}
     ${starAsk()}
-    <nav class="pager">
-      ${prev ? `<a href="${link(prev.id)}"><small>${ICON.left} ${tr("Previous")}</small><span>${esc(prev.title)}</span></a>` : ""}
-      ${next ? `<a class="next" href="${link(next.id)}"><small>${tr("Next")} ${ICON.right}</small><span>${esc(next.title)}</span></a>` : ""}
-    </nav>
+    ${pager(c)}
   </div>
   <aside class="toc"><p>${tr("On this page")}</p><a data-to="preview">${tr("Preview")}</a><a data-to="install">${tr("Installation")}</a><a data-to="props">${tr("Props and events")}</a>
     ${c.notes.length ? `<a data-to="differs">${tr("Where NSH differs")}</a>` : ""}</aside>
@@ -421,14 +468,21 @@ async function showArticle(g) {
   $("#view .content").insertAdjacentHTML("beforeend", starAsk());
   wakeMascotsInView();
 }
-function loadDemo(id) {
-  const scheme = isDark() ? "dark" : "light";
-  localStorage.setItem(PREFIX + "page", id);
-  localStorage.setItem(PREFIX + "bare", "1");
-  localStorage.setItem(PREFIX + "scheme", scheme);
-  const frame = $("#demo"), loading = $("#loading");
-  const src = `${SHARED}demo/index.html?${id}-${scheme}`;
+const demoOf = (c) => isBlock(c) ? DEMOS.blocks : DEMOS.components;
+
+function rememberInDemo(c) {
+  const demo = demoOf(c), scheme = isDark() ? "dark" : "light";
+  const page = c.name ?? c.id, src = `${SHARED}${demo.page}?${page}-${scheme}`;
+  localStorage.setItem(demo.storage + demo.key, page);
+  localStorage.setItem(demo.storage + "scheme", scheme);
   $("#popout").href = src;
+  return { page, scheme, src };
+}
+
+function loadDemo(c) {
+  localStorage.setItem(demoOf(c).storage + "bare", "1");
+  const { src } = rememberInDemo(c);
+  const frame = $("#demo"), loading = $("#loading");
   loading.classList.remove("done");
   frame.onload = () => whenStarted(frame, () => loading.classList.add("done"));
   frame.contentWindow.location.replace(new URL(src, document.baseURI));
@@ -447,12 +501,9 @@ function whenStarted(frame, done) {
   check();
 }
 
-function showInDemo(id) {
-  const scheme = isDark() ? "dark" : "light";
-  localStorage.setItem(PREFIX + "page", id);
-  localStorage.setItem(PREFIX + "scheme", scheme);
-  $("#popout").href = `${SHARED}demo/index.html?${id}-${scheme}`;
-  $("#demo").contentWindow.postMessage({ type: "nsh-shadcn:show", page: id, scheme }, location.origin);
+function showInDemo(c) {
+  const { page, scheme } = rememberInDemo(c);
+  $("#demo").contentWindow.postMessage({ type: "nsh-shadcn:show", page, scheme }, location.origin);
 }
 
 async function loadProps(id) {
@@ -463,13 +514,25 @@ async function loadProps(id) {
   else $('.toc [data-to="props"]')?.remove();
 }
 
-function showComponent(c) {
-  loadProps(c.id);
-  const page = $("#component"), next = document.createElement("template");
-  next.innerHTML = componentPage(c);
-  if (!page.firstElementChild) {
-    page.append(next.content);
-    loadDemo(c.id);
+async function loadBlockCode(b) {
+  const res = await fetch(`${SHARED}${b.id}.rs`).catch(() => null);
+  const code = res?.ok ? await res.text() : "";
+  const box = $(`#block-code[data-for="${b.id}"]`);
+  if (!box) return;
+  box.innerHTML = code ? codeblock(code, { label: `src/${b.module}.rs` })
+    : `<p class="prose">${tr(`The code did not load. <a href="{source}">Read its source</a>.`, { source: b.source })}</p>`;
+}
+
+function showLive(c) {
+  const page = $("#live"), next = document.createElement("template");
+  const sameDemo = state.live && demoOf(state.live) === demoOf(c);
+  state.live = c;
+  next.innerHTML = isBlock(c) ? blockPage(c) : componentPage(c);
+  if (isBlock(c)) loadBlockCode(c);
+  else loadProps(c.id);
+  if (!sameDemo) {
+    page.replaceChildren(next.content);
+    loadDemo(c);
     return;
   }
   const content = $(".content", page), kept = $("#panel-preview", page);
@@ -478,15 +541,15 @@ function showComponent(c) {
   while (fresh.firstElementChild !== at) kept.before(fresh.firstElementChild);
   at.remove();
   content.append(...fresh.children);
-  $(".toc", page).replaceWith($(".toc", next.content));
+  $(".toc", page)?.replaceWith($(".toc", next.content));
   kept.hidden = false;
   $(".loading", page).replaceChildren(...$(".loading", at).children);
-  showInDemo(c.id);
+  showInDemo(c);
 }
 
 function render() {
   const at = routeFromLocation();
-  const c = DATA.find((d) => d.id === at);
+  const c = [...DATA, ...BLOCKS].find((d) => d.id === at);
   const route = c ? c.id : at;
   const changed = route !== state.route;
   state.route = route;
@@ -494,9 +557,9 @@ function render() {
   renderSidebar();
   pointLanguagesAt(route);
   const main = $("#main");
-  if (!$("#view")) main.innerHTML = '<div id="view"></div><div id="component"></div>';
+  if (!$("#view")) main.innerHTML = '<div id="view"></div><div id="live"></div>';
   $("#view").hidden = !!c;
-  $("#component").hidden = !c;
+  $("#live").hidden = !c;
   if (route === "intro") {
     $("#view").innerHTML = introPage();
     document.title = TITLES.intro;
@@ -516,23 +579,37 @@ function render() {
     if (changed) showArticle(ARTICLES.find((a) => a.id === route));
   } else {
     $("#view").innerHTML = "";
-    document.title = TITLES.component(c);
-    if (changed) showComponent(c);
+    document.title = isBlock(c) ? TITLES.block(c) : TITLES.component(c);
+    if (changed) showLive(c);
   }
   if (changed) window.scrollTo(0, 0);
   wakeMascotsInView();
   document.body.classList.remove("nav-open");
   if (innerWidth >= 1024) $("#sidebar a.active")?.scrollIntoView({ block: "nearest" });
 }
+function copyFile(button) {
+  if (button.dataset.busy) return;
+  button.dataset.busy = "1";
+  const label = button.innerHTML;
+  const text = fetch(button.dataset.copyFile).then((r) => {
+    if (!r.ok) throw new Error(`${r.status} ${r.url}`);
+    return r.text();
+  }).then((body) => new Blob([body], { type: "text/plain" }));
+  navigator.clipboard.write([new ClipboardItem({ "text/plain": text })])
+    .then(() => `${ICON.check} ${tr("Copied")}`, () => tr("Copy failed"))
+    .then((result) => {
+      button.innerHTML = result;
+      setTimeout(() => {
+        button.innerHTML = label;
+        delete button.dataset.busy;
+      }, 1400);
+    });
+}
+
 document.addEventListener("click", (e) => {
-  const copy = e.target.closest("#copy-page");
+  const copy = e.target.closest("[data-copy-file]");
   if (copy) {
-    const text = fetch(`${SHARED}components/${state.route}.md`).then((r) => r.blob());
-    navigator.clipboard.write([new ClipboardItem({ "text/plain": text.then((b) => new Blob([b], { type: "text/plain" })) })])
-      .then(() => {
-        copy.innerHTML = `${ICON.check} ${tr("Copied")}`;
-        setTimeout(() => (copy.innerHTML = `${ICON.copy} ${tr("Copy page")}`), 1400);
-      });
+    copyFile(copy);
     return;
   }
   const t = e.target.closest("[data-tab],[data-filter],[data-install],[data-to],#reload");
@@ -540,9 +617,7 @@ document.addEventListener("click", (e) => {
   if (t.dataset.tab) {
     state.tab = t.dataset.tab;
     for (const b of document.querySelectorAll("[data-tab]")) b.setAttribute("aria-selected", b.dataset.tab === state.tab);
-    $("#panel-preview").hidden = state.tab !== "preview";
-    $("#panel-code").hidden = state.tab !== "code";
-    $("#panel-tsx").hidden = state.tab !== "tsx";
+    for (const panel of document.querySelectorAll("#live .panel")) panel.hidden = panel.id !== `panel-${state.tab}`;
   } else if (t.dataset.filter) {
     state.filter = t.dataset.filter;
     $("#view").innerHTML = componentsPage();
@@ -552,7 +627,7 @@ document.addEventListener("click", (e) => {
   } else if (t.dataset.to) {
     document.getElementById(t.dataset.to)?.scrollIntoView({ behavior: "smooth", block: "start" });
   } else if (t.id === "reload") {
-    loadDemo(state.route);
+    loadDemo(state.live);
   }
 });
 
@@ -560,7 +635,7 @@ $("#theme").onclick = () => {
   const dark = !isDark();
   document.documentElement.classList.toggle("dark", dark);
   localStorage.setItem("docs:theme", dark ? "dark" : "light");
-  if ($("#demo")) showInDemo($("#component").hidden ? localStorage.getItem(PREFIX + "page") : state.route);
+  if (state.live) showInDemo(state.live);
 };
 $("#menu").onclick = () => document.body.classList.toggle("nav-open");
 $("#scrim").onclick = () => document.body.classList.remove("nav-open");
@@ -594,7 +669,7 @@ function renderSearch() {
                  { id: "compare", title: tr("Compared with shadcn/ui"), family: "Getting started", description: tr("Every component beside shadcn/ui in a browser") },
                  ...GUIDES.map((g) => ({ ...g, family: "Guides" })),
                  ...POSTS.map((p) => ({ ...p, family: "Blog" }))];
-  cmdk.items = [...pages, ...DATA].filter((c) => !q || [c.title, c.id, c.family, tr(c.family), c.description, tr(c.description)]
+  cmdk.items = [...pages, ...BLOCKS, ...DATA].filter((c) => !q || [c.title, c.id, c.family, tr(c.family), c.description, tr(c.description), c.shadcn ?? ""]
     .some((text) => text.toLowerCase().includes(q)));
   cmdk.index = 0;
   let html = "", family = null;
@@ -632,10 +707,9 @@ document.addEventListener("keydown", (e) => {
   if (e.key === "Escape") { closeSearch(); document.body.classList.remove("nav-open"); return; }
   if (!$("#cmdk").hidden || /INPUT|TEXTAREA/.test(e.target.tagName)) return;
   if (e.key === "/") { e.preventDefault(); openSearch(); return; }
-  const i = DATA.findIndex((d) => d.id === state.route);
-  if (i < 0) return;
-  if (e.key === "ArrowRight" && DATA[i + 1]) go(DATA[i + 1].id);
-  if (e.key === "ArrowLeft" && DATA[i - 1]) go(DATA[i - 1].id);
+  const { prev, next } = neighbors(state.route);
+  if (e.key === "ArrowRight" && next) go(next.id);
+  if (e.key === "ArrowLeft" && prev) go(prev.id);
 });
 if (/Mac|iPhone|iPad/.test(navigator.platform) === false) $(".search-btn kbd").textContent = "Ctrl K";
 

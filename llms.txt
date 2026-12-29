@@ -32,7 +32,7 @@
 - [README](https://github.com/caoxing9/nsh-shadcn/blob/main/README.md): overview and component list
 - [DESIGN.md](https://github.com/caoxing9/nsh-shadcn/blob/main/DESIGN.md): how a component is ported and checked against shadcn's rendering
 - [Compared with shadcn/ui](https://caoxing9.github.io/nsh-shadcn/compare/): every component beside shadcn/ui's own markup in a browser
-- [Blocks](https://github.com/caoxing9/nsh-shadcn/tree/main/examples/blocks): whole windows to start from (a dashboard, logins, sign-ups, sidebars)
+- [Blocks](https://caoxing9.github.io/nsh-shadcn/blocks/): whole windows to start from, listed below
 - [Built-in icons](https://caoxing9.github.io/nsh-shadcn/icons.md): their names, and how to use other icons
 - [Full text for LLMs](https://caoxing9.github.io/nsh-shadcn/llms-full.txt): a whole app, then every page below in one file; long, so prefer the pages
 
@@ -45,6 +45,27 @@
 
 - [Which UI library should I use for NSH (Native Shell)?](https://caoxing9.github.io/nsh-shadcn/blog/nsh-ui-libraries.md): For an app written in Rust, or one that should look like shadcn/ui, use nsh-shadcn. For a TSX app without the Rust toolchain, use shadcn-nsh. For a look of your own made from design tokens, use nsh-ui. To draw everything yourself, use nsh-ui-sdk or nsh-base.
 - [shadcn/ui in Rust: the options](https://caoxing9.github.io/nsh-shadcn/blog/shadcn-ui-in-rust.md): How to give a Rust app shadcn/ui's look: nsh-shadcn, GPUI Kit, Dioxus components, or the original in Tauri. What each draws with, where it runs, and when to choose it.
+
+## Blocks
+
+Whole windows, each one Rust file to save in an app's `src/`: fetch it, `cargo add` the crates it names, and draw its `page()`.
+
+- [Dashboard](https://caoxing9.github.io/nsh-shadcn/blocks/dashboard.rs): A dashboard: an inset sidebar, metric cards, an area chart by date range, and a table whose rows are selected, paged, reordered by dragging and opened in a drawer. Crates: nsh-shadcn, nsh-base, nsh-icon, nsh-icon-tabler.
+- [Login card](https://caoxing9.github.io/nsh-shadcn/blocks/login-card.rs): A login form in a card. Crates: nsh-shadcn, nsh-base.
+- [Login beside a photo](https://caoxing9.github.io/nsh-shadcn/blocks/login-split.rs): A login form beside a cover image. Crates: nsh-shadcn, nsh-base.
+- [Login on a muted page](https://caoxing9.github.io/nsh-shadcn/blocks/login-muted.rs): A login form in a card on a muted page, with Apple and Google. Crates: nsh-shadcn, nsh-base.
+- [Login card with a photo](https://caoxing9.github.io/nsh-shadcn/blocks/login-photo-card.rs): A login form and an image in one card. Crates: nsh-shadcn, nsh-base.
+- [Email-only login](https://caoxing9.github.io/nsh-shadcn/blocks/login-email.rs): An email-only login. Crates: nsh-shadcn, nsh-base.
+- [Collapsible sidebar](https://caoxing9.github.io/nsh-shadcn/blocks/sidebar-collapsible.rs): A sidebar that collapses to icons, with a team switcher, projects and a user menu. Crates: nsh-shadcn.
+- [File tree sidebar](https://caoxing9.github.io/nsh-shadcn/blocks/sidebar-file-tree.rs): A sidebar with a collapsible file tree and the changed files. Crates: nsh-shadcn.
+- [Calendar sidebar](https://caoxing9.github.io/nsh-shadcn/blocks/sidebar-calendar.rs): A sidebar with a calendar and groups of calendars. Crates: nsh-shadcn, nsh-base.
+- [Right sidebar](https://caoxing9.github.io/nsh-shadcn/blocks/sidebar-right.rs): A sidebar on the right with a table of contents. Crates: nsh-shadcn.
+- [Settings dialog](https://caoxing9.github.io/nsh-shadcn/blocks/settings-dialog.rs): A settings dialog with a sidebar. Crates: nsh-shadcn, nsh-icon, nsh-icon-lucide.
+- [Sign-up card](https://caoxing9.github.io/nsh-shadcn/blocks/signup-card.rs): A sign-up form in a card. Crates: nsh-shadcn.
+- [Sign-up beside a photo](https://caoxing9.github.io/nsh-shadcn/blocks/signup-split.rs): A sign-up form beside a cover image. Crates: nsh-shadcn, nsh-base.
+- [Sign-up on a muted page](https://caoxing9.github.io/nsh-shadcn/blocks/signup-muted.rs): A sign-up form in a card on a muted page. Crates: nsh-shadcn, nsh-base.
+- [Sign-up card with a photo](https://caoxing9.github.io/nsh-shadcn/blocks/signup-photo-card.rs): A sign-up form and an image in one card. Crates: nsh-shadcn.
+- [Email-only sign-up](https://caoxing9.github.io/nsh-shadcn/blocks/signup-email.rs): An email-only sign-up. Crates: nsh-shadcn, nsh-base.
 
 ## Components
 

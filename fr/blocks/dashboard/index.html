@@ -1,0 +1,1434 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<base href="../../">
+<title>Tableau de bord : un bloc shadcn/ui en Rust pour applications natives · nsh-shadcn</title>
+<meta name="description" content="Un tableau de bord : une barre latérale en retrait, des cartes d’indicateurs, un graphique en aires par période et un tableau dont les lignes se sélectionnent, se paginent, se réordonnent par glisser-déposer et s’ouvrent dans un tiroir. dashboard-01 de shadcn/ui en Rust sur NSH : utilisable en direct, et un seul fichier à copier dans une application.">
+<link rel="canonical" href="https://caoxing9.github.io/nsh-shadcn/fr/blocks/dashboard/">
+<link rel="alternate" hreflang="en" href="https://caoxing9.github.io/nsh-shadcn/blocks/dashboard/">
+<link rel="alternate" hreflang="zh-CN" href="https://caoxing9.github.io/nsh-shadcn/zh-CN/blocks/dashboard/">
+<link rel="alternate" hreflang="ja" href="https://caoxing9.github.io/nsh-shadcn/ja/blocks/dashboard/">
+<link rel="alternate" hreflang="ko" href="https://caoxing9.github.io/nsh-shadcn/ko/blocks/dashboard/">
+<link rel="alternate" hreflang="ru" href="https://caoxing9.github.io/nsh-shadcn/ru/blocks/dashboard/">
+<link rel="alternate" hreflang="de" href="https://caoxing9.github.io/nsh-shadcn/de/blocks/dashboard/">
+<link rel="alternate" hreflang="fr" href="https://caoxing9.github.io/nsh-shadcn/fr/blocks/dashboard/">
+<link rel="alternate" hreflang="es" href="https://caoxing9.github.io/nsh-shadcn/es/blocks/dashboard/">
+<link rel="alternate" hreflang="pt-BR" href="https://caoxing9.github.io/nsh-shadcn/pt-BR/blocks/dashboard/">
+<link rel="alternate" hreflang="x-default" href="https://caoxing9.github.io/nsh-shadcn/blocks/dashboard/">
+<meta name="google-site-verification" content="IzGLW4eCwQ5q7MOkgwIXWCkoSwIvsZJQ42Gne-7BWeU">
+<meta name="msvalidate.01" content="462C260276890F8F309F82670EE64FF9">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="nsh-shadcn">
+<meta property="og:url" content="https://caoxing9.github.io/nsh-shadcn/fr/blocks/dashboard/">
+<meta property="og:title" content="Tableau de bord : un bloc shadcn/ui en Rust pour applications natives · nsh-shadcn">
+<meta property="og:description" content="Un tableau de bord : une barre latérale en retrait, des cartes d’indicateurs, un graphique en aires par période et un tableau dont les lignes se sélectionnent, se paginent, se réordonnent par glisser-déposer et s’ouvrent dans un tiroir. dashboard-01 de shadcn/ui en Rust sur NSH : utilisable en direct, et un seul fichier à copier dans une application.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Tableau de bord : un bloc shadcn/ui en Rust pour applications natives · nsh-shadcn">
+<meta name="twitter:description" content="Un tableau de bord : une barre latérale en retrait, des cartes d’indicateurs, un graphique en aires par période et un tableau dont les lignes se sélectionnent, se paginent, se réordonnent par glisser-déposer et s’ouvrent dans un tiroir. dashboard-01 de shadcn/ui en Rust sur NSH : utilisable en direct, et un seul fichier à copier dans une application.">
+<link rel="alternate" type="text/plain" title="llms.txt" href="https://caoxing9.github.io/nsh-shadcn/llms.txt">
+<meta property="og:image" content="https://caoxing9.github.io/nsh-shadcn/thumbs/blocks/dashboard-light.webp">
+<meta name="twitter:image" content="https://caoxing9.github.io/nsh-shadcn/thumbs/blocks/dashboard-light.webp">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Tableau de bord : un bloc shadcn/ui en Rust pour applications natives · nsh-shadcn", "description": "Un tableau de bord : une barre latérale en retrait, des cartes d’indicateurs, un graphique en aires par période et un tableau dont les lignes se sélectionnent, se paginent, se réordonnent par glisser-déposer et s’ouvrent dans un tiroir. dashboard-01 de shadcn/ui en Rust sur NSH : utilisable en direct, et un seul fichier à copier dans une application.", "url": "https://caoxing9.github.io/nsh-shadcn/fr/blocks/dashboard/", "inLanguage": "fr", "codeRepository": "https://github.com/caoxing9/nsh-shadcn", "isPartOf": {"@type": "WebSite", "name": "nsh-shadcn", "url": "https://caoxing9.github.io/nsh-shadcn/fr/"}}</script>
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script>
+(function () {
+  var saved = localStorage.getItem("docs:theme");
+  var dark = saved ? saved === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+  if (dark) document.documentElement.classList.add("dark");
+})();
+</script>
+<link rel="stylesheet" href="../page.css?v=2501d51d2cc6">
+<script defer blocking="render" src="locale.js?v=2501d51d2cc6"></script>
+<script defer blocking="render" src="../page.js?v=2501d51d2cc6"></script>
+</head>
+<body>
+<header class="site-header">
+  <div class="container header-inner">
+    <button class="icon-btn menu-btn" id="menu" aria-label="Ouvrir le menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+    <a class="logo" href="./"><svg viewBox="0 0 24 24" fill="currentColor"><path fill-rule="evenodd" d="M8 2h8a6 6 0 0 1 6 6v8a6 6 0 0 1-6 6H8a6 6 0 0 1-6-6V8a6 6 0 0 1 6-6ZM14.866 5.866a1.25 1.25 0 0 1 1.768 1.768l-9 9a1.25 1.25 0 0 1-1.768-1.768ZM16.366 11.866a1.25 1.25 0 0 1 1.768 1.768l-4.5 4.5a1.25 1.25 0 0 1-1.768-1.768Z"/></svg><span>nsh-shadcn</span></a>
+    <a class="version" href="https://github.com/caoxing9/nsh-shadcn/releases/tag/v0.1.9" title="nsh-shadcn 0.1.9 on NSH 0.11.1">v0.1.9</a>
+    <nav class="top-nav" aria-label="Site">
+      <a href="./" data-nav="docs">Docs</a>
+      <a href="components/" data-nav="components">Composants</a>
+      <a href="blocks/" data-nav="blocks">Blocs</a>
+      <a href="blog/" data-nav="blog">Blog</a>
+      <a href="https://github.com/caoxing9/nsh-shadcn/releases">Changelog</a>
+    </nav>
+    <div class="spacer"></div>
+    <button class="search-btn" id="open-search" aria-label="Rechercher des composants"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><span>Rechercher un composant…</span><kbd>⌘K</kbd></button>
+    <span class="header-divider"></span>
+    <span class="star-buddy"><a class="btn star-btn" href="https://github.com/caoxing9/nsh-shadcn" data-star aria-label="Mettre une étoile à nsh-shadcn sur GitHub"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 0-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.2.5-2.3 1.3-3.1-.2-.4-.6-1.6 0-3.2 0 0 1-.3 3.4 1.2a11.5 11.5 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.7 1.6.2 2.9.1 3.2.8.8 1.3 1.9 1.3 3.2 0 4.6-2.8 5.6-5.5 5.9.5.4.9 1.1.9 2.2v3.3c0 .3.1.7.8.6A12 12 0 0 0 12 .3"/></svg><span>Star</span><span class="star-count" id="star-count" hidden></span></a></span>
+    <span class="header-divider"></span>
+    <details class="languages">
+      <summary class="icon-btn" aria-label="Langue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 8 6 6M4 14l6-6 2-3M2 5h12M7 2h1M22 22l-5-10-5 10M14 18h6"/></svg></summary>
+      <nav aria-label="Langue"><a href="https://caoxing9.github.io/nsh-shadcn/blocks/dashboard/" data-path="" lang="en" hreflang="en">English<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></a><a href="https://caoxing9.github.io/nsh-shadcn/zh-CN/blocks/dashboard/" data-path="zh-CN/" lang="zh-CN" hreflang="zh-CN">简体中文<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></a><a href="https://caoxing9.github.io/nsh-shadcn/ja/blocks/dashboard/" data-path="ja/" lang="ja" hreflang="ja">日本語<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></a><a href="https://caoxing9.github.io/nsh-shadcn/ko/blocks/dashboard/" data-path="ko/" lang="ko" hreflang="ko">한국어<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></a><a href="https://caoxing9.github.io/nsh-shadcn/ru/blocks/dashboard/" data-path="ru/" lang="ru" hreflang="ru">Русский<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></a><a href="https://caoxing9.github.io/nsh-shadcn/de/blocks/dashboard/" data-path="de/" lang="de" hreflang="de">Deutsch<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></a><a href="https://caoxing9.github.io/nsh-shadcn/fr/blocks/dashboard/" data-path="fr/" lang="fr" hreflang="fr" aria-current="true">Français<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></a><a href="https://caoxing9.github.io/nsh-shadcn/es/blocks/dashboard/" data-path="es/" lang="es" hreflang="es">Español<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></a><a href="https://caoxing9.github.io/nsh-shadcn/pt-BR/blocks/dashboard/" data-path="pt-BR/" lang="pt-BR" hreflang="pt-BR">Português (Brasil)<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></a></nav>
+    </details>
+    <button class="icon-btn" id="theme" aria-label="Changer de thème"><span class="sun-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M6.3 17.7l-1.4 1.4M19.1 4.9l-1.4 1.4"/></svg></span><span class="moon-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></span></button>
+  </div>
+</header>
+<div class="container layout">
+  <aside class="sidebar" id="sidebar" aria-label="Composants"><h4>Premiers pas</h4><a href="./">Introduction</a><a href="components/">Tous les composants</a><a href="blocks/">Blocs</a><a href="compare/">Comparé à shadcn/ui</a><a href="blog/">Blog</a><h4>Guides</h4><a href="guides/rust-desktop-app/">Créer une application de bureau Rust avec shadcn/ui</a><a href="guides/ai-chat-app/">Créer une application de chat IA native</a><h4>Actions</h4><a href="components/button/">Button</a><h4>Bases</h4><a href="components/badge/">Badge</a><a href="components/card/">Card</a><a href="components/separator/">Separator</a><a href="components/label/">Label</a><a href="components/kbd/">Kbd</a><a href="components/skeleton/">Skeleton</a><a href="components/spinner/">Spinner</a><a href="components/alert/">Alert</a><a href="components/avatar/">Avatar</a><a href="components/aspect-ratio/">Aspect Ratio</a><a href="components/empty/">Empty</a><a href="components/item/">Item</a><a href="components/breadcrumb/">Breadcrumb</a><a href="components/pagination/">Pagination</a><a href="components/progress/">Progress</a><a href="components/table/">Table</a><a href="components/data-table/">Data Table</a><a href="components/typography/">Typography</a><h4>Formulaires</h4><a href="components/input/">Input</a><a href="components/textarea/">Textarea</a><a href="components/checkbox/">Checkbox</a><a href="components/radio-group/">Radio Group</a><a href="components/switch/">Switch</a><a href="components/slider/">Slider</a><a href="components/toggle/">Toggle</a><a href="components/toggle-group/">Toggle Group</a><a href="components/button-group/">Button Group</a><a href="components/native-select/">Native Select</a><a href="components/input-otp/">Input OTP</a><a href="components/input-group/">Input Group</a><a href="components/field/">Field</a><h4>Superpositions</h4><a href="components/dialog/">Dialog</a><a href="components/alert-dialog/">Alert Dialog</a><a href="components/sheet/">Sheet</a><a href="components/drawer/">Drawer</a><a href="components/popover/">Popover</a><a href="components/hover-card/">Hover Card</a><a href="components/tooltip/">Tooltip</a><a href="components/sonner/">Sonner</a><h4>Menus</h4><a href="components/dropdown-menu/">Dropdown Menu</a><a href="components/context-menu/">Context Menu</a><a href="components/menubar/">Menubar</a><a href="components/select/">Select</a><a href="components/combobox/">Combobox</a><a href="components/command/">Command</a><a href="components/navigation-menu/">Navigation Menu</a><h4>Mise en page</h4><a href="components/tabs/">Tabs</a><a href="components/accordion/">Accordion</a><a href="components/collapsible/">Collapsible</a><a href="components/scroll-area/">Scroll Area</a><a href="components/resizable/">Resizable</a><a href="components/sidebar/">Sidebar</a><a href="components/carousel/">Carousel</a><a href="components/calendar/">Calendar</a><a href="components/date-picker/">Date Picker</a><a href="components/chart/">Chart</a><h4>Chat</h4><a href="components/message/">Message</a><a href="components/message-scroller/">Message Scroller</a><a href="components/bubble/">Bubble</a><a href="components/attachment/">Attachment</a><a href="components/marker/">Marker</a><a href="components/trace/">Trace</a><a href="components/code-block/">Code Block</a><a href="components/markdown/">Markdown</a><a href="components/questionnaire/">Questionnaire</a><a href="components/direction/">Direction</a></aside>
+  <div class="scrim" id="scrim"></div>
+  <main id="main"><div class="page wide"><div class="content"><p><a href="blocks/">Blocs</a></p><h1>Tableau de bord</h1><p class="lead">Un tableau de bord : une barre latérale en retrait, des cartes d’indicateurs, un graphique en aires par période et un tableau dont les lignes se sélectionnent, se paginent, se réordonnent par glisser-déposer et s’ouvrent dans un tiroir. dashboard-01 de shadcn/ui en Rust sur NSH : utilisable en direct, et un seul fichier à copier dans une application.</p><p><a href="../blocks/dashboard.rs">dashboard.rs</a> · <a href="https://github.com/caoxing9/nsh-shadcn/tree/main/examples/blocks/src/blocks/dashboard">Source</a></p><h2>Code</h2><pre><code>cargo add nsh-shadcn nsh-base nsh-icon nsh-icon-tabler</code></pre><pre><code>use nsh_core::prelude::*;
+use nsh_shadcn as ui;
+
+pub fn page() -&gt; View {
+    view()
+        .flex_1()
+        .child(
+            ui::sidebar_provider()
+                .sidebar_width(Points(288.0))
+                .app_class(cls(&quot;h-svh&quot;))
+                .child(app_sidebar::app_sidebar())
+                .child(
+                    scroll()
+                        .app_class(cls(&quot;h-full min-w-0 flex-1&quot;))
+                        .test_id(&quot;page&quot;)
+                        .child(div(&quot;flex flex-row&quot;).child(inset().app_class(cls(&quot;min-w-0 shrink&quot;)))),
+                ),
+        )
+        .child(ui::toaster())
+}
+
+fn inset() -&gt; ui::SidebarInsetElement {
+    ui::sidebar_inset().child(site_header::site_header()).child(
+        div(&quot;flex flex-1 flex-col&quot;).child(
+            div(&quot;@container/main flex flex-1 flex-col gap-2&quot;).child(
+                div(&quot;flex flex-col gap-4 py-4 md:gap-6 md:py-6&quot;)
+                    .child(section_cards::section_cards())
+                    .child(div(&quot;px-4 lg:px-6&quot;).child(visitors_chart::visitors_chart()))
+                    .child(sections_table::sections_table()),
+            ),
+        ),
+    )
+}
+
+mod app_sidebar {
+    use nsh_core::prelude::*;
+    use nsh_icon::Icon;
+    use nsh_icon_tabler::Tabler;
+    use nsh_shadcn as ui;
+
+    use super::{cls, div, span};
+
+    const NAV_MAIN: [(&amp;str, Icon); 5] = [
+        (&quot;Dashboard&quot;, Tabler::Dashboard),
+        (&quot;Lifecycle&quot;, Tabler::ListDetails),
+        (&quot;Analytics&quot;, Tabler::ChartBar),
+        (&quot;Projects&quot;, Tabler::Folder),
+        (&quot;Team&quot;, Tabler::Users),
+    ];
+
+    const DOCUMENTS: [(&amp;str, Icon); 3] = [
+        (&quot;Data Library&quot;, Tabler::Database),
+        (&quot;Reports&quot;, Tabler::Report),
+        (&quot;Word Assistant&quot;, Tabler::FileWord),
+    ];
+
+    const NAV_SECONDARY: [(&amp;str, Icon); 3] = [
+        (&quot;Settings&quot;, Tabler::Settings),
+        (&quot;Get Help&quot;, Tabler::Help),
+        (&quot;Search&quot;, Tabler::Search),
+    ];
+
+    const USER_NAME: &amp;str = &quot;shadcn&quot;;
+    const USER_EMAIL: &amp;str = &quot;m@example.com&quot;;
+
+    pub fn app_sidebar() -&gt; ui::SidebarElement {
+        ui::sidebar()
+            .variant(ui::SidebarVariant::Inset)
+            .collapsible(ui::SidebarCollapsible::Offcanvas)
+            .child(ui::sidebar_header().child(brand()))
+            .child(
+                ui::sidebar_content()
+                    .child(nav_main())
+                    .child(nav_documents())
+                    .child(nav_secondary()),
+            )
+            .child(ui::sidebar_footer().child(nav_user()))
+    }
+
+    fn brand() -&gt; ui::SidebarMenuElement {
+        ui::sidebar_menu().child(
+            ui::sidebar_menu_item().child(
+                ui::sidebar_menu_button(&quot;&quot;)
+                    .label(None)
+                    .app_class(cls(&quot;p-1.5&quot;))
+                    .child(ui::icon(Tabler::InnerShadowTop).app_class(cls(&quot;size-5&quot;)))
+                    .child(span(&quot;Acme Inc.&quot;, &quot;text-base font-semibold&quot;)),
+            ),
+        )
+    }
+
+    fn nav_buttons(items: &amp;[(&amp;&#x27;static str, Icon)]) -&gt; impl Iterator&lt;Item = ui::SidebarMenuItemElement&gt; {
+        items
+            .iter()
+            .map(|&amp;(title, icon)| ui::sidebar_menu_item().child(ui::sidebar_menu_button(title).icon(Some(icon))))
+    }
+
+    fn nav_main() -&gt; ui::SidebarGroupElement {
+        ui::sidebar_group().child(
+            ui::sidebar_group_content()
+                .app_class(cls(&quot;flex flex-col gap-2&quot;))
+                .child(
+                    ui::sidebar_menu().child(
+                        ui::sidebar_menu_item()
+                            .app_class(cls(&quot;flex flex-row items-center gap-2&quot;))
+                            .child(
+                                ui::sidebar_menu_button(&quot;Quick Create&quot;)
+                                    .icon(Some(Tabler::CirclePlusFilled))
+                                    .tooltip(Some(&quot;Quick Create&quot;.into()))
+                                    .app_class(cls(
+                                        &quot;min-w-8 shrink bg-primary text-primary-foreground duration-200 ease-linear \
+                                         hover:bg-primary/90 hover:text-primary-foreground active:bg-primary/90 \
+                                         active:text-primary-foreground&quot;,
+                                    )),
+                            )
+                            .child(
+                                ui::button(&quot;&quot;)
+                                    .label(None)
+                                    .accessibility_label(Some(&quot;Inbox&quot;.into()))
+                                    .outline()
+                                    .size_icon()
+                                    .icon(Some(Tabler::Mail))
+                                    .app_class(cls(&quot;size-8&quot;)),
+                            ),
+                    ),
+                )
+                .child(ui::sidebar_menu().children(nav_buttons(&amp;NAV_MAIN))),
+        )
+    }
+
+    fn nav_documents() -&gt; ui::SidebarGroupElement {
+        ui::sidebar_group().child(ui::sidebar_group_label(&quot;Documents&quot;)).child(
+            ui::sidebar_menu()
+                .children(DOCUMENTS.map(|(name, icon)| {
+                    ui::sidebar_menu_item()
+                        .child(ui::sidebar_menu_button(name).icon(Some(icon)))
+                        .child(document_actions())
+                }))
+                .child(
+                    ui::sidebar_menu_item().child(
+                        ui::sidebar_menu_button(&quot;More&quot;)
+                            .icon(Some(Tabler::Dots))
+                            .app_class(cls(&quot;text-sidebar-foreground/70&quot;)),
+                    ),
+                ),
+        )
+    }
+
+    fn document_actions() -&gt; ui::SidebarMenuActionElement {
+        let open = signal(false);
+        ui::sidebar_menu_action()
+            .show_on_hover(true)
+            .accessibility_label(Some(&quot;More&quot;.into()))
+            .app_class(move || {
+                cls(if open.get() {
+                    &quot;rounded-sm bg-accent opacity-100&quot;
+                } else {
+                    &quot;rounded-sm&quot;
+                })
+            })
+            .child(
+                ui::dropdown_menu()
+                    .side(Placement::Right)
+                    .align(Align::Start)
+                    .content_class(cls(&quot;w-24 rounded-lg&quot;))
+                    .on_open_change(move |now: &amp;bool| open.set(*now))
+                    .trigger(ui::icon(Tabler::Dots).app_class(cls(&quot;size-4 shrink-0&quot;)))
+                    .child(ui::dropdown_menu_item(&quot;Open&quot;).icon(Some(Tabler::Folder)))
+                    .child(ui::dropdown_menu_item(&quot;Share&quot;).icon(Some(Tabler::Share3)))
+                    .child(ui::dropdown_menu_separator())
+                    .child(ui::dropdown_menu_item(&quot;Delete&quot;).destructive().icon(Some(Tabler::Trash))),
+            )
+    }
+
+    fn nav_secondary() -&gt; ui::SidebarGroupElement {
+        ui::sidebar_group()
+            .app_class(cls(&quot;mt-auto&quot;))
+            .child(ui::sidebar_group_content().child(ui::sidebar_menu().children(nav_buttons(&amp;NAV_SECONDARY))))
+    }
+
+    fn avatar(class: &amp;&#x27;static str) -&gt; ui::AvatarElement {
+        ui::avatar(&quot;CN&quot;)
+            .alt(Some(USER_NAME.into()))
+            .app_class(cls(class))
+            .fallback_class(cls(&quot;rounded-lg&quot;))
+    }
+
+    fn name_and_email() -&gt; View {
+        div(&quot;grid flex-1 text-left text-sm leading-tight&quot;)
+            .child(span(USER_NAME, &quot;truncate font-medium&quot;))
+            .child(span(USER_EMAIL, &quot;truncate text-xs text-muted-foreground&quot;))
+    }
+
+    fn nav_user() -&gt; ui::SidebarMenuElement {
+        let open = signal(false);
+        let trigger = ui::sidebar_menu_button(&quot;&quot;)
+            .label(None)
+            .size(ui::SidebarMenuButtonSize::Lg)
+            .in_trigger(true)
+            .app_class(move || {
+                cls(if open.get() {
+                    &quot;bg-sidebar-accent text-sidebar-accent-foreground&quot;
+                } else {
+                    &quot;&quot;
+                })
+            })
+            .child(avatar(&quot;h-8 w-8 rounded-lg grayscale&quot;))
+            .child(name_and_email())
+            .child(ui::icon(Tabler::DotsVertical).app_class(cls(&quot;ml-auto size-4&quot;)));
+        ui::sidebar_menu().child(
+            ui::sidebar_menu_item().child(
+                ui::dropdown_menu()
+                    .side(Placement::Right)
+                    .align(Align::End)
+                    .side_offset(Points(4.0))
+                    .content_class(cls(&quot;w-[272px] min-w-56 rounded-lg&quot;))
+                    .on_open_change(move |now: &amp;bool| open.set(*now))
+                    .trigger(trigger)
+                    .child(
+                        ui::dropdown_menu_label(&quot;&quot;).app_class(cls(&quot;p-0 font-normal&quot;)).child(
+                            div(&quot;flex items-center gap-2 px-1 py-1.5 text-left text-sm&quot;)
+                                .child(avatar(&quot;h-8 w-8 rounded-lg&quot;))
+                                .child(name_and_email()),
+                        ),
+                    )
+                    .child(ui::dropdown_menu_separator())
+                    .child(ui::dropdown_menu_item(&quot;Account&quot;).icon(Some(Tabler::UserCircle)))
+                    .child(ui::dropdown_menu_item(&quot;Billing&quot;).icon(Some(Tabler::CreditCard)))
+                    .child(ui::dropdown_menu_item(&quot;Notifications&quot;).icon(Some(Tabler::Notification)))
+                    .child(ui::dropdown_menu_separator())
+                    .child(ui::dropdown_menu_item(&quot;Log out&quot;).icon(Some(Tabler::Logout))),
+            ),
+        )
+    }
+}
+
+mod row_order {
+    use nsh_core::prelude::*;
+
+    use super::sections::Section;
+
+    pub const ROW_HEIGHT: f32 = 53.0;
+
+    #[derive(Clone, Copy, Debug, PartialEq)]
+    struct Lift {
+        from: usize,
+        by: f32,
+    }
+
+    #[derive(Clone, Copy)]
+    pub struct RowOrder {
+        rows: Signal&lt;Vec&lt;Section&gt;&gt;,
+        lift: Signal&lt;Option&lt;Lift&gt;&gt;,
+    }
+
+    impl RowOrder {
+        pub fn new(rows: Signal&lt;Vec&lt;Section&gt;&gt;) -&gt; Self {
+            Self { rows, lift: signal(None) }
+        }
+
+        pub fn grip(self, page: Vec&lt;&amp;&#x27;static str&gt;, at: usize, handle: impl IntoElement) -&gt; View {
+            let drag = move |event: &amp;ResponderEvent| {
+                let by = event.gesture.delta.y.0;
+                self.lift.set(Some(Lift { from: at, by }));
+            };
+            let length = page.len();
+            view()
+                .claim_touches(TouchClaim::on_start().ask(|request: &amp;ClaimRequest| request.claim()))
+                .keep_touches(true)
+                .on_responder_grant(drag)
+                .on_responder_move(drag)
+                .on_responder_release(move |event: &amp;ResponderEvent| {
+                    let to = landing(at, event.gesture.delta.y.0, length);
+                    self.lift.set(None);
+                    if to != at {
+                        self.rows.update(|rows| move_row(rows, page[at], page[to]));
+                    }
+                })
+                .on_responder_terminate(move |_: &amp;ResponderEvent| self.lift.set(None))
+                .child(handle)
+        }
+
+        pub fn row(self, at: usize, length: usize, row: impl IntoElement) -&gt; View {
+            let lifted = move || self.lift.get().is_some_and(|lift| lift.from == at);
+            view()
+                .app_class(move || {
+                    Some(SharedString::from(match (self.lift.get().is_some(), lifted()) {
+                        (_, true) =&gt; &quot;relative z-10 bg-background opacity-80&quot;,
+                        (true, false) =&gt; &quot;relative z-0 transition-transform duration-200&quot;,
+                        (false, false) =&gt; &quot;relative z-0&quot;,
+                    }))
+                })
+                .translate_y(move || {
+                    DefiniteLength::from(px(self.lift.get().map_or(0.0, |lift| offset(lift, at, length))))
+                })
+                .child(row)
+        }
+    }
+
+    fn landing(from: usize, by: f32, length: usize) -&gt; usize {
+        let last = length.saturating_sub(1) as f32;
+        (from as f32 + by / ROW_HEIGHT).round().clamp(0.0, last) as usize
+    }
+
+    fn offset(lift: Lift, at: usize, length: usize) -&gt; f32 {
+        let to = landing(lift.from, lift.by, length);
+        if at == lift.from {
+            lift.by
+        } else if lift.from &lt; at &amp;&amp; at &lt;= to {
+            -ROW_HEIGHT
+        } else if to &lt;= at &amp;&amp; at &lt; lift.from {
+            ROW_HEIGHT
+        } else {
+            0.0
+        }
+    }
+
+    fn move_row(rows: &amp;mut Vec&lt;Section&gt;, id: &amp;str, onto: &amp;str) {
+        let position = |id: &amp;str| rows.iter().position(|row| row.id == id);
+        if let (Some(from), Some(to)) = (position(id), position(onto)) {
+            let row = rows.remove(from);
+            rows.insert(to, row);
+        }
+    }
+}
+
+mod section_cards {
+    use nsh_core::prelude::*;
+    use nsh_icon::Icon;
+    use nsh_icon_tabler::Tabler;
+    use nsh_shadcn as ui;
+
+    use super::{cls, div, span};
+
+    struct Metric {
+        name: &amp;&#x27;static str,
+        value: &amp;&#x27;static str,
+        change: &amp;&#x27;static str,
+        trend: Icon,
+        summary: &amp;&#x27;static str,
+        detail: &amp;&#x27;static str,
+    }
+
+    const METRICS: [Metric; 4] = [
+        Metric {
+            name: &quot;Total Revenue&quot;,
+            value: &quot;$1,250.00&quot;,
+            change: &quot;+12.5%&quot;,
+            trend: Tabler::TrendingUp,
+            summary: &quot;Trending up this month&quot;,
+            detail: &quot;Visitors for the last 6 months&quot;,
+        },
+        Metric {
+            name: &quot;New Customers&quot;,
+            value: &quot;1,234&quot;,
+            change: &quot;-20%&quot;,
+            trend: Tabler::TrendingDown,
+            summary: &quot;Down 20% this period&quot;,
+            detail: &quot;Acquisition needs attention&quot;,
+        },
+        Metric {
+            name: &quot;Active Accounts&quot;,
+            value: &quot;45,678&quot;,
+            change: &quot;+12.5%&quot;,
+            trend: Tabler::TrendingUp,
+            summary: &quot;Strong user retention&quot;,
+            detail: &quot;Engagement exceed targets&quot;,
+        },
+        Metric {
+            name: &quot;Growth Rate&quot;,
+            value: &quot;4.5%&quot;,
+            change: &quot;+4.5%&quot;,
+            trend: Tabler::TrendingUp,
+            summary: &quot;Steady performance increase&quot;,
+            detail: &quot;Meets growth projections&quot;,
+        },
+    ];
+
+    pub fn section_cards() -&gt; View {
+        div(&quot;grid grid-cols-1 gap-4 px-4 lg:px-6 @xl/main:grid-cols-2 @5xl/main:grid-cols-4&quot;)
+            .children(METRICS.iter().map(metric_card))
+    }
+
+    fn metric_card(metric: &amp;Metric) -&gt; ui::CardElement {
+        ui::card()
+            .app_class(cls(&quot;@container/card bg-gradient-to-t from-primary/5 to-primary/0 shadow-xs&quot;))
+            .child(
+                ui::card_header()
+                    .child(ui::card_description(metric.name))
+                    .child(ui::card_title(metric.value).app_class(cls(
+                        &quot;text-2xl leading-8 font-semibold tabular-nums @[250px]/card:text-3xl @[250px]/card:leading-9&quot;,
+                    )))
+                    .action(ui::card_action().child(ui::badge(metric.change).outline().icon(Some(metric.trend)))),
+            )
+            .child(
+                ui::card_footer()
+                    .app_class(cls(&quot;flex-col items-start gap-1.5 text-sm&quot;))
+                    .child(
+                        div(&quot;flex gap-2 font-medium&quot;)
+                            .child(text(metric.summary))
+                            .child(ui::icon(metric.trend).app_class(cls(&quot;size-4&quot;))),
+                    )
+                    .child(span(metric.detail, &quot;text-muted-foreground&quot;)),
+            )
+    }
+}
+
+mod section_drawer {
+    use nsh_base::plot::AreaY0;
+    use nsh_core::element::{RowAccessor, Rows};
+    use nsh_core::prelude::*;
+    use nsh_icon_tabler::Tabler;
+    use nsh_shadcn as ui;
+
+    use super::{cls, div, span};
+    use super::sections::Section;
+
+    const MONTHS: [&amp;str; 6] = [&quot;January&quot;, &quot;February&quot;, &quot;March&quot;, &quot;April&quot;, &quot;May&quot;, &quot;June&quot;];
+    const DESKTOP: [f64; 6] = [186.0, 305.0, 237.0, 73.0, 209.0, 214.0];
+    const MOBILE: [f64; 6] = [80.0, 200.0, 120.0, 190.0, 130.0, 140.0];
+
+    const KINDS: [&amp;str; 8] = [
+        &quot;Table of Contents&quot;,
+        &quot;Executive Summary&quot;,
+        &quot;Technical Approach&quot;,
+        &quot;Design&quot;,
+        &quot;Capabilities&quot;,
+        &quot;Focus Documents&quot;,
+        &quot;Narrative&quot;,
+        &quot;Cover Page&quot;,
+    ];
+    const STATUSES: [&amp;str; 3] = [&quot;Done&quot;, &quot;In Progress&quot;, &quot;Not Started&quot;];
+    const REVIEWERS: [&amp;str; 3] = [&quot;Eddie Lake&quot;, &quot;Jamik Tashpulatov&quot;, &quot;Emily Whalen&quot;];
+
+    pub fn section_link(section: Section) -&gt; ui::DrawerElement {
+        ui::drawer()
+            .trigger(
+                ui::button(section.header)
+                    .link()
+                    .app_class(cls(&quot;w-fit px-0 text-left text-foreground&quot;)),
+            )
+            .child(
+                ui::drawer_content()
+                    .right()
+                    .class(cls(&quot;whitespace-normal&quot;))
+                    .child(
+                        ui::drawer_header()
+                            .app_class(cls(&quot;gap-1&quot;))
+                            .child(ui::drawer_title(section.header))
+                            .child(ui::drawer_description(&quot;Showing total visitors for the last 6 months&quot;)),
+                    )
+                    .child(
+                        scroll().app_class(cls(&quot;min-h-0 shrink&quot;)).child(
+                            div(&quot;flex flex-col gap-4 px-4 text-sm&quot;)
+                                .child(chart())
+                                .child(ui::separator())
+                                .child(trend())
+                                .child(ui::separator())
+                                .child(form(section)),
+                        ),
+                    )
+                    .child(
+                        ui::drawer_footer()
+                            .child(ui::button(&quot;Submit&quot;))
+                            .child(ui::drawer_close(ui::button(&quot;Done&quot;).outline().app_class(cls(&quot;w-full&quot;)))),
+                    ),
+            )
+    }
+
+    fn trend() -&gt; View {
+        div(&quot;grid gap-2&quot;)
+            .child(
+                div(&quot;flex gap-2 leading-none font-medium&quot;)
+                    .child(text(&quot;Trending up by 5.2% this month&quot;))
+                    .child(ui::icon(Tabler::TrendingUp).app_class(cls(&quot;size-4&quot;))),
+            )
+            .child(span(
+                &quot;Showing total visitors for the last 6 months. This is just some random text to test the layout. \
+                 It spans multiple lines and should wrap around.&quot;,
+                &quot;text-muted-foreground&quot;,
+            ))
+    }
+
+    fn chart() -&gt; ui::ChartContainerElement {
+        let total = MOBILE.iter().zip(DESKTOP).map(|(mobile, desktop)| mobile + desktop).collect();
+        ui::chart_container(vec![
+            ui::ChartConfigItem::new(&quot;mobile&quot;, &quot;Mobile&quot;, &quot;primary&quot;),
+            ui::ChartConfigItem::new(&quot;desktop&quot;, &quot;Desktop&quot;, &quot;primary&quot;),
+        ])
+        .data(Rows::from_columns(
+            MONTHS.len(),
+            [
+                (&quot;mobile&quot;.into(), MOBILE.to_vec()),
+                (&quot;desktop&quot;.into(), DESKTOP.to_vec()),
+                (&quot;total&quot;.into(), total),
+            ],
+        ))
+        .labels(MONTHS.map(SharedString::from).to_vec())
+        .y_scale(Some(ui::chart_linear_scale(0.0, 600.0)))
+        .grid(vec![0.0, 150.0, 300.0, 450.0, 600.0])
+        .cursor(false)
+        .accessibility_label(Some(&quot;Visitors by month&quot;.into()))
+        .child(ui::chart_area(&quot;mobile&quot;, &quot;primary&quot;).app_class(cls(&quot;fill-primary/60 stroke-primary&quot;)))
+        .child(ui::chart_area(&quot;total&quot;, &quot;primary&quot;).y0(Some(AreaY0::Row(RowAccessor::key(&quot;mobile&quot;)))))
+    }
+
+    fn labeled(label: &amp;&#x27;static str, control: impl IntoElement) -&gt; View {
+        div(&quot;flex flex-col gap-3&quot;).child(ui::label(label)).child(control)
+    }
+
+    fn input(name: &amp;&#x27;static str, value: &amp;&#x27;static str) -&gt; ui::InputElement {
+        ui::input()
+            .default_value(Some(value.into()))
+            .accessibility_label(Some(name.into()))
+    }
+
+    fn select(name: &amp;&#x27;static str, placeholder: &amp;&#x27;static str, value: &amp;str, options: &amp;[&amp;&#x27;static str]) -&gt; ui::SelectElement {
+        let known = options.iter().find(|option| **option == value);
+        ui::select(options.iter().map(|option| ui::SelectItem::new(*option, *option)).collect())
+            .placeholder(Some(placeholder.into()))
+            .default_value(known.map(|option| SharedString::from(*option)))
+            .accessibility_label(Some(name.into()))
+            .app_class(cls(&quot;w-full&quot;))
+    }
+
+    fn form(section: Section) -&gt; View {
+        div(&quot;flex flex-col gap-4&quot;)
+            .child(labeled(&quot;Header&quot;, input(&quot;Header&quot;, section.header)))
+            .child(
+                div(&quot;grid grid-cols-2 gap-4&quot;)
+                    .child(labeled(&quot;Type&quot;, select(&quot;Type&quot;, &quot;Select a type&quot;, section.kind, &amp;KINDS)))
+                    .child(labeled(
+                        &quot;Status&quot;,
+                        select(&quot;Status&quot;, &quot;Select a status&quot;, section.status, &amp;STATUSES),
+                    )),
+            )
+            .child(
+                div(&quot;grid grid-cols-2 gap-4&quot;)
+                    .child(labeled(&quot;Target&quot;, input(&quot;Target&quot;, section.target)))
+                    .child(labeled(&quot;Limit&quot;, input(&quot;Limit&quot;, section.limit))),
+            )
+            .child(labeled(
+                &quot;Reviewer&quot;,
+                select(&quot;Reviewer&quot;, &quot;Select a reviewer&quot;, section.reviewer, &amp;REVIEWERS),
+            ))
+    }
+}
+
+mod sections {
+    use nsh_shadcn as ui;
+
+    #[derive(Clone, Copy, Debug, PartialEq)]
+    pub struct Section {
+        pub id: &amp;&#x27;static str,
+        pub header: &amp;&#x27;static str,
+        pub kind: &amp;&#x27;static str,
+        pub status: &amp;&#x27;static str,
+        pub target: &amp;&#x27;static str,
+        pub limit: &amp;&#x27;static str,
+        pub reviewer: &amp;&#x27;static str,
+    }
+
+    pub const ASSIGN_REVIEWER: &amp;str = &quot;Assign reviewer&quot;;
+
+    impl Section {
+        pub fn reviewer(&amp;self) -&gt; Option&lt;&amp;&#x27;static str&gt; {
+            (self.reviewer != ASSIGN_REVIEWER).then_some(self.reviewer)
+        }
+    }
+
+    impl ui::DataTableRow for Section {
+        fn id(&amp;self) -&gt; &amp;str {
+            self.id
+        }
+
+        fn value(&amp;self, column: &amp;str) -&gt; ui::DataTableValue&lt;&#x27;_&gt; {
+            ui::DataTableValue::Text(match column {
+                &quot;header&quot; =&gt; self.header,
+                &quot;type&quot; =&gt; self.kind,
+                &quot;status&quot; =&gt; self.status,
+                &quot;target&quot; =&gt; self.target,
+                &quot;limit&quot; =&gt; self.limit,
+                &quot;reviewer&quot; =&gt; self.reviewer,
+                _ =&gt; return ui::DataTableValue::None,
+            })
+        }
+    }
+
+    type Row = [&amp;&#x27;static str; 7];
+
+    pub fn all() -&gt; Vec&lt;Section&gt; {
+        ROWS.iter()
+            .map(|&amp;[id, header, kind, status, target, limit, reviewer]| Section {
+                id,
+                header,
+                kind,
+                status,
+                target,
+                limit,
+                reviewer,
+            })
+            .collect()
+    }
+
+    const ROWS: [Row; 68] = [
+        [&quot;1&quot;, &quot;Cover page&quot;, &quot;Cover page&quot;, &quot;In Process&quot;, &quot;18&quot;, &quot;5&quot;, &quot;Eddie Lake&quot;],
+        [&quot;2&quot;, &quot;Table of contents&quot;, &quot;Table of contents&quot;, &quot;Done&quot;, &quot;29&quot;, &quot;24&quot;, &quot;Eddie Lake&quot;],
+        [&quot;3&quot;, &quot;Executive summary&quot;, &quot;Narrative&quot;, &quot;Done&quot;, &quot;10&quot;, &quot;13&quot;, &quot;Eddie Lake&quot;],
+        [&quot;4&quot;, &quot;Technical approach&quot;, &quot;Narrative&quot;, &quot;Done&quot;, &quot;27&quot;, &quot;23&quot;, &quot;Jamik Tashpulatov&quot;],
+        [&quot;5&quot;, &quot;Design&quot;, &quot;Narrative&quot;, &quot;In Process&quot;, &quot;2&quot;, &quot;16&quot;, &quot;Jamik Tashpulatov&quot;],
+        [&quot;6&quot;, &quot;Capabilities&quot;, &quot;Narrative&quot;, &quot;In Process&quot;, &quot;20&quot;, &quot;8&quot;, &quot;Jamik Tashpulatov&quot;],
+        [&quot;7&quot;, &quot;Integration with existing systems&quot;, &quot;Narrative&quot;, &quot;In Process&quot;, &quot;19&quot;, &quot;21&quot;, &quot;Jamik Tashpulatov&quot;],
+        [&quot;8&quot;, &quot;Innovation and Advantages&quot;, &quot;Narrative&quot;, &quot;Done&quot;, &quot;25&quot;, &quot;26&quot;, &quot;Assign reviewer&quot;],
+        [&quot;9&quot;, &quot;Overview of EMR&#x27;s Innovative Solutions&quot;, &quot;Technical content&quot;, &quot;Done&quot;, &quot;7&quot;, &quot;23&quot;, &quot;Assign reviewer&quot;],
+        [&quot;10&quot;, &quot;Advanced Algorithms and Machine Learning&quot;, &quot;Narrative&quot;, &quot;Done&quot;, &quot;30&quot;, &quot;28&quot;, &quot;Assign reviewer&quot;],
+        [&quot;11&quot;, &quot;Adaptive Communication Protocols&quot;, &quot;Narrative&quot;, &quot;Done&quot;, &quot;9&quot;, &quot;31&quot;, &quot;Assign reviewer&quot;],
+        [&quot;12&quot;, &quot;Advantages Over Current Technologies&quot;, &quot;Narrative&quot;, &quot;Done&quot;, &quot;12&quot;, &quot;0&quot;, &quot;Assign reviewer&quot;],
+        [&quot;13&quot;, &quot;Past Performance&quot;, &quot;Narrative&quot;, &quot;Done&quot;, &quot;22&quot;, &quot;33&quot;, &quot;Assign reviewer&quot;],
+        [&quot;14&quot;, &quot;Customer Feedback and Satisfaction Levels&quot;, &quot;Narrative&quot;, &quot;Done&quot;, &quot;15&quot;, &quot;34&quot;, &quot;Assign reviewer&quot;],
+        [&quot;15&quot;, &quot;Implementation Challenges and Solutions&quot;, &quot;Narrative&quot;, &quot;Done&quot;, &quot;3&quot;, &quot;35&quot;, &quot;Assign reviewer&quot;],
+        [&quot;16&quot;, &quot;Security Measures and Data Protection Policies&quot;, &quot;Narrative&quot;, &quot;In Process&quot;, &quot;6&quot;, &quot;36&quot;, &quot;Assign reviewer&quot;],
+        [&quot;17&quot;, &quot;Scalability and Future Proofing&quot;, &quot;Narrative&quot;, &quot;Done&quot;, &quot;4&quot;, &quot;37&quot;, &quot;Assign reviewer&quot;],
+        [&quot;18&quot;, &quot;Cost-Benefit Analysis&quot;, &quot;Plain language&quot;, &quot;Done&quot;, &quot;14&quot;, &quot;38&quot;, &quot;Assign reviewer&quot;],
+        [&quot;19&quot;, &quot;User Training and Onboarding Experience&quot;, &quot;Narrative&quot;, &quot;Done&quot;, &quot;17&quot;, &quot;39&quot;, &quot;Assign reviewer&quot;],
+        [&quot;20&quot;, &quot;Future Development Roadmap&quot;, &quot;Narrative&quot;, &quot;Done&quot;, &quot;11&quot;, &quot;40&quot;, &quot;Assign reviewer&quot;],
+        [&quot;21&quot;, &quot;System Architecture Overview&quot;, &quot;Technical content&quot;, &quot;In Process&quot;, &quot;24&quot;, &quot;18&quot;, &quot;Maya Johnson&quot;],
+        [&quot;22&quot;, &quot;Risk Management Plan&quot;, &quot;Narrative&quot;, &quot;Done&quot;, &quot;15&quot;, &quot;22&quot;, &quot;Carlos Rodriguez&quot;],
+        [&quot;23&quot;, &quot;Compliance Documentation&quot;, &quot;Legal&quot;, &quot;In Process&quot;, &quot;31&quot;, &quot;27&quot;, &quot;Sarah Chen&quot;],
+        [&quot;24&quot;, &quot;API Documentation&quot;, &quot;Technical content&quot;, &quot;Done&quot;, &quot;8&quot;, &quot;12&quot;, &quot;Raj Patel&quot;],
+        [&quot;25&quot;, &quot;User Interface Mockups&quot;, &quot;Visual&quot;, &quot;In Process&quot;, &quot;19&quot;, &quot;25&quot;, &quot;Leila Ahmadi&quot;],
+        [&quot;26&quot;, &quot;Database Schema&quot;, &quot;Technical content&quot;, &quot;Done&quot;, &quot;22&quot;, &quot;20&quot;, &quot;Thomas Wilson&quot;],
+        [&quot;27&quot;, &quot;Testing Methodology&quot;, &quot;Technical content&quot;, &quot;In Process&quot;, &quot;17&quot;, &quot;14&quot;, &quot;Assign reviewer&quot;],
+        [&quot;28&quot;, &quot;Deployment Strategy&quot;, &quot;Narrative&quot;, &quot;Done&quot;, &quot;26&quot;, &quot;30&quot;, &quot;Eddie Lake&quot;],
+        [&quot;29&quot;, &quot;Budget Breakdown&quot;, &quot;Financial&quot;, &quot;In Process&quot;, &quot;13&quot;, &quot;16&quot;, &quot;Jamik Tashpulatov&quot;],
+        [&quot;30&quot;, &quot;Market Analysis&quot;, &quot;Research&quot;, &quot;Done&quot;, &quot;29&quot;, &quot;32&quot;, &quot;Sophia Martinez&quot;],
+        [&quot;31&quot;, &quot;Competitor Comparison&quot;, &quot;Research&quot;, &quot;In Process&quot;, &quot;21&quot;, &quot;19&quot;, &quot;Assign reviewer&quot;],
+        [&quot;32&quot;, &quot;Maintenance Plan&quot;, &quot;Technical content&quot;, &quot;Done&quot;, &quot;16&quot;, &quot;23&quot;, &quot;Alex Thompson&quot;],
+        [&quot;33&quot;, &quot;User Personas&quot;, &quot;Research&quot;, &quot;In Process&quot;, &quot;27&quot;, &quot;24&quot;, &quot;Nina Patel&quot;],
+        [&quot;34&quot;, &quot;Accessibility Compliance&quot;, &quot;Legal&quot;, &quot;Done&quot;, &quot;18&quot;, &quot;21&quot;, &quot;Assign reviewer&quot;],
+        [&quot;35&quot;, &quot;Performance Metrics&quot;, &quot;Technical content&quot;, &quot;In Process&quot;, &quot;23&quot;, &quot;26&quot;, &quot;David Kim&quot;],
+        [&quot;36&quot;, &quot;Disaster Recovery Plan&quot;, &quot;Technical content&quot;, &quot;Done&quot;, &quot;14&quot;, &quot;17&quot;, &quot;Jamik Tashpulatov&quot;],
+        [&quot;37&quot;, &quot;Third-party Integrations&quot;, &quot;Technical content&quot;, &quot;In Process&quot;, &quot;25&quot;, &quot;28&quot;, &quot;Eddie Lake&quot;],
+        [&quot;38&quot;, &quot;User Feedback Summary&quot;, &quot;Research&quot;, &quot;Done&quot;, &quot;20&quot;, &quot;15&quot;, &quot;Assign reviewer&quot;],
+        [&quot;39&quot;, &quot;Localization Strategy&quot;, &quot;Narrative&quot;, &quot;In Process&quot;, &quot;12&quot;, &quot;19&quot;, &quot;Maria Garcia&quot;],
+        [&quot;40&quot;, &quot;Mobile Compatibility&quot;, &quot;Technical content&quot;, &quot;Done&quot;, &quot;28&quot;, &quot;31&quot;, &quot;James Wilson&quot;],
+        [&quot;41&quot;, &quot;Data Migration Plan&quot;, &quot;Technical content&quot;, &quot;In Process&quot;, &quot;19&quot;, &quot;22&quot;, &quot;Assign reviewer&quot;],
+        [&quot;42&quot;, &quot;Quality Assurance Protocols&quot;, &quot;Technical content&quot;, &quot;Done&quot;, &quot;30&quot;, &quot;33&quot;, &quot;Priya Singh&quot;],
+        [&quot;43&quot;, &quot;Stakeholder Analysis&quot;, &quot;Research&quot;, &quot;In Process&quot;, &quot;11&quot;, &quot;14&quot;, &quot;Eddie Lake&quot;],
+        [&quot;44&quot;, &quot;Environmental Impact Assessment&quot;, &quot;Research&quot;, &quot;Done&quot;, &quot;24&quot;, &quot;27&quot;, &quot;Assign reviewer&quot;],
+        [&quot;45&quot;, &quot;Intellectual Property Rights&quot;, &quot;Legal&quot;, &quot;In Process&quot;, &quot;17&quot;, &quot;20&quot;, &quot;Sarah Johnson&quot;],
+        [&quot;46&quot;, &quot;Customer Support Framework&quot;, &quot;Narrative&quot;, &quot;Done&quot;, &quot;22&quot;, &quot;25&quot;, &quot;Jamik Tashpulatov&quot;],
+        [&quot;47&quot;, &quot;Version Control Strategy&quot;, &quot;Technical content&quot;, &quot;In Process&quot;, &quot;15&quot;, &quot;18&quot;, &quot;Assign reviewer&quot;],
+        [&quot;48&quot;, &quot;Continuous Integration Pipeline&quot;, &quot;Technical content&quot;, &quot;Done&quot;, &quot;26&quot;, &quot;29&quot;, &quot;Michael Chen&quot;],
+        [&quot;49&quot;, &quot;Regulatory Compliance&quot;, &quot;Legal&quot;, &quot;In Process&quot;, &quot;13&quot;, &quot;16&quot;, &quot;Assign reviewer&quot;],
+        [&quot;50&quot;, &quot;User Authentication System&quot;, &quot;Technical content&quot;, &quot;Done&quot;, &quot;28&quot;, &quot;31&quot;, &quot;Eddie Lake&quot;],
+        [&quot;51&quot;, &quot;Data Analytics Framework&quot;, &quot;Technical content&quot;, &quot;In Process&quot;, &quot;21&quot;, &quot;24&quot;, &quot;Jamik Tashpulatov&quot;],
+        [&quot;52&quot;, &quot;Cloud Infrastructure&quot;, &quot;Technical content&quot;, &quot;Done&quot;, &quot;16&quot;, &quot;19&quot;, &quot;Assign reviewer&quot;],
+        [&quot;53&quot;, &quot;Network Security Measures&quot;, &quot;Technical content&quot;, &quot;In Process&quot;, &quot;29&quot;, &quot;32&quot;, &quot;Lisa Wong&quot;],
+        [&quot;54&quot;, &quot;Project Timeline&quot;, &quot;Planning&quot;, &quot;Done&quot;, &quot;14&quot;, &quot;17&quot;, &quot;Eddie Lake&quot;],
+        [&quot;55&quot;, &quot;Resource Allocation&quot;, &quot;Planning&quot;, &quot;In Process&quot;, &quot;27&quot;, &quot;30&quot;, &quot;Assign reviewer&quot;],
+        [&quot;56&quot;, &quot;Team Structure and Roles&quot;, &quot;Planning&quot;, &quot;Done&quot;, &quot;20&quot;, &quot;23&quot;, &quot;Jamik Tashpulatov&quot;],
+        [&quot;57&quot;, &quot;Communication Protocols&quot;, &quot;Planning&quot;, &quot;In Process&quot;, &quot;15&quot;, &quot;18&quot;, &quot;Assign reviewer&quot;],
+        [&quot;58&quot;, &quot;Success Metrics&quot;, &quot;Planning&quot;, &quot;Done&quot;, &quot;30&quot;, &quot;33&quot;, &quot;Eddie Lake&quot;],
+        [&quot;59&quot;, &quot;Internationalization Support&quot;, &quot;Technical content&quot;, &quot;In Process&quot;, &quot;23&quot;, &quot;26&quot;, &quot;Jamik Tashpulatov&quot;],
+        [&quot;60&quot;, &quot;Backup and Recovery Procedures&quot;, &quot;Technical content&quot;, &quot;Done&quot;, &quot;18&quot;, &quot;21&quot;, &quot;Assign reviewer&quot;],
+        [&quot;61&quot;, &quot;Monitoring and Alerting System&quot;, &quot;Technical content&quot;, &quot;In Process&quot;, &quot;25&quot;, &quot;28&quot;, &quot;Daniel Park&quot;],
+        [&quot;62&quot;, &quot;Code Review Guidelines&quot;, &quot;Technical content&quot;, &quot;Done&quot;, &quot;12&quot;, &quot;15&quot;, &quot;Eddie Lake&quot;],
+        [&quot;63&quot;, &quot;Documentation Standards&quot;, &quot;Technical content&quot;, &quot;In Process&quot;, &quot;27&quot;, &quot;30&quot;, &quot;Jamik Tashpulatov&quot;],
+        [&quot;64&quot;, &quot;Release Management Process&quot;, &quot;Planning&quot;, &quot;Done&quot;, &quot;22&quot;, &quot;25&quot;, &quot;Assign reviewer&quot;],
+        [&quot;65&quot;, &quot;Feature Prioritization Matrix&quot;, &quot;Planning&quot;, &quot;In Process&quot;, &quot;19&quot;, &quot;22&quot;, &quot;Emma Davis&quot;],
+        [&quot;66&quot;, &quot;Technical Debt Assessment&quot;, &quot;Technical content&quot;, &quot;Done&quot;, &quot;24&quot;, &quot;27&quot;, &quot;Eddie Lake&quot;],
+        [&quot;67&quot;, &quot;Capacity Planning&quot;, &quot;Planning&quot;, &quot;In Process&quot;, &quot;21&quot;, &quot;24&quot;, &quot;Jamik Tashpulatov&quot;],
+        [&quot;68&quot;, &quot;Service Level Agreements&quot;, &quot;Legal&quot;, &quot;Done&quot;, &quot;26&quot;, &quot;29&quot;, &quot;Assign reviewer&quot;],
+    ];
+}
+
+mod sections_table {
+    use std::time::Duration;
+
+    use nsh_core::prelude::*;
+    use nsh_icon::Icon;
+    use nsh_icon_tabler::Tabler;
+    use nsh_shadcn as ui;
+
+    use super::{cls, div, span};
+    use super::row_order::RowOrder;
+    use super::section_drawer::section_link;
+    use super::sections::{self, Section};
+
+    const VIEWS: [(&amp;str, &amp;str, &amp;str); 4] = [
+        (&quot;outline&quot;, &quot;Outline&quot;, &quot;&quot;),
+        (&quot;past-performance&quot;, &quot;Past Performance&quot;, &quot;3&quot;),
+        (&quot;key-personnel&quot;, &quot;Key Personnel&quot;, &quot;2&quot;),
+        (&quot;focus-documents&quot;, &quot;Focus Documents&quot;, &quot;&quot;),
+    ];
+
+    const HIDEABLE: [&amp;str; 5] = [&quot;type&quot;, &quot;status&quot;, &quot;target&quot;, &quot;limit&quot;, &quot;reviewer&quot;];
+    const PAGE_SIZES: [usize; 5] = [10, 20, 30, 40, 50];
+    const ASSIGNABLE: [&amp;str; 2] = [&quot;Eddie Lake&quot;, &quot;Jamik Tashpulatov&quot;];
+
+    const AMOUNT_INPUT: &amp;str = &quot;h-8 w-16 border-transparent bg-transparent text-right shadow-none \
+        hover:bg-input/30 focus-visible:border focus-visible:bg-background dark:bg-transparent \
+        dark:hover:bg-input/30 dark:focus-visible:bg-input/30&quot;;
+
+    #[derive(Clone, Copy)]
+    struct Table {
+        rows: Signal&lt;Vec&lt;Section&gt;&gt;,
+        state: Signal&lt;ui::DataTableState&gt;,
+    }
+
+    impl Table {
+        fn read&lt;R&gt;(self, read: impl FnOnce(&amp;ui::DataTableState, &amp;[Section]) -&gt; R) -&gt; R {
+            self.rows.with(|rows| self.state.with(|state| read(state, rows)))
+        }
+
+        fn change(self, change: impl FnOnce(&amp;mut ui::DataTableState, &amp;[Section])) {
+            self.rows.with(|rows| self.state.update(|state| change(state, rows)));
+        }
+    }
+
+    pub fn sections_table() -&gt; ui::TabsElement {
+        let table = Table {
+            rows: signal(sections::all()),
+            state: signal(ui::DataTableState::new()),
+        };
+        let shown = signal(SharedString::from(VIEWS[0].0));
+        ui::tabs(VIEWS[0].0)
+            .value(move || Some(shown.get()))
+            .on_value_change(move |now: &amp;SharedString| shown.set(now.clone()))
+            .app_class(cls(&quot;w-full flex-col justify-start gap-6&quot;))
+            .child(
+                div(&quot;flex items-center justify-between px-4 lg:px-6&quot;)
+                    .child(view_select(shown))
+                    .child(view_tabs())
+                    .child(
+                        div(&quot;flex items-center gap-2&quot;)
+                            .child(column_menu(table))
+                            .child(add_section()),
+                    ),
+            )
+            .child(
+                ui::tabs_content(VIEWS[0].0)
+                    .app_class(cls(&quot;relative flex-col gap-4 px-4 lg:px-6&quot;))
+                    .child(
+                        div(&quot;overflow-hidden rounded-lg border border-border&quot;).child(
+                            scroll().horizontal().test_id(&quot;sections&quot;).child(
+                                ui::table()
+                                    .app_class(cls(&quot;w-full min-w-[1000px]&quot;))
+                                    .child(header(table))
+                                    .child(body(table)),
+                            ),
+                        ),
+                    )
+                    .child(footer(table)),
+            )
+            .children(VIEWS[1..].iter().map(|(value, _, _)| {
+                ui::tabs_content(*value)
+                    .app_class(cls(&quot;flex-col px-4 lg:px-6&quot;))
+                    .child(div(&quot;aspect-video w-full flex-1 rounded-lg border border-dashed border-border&quot;))
+            }))
+    }
+
+    fn view_select(shown: Signal&lt;SharedString&gt;) -&gt; ui::SelectElement {
+        ui::select(VIEWS.map(|(value, label, _)| ui::SelectItem::new(value, label)).to_vec())
+            .size(ui::SelectSize::Sm)
+            .placeholder(Some(&quot;Select a view&quot;.into()))
+            .value(move || ui::SelectValue::Controlled(Some(shown.get())))
+            .on_value_change(move |now: &amp;Option&lt;SharedString&gt;| shown.set(now.clone().unwrap_or_default()))
+            .accessibility_label(Some(&quot;View&quot;.into()))
+            .app_class(cls(&quot;flex w-fit @4xl/main:hidden&quot;))
+    }
+
+    fn view_tabs() -&gt; ui::TabsListElement {
+        ui::tabs_list()
+            .app_class(cls(&quot;hidden @4xl/main:flex&quot;))
+            .children(VIEWS.map(|(value, label, count)| {
+                let tab = ui::tabs_trigger(value, label);
+                if count.is_empty() {
+                    return tab;
+                }
+                tab.child(
+                    ui::badge(count)
+                        .secondary()
+                        .app_class(cls(&quot;size-5 rounded-full bg-muted-foreground/30 px-1&quot;)),
+                )
+            }))
+    }
+
+    fn column_menu(table: Table) -&gt; ui::DropdownMenuElement {
+        ui::dropdown_menu()
+            .align_end()
+            .content_class(cls(&quot;w-56&quot;))
+            .trigger(
+                ui::dropdown_menu_trigger(&quot;&quot;)
+                    .label(None)
+                    .outline()
+                    .size(ui::ButtonSize::Sm)
+                    .icon(Some(Tabler::LayoutColumns))
+                    .child(span(&quot;Customize Columns&quot;, &quot;hidden lg:flex&quot;))
+                    .child(span(&quot;Columns&quot;, &quot;lg:hidden&quot;))
+                    .child(ui::icon(Tabler::ChevronDown).app_class(cls(&quot;size-4&quot;))),
+            )
+            .children(HIDEABLE.map(|column| {
+                ui::dropdown_menu_checkbox_item(column)
+                    .app_class(cls(&quot;capitalize&quot;))
+                    .checked(move || table.state.with(|state| state.is_visible(column)))
+                    .on_checked_change(move |on: &amp;bool| {
+                        table.state.update(|state| state.toggle_visibility(column, *on));
+                    })
+            }))
+    }
+
+    fn add_section() -&gt; ui::ButtonElement {
+        ui::button(&quot;&quot;)
+            .label(None)
+            .accessibility_label(Some(&quot;Add Section&quot;.into()))
+            .outline()
+            .sm()
+            .icon(Some(Tabler::Plus))
+            .child(span(&quot;Add Section&quot;, &quot;hidden lg:flex&quot;))
+    }
+
+    fn column_width(column: &amp;str) -&gt; &amp;&#x27;static str {
+        match column {
+            &quot;drag&quot; =&gt; &quot;w-11 shrink-0&quot;,
+            &quot;select&quot; =&gt; &quot;w-6 shrink-0&quot;,
+            &quot;type&quot; =&gt; &quot;w-36 shrink-0&quot;,
+            &quot;status&quot; =&gt; &quot;w-[106px] shrink-0&quot;,
+            &quot;target&quot; | &quot;limit&quot; =&gt; &quot;w-20 shrink-0&quot;,
+            &quot;reviewer&quot; =&gt; &quot;w-42 shrink-0&quot;,
+            &quot;actions&quot; =&gt; &quot;w-12 shrink-0&quot;,
+            _ =&gt; &quot;min-w-[306px] flex-1&quot;,
+        }
+    }
+
+    fn header_cell(column: &amp;&#x27;static str, label: &amp;&#x27;static str) -&gt; ui::TableHeadElement {
+        ui::table_head(label).app_class(cls(column_width(column)))
+    }
+
+    fn cell(column: &amp;&#x27;static str, content: impl IntoElement) -&gt; ui::TableCellElement {
+        ui::table_cell(&quot;&quot;).text(None).app_class(cls(column_width(column))).child(content)
+    }
+
+    fn header(table: Table) -&gt; ui::TableHeaderElement {
+        let columns = computed(move || HIDEABLE.map(|column| table.state.with(|state| state.is_visible(column))));
+        ui::table_header().app_class(cls(&quot;bg-muted&quot;)).child(dynamic(move || {
+            let mut row = ui::table_row()
+                .child(header_cell(&quot;drag&quot;, &quot;&quot;))
+                .child(
+                    header_cell(&quot;select&quot;, &quot;&quot;).app_class(cls(&quot;w-6 shrink-0 pr-0&quot;)).child(
+                        div(&quot;flex items-center justify-center&quot;).child(
+                            ui::checkbox()
+                                .accessibility_label(Some(&quot;Select all&quot;.into()))
+                                .checked(move || Some(table.read(|state, rows| state.all_page_rows_selected(rows))))
+                                .on_checked_change(move |on: &amp;bool| {
+                                    table.change(|state, rows| state.toggle_all_page_rows_selected(rows, *on));
+                                }),
+                        ),
+                    ),
+                )
+                .child(header_cell(&quot;header&quot;, &quot;Header&quot;));
+            for (column, visible) in HIDEABLE.into_iter().zip(columns.get()) {
+                if visible {
+                    row = row.child(match column {
+                        &quot;type&quot; =&gt; header_cell(column, &quot;Section Type&quot;),
+                        &quot;status&quot; =&gt; header_cell(column, &quot;Status&quot;),
+                        &quot;target&quot; =&gt; header_cell(column, &quot;Target&quot;).app_class(cls(&quot;w-20 shrink-0 text-right&quot;)),
+                        &quot;limit&quot; =&gt; header_cell(column, &quot;Limit&quot;).app_class(cls(&quot;w-20 shrink-0 text-right&quot;)),
+                        _ =&gt; header_cell(column, &quot;Reviewer&quot;),
+                    });
+                }
+            }
+            row.child(header_cell(&quot;actions&quot;, &quot;&quot;)).into_element()
+        }))
+    }
+
+    fn body(table: Table) -&gt; ui::TableBodyElement {
+        let order = RowOrder::new(table.rows);
+        let shape = computed(move || {
+            table.read(|state, rows| {
+                let page: Vec&lt;Section&gt; = state.page_rows(rows).into_iter().copied().collect();
+                (page, HIDEABLE.map(|column| state.is_visible(column)))
+            })
+        });
+        ui::table_body().child(dynamic(move || {
+            let (page, visible) = shape.get();
+            let ids: Vec&lt;&amp;&#x27;static str&gt; = page.iter().map(|section| section.id).collect();
+            view()
+                .children(page.iter().enumerate().map(|(at, section)| {
+                    let grip = order.grip(ids.clone(), at, drag_handle());
+                    order.row(at, ids.len(), section_row(table, *section, visible, grip))
+                }))
+                .into_element()
+        }))
+    }
+
+    fn drag_handle() -&gt; ui::ButtonElement {
+        ui::button(&quot;&quot;)
+            .label(None)
+            .accessibility_label(Some(&quot;Drag to reorder&quot;.into()))
+            .ghost()
+            .size_icon()
+            .app_class(cls(&quot;size-7 text-muted-foreground hover:bg-transparent&quot;))
+            .child(ui::icon(Tabler::GripVertical).app_class(cls(&quot;size-3 text-muted-foreground&quot;)))
+    }
+
+    fn section_row(
+        table: Table,
+        section: Section,
+        visible: [bool; HIDEABLE.len()],
+        grip: View,
+    ) -&gt; ui::TableRowElement {
+        let selected = move || table.state.with(|state| state.is_selected(section.id));
+        let mut row = ui::table_row()
+            .selected(selected)
+            .child(cell(&quot;drag&quot;, grip))
+            .child(
+                cell(
+                    &quot;select&quot;,
+                    div(&quot;flex items-center justify-center&quot;).child(
+                        ui::checkbox()
+                            .accessibility_label(Some(&quot;Select row&quot;.into()))
+                            .checked(move || Some(selected()))
+                            .on_checked_change(move |on: &amp;bool| {
+                                table.state.update(|state| state.toggle_selected(section.id, *on));
+                            }),
+                    ),
+                )
+                .app_class(cls(&quot;w-6 shrink-0 pr-0&quot;)),
+            )
+            .child(cell(&quot;header&quot;, section_link(section)));
+        for (column, visible) in HIDEABLE.into_iter().zip(visible) {
+            if visible {
+                row = row.child(match column {
+                    &quot;type&quot; =&gt; cell(column, kind_badge(section)),
+                    &quot;status&quot; =&gt; cell(column, status_badge(section)),
+                    &quot;target&quot; =&gt; cell(column, amount(section, &quot;Target&quot;, section.target)),
+                    &quot;limit&quot; =&gt; cell(column, amount(section, &quot;Limit&quot;, section.limit)),
+                    _ =&gt; cell(column, reviewer(section)),
+                });
+            }
+        }
+        row.child(cell(&quot;actions&quot;, row_menu()))
+    }
+
+    fn kind_badge(section: Section) -&gt; View {
+        div(&quot;w-32&quot;).child(ui::badge(section.kind).outline().app_class(cls(&quot;px-1.5 text-muted-foreground&quot;)))
+    }
+
+    fn status_badge(section: Section) -&gt; ui::BadgeElement {
+        let icon = if section.status == &quot;Done&quot; {
+            ui::icon(Tabler::CircleCheckFilled).app_class(cls(&quot;size-3 text-green-500 dark:text-green-400&quot;))
+        } else {
+            ui::icon(Tabler::Loader).app_class(cls(&quot;size-3&quot;))
+        };
+        ui::badge(&quot;&quot;)
+            .label(None)
+            .outline()
+            .app_class(cls(&quot;px-1.5 text-muted-foreground&quot;))
+            .child(icon)
+            .child(text(section.status))
+    }
+
+    fn amount(section: Section, name: &amp;&#x27;static str, value: &amp;&#x27;static str) -&gt; ui::InputElement {
+        ui::input()
+            .default_value(Some(value.into()))
+            .accessibility_label(Some(name.into()))
+            .on_submit(move |_: &amp;SharedString| save(section))
+            .app_class(cls(AMOUNT_INPUT))
+    }
+
+    fn save(section: Section) {
+        let saving = ui::toast(format!(&quot;Saving {}&quot;, section.header)).loading().show();
+        set_timeout(Duration::from_secs(1), move || {
+            ui::toast(&quot;Done&quot;).success().id(saving).show();
+        });
+    }
+
+    fn reviewer(section: Section) -&gt; AnyElement {
+        match section.reviewer() {
+            Some(name) =&gt; text(name).into_element(),
+            None =&gt; ui::select(ASSIGNABLE.map(|name| ui::SelectItem::new(name, name)).to_vec())
+                .size(ui::SelectSize::Sm)
+                .placeholder(Some(sections::ASSIGN_REVIEWER.into()))
+                .accessibility_label(Some(&quot;Reviewer&quot;.into()))
+                .app_class(cls(&quot;w-38&quot;))
+                .into_element(),
+        }
+    }
+
+    fn row_menu() -&gt; ui::DropdownMenuElement {
+        ui::dropdown_menu()
+            .align_end()
+            .content_class(cls(&quot;w-32&quot;))
+            .trigger(
+                view()
+                    .label(&quot;Open menu&quot;)
+                    .cursor_pointer()
+                    .app_class(Some(SharedString::from(format!(
+                        &quot;{} flex size-8 text-muted-foreground&quot;,
+                        ui::button_variants(ui::ButtonVariant::Ghost, ui::ButtonSize::Icon)
+                    ))))
+                    .child(ui::icon(Tabler::DotsVertical).app_class(cls(&quot;size-4&quot;))),
+            )
+            .child(ui::dropdown_menu_item(&quot;Edit&quot;))
+            .child(ui::dropdown_menu_item(&quot;Make a copy&quot;))
+            .child(ui::dropdown_menu_item(&quot;Favorite&quot;))
+            .child(ui::dropdown_menu_separator())
+            .child(ui::dropdown_menu_item(&quot;Delete&quot;).destructive())
+    }
+
+    fn footer(table: Table) -&gt; View {
+        let page_size = move || table.state.with(|state| state.page_size().to_string());
+        div(&quot;flex items-center justify-between px-4&quot;)
+            .child(span(
+                move || {
+                    SharedString::from(table.read(|state, rows| {
+                        format!(
+                            &quot;{} of {} row(s) selected.&quot;,
+                            state.filtered_selected_count(rows),
+                            state.filtered_rows(rows).len()
+                        )
+                    }))
+                },
+                &quot;hidden flex-1 text-sm text-muted-foreground lg:flex&quot;,
+            ))
+            .child(
+                div(&quot;flex w-full items-center gap-8 lg:w-fit&quot;)
+                    .child(
+                        div(&quot;hidden items-center gap-2 lg:flex&quot;)
+                            .child(ui::label(&quot;Rows per page&quot;).app_class(cls(&quot;text-sm font-medium&quot;)))
+                            .child(
+                                ui::select(
+                                    PAGE_SIZES
+                                        .map(|size| ui::SelectItem::new(size.to_string(), size.to_string()))
+                                        .to_vec(),
+                                )
+                                .size(ui::SelectSize::Sm)
+                                .value(move || ui::SelectValue::Controlled(Some(page_size().into())))
+                                .on_value_change(move |now: &amp;Option&lt;SharedString&gt;| {
+                                    if let Some(size) = now.as_ref().and_then(|size| size.parse().ok()) {
+                                        table.state.set(table.state.get_untracked().with_page_size(size));
+                                    }
+                                })
+                                .accessibility_label(Some(&quot;Rows per page&quot;.into()))
+                                .app_class(cls(&quot;w-20&quot;)),
+                            ),
+                    )
+                    .child(span(
+                        move || {
+                            SharedString::from(table.read(|state, rows| {
+                                format!(&quot;Page {} of {}&quot;, state.page_index() + 1, state.page_count(rows))
+                            }))
+                        },
+                        &quot;flex w-fit items-center justify-center text-sm font-medium&quot;,
+                    ))
+                    .child(page_buttons(table)),
+            )
+    }
+
+    fn page_button(name: &amp;&#x27;static str, icon: Icon) -&gt; ui::ButtonElement {
+        ui::button(&quot;&quot;)
+            .label(None)
+            .accessibility_label(Some(name.into()))
+            .outline()
+            .size_icon()
+            .icon(Some(icon))
+    }
+
+    fn page_buttons(table: Table) -&gt; View {
+        let at_start = move || !table.state.with(ui::DataTableState::can_previous_page);
+        let at_end = move || !table.read(|state, rows| state.can_next_page(rows));
+        div(&quot;ml-auto flex items-center gap-2 lg:ml-0&quot;)
+            .child(
+                page_button(&quot;Go to first page&quot;, Tabler::ChevronsLeft)
+                    .app_class(cls(&quot;hidden size-8 lg:flex&quot;))
+                    .disabled(at_start)
+                    .on_press(move || {
+                        table.change(|state, _| {
+                            while state.can_previous_page() {
+                                state.previous_page();
+                            }
+                        });
+                    }),
+            )
+            .child(
+                page_button(&quot;Go to previous page&quot;, Tabler::ChevronLeft)
+                    .app_class(cls(&quot;size-8&quot;))
+                    .disabled(at_start)
+                    .on_press(move || table.change(|state, _| state.previous_page())),
+            )
+            .child(
+                page_button(&quot;Go to next page&quot;, Tabler::ChevronRight)
+                    .app_class(cls(&quot;size-8&quot;))
+                    .disabled(at_end)
+                    .on_press(move || table.change(|state, rows| state.next_page(rows))),
+            )
+            .child(
+                page_button(&quot;Go to last page&quot;, Tabler::ChevronsRight)
+                    .app_class(cls(&quot;hidden size-8 lg:flex&quot;))
+                    .disabled(at_end)
+                    .on_press(move || {
+                        table.change(|state, rows| {
+                            while state.can_next_page(rows) {
+                                state.next_page(rows);
+                            }
+                        });
+                    }),
+            )
+    }
+}
+
+mod site_header {
+    use nsh_core::prelude::*;
+    use nsh_shadcn as ui;
+
+    use super::{cls, div, span};
+
+    const SOURCE: &amp;str = &quot;https://github.com/shadcn-ui/ui/tree/main/apps/v4/app/(examples)/dashboard&quot;;
+
+    pub fn site_header() -&gt; View {
+        div(&quot;flex h-12 shrink-0 items-center gap-2 border-b border-border transition ease-linear&quot;).child(
+            div(&quot;flex w-full items-center gap-1 px-4 lg:gap-2 lg:px-6&quot;)
+                .child(ui::sidebar_trigger().app_class(cls(&quot;-ml-1&quot;)))
+                .child(ui::separator().vertical().app_class(cls(&quot;mx-2 h-4&quot;)))
+                .child(span(&quot;Documents&quot;, &quot;text-base font-medium&quot;))
+                .child(
+                    div(&quot;ml-auto flex items-center gap-2&quot;).child(
+                        ui::button(&quot;GitHub&quot;)
+                            .ghost()
+                            .sm()
+                            .app_class(cls(&quot;hidden sm:flex dark:text-foreground&quot;))
+                            .on_press(|| {
+                                drop(open_url(SOURCE));
+                            }),
+                    ),
+                ),
+        )
+    }
+}
+
+mod visitors {
+    #[derive(Clone, Debug, PartialEq)]
+    pub struct Visitors {
+        pub desktop: Vec&lt;f64&gt;,
+        pub mobile: Vec&lt;f64&gt;,
+        pub total: Vec&lt;f64&gt;,
+        pub days: Vec&lt;String&gt;,
+    }
+
+    pub fn last(days: usize) -&gt; Visitors {
+        let start = DESKTOP_AND_MOBILE.len().saturating_sub(days + 1);
+        let kept = &amp;DESKTOP_AND_MOBILE[start..];
+        let column = |of: fn(&amp;(u16, u16)) -&gt; u16| kept.iter().map(|row| f64::from(of(row))).collect();
+        Visitors {
+            desktop: column(|row| row.0),
+            mobile: column(|row| row.1),
+            total: column(|row| row.0 + row.1),
+            days: (start..DESKTOP_AND_MOBILE.len()).map(day_name).collect(),
+        }
+    }
+
+    const MONTHS_FROM_APRIL: [(&amp;str, usize); 3] = [(&quot;Apr&quot;, 30), (&quot;May&quot;, 31), (&quot;Jun&quot;, 30)];
+
+    fn day_name(since_april_first: usize) -&gt; String {
+        let mut day = since_april_first;
+        for (month, length) in MONTHS_FROM_APRIL {
+            if day &lt; length {
+                return format!(&quot;{month} {}&quot;, day + 1);
+            }
+            day -= length;
+        }
+        unreachable!(&quot;the data ends in June&quot;)
+    }
+
+    const DESKTOP_AND_MOBILE: [(u16, u16); 91] = [
+        (222, 150), (97, 180), (167, 120), (242, 260), (373, 290), (301, 340), (245, 180), (409, 320),
+        (59, 110), (261, 190), (327, 350), (292, 210), (342, 380), (137, 220), (120, 170), (138, 190),
+        (446, 360), (364, 410), (243, 180), (89, 150), (137, 200), (224, 170), (138, 230), (387, 290),
+        (215, 250), (75, 130), (383, 420), (122, 180), (315, 240), (454, 380), (165, 220), (293, 310),
+        (247, 190), (385, 420), (481, 390), (498, 520), (388, 300), (149, 210), (227, 180), (293, 330),
+        (335, 270), (197, 240), (197, 160), (448, 490), (473, 380), (338, 400), (499, 420), (315, 350),
+        (235, 180), (177, 230), (82, 140), (81, 120), (252, 290), (294, 220), (201, 250), (213, 170),
+        (420, 460), (233, 190), (78, 130), (340, 280), (178, 230), (178, 200), (470, 410), (103, 160),
+        (439, 380), (88, 140), (294, 250), (323, 370), (385, 320), (438, 480), (155, 200), (92, 150),
+        (492, 420), (81, 130), (426, 380), (307, 350), (371, 310), (475, 520), (107, 170), (341, 290),
+        (408, 450), (169, 210), (317, 270), (480, 530), (132, 180), (141, 190), (434, 380), (448, 490),
+        (149, 200), (103, 160), (446, 400),
+    ];
+}
+
+mod visitors_chart {
+    use nsh_base::plot::{AreaElement, AreaY0};
+    use nsh_core::element::{RowAccessor, Rows};
+    use nsh_core::prelude::*;
+    use nsh_shadcn as ui;
+
+    use super::{cls, div, span};
+    use super::visitors::{self, Visitors};
+
+    const RANGES: [(&amp;str, &amp;str, usize); 3] = [
+        (&quot;90d&quot;, &quot;Last 3 months&quot;, 90),
+        (&quot;30d&quot;, &quot;Last 30 days&quot;, 30),
+        (&quot;7d&quot;, &quot;Last 7 days&quot;, 7),
+    ];
+
+    const PLOT_MARGIN: f32 = 5.0;
+    const TICK_GAP: f32 = 32.0;
+
+    pub fn visitors_chart() -&gt; ui::CardElement {
+        let range = signal(SharedString::from(RANGES[0].0));
+        ui::card()
+            .app_class(cls(&quot;@container/card&quot;))
+            .child(
+                ui::card_header()
+                    .child(ui::card_title(&quot;Total Visitors&quot;))
+                    .child(
+                        view()
+                            .child(span(
+                                &quot;Total for the last 3 months&quot;,
+                                &quot;hidden text-sm text-muted-foreground @[540px]/card:flex&quot;,
+                            ))
+                            .child(span(&quot;Last 3 months&quot;, &quot;text-sm text-muted-foreground @[540px]/card:hidden&quot;)),
+                    )
+                    .action(ui::card_action().child(range_toggles(range)).child(range_select(range))),
+            )
+            .child(
+                ui::card_content()
+                    .app_class(cls(&quot;px-2 pt-4 sm:px-6 sm:pt-6&quot;))
+                    .child(chart(range)),
+            )
+    }
+
+    fn range_toggles(range: Signal&lt;SharedString&gt;) -&gt; ui::ToggleGroupElement {
+        ui::toggle_group()
+            .r#type(ui::ToggleGroupType::Single)
+            .variant(ui::ToggleVariant::Outline)
+            .value(move || Some(vec![range.get()]))
+            .on_value_change(move |now: &amp;Vec&lt;SharedString&gt;| range.set(now.first().cloned().unwrap_or_default()))
+            .app_class(cls(&quot;hidden @[767px]/card:flex&quot;))
+            .children(RANGES.map(|(value, label, _)| {
+                ui::toggle_group_item(value).label(Some(label.into())).app_class(cls(&quot;px-4&quot;))
+            }))
+    }
+
+    fn range_select(range: Signal&lt;SharedString&gt;) -&gt; ui::SelectElement {
+        ui::select(RANGES.map(|(value, label, _)| ui::SelectItem::new(value, label)).to_vec())
+            .size(ui::SelectSize::Sm)
+            .placeholder(Some(RANGES[0].1.into()))
+            .value(move || ui::SelectValue::Controlled(Some(range.get()).filter(|r| !r.is_empty())))
+            .on_value_change(move |now: &amp;Option&lt;SharedString&gt;| range.set(now.clone().unwrap_or_default()))
+            .accessibility_label(Some(&quot;Select a value&quot;.into()))
+            .content_class(cls(&quot;rounded-xl&quot;))
+            .app_class(cls(&quot;flex w-40 @[767px]/card:hidden&quot;))
+    }
+
+    fn chart(range: Signal&lt;SharedString&gt;) -&gt; View {
+        let width = signal(0.0_f32);
+        let visitors = computed(move || {
+            let days = RANGES.iter().find(|r| r.0 == range.get().as_ref()).map_or(RANGES[0].2, |r| r.2);
+            visitors::last(days)
+        });
+        let step = move || visitors.with(|v| grid_step(v.total.iter().copied().fold(0.0, f64::max)));
+        div(&quot;h-[250px] w-full&quot;)
+            .on_layout(move |bounds: &amp;Bounds&lt;Points&gt;| width.set(bounds.size.width.0))
+            .child(
+                ui::chart_container(vec![
+                    ui::ChartConfigItem::new(&quot;mobile&quot;, &quot;Mobile&quot;, &quot;primary&quot;),
+                    ui::ChartConfigItem::new(&quot;desktop&quot;, &quot;Desktop&quot;, &quot;primary&quot;),
+                ])
+                .data(move || visitors.with(stacked_rows))
+                .labels(move || visitors.with(|v| v.days.iter().cloned().map(SharedString::from).collect::&lt;Vec&lt;_&gt;&gt;()))
+                .x_axis_labels(move || Some(visitors.with(|v| axis_labels(&amp;v.days, width.get()))))
+                .y_scale(move || Some(ui::chart_linear_scale(0.0, step() * 4.0)))
+                .grid(move || (0..=4).map(|line| f64::from(line) * step()).collect::&lt;Vec&lt;_&gt;&gt;())
+                .cursor(false)
+                .accessibility_label(Some(&quot;Visitors on mobile and desktop&quot;.into()))
+                .app_class(cls(&quot;aspect-auto h-[250px] w-full&quot;))
+                .child(filled_area(&quot;mobile&quot;, &quot;bg-linear-to-b from-primary/48 from-5% to-primary/6 to-95%&quot;))
+                .child(
+                    filled_area(&quot;total&quot;, &quot;bg-linear-to-b from-primary/60 from-5% to-primary/6 to-95%&quot;)
+                        .y0(Some(AreaY0::Row(RowAccessor::key(&quot;mobile&quot;)))),
+                ),
+            )
+    }
+
+    fn filled_area(key: &amp;&#x27;static str, fill: &amp;&#x27;static str) -&gt; AreaElement {
+        ui::chart_area(key, &quot;primary&quot;)
+            .app_class(cls(&quot;fill-none stroke-primary&quot;))
+            .background_class(cls(fill))
+    }
+
+    fn stacked_rows(visitors: &amp;Visitors) -&gt; Rows {
+        Rows::from_columns(
+            visitors.days.len(),
+            [
+                (&quot;mobile&quot;.into(), visitors.mobile.clone()),
+                (&quot;desktop&quot;.into(), visitors.desktop.clone()),
+                (&quot;total&quot;.into(), visitors.total.clone()),
+            ],
+        )
+    }
+
+    fn grid_step(highest: f64) -&gt; f64 {
+        (highest / 4.0 / 50.0).ceil().max(1.0) * 50.0
+    }
+
+    fn half_width(day: &amp;str) -&gt; f32 {
+        let two_digits = if day.len() &gt; &quot;May 1&quot;.len() { 4.0 } else { 0.0 };
+        let wide_month = if day.starts_with(&quot;May&quot;) { 2.0 } else { 0.0 };
+        15.5 + two_digits + wide_month
+    }
+
+    fn axis_labels(days: &amp;[String], width: f32) -&gt; Vec&lt;SharedString&gt; {
+        let step = (width - 2.0 * PLOT_MARGIN) / (days.len().max(2) - 1) as f32;
+        let mut free_until = width;
+        let mut labels = vec![SharedString::default(); days.len()];
+        for (index, day) in days.iter().enumerate().rev() {
+            let center = (PLOT_MARGIN + index as f32 * step).min(width - half_width(day));
+            if center + half_width(day) &lt;= free_until &amp;&amp; center &gt;= half_width(day) {
+                labels[index] = day.clone().into();
+                free_until = center - half_width(day) - TICK_GAP;
+            }
+        }
+        labels
+    }
+}
+
+fn cls(class: &amp;&#x27;static str) -&gt; Option&lt;SharedString&gt; {
+    Some(SharedString::from(class))
+}
+
+fn div(class: &amp;&#x27;static str) -&gt; View {
+    view().app_class(cls(class))
+}
+
+fn span(content: impl IntoReactive&lt;SharedString&gt;, class: &amp;&#x27;static str) -&gt; Text {
+    text(content).app_class(cls(class))
+}
+</code></pre></div></div></main>
+</div>
+<footer>
+  <div class="container">
+    <span>nsh-shadcn 0.1.9 on <a href="https://nsh.dev">NSH</a> 0.11.1 · MIT · Composants d’après <a href="https://ui.shadcn.com">shadcn/ui</a> ; projet non affilié.</span>
+    <span><a href="https://github.com/caoxing9/nsh-shadcn">Code source sur GitHub</a> · <a href="https://crates.io/crates/nsh-shadcn">crates.io</a></span>
+  </div>
+</footer>
+<div class="cmdk" id="cmdk" hidden>
+  <div class="cmdk-backdrop" id="cmdk-backdrop"></div>
+  <div class="cmdk-panel" role="dialog" aria-modal="true" aria-label="Rechercher des composants">
+    <div class="cmdk-input"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><input id="cmdk-q" placeholder="Rechercher un composant…" autocomplete="off" spellcheck="false"><kbd>Esc</kbd></div>
+    <div class="cmdk-list" id="cmdk-list" role="listbox"></div>
+    <div class="cmdk-foot"><span><kbd>↑</kbd><kbd>↓</kbd> naviguer</span><span><kbd>↵</kbd> ouvrir</span></div>
+  </div>
+</div>
+</body>
+</html>

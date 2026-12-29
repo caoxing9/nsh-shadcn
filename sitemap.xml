@@ -9,6 +9,22 @@
   <url><loc>https://caoxing9.github.io/nsh-shadcn/guides/ai-chat-app/</loc></url>
   <url><loc>https://caoxing9.github.io/nsh-shadcn/blog/nsh-ui-libraries/</loc></url>
   <url><loc>https://caoxing9.github.io/nsh-shadcn/blog/shadcn-ui-in-rust/</loc></url>
+  <url><loc>https://caoxing9.github.io/nsh-shadcn/blocks/dashboard/</loc></url>
+  <url><loc>https://caoxing9.github.io/nsh-shadcn/blocks/login-card/</loc></url>
+  <url><loc>https://caoxing9.github.io/nsh-shadcn/blocks/login-split/</loc></url>
+  <url><loc>https://caoxing9.github.io/nsh-shadcn/blocks/login-muted/</loc></url>
+  <url><loc>https://caoxing9.github.io/nsh-shadcn/blocks/login-photo-card/</loc></url>
+  <url><loc>https://caoxing9.github.io/nsh-shadcn/blocks/login-email/</loc></url>
+  <url><loc>https://caoxing9.github.io/nsh-shadcn/blocks/sidebar-collapsible/</loc></url>
+  <url><loc>https://caoxing9.github.io/nsh-shadcn/blocks/sidebar-file-tree/</loc></url>
+  <url><loc>https://caoxing9.github.io/nsh-shadcn/blocks/sidebar-calendar/</loc></url>
+  <url><loc>https://caoxing9.github.io/nsh-shadcn/blocks/sidebar-right/</loc></url>
+  <url><loc>https://caoxing9.github.io/nsh-shadcn/blocks/settings-dialog/</loc></url>
+  <url><loc>https://caoxing9.github.io/nsh-shadcn/blocks/signup-card/</loc></url>
+  <url><loc>https://caoxing9.github.io/nsh-shadcn/blocks/signup-split/</loc></url>
+  <url><loc>https://caoxing9.github.io/nsh-shadcn/blocks/signup-muted/</loc></url>
+  <url><loc>https://caoxing9.github.io/nsh-shadcn/blocks/signup-photo-card/</loc></url>
+  <url><loc>https://caoxing9.github.io/nsh-shadcn/blocks/signup-email/</loc></url>
   <url><loc>https://caoxing9.github.io/nsh-shadcn/components/button/</loc></url>
   <url><loc>https://caoxing9.github.io/nsh-shadcn/components/badge/</loc></url>
   <url><loc>https://caoxing9.github.io/nsh-shadcn/components/card/</loc></url>
@@ -85,6 +101,22 @@
   <url><loc>https://caoxing9.github.io/nsh-shadcn/zh-CN/guides/ai-chat-app/</loc></url>
   <url><loc>https://caoxing9.github.io/nsh-shadcn/zh-CN/blog/nsh-ui-libraries/</loc></url>
   <url><loc>https://caoxing9.github.io/nsh-shadcn/zh-CN/blog/shadcn-ui-in-rust/</loc></url>
+  <url><loc>https://caoxing9.github.io/nsh-shadcn/zh-CN/blocks/dashboard/</loc></url>
+  <url><loc>https://caoxing9.github.io/nsh-shadcn/zh-CN/blocks/login-card/</loc></url>
+  <url><loc>https://caoxing9.github.io/nsh-shadcn/zh-CN/blocks/login-split/</loc></url>
+  <url><loc>https://caoxing9.github.io/nsh-shadcn/zh-CN/blocks/login-muted/</loc></url>
+  <url><loc>https://caoxing9.github.io/nsh-shadcn/zh-CN/blocks/login-photo-card/</loc></url>
+  <url><loc>https://caoxing9.github.io/nsh-shadcn/zh-CN/blocks/login-email/</loc></url>
+  <url><loc>https://caoxing9.github.io/nsh-shadcn/zh-CN/blocks/sidebar-collapsible/</loc></url>
+  <url><loc>https://caoxing9.github.io/nsh-shadcn/zh-CN/blocks/sidebar-file-tree/</loc></url>
+  <url><loc>https://caoxing9.github.io/nsh-shadcn/zh-CN/blocks/sidebar-calendar/</loc></url>
+  <url><loc>https://caoxing9.github.io/nsh-shadcn/zh-CN/blocks/sidebar-right/</loc></url>
+  <url><loc>https://caoxing9.github.io/nsh-shadcn/zh-CN/blocks/settings-dialog/</loc></url>
+  <url><loc>https://caoxing9.github.io/nsh-shadcn/zh-CN/blocks/signup-card/</loc></url>
+  <url><loc>https://caoxing9.github.io/nsh-shadcn/zh-CN/blocks/signup-split/</loc></url>
+  <url><loc>https://caoxing9.github.io/nsh-shadcn/zh-CN/blocks/signup-muted/</loc></url>
+  <url><loc>https://caoxing9.github.io/nsh-shadcn/zh-CN/blocks/signup-photo-card/</loc></url>
+  <url><loc>https://caoxing9.github.io/nsh-shadcn/zh-CN/blocks/signup-email/</loc></url>
   <url><loc>https://caoxing9.github.io/nsh-shadcn/zh-CN/components/button/</loc></url>
   <url><loc>https://caoxing9.github.io/nsh-shadcn/zh-CN/components/badge/</loc></url>
   <url><loc>https://caoxing9.github.io/nsh-shadcn/zh-CN/components/card/</loc></url>
@@ -161,6 +193,22 @@
   <url><loc>https://caoxing9.github.io/nsh-shadcn/ja/guides/ai-chat-app/</loc></url>
   <url><loc>https://caoxing9.github.io/nsh-shadcn/ja/blog/nsh-ui-libraries/</loc></url>
   <url><loc>https://caoxing9.github.io/nsh-shadcn/ja/blog/shadcn-ui-in-rust/</loc></url>
+  <url><loc>https://caoxing9.github.io/nsh-shadcn/ja/blocks/dashboard/</loc></url>
+  <url><loc>https://caoxing9.github.io/nsh-shadcn/ja/blocks/login-card/</loc></url>
+  <url><loc>https://caoxing9.github.io/nsh-shadcn/ja/blocks/login-split/</loc></url>
+  <url><loc>https://caoxing9.github.io/nsh-shadcn/ja/blocks/login-muted/</loc></url>
+  <url><loc>https://caoxing9.github.io/nsh-shadcn/ja/blocks/login-photo-card/</loc></url>
+  <url><loc>https://caoxing9.github.io/nsh-shadcn/ja/blocks/login-email/</loc></url>
+  <url><loc>https://caoxing9.github.io/nsh-shadcn/ja/blocks/sidebar-collapsible/</loc></url>
+  <url><loc>https://caoxing9.github.io/nsh-shadcn/ja/blocks/sidebar-file-tree/</loc></url>
+  <url><loc>https://caoxing9.github.io/nsh-shadcn/ja/blocks/sidebar-calendar/</loc></url>
+  <url><loc>https://caoxing9.github.io/nsh-shadcn/ja/blocks/sidebar-right/</loc></url>
+  <url><loc>https://caoxing9.github.io/nsh-shadcn/ja/blocks/settings-dialog/</loc></url>
+  <url><loc>https://caoxing9.github.io/nsh-shadcn/ja/blocks/signup-card/</loc></url>
+  <url><loc>https://caoxing9.github.io/nsh-shadcn/ja/blocks/signup-split/</loc></url>
+  <url><loc>https://caoxing9.github.io/nsh-shadcn/ja/blocks/signup-muted/</loc></url>
+  <url><loc>https://caoxing9.github.io/nsh-shadcn/ja/blocks/signup-photo-card/</loc></url>
+  <url><loc>https://caoxing9.github.io/nsh-shadcn/ja/blocks/signup-email/</loc></url>
   <url><loc>https://caoxing9.github.io/nsh-shadcn/ja/components/button/</loc></url>
   <url><loc>https://caoxing9.github.io/nsh-shadcn/ja/components/badge/</loc></url>
   <url><loc>https://caoxing9.github.io/nsh-shadcn/ja/components/card/</loc></url>
@@ -237,6 +285,22 @@
   <url><loc>https://caoxing9.github.io/nsh-shadcn/ko/guides/ai-chat-app/</loc></url>
   <url><loc>https://caoxing9.github.io/nsh-shadcn/ko/blog/nsh-ui-libraries/</loc></url>
   <url><loc>https://caoxing9.github.io/nsh-shadcn/ko/blog/shadcn-ui-in-rust/</loc></url>
+  <url><loc>https://caoxing9.github.io/nsh-shadcn/ko/blocks/dashboard/</loc></url>
+  <url><loc>https://caoxing9.github.io/nsh-shadcn/ko/blocks/login-card/</loc></url>
+  <url><loc>https://caoxing9.github.io/nsh-shadcn/ko/blocks/login-split/</loc></url>
+  <url><loc>https://caoxing9.github.io/nsh-shadcn/ko/blocks/login-muted/</loc></url>
+  <url><loc>https://caoxing9.github.io/nsh-shadcn/ko/blocks/login-photo-card/</loc></url>
+  <url><loc>https://caoxing9.github.io/nsh-shadcn/ko/blocks/login-email/</loc></url>
+  <url><loc>https://caoxing9.github.io/nsh-shadcn/ko/blocks/sidebar-collapsible/</loc></url>
+  <url><loc>https://caoxing9.github.io/nsh-shadcn/ko/blocks/sidebar-file-tree/</loc></url>
+  <url><loc>https://caoxing9.github.io/nsh-shadcn/ko/blocks/sidebar-calendar/</loc></url>
+  <url><loc>https://caoxing9.github.io/nsh-shadcn/ko/blocks/sidebar-right/</loc></url>
+  <url><loc>https://caoxing9.github.io/nsh-shadcn/ko/blocks/settings-dialog/</loc></url>
+  <url><loc>https://caoxing9.github.io/nsh-shadcn/ko/blocks/signup-card/</loc></url>
+  <url><loc>https://caoxing9.github.io/nsh-shadcn/ko/blocks/signup-split/</loc></url>
+  <url><loc>https://caoxing9.github.io/nsh-shadcn/ko/blocks/signup-muted/</loc></url>
+  <url><loc>https://caoxing9.github.io/nsh-shadcn/ko/blocks/signup-photo-card/</loc></url>
+  <url><loc>https://caoxing9.github.io/nsh-shadcn/ko/blocks/signup-email/</loc></url>
   <url><loc>https://caoxing9.github.io/nsh-shadcn/ko/components/button/</loc></url>
   <url><loc>https://caoxing9.github.io/nsh-shadcn/ko/components/badge/</loc></url>
   <url><loc>https://caoxing9.github.io/nsh-shadcn/ko/components/card/</loc></url>
@@ -313,6 +377,22 @@
   <url><loc>https://caoxing9.github.io/nsh-shadcn/ru/guides/ai-chat-app/</loc></url>
   <url><loc>https://caoxing9.github.io/nsh-shadcn/ru/blog/nsh-ui-libraries/</loc></url>
   <url><loc>https://caoxing9.github.io/nsh-shadcn/ru/blog/shadcn-ui-in-rust/</loc></url>
+  <url><loc>https://caoxing9.github.io/nsh-shadcn/ru/blocks/dashboard/</loc></url>
+  <url><loc>https://caoxing9.github.io/nsh-shadcn/ru/blocks/login-card/</loc></url>
+  <url><loc>https://caoxing9.github.io/nsh-shadcn/ru/blocks/login-split/</loc></url>
+  <url><loc>https://caoxing9.github.io/nsh-shadcn/ru/blocks/login-muted/</loc></url>
+  <url><loc>https://caoxing9.github.io/nsh-shadcn/ru/blocks/login-photo-card/</loc></url>
+  <url><loc>https://caoxing9.github.io/nsh-shadcn/ru/blocks/login-email/</loc></url>
+  <url><loc>https://caoxing9.github.io/nsh-shadcn/ru/blocks/sidebar-collapsible/</loc></url>
+  <url><loc>https://caoxing9.github.io/nsh-shadcn/ru/blocks/sidebar-file-tree/</loc></url>
+  <url><loc>https://caoxing9.github.io/nsh-shadcn/ru/blocks/sidebar-calendar/</loc></url>
+  <url><loc>https://caoxing9.github.io/nsh-shadcn/ru/blocks/sidebar-right/</loc></url>
+  <url><loc>https://caoxing9.github.io/nsh-shadcn/ru/blocks/settings-dialog/</loc></url>
+  <url><loc>https://caoxing9.github.io/nsh-shadcn/ru/blocks/signup-card/</loc></url>
+  <url><loc>https://caoxing9.github.io/nsh-shadcn/ru/blocks/signup-split/</loc></url>
+  <url><loc>https://caoxing9.github.io/nsh-shadcn/ru/blocks/signup-muted/</loc></url>
+  <url><loc>https://caoxing9.github.io/nsh-shadcn/ru/blocks/signup-photo-card/</loc></url>
+  <url><loc>https://caoxing9.github.io/nsh-shadcn/ru/blocks/signup-email/</loc></url>
   <url><loc>https://caoxing9.github.io/nsh-shadcn/ru/components/button/</loc></url>
   <url><loc>https://caoxing9.github.io/nsh-shadcn/ru/components/badge/</loc></url>
   <url><loc>https://caoxing9.github.io/nsh-shadcn/ru/components/card/</loc></url>
@@ -389,6 +469,22 @@
   <url><loc>https://caoxing9.github.io/nsh-shadcn/de/guides/ai-chat-app/</loc></url>
   <url><loc>https://caoxing9.github.io/nsh-shadcn/de/blog/nsh-ui-libraries/</loc></url>
   <url><loc>https://caoxing9.github.io/nsh-shadcn/de/blog/shadcn-ui-in-rust/</loc></url>
+  <url><loc>https://caoxing9.github.io/nsh-shadcn/de/blocks/dashboard/</loc></url>
+  <url><loc>https://caoxing9.github.io/nsh-shadcn/de/blocks/login-card/</loc></url>
+  <url><loc>https://caoxing9.github.io/nsh-shadcn/de/blocks/login-split/</loc></url>
+  <url><loc>https://caoxing9.github.io/nsh-shadcn/de/blocks/login-muted/</loc></url>
+  <url><loc>https://caoxing9.github.io/nsh-shadcn/de/blocks/login-photo-card/</loc></url>
+  <url><loc>https://caoxing9.github.io/nsh-shadcn/de/blocks/login-email/</loc></url>
+  <url><loc>https://caoxing9.github.io/nsh-shadcn/de/blocks/sidebar-collapsible/</loc></url>
+  <url><loc>https://caoxing9.github.io/nsh-shadcn/de/blocks/sidebar-file-tree/</loc></url>
+  <url><loc>https://caoxing9.github.io/nsh-shadcn/de/blocks/sidebar-calendar/</loc></url>
+  <url><loc>https://caoxing9.github.io/nsh-shadcn/de/blocks/sidebar-right/</loc></url>
+  <url><loc>https://caoxing9.github.io/nsh-shadcn/de/blocks/settings-dialog/</loc></url>
+  <url><loc>https://caoxing9.github.io/nsh-shadcn/de/blocks/signup-card/</loc></url>
+  <url><loc>https://caoxing9.github.io/nsh-shadcn/de/blocks/signup-split/</loc></url>
+  <url><loc>https://caoxing9.github.io/nsh-shadcn/de/blocks/signup-muted/</loc></url>
+  <url><loc>https://caoxing9.github.io/nsh-shadcn/de/blocks/signup-photo-card/</loc></url>
+  <url><loc>https://caoxing9.github.io/nsh-shadcn/de/blocks/signup-email/</loc></url>
   <url><loc>https://caoxing9.github.io/nsh-shadcn/de/components/button/</loc></url>
   <url><loc>https://caoxing9.github.io/nsh-shadcn/de/components/badge/</loc></url>
   <url><loc>https://caoxing9.github.io/nsh-shadcn/de/components/card/</loc></url>
@@ -465,6 +561,22 @@
   <url><loc>https://caoxing9.github.io/nsh-shadcn/fr/guides/ai-chat-app/</loc></url>
   <url><loc>https://caoxing9.github.io/nsh-shadcn/fr/blog/nsh-ui-libraries/</loc></url>
   <url><loc>https://caoxing9.github.io/nsh-shadcn/fr/blog/shadcn-ui-in-rust/</loc></url>
+  <url><loc>https://caoxing9.github.io/nsh-shadcn/fr/blocks/dashboard/</loc></url>
+  <url><loc>https://caoxing9.github.io/nsh-shadcn/fr/blocks/login-card/</loc></url>
+  <url><loc>https://caoxing9.github.io/nsh-shadcn/fr/blocks/login-split/</loc></url>
+  <url><loc>https://caoxing9.github.io/nsh-shadcn/fr/blocks/login-muted/</loc></url>
+  <url><loc>https://caoxing9.github.io/nsh-shadcn/fr/blocks/login-photo-card/</loc></url>
+  <url><loc>https://caoxing9.github.io/nsh-shadcn/fr/blocks/login-email/</loc></url>
+  <url><loc>https://caoxing9.github.io/nsh-shadcn/fr/blocks/sidebar-collapsible/</loc></url>
+  <url><loc>https://caoxing9.github.io/nsh-shadcn/fr/blocks/sidebar-file-tree/</loc></url>
+  <url><loc>https://caoxing9.github.io/nsh-shadcn/fr/blocks/sidebar-calendar/</loc></url>
+  <url><loc>https://caoxing9.github.io/nsh-shadcn/fr/blocks/sidebar-right/</loc></url>
+  <url><loc>https://caoxing9.github.io/nsh-shadcn/fr/blocks/settings-dialog/</loc></url>
+  <url><loc>https://caoxing9.github.io/nsh-shadcn/fr/blocks/signup-card/</loc></url>
+  <url><loc>https://caoxing9.github.io/nsh-shadcn/fr/blocks/signup-split/</loc></url>
+  <url><loc>https://caoxing9.github.io/nsh-shadcn/fr/blocks/signup-muted/</loc></url>
+  <url><loc>https://caoxing9.github.io/nsh-shadcn/fr/blocks/signup-photo-card/</loc></url>
+  <url><loc>https://caoxing9.github.io/nsh-shadcn/fr/blocks/signup-email/</loc></url>
   <url><loc>https://caoxing9.github.io/nsh-shadcn/fr/components/button/</loc></url>
   <url><loc>https://caoxing9.github.io/nsh-shadcn/fr/components/badge/</loc></url>
   <url><loc>https://caoxing9.github.io/nsh-shadcn/fr/components/card/</loc></url>
@@ -541,6 +653,22 @@
   <url><loc>https://caoxing9.github.io/nsh-shadcn/es/guides/ai-chat-app/</loc></url>
   <url><loc>https://caoxing9.github.io/nsh-shadcn/es/blog/nsh-ui-libraries/</loc></url>
   <url><loc>https://caoxing9.github.io/nsh-shadcn/es/blog/shadcn-ui-in-rust/</loc></url>
+  <url><loc>https://caoxing9.github.io/nsh-shadcn/es/blocks/dashboard/</loc></url>
+  <url><loc>https://caoxing9.github.io/nsh-shadcn/es/blocks/login-card/</loc></url>
+  <url><loc>https://caoxing9.github.io/nsh-shadcn/es/blocks/login-split/</loc></url>
+  <url><loc>https://caoxing9.github.io/nsh-shadcn/es/blocks/login-muted/</loc></url>
+  <url><loc>https://caoxing9.github.io/nsh-shadcn/es/blocks/login-photo-card/</loc></url>
+  <url><loc>https://caoxing9.github.io/nsh-shadcn/es/blocks/login-email/</loc></url>
+  <url><loc>https://caoxing9.github.io/nsh-shadcn/es/blocks/sidebar-collapsible/</loc></url>
+  <url><loc>https://caoxing9.github.io/nsh-shadcn/es/blocks/sidebar-file-tree/</loc></url>
+  <url><loc>https://caoxing9.github.io/nsh-shadcn/es/blocks/sidebar-calendar/</loc></url>
+  <url><loc>https://caoxing9.github.io/nsh-shadcn/es/blocks/sidebar-right/</loc></url>
+  <url><loc>https://caoxing9.github.io/nsh-shadcn/es/blocks/settings-dialog/</loc></url>
+  <url><loc>https://caoxing9.github.io/nsh-shadcn/es/blocks/signup-card/</loc></url>
+  <url><loc>https://caoxing9.github.io/nsh-shadcn/es/blocks/signup-split/</loc></url>
+  <url><loc>https://caoxing9.github.io/nsh-shadcn/es/blocks/signup-muted/</loc></url>
+  <url><loc>https://caoxing9.github.io/nsh-shadcn/es/blocks/signup-photo-card/</loc></url>
+  <url><loc>https://caoxing9.github.io/nsh-shadcn/es/blocks/signup-email/</loc></url>
   <url><loc>https://caoxing9.github.io/nsh-shadcn/es/components/button/</loc></url>
   <url><loc>https://caoxing9.github.io/nsh-shadcn/es/components/badge/</loc></url>
   <url><loc>https://caoxing9.github.io/nsh-shadcn/es/components/card/</loc></url>
@@ -617,6 +745,22 @@
   <url><loc>https://caoxing9.github.io/nsh-shadcn/pt-BR/guides/ai-chat-app/</loc></url>
   <url><loc>https://caoxing9.github.io/nsh-shadcn/pt-BR/blog/nsh-ui-libraries/</loc></url>
   <url><loc>https://caoxing9.github.io/nsh-shadcn/pt-BR/blog/shadcn-ui-in-rust/</loc></url>
+  <url><loc>https://caoxing9.github.io/nsh-shadcn/pt-BR/blocks/dashboard/</loc></url>
+  <url><loc>https://caoxing9.github.io/nsh-shadcn/pt-BR/blocks/login-card/</loc></url>
+  <url><loc>https://caoxing9.github.io/nsh-shadcn/pt-BR/blocks/login-split/</loc></url>
+  <url><loc>https://caoxing9.github.io/nsh-shadcn/pt-BR/blocks/login-muted/</loc></url>
+  <url><loc>https://caoxing9.github.io/nsh-shadcn/pt-BR/blocks/login-photo-card/</loc></url>
+  <url><loc>https://caoxing9.github.io/nsh-shadcn/pt-BR/blocks/login-email/</loc></url>
+  <url><loc>https://caoxing9.github.io/nsh-shadcn/pt-BR/blocks/sidebar-collapsible/</loc></url>
+  <url><loc>https://caoxing9.github.io/nsh-shadcn/pt-BR/blocks/sidebar-file-tree/</loc></url>
+  <url><loc>https://caoxing9.github.io/nsh-shadcn/pt-BR/blocks/sidebar-calendar/</loc></url>
+  <url><loc>https://caoxing9.github.io/nsh-shadcn/pt-BR/blocks/sidebar-right/</loc></url>
+  <url><loc>https://caoxing9.github.io/nsh-shadcn/pt-BR/blocks/settings-dialog/</loc></url>
+  <url><loc>https://caoxing9.github.io/nsh-shadcn/pt-BR/blocks/signup-card/</loc></url>
+  <url><loc>https://caoxing9.github.io/nsh-shadcn/pt-BR/blocks/signup-split/</loc></url>
+  <url><loc>https://caoxing9.github.io/nsh-shadcn/pt-BR/blocks/signup-muted/</loc></url>
+  <url><loc>https://caoxing9.github.io/nsh-shadcn/pt-BR/blocks/signup-photo-card/</loc></url>
+  <url><loc>https://caoxing9.github.io/nsh-shadcn/pt-BR/blocks/signup-email/</loc></url>
   <url><loc>https://caoxing9.github.io/nsh-shadcn/pt-BR/components/button/</loc></url>
   <url><loc>https://caoxing9.github.io/nsh-shadcn/pt-BR/components/badge/</loc></url>
   <url><loc>https://caoxing9.github.io/nsh-shadcn/pt-BR/components/card/</loc></url>

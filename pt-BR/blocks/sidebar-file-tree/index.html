@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<base href="../../">
+<title>Sidebar com árvore de arquivos: um bloco do shadcn/ui em Rust para apps nativos · nsh-shadcn</title>
+<meta name="description" content="Uma sidebar com uma árvore de arquivos recolhível e os arquivos alterados. sidebar-11 do shadcn/ui em Rust com NSH: ao vivo e em um único arquivo para copiar para um app.">
+<link rel="canonical" href="https://caoxing9.github.io/nsh-shadcn/pt-BR/blocks/sidebar-file-tree/">
+<link rel="alternate" hreflang="en" href="https://caoxing9.github.io/nsh-shadcn/blocks/sidebar-file-tree/">
+<link rel="alternate" hreflang="zh-CN" href="https://caoxing9.github.io/nsh-shadcn/zh-CN/blocks/sidebar-file-tree/">
+<link rel="alternate" hreflang="ja" href="https://caoxing9.github.io/nsh-shadcn/ja/blocks/sidebar-file-tree/">
+<link rel="alternate" hreflang="ko" href="https://caoxing9.github.io/nsh-shadcn/ko/blocks/sidebar-file-tree/">
+<link rel="alternate" hreflang="ru" href="https://caoxing9.github.io/nsh-shadcn/ru/blocks/sidebar-file-tree/">
+<link rel="alternate" hreflang="de" href="https://caoxing9.github.io/nsh-shadcn/de/blocks/sidebar-file-tree/">
+<link rel="alternate" hreflang="fr" href="https://caoxing9.github.io/nsh-shadcn/fr/blocks/sidebar-file-tree/">
+<link rel="alternate" hreflang="es" href="https://caoxing9.github.io/nsh-shadcn/es/blocks/sidebar-file-tree/">
+<link rel="alternate" hreflang="pt-BR" href="https://caoxing9.github.io/nsh-shadcn/pt-BR/blocks/sidebar-file-tree/">
+<link rel="alternate" hreflang="x-default" href="https://caoxing9.github.io/nsh-shadcn/blocks/sidebar-file-tree/">
+<meta name="google-site-verification" content="IzGLW4eCwQ5q7MOkgwIXWCkoSwIvsZJQ42Gne-7BWeU">
+<meta name="msvalidate.01" content="462C260276890F8F309F82670EE64FF9">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="nsh-shadcn">
+<meta property="og:url" content="https://caoxing9.github.io/nsh-shadcn/pt-BR/blocks/sidebar-file-tree/">
+<meta property="og:title" content="Sidebar com árvore de arquivos: um bloco do shadcn/ui em Rust para apps nativos · nsh-shadcn">
+<meta property="og:description" content="Uma sidebar com uma árvore de arquivos recolhível e os arquivos alterados. sidebar-11 do shadcn/ui em Rust com NSH: ao vivo e em um único arquivo para copiar para um app.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Sidebar com árvore de arquivos: um bloco do shadcn/ui em Rust para apps nativos · nsh-shadcn">
+<meta name="twitter:description" content="Uma sidebar com uma árvore de arquivos recolhível e os arquivos alterados. sidebar-11 do shadcn/ui em Rust com NSH: ao vivo e em um único arquivo para copiar para um app.">
+<link rel="alternate" type="text/plain" title="llms.txt" href="https://caoxing9.github.io/nsh-shadcn/llms.txt">
+<meta property="og:image" content="https://caoxing9.github.io/nsh-shadcn/thumbs/blocks/sidebar-file-tree-light.webp">
+<meta name="twitter:image" content="https://caoxing9.github.io/nsh-shadcn/thumbs/blocks/sidebar-file-tree-light.webp">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Sidebar com árvore de arquivos: um bloco do shadcn/ui em Rust para apps nativos · nsh-shadcn", "description": "Uma sidebar com uma árvore de arquivos recolhível e os arquivos alterados. sidebar-11 do shadcn/ui em Rust com NSH: ao vivo e em um único arquivo para copiar para um app.", "url": "https://caoxing9.github.io/nsh-shadcn/pt-BR/blocks/sidebar-file-tree/", "inLanguage": "pt-BR", "codeRepository": "https://github.com/caoxing9/nsh-shadcn", "isPartOf": {"@type": "WebSite", "name": "nsh-shadcn", "url": "https://caoxing9.github.io/nsh-shadcn/pt-BR/"}}</script>
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script>
+(function () {
+  var saved = localStorage.getItem("docs:theme");
+  var dark = saved ? saved === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+  if (dark) document.documentElement.classList.add("dark");
+})();
+</script>
+<link rel="stylesheet" href="../page.css?v=f1de6b2b4d4f">
+<script defer blocking="render" src="locale.js?v=f1de6b2b4d4f"></script>
+<script defer blocking="render" src="../page.js?v=f1de6b2b4d4f"></script>
+</head>
+<body>
+<header class="site-header">
+  <div class="container header-inner">
+    <button class="icon-btn menu-btn" id="menu" aria-label="Abrir o menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+    <a class="logo" href="./"><svg viewBox="0 0 24 24" fill="currentColor"><path fill-rule="evenodd" d="M8 2h8a6 6 0 0 1 6 6v8a6 6 0 0 1-6 6H8a6 6 0 0 1-6-6V8a6 6 0 0 1 6-6ZM14.866 5.866a1.25 1.25 0 0 1 1.768 1.768l-9 9a1.25 1.25 0 0 1-1.768-1.768ZM16.366 11.866a1.25 1.25 0 0 1 1.768 1.768l-4.5 4.5a1.25 1.25 0 0 1-1.768-1.768Z"/></svg><span>nsh-shadcn</span></a>
+    <a class="version" href="https://github.com/caoxing9/nsh-shadcn/releases/tag/v0.1.9" title="nsh-shadcn 0.1.9 on NSH 0.11.1">v0.1.9</a>
+    <nav class="top-nav" aria-label="Site">
+      <a href="./" data-nav="docs">Docs</a>
+      <a href="components/" data-nav="components">Componentes</a>
+      <a href="blocks/" data-nav="blocks">Blocos</a>
+      <a href="blog/" data-nav="blog">Blog</a>
+      <a href="https://github.com/caoxing9/nsh-shadcn/releases">Changelog</a>
+    </nav>
+    <div class="spacer"></div>
+    <button class="search-btn" id="open-search" aria-label="Buscar componentes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><span>Buscar componentes…</span><kbd>⌘K</kbd></button>
+    <span class="header-divider"></span>
+    <span class="star-buddy"><a class="btn star-btn" href="https://github.com/caoxing9/nsh-shadcn" data-star aria-label="Dar uma estrela ao nsh-shadcn no GitHub"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 0-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.2.5-2.3 1.3-3.1-.2-.4-.6-1.6 0-3.2 0 0 1-.3 3.4 1.2a11.5 11.5 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.7 1.6.2 2.9.1 3.2.8.8 1.3 1.9 1.3 3.2 0 4.6-2.8 5.6-5.5 5.9.5.4.9 1.1.9 2.2v3.3c0 .3.1.7.8.6A12 12 0 0 0 12 .3"/></svg><span>Star</span><span class="star-count" id="star-count" hidden></span></a></span>
+    <span class="header-divider"></span>
+    <details class="languages">
+      <summary class="icon-btn" aria-label="Idioma"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 8 6 6M4 14l6-6 2-3M2 5h12M7 2h1M22 22l-5-10-5 10M14 18h6"/></svg></summary>
+      <nav aria-label="Idioma"><a href="https://caoxing9.github.io/nsh-shadcn/blocks/sidebar-file-tree/" data-path="" lang="en" hreflang="en">English<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></a><a href="https://caoxing9.github.io/nsh-shadcn/zh-CN/blocks/sidebar-file-tree/" data-path="zh-CN/" lang="zh-CN" hreflang="zh-CN">简体中文<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></a><a href="https://caoxing9.github.io/nsh-shadcn/ja/blocks/sidebar-file-tree/" data-path="ja/" lang="ja" hreflang="ja">日本語<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></a><a href="https://caoxing9.github.io/nsh-shadcn/ko/blocks/sidebar-file-tree/" data-path="ko/" lang="ko" hreflang="ko">한국어<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></a><a href="https://caoxing9.github.io/nsh-shadcn/ru/blocks/sidebar-file-tree/" data-path="ru/" lang="ru" hreflang="ru">Русский<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></a><a href="https://caoxing9.github.io/nsh-shadcn/de/blocks/sidebar-file-tree/" data-path="de/" lang="de" hreflang="de">Deutsch<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></a><a href="https://caoxing9.github.io/nsh-shadcn/fr/blocks/sidebar-file-tree/" data-path="fr/" lang="fr" hreflang="fr">Français<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></a><a href="https://caoxing9.github.io/nsh-shadcn/es/blocks/sidebar-file-tree/" data-path="es/" lang="es" hreflang="es">Español<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></a><a href="https://caoxing9.github.io/nsh-shadcn/pt-BR/blocks/sidebar-file-tree/" data-path="pt-BR/" lang="pt-BR" hreflang="pt-BR" aria-current="true">Português (Brasil)<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></a></nav>
+    </details>
+    <button class="icon-btn" id="theme" aria-label="Alternar o tema"><span class="sun-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M6.3 17.7l-1.4 1.4M19.1 4.9l-1.4 1.4"/></svg></span><span class="moon-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></span></button>
+  </div>
+</header>
+<div class="container layout">
+  <aside class="sidebar" id="sidebar" aria-label="Componentes"><h4>Primeiros passos</h4><a href="./">Introdução</a><a href="components/">Todos os componentes</a><a href="blocks/">Blocos</a><a href="compare/">Comparação com o shadcn/ui</a><a href="blog/">Blog</a><h4>Guias</h4><a href="guides/rust-desktop-app/">Crie um app desktop em Rust com shadcn/ui</a><a href="guides/ai-chat-app/">Crie um app nativo de chat com IA</a><h4>Ações</h4><a href="components/button/">Button</a><h4>Básicos</h4><a href="components/badge/">Badge</a><a href="components/card/">Card</a><a href="components/separator/">Separator</a><a href="components/label/">Label</a><a href="components/kbd/">Kbd</a><a href="components/skeleton/">Skeleton</a><a href="components/spinner/">Spinner</a><a href="components/alert/">Alert</a><a href="components/avatar/">Avatar</a><a href="components/aspect-ratio/">Aspect Ratio</a><a href="components/empty/">Empty</a><a href="components/item/">Item</a><a href="components/breadcrumb/">Breadcrumb</a><a href="components/pagination/">Pagination</a><a href="components/progress/">Progress</a><a href="components/table/">Table</a><a href="components/data-table/">Data Table</a><a href="components/typography/">Typography</a><h4>Formulários</h4><a href="components/input/">Input</a><a href="components/textarea/">Textarea</a><a href="components/checkbox/">Checkbox</a><a href="components/radio-group/">Radio Group</a><a href="components/switch/">Switch</a><a href="components/slider/">Slider</a><a href="components/toggle/">Toggle</a><a href="components/toggle-group/">Toggle Group</a><a href="components/button-group/">Button Group</a><a href="components/native-select/">Native Select</a><a href="components/input-otp/">Input OTP</a><a href="components/input-group/">Input Group</a><a href="components/field/">Field</a><h4>Overlays</h4><a href="components/dialog/">Dialog</a><a href="components/alert-dialog/">Alert Dialog</a><a href="components/sheet/">Sheet</a><a href="components/drawer/">Drawer</a><a href="components/popover/">Popover</a><a href="components/hover-card/">Hover Card</a><a href="components/tooltip/">Tooltip</a><a href="components/sonner/">Sonner</a><h4>Menus</h4><a href="components/dropdown-menu/">Dropdown Menu</a><a href="components/context-menu/">Context Menu</a><a href="components/menubar/">Menubar</a><a href="components/select/">Select</a><a href="components/combobox/">Combobox</a><a href="components/command/">Command</a><a href="components/navigation-menu/">Navigation Menu</a><h4>Layout</h4><a href="components/tabs/">Tabs</a><a href="components/accordion/">Accordion</a><a href="components/collapsible/">Collapsible</a><a href="components/scroll-area/">Scroll Area</a><a href="components/resizable/">Resizable</a><a href="components/sidebar/">Sidebar</a><a href="components/carousel/">Carousel</a><a href="components/calendar/">Calendar</a><a href="components/date-picker/">Date Picker</a><a href="components/chart/">Chart</a><h4>Chat</h4><a href="components/message/">Message</a><a href="components/message-scroller/">Message Scroller</a><a href="components/bubble/">Bubble</a><a href="components/attachment/">Attachment</a><a href="components/marker/">Marker</a><a href="components/trace/">Trace</a><a href="components/code-block/">Code Block</a><a href="components/markdown/">Markdown</a><a href="components/questionnaire/">Questionnaire</a><a href="components/direction/">Direction</a></aside>
+  <div class="scrim" id="scrim"></div>
+  <main id="main"><div class="page wide"><div class="content"><p><a href="blocks/">Blocos</a></p><h1>Sidebar com árvore de arquivos</h1><p class="lead">Uma sidebar com uma árvore de arquivos recolhível e os arquivos alterados. sidebar-11 do shadcn/ui em Rust com NSH: ao vivo e em um único arquivo para copiar para um app.</p><p><a href="../blocks/sidebar-file-tree.rs">sidebar-file-tree.rs</a> · <a href="https://github.com/caoxing9/nsh-shadcn/blob/main/examples/blocks/src/blocks/sidebar_file_tree.rs">Código-fonte</a></p><h2>Código</h2><pre><code>cargo add nsh-shadcn</code></pre><pre><code>use Entry::{File, Folder};
+use nsh_core::prelude::*;
+use nsh_shadcn as ui;
+use ui::IconName as I;
+
+const CHANGES: [(&amp;str, &amp;str); 3] = [
+    (&quot;README.md&quot;, &quot;M&quot;),
+    (&quot;api/hello/route.ts&quot;, &quot;U&quot;),
+    (&quot;app/layout.tsx&quot;, &quot;M&quot;),
+];
+
+enum Entry {
+    File(&amp;&#x27;static str),
+    Folder(&amp;&#x27;static str, &amp;&#x27;static [Entry]),
+}
+
+const TREE: [Entry; 10] = [
+    Folder(
+        &quot;app&quot;,
+        &amp;[Folder(
+                &quot;api&quot;,
+                &amp;[
+                    Folder(&quot;hello&quot;, &amp;[File(&quot;route.ts&quot;)]),
+                    File(&quot;page.tsx&quot;),
+                    File(&quot;layout.tsx&quot;),
+                    Folder(&quot;blog&quot;, &amp;[File(&quot;page.tsx&quot;)]),
+                ],
+        )],
+    ),
+    Folder(
+        &quot;components&quot;,
+        &amp;[
+            Folder(&quot;ui&quot;, &amp;[File(&quot;button.tsx&quot;), File(&quot;card.tsx&quot;)]),
+            File(&quot;header.tsx&quot;),
+            File(&quot;footer.tsx&quot;),
+        ],
+    ),
+    Folder(&quot;lib&quot;, &amp;[File(&quot;util.ts&quot;)]),
+    Folder(&quot;public&quot;, &amp;[File(&quot;favicon.ico&quot;), File(&quot;vercel.svg&quot;)]),
+    File(&quot;.eslintrc.json&quot;),
+    File(&quot;.gitignore&quot;),
+    File(&quot;next.config.js&quot;),
+    File(&quot;tailwind.config.js&quot;),
+    File(&quot;package.json&quot;),
+    File(&quot;README.md&quot;),
+];
+
+const OPEN_FILE: &amp;str = &quot;button.tsx&quot;;
+
+const OPEN_FOLDERS: [&amp;str; 2] = [&quot;components&quot;, &quot;ui&quot;];
+
+pub fn page() -&gt; View {
+    view().flex_1().child(
+        ui::sidebar_provider().child(app_sidebar()).child(
+            ui::sidebar_inset()
+                .child(header_with_trigger(breadcrumb(&amp;[&quot;components&quot;, &quot;ui&quot;], OPEN_FILE)))
+                .child(placeholder_content()),
+        ),
+    )
+}
+
+fn app_sidebar() -&gt; ui::SidebarElement {
+    ui::sidebar()
+        .child(ui::sidebar_content().child(changes()).child(files()))
+        .child(ui::sidebar_rail())
+}
+
+fn changes() -&gt; ui::SidebarGroupElement {
+    ui::sidebar_group().child(ui::sidebar_group_label(&quot;Changes&quot;)).child(
+        ui::sidebar_group_content().child(ui::sidebar_menu().children(CHANGES.map(|(file, state)| {
+            ui::sidebar_menu_item()
+                .child(ui::sidebar_menu_button(file).icon(Some(I::File)))
+                .child(ui::sidebar_menu_badge(state))
+        }))),
+    )
+}
+
+fn files() -&gt; ui::SidebarGroupElement {
+    ui::sidebar_group().child(ui::sidebar_group_label(&quot;Files&quot;)).child(
+        ui::sidebar_group_content().child(ui::sidebar_menu().children(TREE.iter().map(tree_entry))),
+    )
+}
+
+fn tree_entry(entry: &amp;Entry) -&gt; AnyElement {
+    match entry {
+        File(name) =&gt; ui::sidebar_menu_button(*name)
+            .icon(Some(I::File))
+            .is_active(*name == OPEN_FILE)
+            .app_class(cls(if *name == OPEN_FILE { &quot;bg-transparent&quot; } else { &quot;&quot; }))
+            .into_element(),
+        Folder(name, entries) =&gt; folder(name, entries).into_element(),
+    }
+}
+
+fn folder(name: &amp;&#x27;static str, entries: &amp;&#x27;static [Entry]) -&gt; ui::SidebarMenuItemElement {
+    let open = signal(OPEN_FOLDERS.contains(&amp;name));
+    ui::sidebar_menu_item().child(
+        ui::collapsible()
+            .open(move || Some(open.get()))
+            .on_open_change(move |now: &amp;bool| open.set(*now))
+            .child(
+                ui::collapsible_trigger().child(
+                    ui::sidebar_menu_button(&quot;&quot;)
+                        .label(None)
+                        .in_trigger(true)
+                        .child(ui::icon(I::ChevronRight).app_class(move || {
+                            cls(if open.get() {
+                                &quot;size-4 shrink-0 transition-transform rotate-90&quot;
+                            } else {
+                                &quot;size-4 shrink-0 transition-transform&quot;
+                            })
+                        }))
+                        .child(ui::icon(I::Folder).app_class(cls(&quot;size-4 shrink-0&quot;)))
+                        .child(span(name, &quot;truncate&quot;)),
+                ),
+            )
+            .child(
+                ui::collapsible_content()
+                    .child(ui::sidebar_menu_sub().children(entries.iter().map(tree_entry))),
+            ),
+    )
+}
+
+fn breadcrumb(ancestors: &amp;[&amp;&#x27;static str], page: &amp;&#x27;static str) -&gt; ui::BreadcrumbElement {
+    let mut list = ui::breadcrumb_list();
+    for ancestor in ancestors {
+        list = list
+            .child(
+                ui::breadcrumb_item()
+                    .app_class(cls(&quot;hidden md:flex&quot;))
+                    .child(ui::breadcrumb_link(*ancestor).href(&quot;#&quot;)),
+            )
+            .child(ui::breadcrumb_separator().app_class(cls(&quot;hidden md:flex&quot;)));
+    }
+    ui::breadcrumb().child(list.child(ui::breadcrumb_item().child(ui::breadcrumb_page(page))))
+}
+
+fn header() -&gt; View {
+    div(&quot;flex h-16 shrink-0 items-center gap-2 border-b border-border px-4&quot;)
+}
+
+fn header_with_trigger(breadcrumb: ui::BreadcrumbElement) -&gt; View {
+    header()
+        .child(ui::sidebar_trigger().app_class(cls(&quot;-ml-1&quot;)))
+        .child(ui::separator().vertical().app_class(cls(&quot;mr-2 h-4&quot;)))
+        .child(breadcrumb)
+}
+
+fn placeholder_content() -&gt; View {
+    let tile = || div(&quot;aspect-video rounded-xl bg-muted/50&quot;);
+    div(&quot;flex flex-1 flex-col gap-4 p-4&quot;)
+        .child(div(&quot;grid auto-rows-min gap-4 md:grid-cols-3&quot;).child(tile()).child(tile()).child(tile()))
+        .child(div(&quot;flex-1 rounded-xl bg-muted/50&quot;))
+}
+
+fn cls(class: &amp;&#x27;static str) -&gt; Option&lt;SharedString&gt; {
+    Some(SharedString::from(class))
+}
+
+fn div(class: &amp;&#x27;static str) -&gt; View {
+    view().app_class(cls(class))
+}
+
+fn span(content: impl IntoReactive&lt;SharedString&gt;, class: &amp;&#x27;static str) -&gt; Text {
+    text(content).app_class(cls(class))
+}
+</code></pre></div></div></main>
+</div>
+<footer>
+  <div class="container">
+    <span>nsh-shadcn 0.1.9 on <a href="https://nsh.dev">NSH</a> 0.11.1 · MIT · Componentes baseados no <a href="https://ui.shadcn.com">shadcn/ui</a>, sem afiliação com ele.</span>
+    <span><a href="https://github.com/caoxing9/nsh-shadcn">Código-fonte no GitHub</a> · <a href="https://crates.io/crates/nsh-shadcn">crates.io</a></span>
+  </div>
+</footer>
+<div class="cmdk" id="cmdk" hidden>
+  <div class="cmdk-backdrop" id="cmdk-backdrop"></div>
+  <div class="cmdk-panel" role="dialog" aria-modal="true" aria-label="Buscar componentes">
+    <div class="cmdk-input"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><input id="cmdk-q" placeholder="Buscar componentes…" autocomplete="off" spellcheck="false"><kbd>Esc</kbd></div>
+    <div class="cmdk-list" id="cmdk-list" role="listbox"></div>
+    <div class="cmdk-foot"><span><kbd>↑</kbd><kbd>↓</kbd> mover</span><span><kbd>↵</kbd> abrir</span></div>
+  </div>
+</div>
+</body>
+</html>

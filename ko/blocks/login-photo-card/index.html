@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<base href="../../">
+<title>사진이 있는 로그인 카드: 네이티브 앱을 위한 Rust용 shadcn/ui 블록 · nsh-shadcn</title>
+<meta name="description" content="로그인 폼과 이미지를 카드 하나에 담았습니다. shadcn/ui의 login-04을(를) NSH 기반 Rust로 구현했습니다. 바로 써 볼 수 있고, 파일 하나로 앱에 복사할 수 있습니다.">
+<link rel="canonical" href="https://caoxing9.github.io/nsh-shadcn/ko/blocks/login-photo-card/">
+<link rel="alternate" hreflang="en" href="https://caoxing9.github.io/nsh-shadcn/blocks/login-photo-card/">
+<link rel="alternate" hreflang="zh-CN" href="https://caoxing9.github.io/nsh-shadcn/zh-CN/blocks/login-photo-card/">
+<link rel="alternate" hreflang="ja" href="https://caoxing9.github.io/nsh-shadcn/ja/blocks/login-photo-card/">
+<link rel="alternate" hreflang="ko" href="https://caoxing9.github.io/nsh-shadcn/ko/blocks/login-photo-card/">
+<link rel="alternate" hreflang="ru" href="https://caoxing9.github.io/nsh-shadcn/ru/blocks/login-photo-card/">
+<link rel="alternate" hreflang="de" href="https://caoxing9.github.io/nsh-shadcn/de/blocks/login-photo-card/">
+<link rel="alternate" hreflang="fr" href="https://caoxing9.github.io/nsh-shadcn/fr/blocks/login-photo-card/">
+<link rel="alternate" hreflang="es" href="https://caoxing9.github.io/nsh-shadcn/es/blocks/login-photo-card/">
+<link rel="alternate" hreflang="pt-BR" href="https://caoxing9.github.io/nsh-shadcn/pt-BR/blocks/login-photo-card/">
+<link rel="alternate" hreflang="x-default" href="https://caoxing9.github.io/nsh-shadcn/blocks/login-photo-card/">
+<meta name="google-site-verification" content="IzGLW4eCwQ5q7MOkgwIXWCkoSwIvsZJQ42Gne-7BWeU">
+<meta name="msvalidate.01" content="462C260276890F8F309F82670EE64FF9">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="nsh-shadcn">
+<meta property="og:url" content="https://caoxing9.github.io/nsh-shadcn/ko/blocks/login-photo-card/">
+<meta property="og:title" content="사진이 있는 로그인 카드: 네이티브 앱을 위한 Rust용 shadcn/ui 블록 · nsh-shadcn">
+<meta property="og:description" content="로그인 폼과 이미지를 카드 하나에 담았습니다. shadcn/ui의 login-04을(를) NSH 기반 Rust로 구현했습니다. 바로 써 볼 수 있고, 파일 하나로 앱에 복사할 수 있습니다.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="사진이 있는 로그인 카드: 네이티브 앱을 위한 Rust용 shadcn/ui 블록 · nsh-shadcn">
+<meta name="twitter:description" content="로그인 폼과 이미지를 카드 하나에 담았습니다. shadcn/ui의 login-04을(를) NSH 기반 Rust로 구현했습니다. 바로 써 볼 수 있고, 파일 하나로 앱에 복사할 수 있습니다.">
+<link rel="alternate" type="text/plain" title="llms.txt" href="https://caoxing9.github.io/nsh-shadcn/llms.txt">
+<meta property="og:image" content="https://caoxing9.github.io/nsh-shadcn/thumbs/blocks/login-photo-card-light.webp">
+<meta name="twitter:image" content="https://caoxing9.github.io/nsh-shadcn/thumbs/blocks/login-photo-card-light.webp">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "사진이 있는 로그인 카드: 네이티브 앱을 위한 Rust용 shadcn/ui 블록 · nsh-shadcn", "description": "로그인 폼과 이미지를 카드 하나에 담았습니다. shadcn/ui의 login-04을(를) NSH 기반 Rust로 구현했습니다. 바로 써 볼 수 있고, 파일 하나로 앱에 복사할 수 있습니다.", "url": "https://caoxing9.github.io/nsh-shadcn/ko/blocks/login-photo-card/", "inLanguage": "ko", "codeRepository": "https://github.com/caoxing9/nsh-shadcn", "isPartOf": {"@type": "WebSite", "name": "nsh-shadcn", "url": "https://caoxing9.github.io/nsh-shadcn/ko/"}}</script>
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script>
+(function () {
+  var saved = localStorage.getItem("docs:theme");
+  var dark = saved ? saved === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+  if (dark) document.documentElement.classList.add("dark");
+})();
+</script>
+<link rel="stylesheet" href="../page.css?v=e3235adfb331">
+<script defer blocking="render" src="locale.js?v=e3235adfb331"></script>
+<script defer blocking="render" src="../page.js?v=e3235adfb331"></script>
+</head>
+<body>
+<header class="site-header">
+  <div class="container header-inner">
+    <button class="icon-btn menu-btn" id="menu" aria-label="메뉴 열기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+    <a class="logo" href="./"><svg viewBox="0 0 24 24" fill="currentColor"><path fill-rule="evenodd" d="M8 2h8a6 6 0 0 1 6 6v8a6 6 0 0 1-6 6H8a6 6 0 0 1-6-6V8a6 6 0 0 1 6-6ZM14.866 5.866a1.25 1.25 0 0 1 1.768 1.768l-9 9a1.25 1.25 0 0 1-1.768-1.768ZM16.366 11.866a1.25 1.25 0 0 1 1.768 1.768l-4.5 4.5a1.25 1.25 0 0 1-1.768-1.768Z"/></svg><span>nsh-shadcn</span></a>
+    <a class="version" href="https://github.com/caoxing9/nsh-shadcn/releases/tag/v0.1.9" title="nsh-shadcn 0.1.9 on NSH 0.11.1">v0.1.9</a>
+    <nav class="top-nav" aria-label="사이트">
+      <a href="./" data-nav="docs">문서</a>
+      <a href="components/" data-nav="components">컴포넌트</a>
+      <a href="blocks/" data-nav="blocks">블록</a>
+      <a href="blog/" data-nav="blog">블로그</a>
+      <a href="https://github.com/caoxing9/nsh-shadcn/releases">변경 내역</a>
+    </nav>
+    <div class="spacer"></div>
+    <button class="search-btn" id="open-search" aria-label="컴포넌트 검색"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><span>컴포넌트 검색…</span><kbd>⌘K</kbd></button>
+    <span class="header-divider"></span>
+    <span class="star-buddy"><a class="btn star-btn" href="https://github.com/caoxing9/nsh-shadcn" data-star aria-label="GitHub에서 nsh-shadcn에 Star 누르기"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 0-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.2.5-2.3 1.3-3.1-.2-.4-.6-1.6 0-3.2 0 0 1-.3 3.4 1.2a11.5 11.5 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.7 1.6.2 2.9.1 3.2.8.8 1.3 1.9 1.3 3.2 0 4.6-2.8 5.6-5.5 5.9.5.4.9 1.1.9 2.2v3.3c0 .3.1.7.8.6A12 12 0 0 0 12 .3"/></svg><span>Star</span><span class="star-count" id="star-count" hidden></span></a></span>
+    <span class="header-divider"></span>
+    <details class="languages">
+      <summary class="icon-btn" aria-label="언어"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 8 6 6M4 14l6-6 2-3M2 5h12M7 2h1M22 22l-5-10-5 10M14 18h6"/></svg></summary>
+      <nav aria-label="언어"><a href="https://caoxing9.github.io/nsh-shadcn/blocks/login-photo-card/" data-path="" lang="en" hreflang="en">English<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></a><a href="https://caoxing9.github.io/nsh-shadcn/zh-CN/blocks/login-photo-card/" data-path="zh-CN/" lang="zh-CN" hreflang="zh-CN">简体中文<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></a><a href="https://caoxing9.github.io/nsh-shadcn/ja/blocks/login-photo-card/" data-path="ja/" lang="ja" hreflang="ja">日本語<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></a><a href="https://caoxing9.github.io/nsh-shadcn/ko/blocks/login-photo-card/" data-path="ko/" lang="ko" hreflang="ko" aria-current="true">한국어<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></a><a href="https://caoxing9.github.io/nsh-shadcn/ru/blocks/login-photo-card/" data-path="ru/" lang="ru" hreflang="ru">Русский<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></a><a href="https://caoxing9.github.io/nsh-shadcn/de/blocks/login-photo-card/" data-path="de/" lang="de" hreflang="de">Deutsch<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></a><a href="https://caoxing9.github.io/nsh-shadcn/fr/blocks/login-photo-card/" data-path="fr/" lang="fr" hreflang="fr">Français<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></a><a href="https://caoxing9.github.io/nsh-shadcn/es/blocks/login-photo-card/" data-path="es/" lang="es" hreflang="es">Español<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></a><a href="https://caoxing9.github.io/nsh-shadcn/pt-BR/blocks/login-photo-card/" data-path="pt-BR/" lang="pt-BR" hreflang="pt-BR">Português (Brasil)<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></a></nav>
+    </details>
+    <button class="icon-btn" id="theme" aria-label="테마 전환"><span class="sun-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M6.3 17.7l-1.4 1.4M19.1 4.9l-1.4 1.4"/></svg></span><span class="moon-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></span></button>
+  </div>
+</header>
+<div class="container layout">
+  <aside class="sidebar" id="sidebar" aria-label="컴포넌트"><h4>시작하기</h4><a href="./">소개</a><a href="components/">모든 컴포넌트</a><a href="blocks/">블록</a><a href="compare/">shadcn/ui와 비교</a><a href="blog/">블로그</a><h4>가이드</h4><a href="guides/rust-desktop-app/">shadcn/ui로 Rust 데스크톱 앱 만들기</a><a href="guides/ai-chat-app/">네이티브 AI 채팅 앱 만들기</a><h4>액션</h4><a href="components/button/">Button</a><h4>기본</h4><a href="components/badge/">Badge</a><a href="components/card/">Card</a><a href="components/separator/">Separator</a><a href="components/label/">Label</a><a href="components/kbd/">Kbd</a><a href="components/skeleton/">Skeleton</a><a href="components/spinner/">Spinner</a><a href="components/alert/">Alert</a><a href="components/avatar/">Avatar</a><a href="components/aspect-ratio/">Aspect Ratio</a><a href="components/empty/">Empty</a><a href="components/item/">Item</a><a href="components/breadcrumb/">Breadcrumb</a><a href="components/pagination/">Pagination</a><a href="components/progress/">Progress</a><a href="components/table/">Table</a><a href="components/data-table/">Data Table</a><a href="components/typography/">Typography</a><h4>폼</h4><a href="components/input/">Input</a><a href="components/textarea/">Textarea</a><a href="components/checkbox/">Checkbox</a><a href="components/radio-group/">Radio Group</a><a href="components/switch/">Switch</a><a href="components/slider/">Slider</a><a href="components/toggle/">Toggle</a><a href="components/toggle-group/">Toggle Group</a><a href="components/button-group/">Button Group</a><a href="components/native-select/">Native Select</a><a href="components/input-otp/">Input OTP</a><a href="components/input-group/">Input Group</a><a href="components/field/">Field</a><h4>오버레이</h4><a href="components/dialog/">Dialog</a><a href="components/alert-dialog/">Alert Dialog</a><a href="components/sheet/">Sheet</a><a href="components/drawer/">Drawer</a><a href="components/popover/">Popover</a><a href="components/hover-card/">Hover Card</a><a href="components/tooltip/">Tooltip</a><a href="components/sonner/">Sonner</a><h4>메뉴</h4><a href="components/dropdown-menu/">Dropdown Menu</a><a href="components/context-menu/">Context Menu</a><a href="components/menubar/">Menubar</a><a href="components/select/">Select</a><a href="components/combobox/">Combobox</a><a href="components/command/">Command</a><a href="components/navigation-menu/">Navigation Menu</a><h4>레이아웃</h4><a href="components/tabs/">Tabs</a><a href="components/accordion/">Accordion</a><a href="components/collapsible/">Collapsible</a><a href="components/scroll-area/">Scroll Area</a><a href="components/resizable/">Resizable</a><a href="components/sidebar/">Sidebar</a><a href="components/carousel/">Carousel</a><a href="components/calendar/">Calendar</a><a href="components/date-picker/">Date Picker</a><a href="components/chart/">Chart</a><h4>채팅</h4><a href="components/message/">Message</a><a href="components/message-scroller/">Message Scroller</a><a href="components/bubble/">Bubble</a><a href="components/attachment/">Attachment</a><a href="components/marker/">Marker</a><a href="components/trace/">Trace</a><a href="components/code-block/">Code Block</a><a href="components/markdown/">Markdown</a><a href="components/questionnaire/">Questionnaire</a><a href="components/direction/">Direction</a></aside>
+  <div class="scrim" id="scrim"></div>
+  <main id="main"><div class="page wide"><div class="content"><p><a href="blocks/">블록</a></p><h1>사진이 있는 로그인 카드</h1><p class="lead">로그인 폼과 이미지를 카드 하나에 담았습니다. shadcn/ui의 login-04을(를) NSH 기반 Rust로 구현했습니다. 바로 써 볼 수 있고, 파일 하나로 앱에 복사할 수 있습니다.</p><p><a href="../blocks/login-photo-card.rs">login-photo-card.rs</a> · <a href="https://github.com/caoxing9/nsh-shadcn/blob/main/examples/blocks/src/blocks/login_photo_card.rs">소스</a></p><h2>코드</h2><pre><code>cargo add nsh-shadcn nsh-base</code></pre><pre><code>use nsh_core::element::ImageSrc;
+use nsh_core::prelude::*;
+use nsh_shadcn as ui;
+
+pub fn page() -&gt; View {
+    photo_card_page(login_form())
+}
+
+fn login_form() -&gt; ui::FieldGroupElement {
+    ui::field_group()
+        .child(heading(
+            &quot;Welcome back&quot;,
+            &quot;Login to your Acme Inc account&quot;,
+            &quot;flex flex-col items-center gap-2 text-center&quot;,
+            &quot;text-base text-balance text-muted-foreground&quot;,
+        ))
+        .child(email_field())
+        .child(current_password_field(&quot;ml-auto text-sm underline-offset-2 hover:underline&quot;))
+        .child(ui::field().child(ui::button(&quot;Login&quot;)))
+        .child(separator_on_card(&quot;Or continue with&quot;))
+        .child(
+            ui::field()
+                .app_class(cls(&quot;grid grid-cols-3 gap-4&quot;))
+                .child(brand_icon_button(apple_logo(), &quot;Login with Apple&quot;))
+                .child(brand_icon_button(google_logo(), &quot;Login with Google&quot;))
+                .child(brand_icon_button(meta_logo(), &quot;Login with Meta&quot;)),
+        )
+        .child(account_prompt(&quot;Don&#x27;t have an account?&quot;, &quot;Sign up&quot;))
+}
+
+fn apple_logo() -&gt; ImageSrc {
+    ImageSrc::svg_markup(r##&quot;&lt;svg xmlns=&quot;http://www.w3.org/2000/svg&quot; viewBox=&quot;0 0 24 24&quot;&gt;&lt;path d=&quot;M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701&quot; fill=&quot;currentColor&quot;/&gt;&lt;/svg&gt;&quot;##)
+}
+
+fn google_logo() -&gt; ImageSrc {
+    ImageSrc::svg_markup(r##&quot;&lt;svg xmlns=&quot;http://www.w3.org/2000/svg&quot; viewBox=&quot;0 0 24 24&quot;&gt;&lt;path d=&quot;M12.48 10.92v3.28h7.84c-.24 1.84-.853 3.187-1.787 4.133-1.147 1.147-2.933 2.4-6.053 2.4-4.827 0-8.6-3.893-8.6-8.72s3.773-8.72 8.6-8.72c2.6 0 4.507 1.027 5.907 2.347l2.307-2.307C18.747 1.44 16.133 0 12.48 0 5.867 0 .307 5.387.307 12s5.56 12 12.173 12c3.573 0 6.267-1.173 8.373-3.36 2.16-2.16 2.84-5.213 2.84-7.667 0-.76-.053-1.467-.173-2.053H12.48z&quot; fill=&quot;currentColor&quot;/&gt;&lt;/svg&gt;&quot;##)
+}
+
+fn meta_logo() -&gt; ImageSrc {
+    ImageSrc::svg_markup(r##&quot;&lt;svg xmlns=&quot;http://www.w3.org/2000/svg&quot; viewBox=&quot;0 0 24 24&quot;&gt;&lt;path d=&quot;M6.915 4.03c-1.968 0-3.683 1.28-4.871 3.113C.704 9.208 0 11.883 0 14.449c0 .706.07 1.369.21 1.973a6.624 6.624 0 0 0 .265.86 5.297 5.297 0 0 0 .371.761c.696 1.159 1.818 1.927 3.593 1.927 1.497 0 2.633-.671 3.965-2.444.76-1.012 1.144-1.626 2.663-4.32l.756-1.339.186-.325c.061.1.121.196.183.3l2.152 3.595c.724 1.21 1.665 2.556 2.47 3.314 1.046.987 1.992 1.22 3.06 1.22 1.075 0 1.876-.355 2.455-.843a3.743 3.743 0 0 0 .81-.973c.542-.939.861-2.127.861-3.745 0-2.72-.681-5.357-2.084-7.45-1.282-1.912-2.957-2.93-4.716-2.93-1.047 0-2.088.467-3.053 1.308-.652.57-1.257 1.29-1.82 2.05-.69-.875-1.335-1.547-1.958-2.056-1.182-.966-2.315-1.303-3.454-1.303zm10.16 2.053c1.147 0 2.188.758 2.992 1.999 1.132 1.748 1.647 4.195 1.647 6.4 0 1.548-.368 2.9-1.839 2.9-.58 0-1.027-.23-1.664-1.004-.496-.601-1.343-1.878-2.832-4.358l-.617-1.028a44.908 44.908 0 0 0-1.255-1.98c.07-.109.141-.224.211-.327 1.12-1.667 2.118-2.602 3.358-2.602zm-10.201.553c1.265 0 2.058.791 2.675 1.446.307.327.737.871 1.234 1.579l-1.02 1.566c-.757 1.163-1.882 3.017-2.837 4.338-1.191 1.649-1.81 1.817-2.486 1.817-.524 0-1.038-.237-1.383-.794-.263-.426-.464-1.13-.464-2.046 0-2.221.63-4.535 1.66-6.088.454-.687.964-1.226 1.533-1.533a2.264 2.264 0 0 1 1.088-.285z&quot; fill=&quot;currentColor&quot;/&gt;&lt;/svg&gt;&quot;##)
+}
+
+fn brand_icon_button(logo: ImageSrc, label: &amp;&#x27;static str) -&gt; ui::ButtonElement {
+    ui::button(&quot;&quot;)
+        .label(None)
+        .accessibility_label(Some(label.into()))
+        .outline()
+        .icon(Some(logo))
+}
+
+fn heading(title: &amp;&#x27;static str, subtitle: &amp;&#x27;static str, class: &amp;&#x27;static str, subtitle_class: &amp;&#x27;static str) -&gt; View {
+    div(class)
+        .child(span(title, &quot;text-2xl font-bold&quot;))
+        .child(span(subtitle, subtitle_class))
+}
+
+fn link_span(label: &amp;&#x27;static str) -&gt; Text {
+    span(label, ui::FIELD_DESCRIPTION_LINK)
+}
+
+fn account_prompt(question: &amp;&#x27;static str, action: &amp;&#x27;static str) -&gt; ui::FieldDescriptionElement {
+    ui::field_description(format!(&quot;{question} &quot;))
+        .app_class(cls(&quot;text-center&quot;))
+        .child(link_span(action))
+}
+
+fn terms() -&gt; ui::FieldDescriptionElement {
+    ui::field_description(&quot;By clicking continue, you agree to our &quot;)
+        .app_class(cls(&quot;px-6 text-center&quot;))
+        .child(link_span(&quot;Terms of Service&quot;))
+        .child(text(&quot; and &quot;))
+        .child(link_span(&quot;Privacy Policy&quot;))
+        .child(text(&quot;.&quot;))
+}
+
+fn email_field() -&gt; ui::FieldElement {
+    ui::field()
+        .child(ui::field_label(&quot;Email&quot;))
+        .child(ui::input().r#type(ui::InputType::Email).placeholder(&quot;m@example.com&quot;))
+}
+
+fn current_password_field(link_class: &amp;&#x27;static str) -&gt; ui::FieldElement {
+    ui::field()
+        .child(
+            div(&quot;flex items-center&quot;)
+                .child(ui::field_label(&quot;Password&quot;).app_class(cls(&quot;w-fit&quot;)))
+                .child(
+                    nsh_base::link()
+                        .href(&quot;#&quot;)
+                        .app_class(cls(link_class))
+                        .child(text(&quot;Forgot your password?&quot;)),
+                ),
+        )
+        .child(ui::input().r#type(ui::InputType::Password))
+}
+
+fn separator_on_card(label: &amp;&#x27;static str) -&gt; ui::FieldSeparatorElement {
+    ui::field_separator().label(Some(label.into())).label_class(cls(&quot;bg-card&quot;))
+}
+
+fn photo() -&gt; impl IntoElement {
+    image(ImageSrc::svg_markup(r##&quot;&lt;svg xmlns=&quot;http://www.w3.org/2000/svg&quot; width=&quot;1200&quot; height=&quot;1200&quot; fill=&quot;none&quot;&gt;&lt;rect width=&quot;1200&quot; height=&quot;1200&quot; fill=&quot;#EAEAEA&quot; rx=&quot;3&quot;/&gt;&lt;g opacity=&quot;.5&quot;&gt;&lt;g opacity=&quot;.5&quot;&gt;&lt;path fill=&quot;#FAFAFA&quot; d=&quot;M600.709 736.5c-75.454 0-136.621-61.167-136.621-136.62 0-75.454 61.167-136.621 136.621-136.621 75.453 0 136.62 61.167 136.62 136.621 0 75.453-61.167 136.62-136.62 136.62Z&quot;/&gt;&lt;path stroke=&quot;#C9C9C9&quot; stroke-width=&quot;2.418&quot; d=&quot;M600.709 736.5c-75.454 0-136.621-61.167-136.621-136.62 0-75.454 61.167-136.621 136.621-136.621 75.453 0 136.62 61.167 136.62 136.621 0 75.453-61.167 136.62-136.62 136.62Z&quot;/&gt;&lt;/g&gt;&lt;path stroke=&quot;url(#a)&quot; stroke-width=&quot;2.418&quot; d=&quot;M0-1.209h553.581&quot; transform=&quot;scale(1 -1) rotate(45 1163.11 91.165)&quot;/&gt;&lt;path stroke=&quot;url(#b)&quot; stroke-width=&quot;2.418&quot; d=&quot;M404.846 598.671h391.726&quot;/&gt;&lt;path stroke=&quot;url(#c)&quot; stroke-width=&quot;2.418&quot; d=&quot;M599.5 795.742V404.017&quot;/&gt;&lt;path stroke=&quot;url(#d)&quot; stroke-width=&quot;2.418&quot; d=&quot;m795.717 796.597-391.441-391.44&quot;/&gt;&lt;path fill=&quot;#fff&quot; d=&quot;M600.709 656.704c-31.384 0-56.825-25.441-56.825-56.824 0-31.384 25.441-56.825 56.825-56.825 31.383 0 56.824 25.441 56.824 56.825 0 31.383-25.441 56.824-56.824 56.824Z&quot;/&gt;&lt;g clip-path=&quot;url(#e)&quot;&gt;&lt;path fill=&quot;#666&quot; fill-rule=&quot;evenodd&quot; d=&quot;M616.426 586.58h-31.434v16.176l3.553-3.554.531-.531h9.068l.074-.074 8.463-8.463h2.565l7.18 7.181V586.58Zm-15.715 14.654 3.698 3.699 1.283 1.282-2.565 2.565-1.282-1.283-5.2-5.199h-6.066l-5.514 5.514-.073.073v2.876a2.418 2.418 0 0 0 2.418 2.418h26.598a2.418 2.418 0 0 0 2.418-2.418v-8.317l-8.463-8.463-7.181 7.181-.071.072Zm-19.347 5.442v4.085a6.045 6.045 0 0 0 6.046 6.045h26.598a6.044 6.044 0 0 0 6.045-6.045v-7.108l1.356-1.355-1.282-1.283-.074-.073v-17.989h-38.689v23.43l-.146.146.146.147Z&quot; clip-rule=&quot;evenodd&quot;/&gt;&lt;/g&gt;&lt;path stroke=&quot;#C9C9C9&quot; stroke-width=&quot;2.418&quot; d=&quot;M600.709 656.704c-31.384 0-56.825-25.441-56.825-56.824 0-31.384 25.441-56.825 56.825-56.825 31.383 0 56.824 25.441 56.824 56.825 0 31.383-25.441 56.824-56.824 56.824Z&quot;/&gt;&lt;/g&gt;&lt;defs&gt;&lt;linearGradient id=&quot;a&quot; x1=&quot;554.061&quot; x2=&quot;-.48&quot; y1=&quot;.083&quot; y2=&quot;.087&quot; gradientUnits=&quot;userSpaceOnUse&quot;&gt;&lt;stop stop-color=&quot;#C9C9C9&quot; stop-opacity=&quot;0&quot;/&gt;&lt;stop offset=&quot;.208&quot; stop-color=&quot;#C9C9C9&quot;/&gt;&lt;stop offset=&quot;.792&quot; stop-color=&quot;#C9C9C9&quot;/&gt;&lt;stop offset=&quot;1&quot; stop-color=&quot;#C9C9C9&quot; stop-opacity=&quot;0&quot;/&gt;&lt;/linearGradient&gt;&lt;linearGradient id=&quot;b&quot; x1=&quot;796.912&quot; x2=&quot;404.507&quot; y1=&quot;599.963&quot; y2=&quot;599.965&quot; gradientUnits=&quot;userSpaceOnUse&quot;&gt;&lt;stop stop-color=&quot;#C9C9C9&quot; stop-opacity=&quot;0&quot;/&gt;&lt;stop offset=&quot;.208&quot; stop-color=&quot;#C9C9C9&quot;/&gt;&lt;stop offset=&quot;.792&quot; stop-color=&quot;#C9C9C9&quot;/&gt;&lt;stop offset=&quot;1&quot; stop-color=&quot;#C9C9C9&quot; stop-opacity=&quot;0&quot;/&gt;&lt;/linearGradient&gt;&lt;linearGradient id=&quot;c&quot; x1=&quot;600.792&quot; x2=&quot;600.794&quot; y1=&quot;403.677&quot; y2=&quot;796.082&quot; gradientUnits=&quot;userSpaceOnUse&quot;&gt;&lt;stop stop-color=&quot;#C9C9C9&quot; stop-opacity=&quot;0&quot;/&gt;&lt;stop offset=&quot;.208&quot; stop-color=&quot;#C9C9C9&quot;/&gt;&lt;stop offset=&quot;.792&quot; stop-color=&quot;#C9C9C9&quot;/&gt;&lt;stop offset=&quot;1&quot; stop-color=&quot;#C9C9C9&quot; stop-opacity=&quot;0&quot;/&gt;&lt;/linearGradient&gt;&lt;linearGradient id=&quot;d&quot; x1=&quot;404.85&quot; x2=&quot;796.972&quot; y1=&quot;403.903&quot; y2=&quot;796.02&quot; gradientUnits=&quot;userSpaceOnUse&quot;&gt;&lt;stop stop-color=&quot;#C9C9C9&quot; stop-opacity=&quot;0&quot;/&gt;&lt;stop offset=&quot;.208&quot; stop-color=&quot;#C9C9C9&quot;/&gt;&lt;stop offset=&quot;.792&quot; stop-color=&quot;#C9C9C9&quot;/&gt;&lt;stop offset=&quot;1&quot; stop-color=&quot;#C9C9C9&quot; stop-opacity=&quot;0&quot;/&gt;&lt;/linearGradient&gt;&lt;clipPath id=&quot;e&quot;&gt;&lt;path fill=&quot;#fff&quot; d=&quot;M581.364 580.535h38.689v38.689h-38.689z&quot;/&gt;&lt;/clipPath&gt;&lt;/defs&gt;&lt;/svg&gt;&quot;##))
+        .label(&quot;Image&quot;)
+        .app_class(cls(
+            &quot;absolute inset-0 h-full w-full object-cover dark:brightness-20 dark:grayscale&quot;,
+        ))
+}
+
+fn scrolled(page: View) -&gt; View {
+    view().flex_1().child(scroll().flex_1().child(page))
+}
+
+fn photo_card_page(form: impl IntoElement) -&gt; View {
+    scrolled(
+        div(&quot;flex min-h-svh w-full flex-col items-center justify-center bg-muted p-6 md:p-10&quot;).child(
+            div(&quot;w-full max-w-sm md:max-w-4xl&quot;).child(
+                div(&quot;flex flex-col gap-6&quot;)
+                    .child(
+                        ui::card().app_class(cls(&quot;overflow-hidden p-0&quot;)).child(
+                            ui::card_content()
+                                .app_class(cls(&quot;grid p-0 md:grid-cols-2&quot;))
+                                .child(div(&quot;p-6 md:p-8&quot;).child(form))
+                                .child(div(&quot;relative hidden bg-muted md:block&quot;).child(photo())),
+                        ),
+                    )
+                    .child(terms()),
+            ),
+        ),
+    )
+}
+
+fn cls(class: &amp;&#x27;static str) -&gt; Option&lt;SharedString&gt; {
+    Some(SharedString::from(class))
+}
+
+fn div(class: &amp;&#x27;static str) -&gt; View {
+    view().app_class(cls(class))
+}
+
+fn span(content: impl IntoReactive&lt;SharedString&gt;, class: &amp;&#x27;static str) -&gt; Text {
+    text(content).app_class(cls(class))
+}
+</code></pre></div></div></main>
+</div>
+<footer>
+  <div class="container">
+    <span>nsh-shadcn 0.1.9 on <a href="https://nsh.dev">NSH</a> 0.11.1 · MIT · <a href="https://ui.shadcn.com">shadcn/ui</a>를 본떠 만든 컴포넌트이며, shadcn/ui와 제휴 관계는 없습니다.</span>
+    <span><a href="https://github.com/caoxing9/nsh-shadcn">GitHub에서 소스 보기</a> · <a href="https://crates.io/crates/nsh-shadcn">crates.io</a></span>
+  </div>
+</footer>
+<div class="cmdk" id="cmdk" hidden>
+  <div class="cmdk-backdrop" id="cmdk-backdrop"></div>
+  <div class="cmdk-panel" role="dialog" aria-modal="true" aria-label="컴포넌트 검색">
+    <div class="cmdk-input"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><input id="cmdk-q" placeholder="컴포넌트 검색…" autocomplete="off" spellcheck="false"><kbd>Esc</kbd></div>
+    <div class="cmdk-list" id="cmdk-list" role="listbox"></div>
+    <div class="cmdk-foot"><span><kbd>↑</kbd><kbd>↓</kbd> 이동</span><span><kbd>↵</kbd> 열기</span></div>
+  </div>
+</div>
+</body>
+</html>
