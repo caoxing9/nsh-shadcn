@@ -11,7 +11,7 @@ import re
 
 ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 FOLDER = os.path.join(ROOT, "docs/guides")
-ORDER = ["rust-desktop-app", "ai-chat-app", "shadcn-ui-in-rust"]
+ORDER = ["rust-desktop-app", "ai-chat-app", "nsh-ui-libraries", "shadcn-ui-in-rust"]
 BLOCK = re.compile(
     r"(?ms)^```(?P<lang>\w*)\n(?P<code>.*?)^```$"
     r"|^(?P<level>#{2,3}) (?P<heading>[^\n]+)$"
