@@ -1,2 +1,11 @@
 .grid.blocks { grid-template-columns: repeat(auto-fill, minmax(380px, 1fr)); margin-top: 24px; }
 @media (max-width: 480px) { .grid.blocks { grid-template-columns: 1fr; } }
+.grid.blocks a { color: inherit; text-decoration: none; }
+.grid.blocks a.shot { display: block; }
+.grid.blocks .meta b:hover { text-decoration: underline; text-underline-offset: 3px; }
+.stage.window { height: 800px; }
+.stage.window .loading img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+.stage.window .loading p {
+  left: 50%; right: auto; transform: translateX(-50%); padding: 8px 14px; border-radius: 999px;
+  border: 1px solid var(--border); background: var(--card);
+}

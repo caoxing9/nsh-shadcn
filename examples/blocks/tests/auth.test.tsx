@@ -2,8 +2,8 @@ import { expect, test } from "nsh/test";
 
 import { openBlock } from "./open-block";
 
-test("login-01: the fields take what is typed", async () => {
-  const app = await openBlock("login-01");
+test("login-card: the fields take what is typed", async () => {
+  const app = await openBlock("login-card");
   expect(app.texts()).toContain("Login to your account");
   await app.type("text:m@example.com", "ada@example.com");
   expect(app.value("role:group[Email]")).toBe("ada@example.com");
@@ -15,23 +15,23 @@ test("login-01: the fields take what is typed", async () => {
 });
 
 const FORMS = {
-  "login-02": { title: "Login to your account", submit: "Login", brands: ["Login with GitHub"] },
-  "login-03": { title: "Welcome back", submit: "Login", brands: ["Login with Apple", "Login with Google"] },
-  "login-04": {
+  "login-split": { title: "Login to your account", submit: "Login", brands: ["Login with GitHub"] },
+  "login-muted": { title: "Welcome back", submit: "Login", brands: ["Login with Apple", "Login with Google"] },
+  "login-photo-card": {
     title: "Welcome back",
     submit: "Login",
     brands: ["Login with Apple", "Login with Google", "Login with Meta"],
   },
-  "login-05": { title: "Welcome to Acme Inc.", submit: "Login", brands: ["Continue with Apple", "Continue with Google"] },
-  "signup-01": { title: "Create an account", submit: "Create Account", brands: ["Sign up with Google"] },
-  "signup-02": { title: "Create your account", submit: "Create Account", brands: ["Sign up with GitHub"] },
-  "signup-03": { title: "Create your account", submit: "Create Account", brands: [] },
-  "signup-04": {
+  "login-email": { title: "Welcome to Acme Inc.", submit: "Login", brands: ["Continue with Apple", "Continue with Google"] },
+  "signup-card": { title: "Create an account", submit: "Create Account", brands: ["Sign up with Google"] },
+  "signup-split": { title: "Create your account", submit: "Create Account", brands: ["Sign up with GitHub"] },
+  "signup-muted": { title: "Create your account", submit: "Create Account", brands: [] },
+  "signup-photo-card": {
     title: "Create your account",
     submit: "Create Account",
     brands: ["Sign up with Apple", "Sign up with Google", "Sign up with Meta"],
   },
-  "signup-05": {
+  "signup-email": {
     title: "Welcome to Acme Inc.",
     submit: "Create Account",
     brands: ["Continue with Apple", "Continue with Google"],

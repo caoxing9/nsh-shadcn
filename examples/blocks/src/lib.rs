@@ -12,20 +12,30 @@ fn native(registry: &mut Registry) {
     registry.register::<App>();
 }
 
-#[component]
-pub fn App() -> impl IntoElement {
-    let all = blocks::all();
-    let start = Storage::get_item("block")
-        .and_then(|id| all.iter().position(|b| b.id == id))
-        .unwrap_or(0);
-    match Storage::get_item("scheme").as_deref() {
+fn set_scheme(scheme: Option<&str>) {
+    match scheme {
         Some("dark") => set_color_scheme(Appearance::Dark),
         Some("light") => set_color_scheme(Appearance::Light),
         _ => {}
     }
+}
+
+fn position(id: Option<&str>) -> Option<usize> {
+    blocks::all().iter().position(|block| Some(block.id) == id)
+}
+
+#[component]
+pub fn App() -> impl IntoElement {
+    set_scheme(Storage::get_item("scheme").as_deref());
     ThemeConfig::default().apply();
-    let selected = signal(start);
-    let count = all.len();
+    let selected = signal(position(Storage::get_item("block").as_deref()).unwrap_or(0));
+    let count = blocks::all().len();
+    on_host_event("show", move |to| {
+        set_scheme(to["scheme"].as_str());
+        if let Some(index) = position(to["page"].as_str()) {
+            selected.set(index);
+        }
+    });
     on_key("mod+]", move |_| selected.update(|i| *i = (*i + 1) % count));
     on_key("mod+[", move |_| selected.update(|i| *i = (*i + count - 1) % count));
     on_key("mod+j", move |_| {

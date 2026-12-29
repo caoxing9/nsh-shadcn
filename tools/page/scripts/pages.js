@@ -91,8 +91,6 @@ function componentsPage() {
 }
 
 function componentPage(c) {
-  const i = DATA.indexOf(c);
-  const prev = DATA[i - 1], next = DATA[i + 1];
   const notes = c.notes.length ? `<h2 id="differs">Where NSH differs</h2>
     <p class="prose" style="color:var(--muted-foreground)">The component uses shadcn's own classes; these are the places NSH needs something else.</p>
     <ul class="notes">${c.notes.map((n) => `<li>${inline(n)}</li>`).join("")}</ul>` : "";
@@ -106,35 +104,17 @@ function componentPage(c) {
     <div class="actions">
       <a class="btn sm" href="${c.source}">${ICON.github} Source</a>
       <a class="btn sm" href="${c.shadcn}">shadcn/ui docs ${ICON.external}</a>
-      <button class="btn sm" id="copy-page" title="Copy this page as Markdown, for a coding agent">${ICON.copy} Copy page</button>
+      <button class="btn sm" data-copy-file="components/${c.id}.md" title="Copy this page as Markdown, for a coding agent">${ICON.copy} Copy page</button>
       <a class="btn sm" href="components/${c.id}.md">Markdown</a>
       ${c.partial ? `<span class="badge warn" title="${esc(c.partial)}">${esc(c.partial)}</span>` : ""}
     </div>
-    <div class="tabs" role="tablist" id="preview">
-      <button class="tab" role="tab" data-tab="preview" aria-selected="${state.tab === "preview"}">Preview</button>
-      <button class="tab" role="tab" data-tab="code" aria-selected="${state.tab === "code"}">Rust</button>
-      <button class="tab" role="tab" data-tab="tsx" aria-selected="${state.tab === "tsx"}">TSX</button>
-    </div>
-    <div class="panel" id="panel-preview" ${state.tab === "preview" ? "" : "hidden"}>
-      <div class="preview">
-        <div class="preview-bar"><span class="live-dot"></span><span>Live on NSH's web runtime</span><span class="spacer"></span>
-          <button class="icon-btn" id="reload" aria-label="Reload the preview" title="Reload">${ICON.refresh}</button>
-          <a class="icon-btn" id="popout" href="demo/index.html" target="_blank" rel="noopener" aria-label="Open in a new tab" title="Open in a new tab">${ICON.external}</a></div>
-        <div class="stage"><iframe id="demo" title="The live component"></iframe>
-          <div class="loading" id="loading">${shots(c, "eager")}<p><span class="spinner"></span>Starting NSH…</p></div></div>
-      </div>
-    </div>
-    <div class="panel" id="panel-code" ${state.tab === "code" ? "" : "hidden"}>${code}</div>
-    <div class="panel" id="panel-tsx" ${state.tab === "tsx" ? "" : "hidden"}>${codeblock(c.tsx)}</div>
+    ${tabbedPanels({ preview: ["Preview", livePreview(c)], code: ["Rust", code], tsx: ["TSX", codeblock(c.tsx)] })}
     <h2 id="install">Installation</h2>
     ${codeblock("cargo add nsh-shadcn   # a Rust app\nnsh add nsh-shadcn     # any NSH app, TSX included", { lang: "sh" })}
     <div id="props" class="props" data-for="${c.id}"></div>
     ${notes}
     ${starAsk()}
-    <nav class="pager">
-      ${prev ? `<a href="${link(prev.id)}"><small>${ICON.left} Previous</small><span>${esc(prev.title)}</span></a>` : ""}
-      ${next ? `<a class="next" href="${link(next.id)}"><small>Next ${ICON.right}</small><span>${esc(next.title)}</span></a>` : ""}
-    </nav>
+    ${pager(c)}
   </div>
   <aside class="toc"><p>On this page</p><a data-to="preview">Preview</a><a data-to="install">Installation</a><a data-to="props">Props and events</a>
     ${c.notes.length ? `<a data-to="differs">Where NSH differs</a>` : ""}</aside>

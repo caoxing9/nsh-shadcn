@@ -1,9 +1,9 @@
 const ROOT_PATH = new URL(document.baseURI).pathname;
-const link = (id) => !id || id === "intro" ? "./" : id === "components" || id === "blocks" || id === "compare" || id.startsWith("guides/") ? `${id}/` : `components/${id}/`;
+const link = (id) => !id || id === "intro" ? "./" : id === "components" || id === "blocks" || id === "compare" || /^(guides|blocks)\//.test(id) ? `${id}/` : `components/${id}/`;
 function routeFromLocation() {
   const rest = location.pathname.startsWith(ROOT_PATH) ? location.pathname.slice(ROOT_PATH.length) : "";
-  const guide = GUIDES.find((g) => rest.replace(/(\/index\.html|\/)$/, "") === g.id);
-  if (guide) return guide.id;
+  const listed = [...GUIDES, ...BLOCKS].find((page) => rest.replace(/(\/index\.html|\/)$/, "") === page.id);
+  if (listed) return listed.id;
   const m = rest.match(/^components\/([a-z0-9-]+)\/?(?:index\.html)?$/);
   if (m && DATA.some((d) => d.id === m[1])) return m[1];
   if (/^blocks\/?(?:index\.html)?$/.test(rest)) return "blocks";

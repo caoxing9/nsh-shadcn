@@ -130,8 +130,13 @@ export function Rename() {
 
 ## Blocks
 
-For a dashboard, a login or sign-up page or an app shell with a sidebar, start from shadcn's block of it in Rust
-(<https://github.com/caoxing9/nsh-shadcn/tree/main/examples/blocks>, `src/blocks/<id>.rs`) and copy what you need.
+For a dashboard, a login or sign-up page, a settings dialog or an app shell with a sidebar, start from shadcn's block of
+it in Rust. Each is one file that compiles on its own:
+`curl -fsSL https://caoxing9.github.io/nsh-shadcn/blocks/<id>.rs -o src/<id_in_snake_case>.rs`, then `mod` it and draw its
+`page()` in a `view().flex_1()`. The ids: `dashboard`, `login-card`, `login-split`, `login-muted`, `login-photo-card`,
+`login-email` (`signup-…` has the same five), `sidebar-collapsible`, `sidebar-file-tree`, `sidebar-calendar`,
+`sidebar-right`, `settings-dialog`. `cargo add` the crates its `use` lines name (`nsh-base`; `nsh-icon` and
+`nsh-icon-tabler` for the dashboard, `nsh-icon` and `nsh-icon-lucide` for the settings dialog).
 `sidebar_provider().sidebar_width(Points(288.0))` sets a sidebar's width.
 
 ## Icons

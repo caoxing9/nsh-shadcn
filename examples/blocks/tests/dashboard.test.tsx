@@ -3,7 +3,7 @@ import { expect, test } from "nsh/test";
 import { openBlock } from "./open-block";
 
 const openTable = async () => {
-  const app = await openBlock("dashboard-01");
+  const app = await openBlock("dashboard");
   await app.scroll("page", 2000);
   return app;
 };
@@ -14,15 +14,15 @@ const topOf = (app: any, header: string) => app.layout(`role:button[${header}]`)
 
 const headersInOrder = (app: any) => [...FIRST_HEADERS].sort((a, b) => topOf(app, a) - topOf(app, b));
 
-test("dashboard-01: the trigger slides the sidebar out", async () => {
-  const app = await openBlock("dashboard-01");
+test("dashboard: the trigger slides the sidebar out", async () => {
+  const app = await openBlock("dashboard");
   const revenue = app.layout("text:Total Revenue")!.x;
   await app.press("role:button[Toggle Sidebar]");
   await app.waitUntil(() => app.layout("text:Total Revenue")!.x < revenue - 200);
 });
 
-test("dashboard-01: the range changes the days of the chart", async () => {
-  const app = await openBlock("dashboard-01");
+test("dashboard: the range changes the days of the chart", async () => {
+  const app = await openBlock("dashboard");
   await app.scroll("page", 200);
   expect(app.shows("text:Apr 4")).toBe(true);
   await app.press("text:Last 7 days");
@@ -31,15 +31,15 @@ test("dashboard-01: the range changes the days of the chart", async () => {
   expect(app.shows("text:Jun 30")).toBe(true);
 });
 
-test("dashboard-01: a document's action opens its menu", async () => {
-  const app = await openBlock("dashboard-01");
+test("dashboard: a document's action opens its menu", async () => {
+  const app = await openBlock("dashboard");
   await app.hover("text:Data Library");
   await app.press("label:More >> nth=0");
   await app.waitFor("text:Share");
   expect(app.texts()).toContain("Delete");
 });
 
-test("dashboard-01: rows are selected one by one and all at once", async () => {
+test("dashboard: rows are selected one by one and all at once", async () => {
   const app = await openTable();
   await app.press("role:checkbox[Select row] >> nth=1");
   expect(app.shows("text:1 of 68 row(s) selected.")).toBe(true);
@@ -49,7 +49,7 @@ test("dashboard-01: rows are selected one by one and all at once", async () => {
   expect(app.shows("text:0 of 68 row(s) selected.")).toBe(true);
 });
 
-test("dashboard-01: the pages turn", async () => {
+test("dashboard: the pages turn", async () => {
   const app = await openTable();
   expect(app.enabled("role:button[Go to previous page]")).toBe(false);
   await app.press("role:button[Go to next page]");
@@ -62,14 +62,14 @@ test("dashboard-01: the pages turn", async () => {
   expect(app.shows("role:button[Cover page]")).toBe(true);
 });
 
-test("dashboard-01: a page takes more rows", async () => {
+test("dashboard: a page takes more rows", async () => {
   const app = await openTable();
   await app.press("label:Rows per page");
   await app.press("text:50");
   await app.waitFor("text:Page 1 of 2");
 });
 
-test("dashboard-01: a column hides", async () => {
+test("dashboard: a column hides", async () => {
   const app = await openTable();
   expect(app.shows("text:Section Type")).toBe(true);
   await app.press("text:Customize Columns");
@@ -77,7 +77,7 @@ test("dashboard-01: a column hides", async () => {
   expect(app.texts()).not.toContain("Section Type");
 });
 
-test("dashboard-01: a row dragged by its grip lands two rows below", async () => {
+test("dashboard: a row dragged by its grip lands two rows below", async () => {
   const app = await openTable();
   expect(headersInOrder(app)).toEqual(FIRST_HEADERS);
   await app.drag("role:button[Drag to reorder] >> nth=0", { x: 0, y: 106 });
@@ -89,7 +89,7 @@ test("dashboard-01: a row dragged by its grip lands two rows below", async () =>
   ]);
 });
 
-test("dashboard-01: a header opens its section in a drawer", async () => {
+test("dashboard: a header opens its section in a drawer", async () => {
   const app = await openTable();
   await app.press("role:button[Cover page]");
   await app.waitFor("text:Submit");
@@ -98,14 +98,14 @@ test("dashboard-01: a header opens its section in a drawer", async () => {
   await app.waitFor("text:Submit", { state: "gone" });
 });
 
-test("dashboard-01: a target is saved on Enter", async () => {
+test("dashboard: a target is saved on Enter", async () => {
   const app = await openTable();
   await app.submit("label:Target >> nth=0");
   await app.waitFor("text:Saving Cover page");
   await app.waitFor("text:Saving Cover page", { state: "gone" });
 });
 
-test("dashboard-01: the tabs switch the view", async () => {
+test("dashboard: the tabs switch the view", async () => {
   const app = await openTable();
   await app.press("text:Key Personnel");
   expect(app.shows("text:Customize Columns")).toBe(true);

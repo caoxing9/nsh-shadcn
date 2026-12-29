@@ -4,8 +4,8 @@ import { openBlock } from "./open-block";
 
 const trigger = "role:button[Toggle Sidebar] >> nth=1";
 
-test("sidebar-07: the trigger collapses the sidebar to its icons and opens it again", async () => {
-  const app = await openBlock("sidebar-07");
+test("sidebar-collapsible: the trigger collapses the sidebar to its icons and opens it again", async () => {
+  const app = await openBlock("sidebar-collapsible");
   expect(app.layout("text:Build Your Application")!.x).toBeGreaterThan(300);
   expect(app.layout(trigger)!.y).toBe(18);
   expect(app.shows("text:Design Engineering")).toBe(true);
@@ -21,16 +21,16 @@ test("sidebar-07: the trigger collapses the sidebar to its icons and opens it ag
   expect(app.shows("text:Design Engineering")).toBe(true);
 });
 
-test("sidebar-07: mod+b collapses it too", async () => {
-  const app = await openBlock("sidebar-07");
+test("sidebar-collapsible: mod+b collapses it too", async () => {
+  const app = await openBlock("sidebar-collapsible");
   await app.keyboard.press("mod+b");
   expect(app.shows("text:Design Engineering")).toBe(false);
   await app.keyboard.press("mod+b");
   expect(app.shows("text:Design Engineering")).toBe(true);
 });
 
-test("sidebar-07: the sections open and close their pages", async () => {
-  const app = await openBlock("sidebar-07");
+test("sidebar-collapsible: the sections open and close their pages", async () => {
+  const app = await openBlock("sidebar-collapsible");
   expect(app.shows("text:History")).toBe(true);
   expect(app.shows("text:Genesis")).toBe(false);
   await app.press("text:Models");
@@ -39,8 +39,8 @@ test("sidebar-07: the sections open and close their pages", async () => {
   expect(app.shows("text:History")).toBe(false);
 });
 
-test("sidebar-07: the team switcher switches the team", async () => {
-  const app = await openBlock("sidebar-07");
+test("sidebar-collapsible: the team switcher switches the team", async () => {
+  const app = await openBlock("sidebar-collapsible");
   expect(app.texts()).toContain("Enterprise");
   await app.press("text:Acme Inc");
   await app.waitFor("text:Add team");
@@ -50,8 +50,8 @@ test("sidebar-07: the team switcher switches the team", async () => {
   expect(app.texts()).not.toContain("Enterprise");
 });
 
-test("sidebar-07: a project's action opens its menu", async () => {
-  const app = await openBlock("sidebar-07");
+test("sidebar-collapsible: a project's action opens its menu", async () => {
+  const app = await openBlock("sidebar-collapsible");
   const action = "label:More >> nth=0";
   expect(app.viewStyle(action)!.opacity).toBe(0);
   await app.hover("text:Design Engineering");
@@ -62,8 +62,8 @@ test("sidebar-07: a project's action opens its menu", async () => {
   await app.waitFor("text:View Project", { state: "gone" });
 });
 
-test("sidebar-07: the user menu opens from the footer", async () => {
-  const app = await openBlock("sidebar-07");
+test("sidebar-collapsible: the user menu opens from the footer", async () => {
+  const app = await openBlock("sidebar-collapsible");
   expect(app.shows("text:Log out")).toBe(false);
   await app.press("text:m@example.com");
   await app.waitFor("text:Log out");
@@ -72,8 +72,8 @@ test("sidebar-07: the user menu opens from the footer", async () => {
   await app.waitFor("text:Log out", { state: "gone" });
 });
 
-test("sidebar-11: a folder opens and closes", async () => {
-  const app = await openBlock("sidebar-11");
+test("sidebar-file-tree: a folder opens and closes", async () => {
+  const app = await openBlock("sidebar-file-tree");
   expect(app.shows("text:card.tsx")).toBe(true);
   expect(app.shows("text:util.ts")).toBe(false);
   await app.press("text:lib");
@@ -82,8 +82,8 @@ test("sidebar-11: a folder opens and closes", async () => {
   expect(app.shows("text:card.tsx")).toBe(false);
 });
 
-test("sidebar-12: the groups open and the calendar turns its pages", async () => {
-  const app = await openBlock("sidebar-12");
+test("sidebar-calendar: the groups open and the calendar turns its pages", async () => {
+  const app = await openBlock("sidebar-calendar");
   expect(app.shows("text:Personal")).toBe(true);
   expect(app.shows("text:Holidays")).toBe(false);
   await app.press("text:Favorites");
@@ -95,8 +95,8 @@ test("sidebar-12: the groups open and the calendar turns its pages", async () =>
   expect(app.texts()).toContain("November");
 });
 
-test("sidebar-13: the dialog closes and opens again", async () => {
-  const app = await openBlock("sidebar-13");
+test("settings-dialog: the dialog closes and opens again", async () => {
+  const app = await openBlock("settings-dialog");
   await app.waitFor("text:Notifications");
   await app.press("role:button[Close]");
   await app.waitFor("text:Notifications", { state: "gone" });
@@ -104,8 +104,8 @@ test("sidebar-13: the dialog closes and opens again", async () => {
   await app.waitFor("text:Privacy & visibility");
 });
 
-test("sidebar-14: the sidebar on the right leaves its room to the page", async () => {
-  const app = await openBlock("sidebar-14");
+test("sidebar-right: the sidebar on the right leaves its room to the page", async () => {
+  const app = await openBlock("sidebar-right");
   const toggle = "role:button[Toggle Sidebar] >> nth=0";
   const open = app.layout(toggle)!.x;
   await app.press(toggle);

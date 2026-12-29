@@ -4,35 +4,32 @@ use nsh_shadcn as ui;
 
 use super::{cls, div, span};
 
-#[derive(Clone, Copy)]
-pub enum Brand {
-    Apple,
-    Google,
-    Meta,
-    GitHub,
+pub fn apple_logo() -> ImageSrc {
+    ImageSrc::svg_markup(include_str!("../brands/apple.svg"))
 }
 
-impl Brand {
-    fn icon(self) -> ImageSrc {
-        ImageSrc::svg_markup(match self {
-            Brand::Apple => include_str!("../brands/apple.svg"),
-            Brand::Google => include_str!("../brands/google.svg"),
-            Brand::Meta => include_str!("../brands/meta.svg"),
-            Brand::GitHub => include_str!("../brands/github.svg"),
-        })
-    }
+pub fn google_logo() -> ImageSrc {
+    ImageSrc::svg_markup(include_str!("../brands/google.svg"))
 }
 
-pub fn brand_button(brand: Brand, label: &'static str) -> ui::ButtonElement {
-    ui::button(label).outline().icon(Some(brand.icon()))
+pub fn meta_logo() -> ImageSrc {
+    ImageSrc::svg_markup(include_str!("../brands/meta.svg"))
 }
 
-pub fn brand_icon_button(brand: Brand, label: &'static str) -> ui::ButtonElement {
+pub fn github_logo() -> ImageSrc {
+    ImageSrc::svg_markup(include_str!("../brands/github.svg"))
+}
+
+pub fn brand_button(logo: ImageSrc, label: &'static str) -> ui::ButtonElement {
+    ui::button(label).outline().icon(Some(logo))
+}
+
+pub fn brand_icon_button(logo: ImageSrc, label: &'static str) -> ui::ButtonElement {
     ui::button("")
         .label(None)
         .accessibility_label(Some(label.into()))
         .outline()
-        .icon(Some(brand.icon()))
+        .icon(Some(logo))
 }
 
 pub fn acme_link(class: &'static str) -> impl IntoElement {
@@ -162,56 +159,56 @@ pub fn centered_page(form: impl IntoElement) -> View {
 
 pub fn beside_photo_page(form: impl IntoElement) -> View {
     scrolled(
-    div("grid min-h-svh w-full lg:grid-cols-2")
-        .child(
-            div("flex flex-col gap-4 p-6 md:p-10")
-                .child(
-                    div("flex justify-center gap-2 md:justify-start")
-                        .child(acme_link("flex items-center gap-2 font-medium")),
-                )
-                .child(
-                    div("flex flex-1 items-center justify-center")
-                        .child(div("w-full max-w-xs").child(form)),
-                ),
-        )
-        .child(div("relative hidden bg-muted lg:block").child(photo())),
+        div("grid min-h-svh w-full lg:grid-cols-2")
+            .child(
+                div("flex flex-col gap-4 p-6 md:p-10")
+                    .child(
+                        div("flex justify-center gap-2 md:justify-start")
+                            .child(acme_link("flex items-center gap-2 font-medium")),
+                    )
+                    .child(
+                        div("flex flex-1 items-center justify-center")
+                            .child(div("w-full max-w-xs").child(form)),
+                    ),
+            )
+            .child(div("relative hidden bg-muted lg:block").child(photo())),
     )
 }
 
 pub fn under_logo_page(form: impl IntoElement) -> View {
     scrolled(
-    div("flex min-h-svh w-full flex-col items-center justify-center gap-6 bg-muted p-6 md:p-10").child(
-        div("flex w-full max-w-sm flex-col gap-6")
-            .child(acme_link("flex items-center gap-2 self-center font-medium"))
-            .child(form),
-    ),
+        div("flex min-h-svh w-full flex-col items-center justify-center gap-6 bg-muted p-6 md:p-10").child(
+            div("flex w-full max-w-sm flex-col gap-6")
+                .child(acme_link("flex items-center gap-2 self-center font-medium"))
+                .child(form),
+        ),
     )
 }
 
 pub fn photo_card_page(form: impl IntoElement) -> View {
     scrolled(
-    div("flex min-h-svh w-full flex-col items-center justify-center bg-muted p-6 md:p-10").child(
-        div("w-full max-w-sm md:max-w-4xl").child(
-            div("flex flex-col gap-6")
-                .child(
-                    ui::card().app_class(cls("overflow-hidden p-0")).child(
-                        ui::card_content()
-                            .app_class(cls("grid p-0 md:grid-cols-2"))
-                            .child(div("p-6 md:p-8").child(form))
-                            .child(div("relative hidden bg-muted md:block").child(photo())),
-                    ),
-                )
-                .child(terms()),
+        div("flex min-h-svh w-full flex-col items-center justify-center bg-muted p-6 md:p-10").child(
+            div("w-full max-w-sm md:max-w-4xl").child(
+                div("flex flex-col gap-6")
+                    .child(
+                        ui::card().app_class(cls("overflow-hidden p-0")).child(
+                            ui::card_content()
+                                .app_class(cls("grid p-0 md:grid-cols-2"))
+                                .child(div("p-6 md:p-8").child(form))
+                                .child(div("relative hidden bg-muted md:block").child(photo())),
+                        ),
+                    )
+                    .child(terms()),
+            ),
         ),
-    ),
     )
 }
 
 pub fn plain_page(form: impl IntoElement) -> View {
     scrolled(
-    div("flex min-h-svh w-full flex-col items-center justify-center gap-6 bg-background p-6 md:p-10").child(
-        div("w-full max-w-sm").child(div("flex flex-col gap-6").child(form).child(terms())),
-    ),
+        div("flex min-h-svh w-full flex-col items-center justify-center gap-6 bg-background p-6 md:p-10").child(
+            div("w-full max-w-sm").child(div("flex flex-col gap-6").child(form).child(terms())),
+        ),
     )
 }
 

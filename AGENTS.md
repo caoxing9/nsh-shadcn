@@ -29,6 +29,7 @@ shadcn/ui (new-york-v4) ported 1:1 to NSH 0.11.1, in Rust. Read [DESIGN.md](DESI
 | The starter app users make with `tools/new.sh` (it uses the published crate) | `templates/app/` |
 | The AI chat app users make with `tools/new.sh my-chat chat`, in TSX | `templates/chat/` |
 | The docs site's page: its markup, styles and scripts, a file per part | `tools/page/` (`tools/preview.py` puts it together) |
+| The blocks (whole windows), and the one file of each that the docs site's Blocks pages copy | `examples/blocks/` (its README), `tools/blocks.json`, `tools/blocks.py`, `tools/page/scripts/blocks.js` |
 | The docs site's Compare page: its pictures, from `reference/` and `screenshots/` | `tools/comparisons.py`, `tools/page/scripts/compare.js` |
 | The docs site's guides, and the page they become | `docs/guides/`, `tools/guides.py` |
 | shadcn's styles (Nova, Sera, …) | `src/style/` (`data.rs` is written by `tools/styles.py`; DESIGN.md, "Styles"), the gallery's Styles page (`examples/gallery/src/pages/styles.rs`), `tools/reference.py --styles <shadcn-ui>` |
