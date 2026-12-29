@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Writes the docs site's pages in site/: index.html, components/index.html and
-components/<id>/index.html, one page per component, each with its own title,
+components/<id>/index.html, one page per component, and guides/<slug>/index.html
+from docs/guides (tools/guides.py), each with its own title,
 description, canonical link and structured data, and its text in the HTML for
 readers without the script (search engines, AI crawlers); then sitemap.xml,
 llms.txt, llms-full.txt and a Markdown page per component, components/<id>.md
@@ -23,6 +24,7 @@ import json
 import os
 import re
 
+import guides
 import markdown
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -172,8 +174,10 @@ def head(*, base, url, title, description, image, ld, md=None):
     return "\n".join(lines)
 
 
-def static_sidebar(data):
-    out = ['<h4>Getting started</h4><a href="./">Introduction</a><a href="components/">All components</a>']
+def static_sidebar(data, written):
+    out = ['<h4>Getting started</h4><a href="./">Introduction</a><a href="components/">All components</a>',
+           "<h4>Guides</h4>"]
+    out += [f'<a href="{g["id"]}/">{html.escape(g["title"])}</a>' for g in written]
     for _, label in FAMILIES:
         out.append(f"<h4>{html.escape(label)}</h4>")
         out += [f'<a href="components/{c["id"]}/">{html.escape(c["title"])}</a>' for c in data if c["family"] == label]
@@ -186,8 +190,15 @@ def static_list(data):
         for c in data) + "</ul>"
 
 
+def static_guide(g):
+    return (f'<div class="page"><div class="content"><h1>{html.escape(g["title"])}</h1>'
+            f'<p class="lead">{html.escape(g["description"])}</p><div class="prose guide">{g["html"]}</div></div></div>')
+
+
 def static_main(kind, data, c=None, props=""):
     e = html.escape
+    if kind == "guide":
+        return static_guide(c)
     if kind == "intro":
         return (f'<div class="page"><div class="content"><h1>shadcn/ui, drawn natively.</h1>'
                 f'<p class="lead">{e(SUMMARY)}</p>'
@@ -239,8 +250,8 @@ https://github.com/native-shell/nsh-icon). In TSX `import {{ Rocket }} from "nsh
 """
 
 
-def write_seo_files(out, data, crate, nsh, md):
-    urls = [SITE, SITE + "components/"] + [f"{SITE}components/{c['id']}/" for c in data]
+def write_seo_files(out, data, written, crate, nsh, md):
+    urls = [SITE, SITE + "components/"] + [f"{SITE}{g['id']}/" for g in written] + [f"{SITE}components/{c['id']}/" for c in data]
     with open(os.path.join(out, f"{INDEXNOW_KEY}.txt"), "w") as f:
         f.write(INDEXNOW_KEY)
     with open(os.path.join(out, "sitemap.xml"), "w") as f:
@@ -291,6 +302,10 @@ def write_seo_files(out, data, crate, nsh, md):
 - [Built-in icons]({SITE}icons.md): their names, and how to use other icons
 - [Full text for LLMs]({SITE}llms-full.txt): a whole app, then every page below in one file; long, so prefer the pages
 
+## Guides
+
+""" + "\n".join(f"- [{g['title']}]({SITE}{g['id']}.md): {g['description']}" for g in written) + """
+
 ## Components
 
 A page has the Rust and TSX examples, the constructors, every prop and event with its types and default, and where NSH
@@ -305,6 +320,11 @@ differs from the browser. The same page live: its address without `.md`.
             f.write(text)
         fences = re.split(r"(?ms)(^```.*?^```$)", text)
         parts.append("".join(t if t.startswith("```") else re.sub(r"(?m)^#", "##", t) for t in fences))
+    for g in written:
+        text = guides.as_markdown(g, SITE)
+        with open(os.path.join(out, f"{g['id']}.md"), "w") as f:
+            f.write(text)
+        parts.insert(1, text)
     with open(os.path.join(out, "icons.md"), "w") as f:
         f.write(icons_text().replace("## ", "# ", 1))
     with open(os.path.join(out, "llms-full.txt"), "w") as f:
@@ -335,10 +355,12 @@ def main():
             })
     paths = {c["id"]: c["source"].removeprefix(f"{REPO}/blob/main/") for c in data}
     md = markdown.load()
+    written = guides.load()
     os.makedirs(out, exist_ok=True)
     app_id = json.load(open(os.path.join(ROOT, "examples/gallery/nsh.json")))["id"]
     crate, nsh = versions()
     page = (page_template().replace("__DATA__", json.dumps(data, ensure_ascii=False))
+            .replace("__GUIDES__", json.dumps([{k: g[k] for k in ("id", "title", "description")} for g in written]))
             .replace("__FAMILIES__", json.dumps([label for _, label in FAMILIES]))
             .replace("__REPO__", html.escape(REPO))
             .replace("__VERSION__", crate)
@@ -349,7 +371,7 @@ def main():
             .replace("__PREFIX__", f"nsh:{app_id}:"))
     page = (page.replace("__TITLE_INTRO__", json.dumps(TITLE_INTRO))
             .replace("__TITLE_COMPONENTS__", json.dumps(TITLE_COMPONENTS))
-            .replace("__SIDEBAR__", static_sidebar(data)))
+            .replace("__SIDEBAR__", static_sidebar(data, written)))
     image = lambda c: f"{SITE}thumbs/{c['id']}-light.webp" if c["thumb"] else og
     software = {
         "@type": "SoftwareSourceCode", "name": "nsh-shadcn", "description": SUMMARY, "url": SITE,
@@ -375,6 +397,14 @@ def main():
           f"All {len(data)} shadcn/ui components ported to Rust on NSH, each running live: buttons, forms, dialogs, menus, charts and more.",
           {"@type": "CollectionPage", "name": "Components", "url": SITE + "components/", "isPartOf": software},
           img=og)
+    for g in written:
+        url = f"{SITE}{g['id']}/"
+        write(g["id"], "../../", "guide", f"{g['title']} · nsh-shadcn", g["description"],
+              {"@type": "TechArticle", "headline": g["title"], "description": g["description"], "url": url,
+               "isPartOf": {"@type": "WebSite", "name": "nsh-shadcn", "url": SITE}},
+              c=g, img=og, md=f"{SITE}{g['id']}.md")
+        with open(os.path.join(out, g["id"], "content.html"), "w") as f:
+            f.write(g["html"])
     for c in data:
         url = f"{SITE}components/{c['id']}/"
         c["path"] = paths[c["id"]]
@@ -391,8 +421,8 @@ def main():
             ]}, c=c, img=image(c), md=f"{SITE}components/{c['id']}.md", props=props)
         with open(os.path.join(out, "components", c["id"], "props.html"), "w") as f:
             f.write(props)
-    write_seo_files(out, data, crate, nsh, md)
-    print(f"{out}: index, components/ and {len(data)} component pages, their Markdown, sitemap.xml, llms.txt, llms-full.txt")
+    write_seo_files(out, data, written, crate, nsh, md)
+    print(f"{out}: index, components/, {len(written)} guides and {len(data)} component pages, their Markdown, sitemap.xml, llms.txt, llms-full.txt")
 
 
 ICONS = {
@@ -419,7 +449,7 @@ ICONS = {
 
 PAGE = os.path.join(HERE, "page")
 STYLES = ["tokens", "header", "layout", "type", "buttons", "preview", "notes", "pager", "landing", "command-palette", "small-screens"]
-SCRIPTS = ["shared", "routes", "highlight", "sidebar", "cards", "pages", "live-demo", "events", "command-palette"]
+SCRIPTS = ["shared", "routes", "highlight", "sidebar", "cards", "pages", "guides", "live-demo", "events", "command-palette"]
 
 
 def page_part(*path):

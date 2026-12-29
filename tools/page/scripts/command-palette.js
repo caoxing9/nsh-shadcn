@@ -9,7 +9,8 @@ function closeSearch() { $("#cmdk").hidden = true; }
 function renderSearch() {
   const q = $("#cmdk-q").value.trim().toLowerCase();
   const pages = [{ id: "", title: "Introduction", family: "Getting started", description: "Install and use nsh-shadcn" },
-                 { id: "components", title: "All components", family: "Getting started", description: "Every component, with a preview" }];
+                 { id: "components", title: "All components", family: "Getting started", description: "Every component, with a preview" },
+                 ...GUIDES.map((g) => ({ ...g, family: "Guides" }))];
   cmdk.items = [...pages, ...DATA].filter((c) => !q || c.title.toLowerCase().includes(q) || c.id.includes(q)
     || c.family.toLowerCase().includes(q) || (c.description || "").toLowerCase().includes(q));
   cmdk.index = 0;

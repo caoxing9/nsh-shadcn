@@ -29,6 +29,7 @@ shadcn/ui (new-york-v4) ported 1:1 to NSH 0.11.1, in Rust. Read [DESIGN.md](DESI
 | The starter app users make with `tools/new.sh` (it uses the published crate) | `templates/app/` |
 | The AI chat app users make with `tools/new.sh my-chat chat`, in TSX | `templates/chat/` |
 | The docs site's page: its markup, styles and scripts, a file per part | `tools/page/` (`tools/preview.py` puts it together) |
+| The docs site's guides, and the page they become | `docs/guides/`, `tools/guides.py` |
 | Icons | `src/icon.rs` (`IconName`, `icon(..)`); more Lucide SVGs: `https://unpkg.com/lucide-static@1.81.0/icons/<name>.svg` |
 | shadcn's components and the examples its docs show | `shadcn-ui/apps/v4/registry/new-york-v4/ui/<name>.tsx`, `…/new-york-v4/examples/` |
 | NSH behavior components (`nsh_base::{select, popover, dialog, …}`) and the core API | the `nsh-base` and `nsh-core` 0.11.1 crates' sources (in Cargo's registry once built) |

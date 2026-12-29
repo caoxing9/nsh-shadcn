@@ -1,4 +1,5 @@
 const DATA = __DATA__;
+const GUIDES = __GUIDES__;
 const FAMILIES = __FAMILIES__;
 const REPO = "__REPO__";
 const PREFIX = "__PREFIX__";
