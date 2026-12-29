@@ -7,8 +7,12 @@ This compares each file at that commit with the same file upstream now and print
 the other literals: variant names, `data-slot`s) that changed, as Markdown. Comparing upstream with upstream leaves
 the port's intentional adaptations (listed in each module doc) out of it: only what shadcn changed shows.
 
-It also reports new upstream components, removed ones, and a mismatch between the record and the module docs of
-`src/` (each module doc names its shadcn file: "after shadcn/ui's `button.tsx`").
+The record has a source per upstream directory: `new-york-v4`, and `bases/radix`, where shadcn adds the components
+that new-york-v4 does not get. A component of `bases` has its look in a style's stylesheet (`.cn-trace { @apply … }`),
+so its source also names that `style`, and the component's rules in it are compared like its own strings.
+
+It also reports new upstream components of either source, removed ones, and a mismatch between the record and the
+module docs of `src/` (each module doc names its shadcn file: "after shadcn/ui's `button.tsx`").
 
     python3 -I tools/upstream.py                    # report; exit 1 when something changed, 2 on an error
     python3 -I tools/upstream.py --ref <sha>        # against another upstream commit than main's
@@ -42,13 +46,14 @@ def get(url, accept="application/vnd.github+json"):
         return res.read().decode()
 
 
-class Upstream:
-    def __init__(self, repo, path):
-        self.repo, self.path = repo, path
-        self._listings, self._files = {}, {}
+def commit(repo, ref):
+    return get(f"https://api.github.com/repos/{repo}/commits/{ref}", "application/vnd.github.sha").strip()
 
-    def commit(self, ref):
-        return get(f"https://api.github.com/repos/{self.repo}/commits/{ref}", "application/vnd.github.sha").strip()
+
+class Upstream:
+    def __init__(self, repo, path, style=None):
+        self.repo, self.path, self.style = repo, path, style
+        self._listings, self._files, self._styles = {}, {}, {}
 
     def listing(self, sha):
         if sha not in self._listings:
@@ -63,6 +68,30 @@ class Upstream:
         if key not in self._files:
             self._files[key] = get(f"https://raw.githubusercontent.com/{self.repo}/{sha}/{self.path}/{name}.tsx")
         return self._files[key]
+
+    def style_rules(self, sha, name):
+        if not self.style:
+            return []
+        if sha not in self._styles:
+            css = get(f"https://raw.githubusercontent.com/{self.repo}/{sha}/{self.style}")
+            self._styles[sha] = rules_by_component(css, self.listing(sha))
+        return self._styles[sha].get(name, [])
+
+    def compared(self, sha, name):
+        return strings(self.source(sha, name)) + self.style_rules(sha, name)
+
+
+STYLE_RULE = re.compile(r"\.cn-([a-z0-9-]+)[^{};]*\{([^{}]*)\}")
+
+
+def rules_by_component(css, names):
+    found = {}
+    for part, body in STYLE_RULE.findall(css):
+        owners = [n for n in names if part == n or part.startswith(n + "-")]
+        if owners:
+            classes = " ".join(body.replace("@apply", " ").replace(";", " ").split())
+            found.setdefault(max(owners, key=len), []).append(f"cn-{part}: {classes}")
+    return found
 
 
 LITERAL = re.compile(r'"(?:[^"\\\n]|\\.)*"|\'(?:[^\'\\\n]|\\.)*\'|`(?:[^`\\]|\\.)*`')
@@ -140,30 +169,29 @@ def save_record(record):
         fh.write("\n")
 
 
-def accept(record, upstream, head, names):
-    unknown = [n for n in names if n not in record["components"]]
+def accept(record, head, names):
+    known = {name: source for source in record["sources"] for name in source["components"]}
+    unknown = [n for n in names if n not in known]
     if unknown:
         sys.exit(f"not in tools/upstream.json: {', '.join(unknown)}")
     for name in names:
-        record["components"][name] = head
+        known[name]["components"][name] = head
     save_record(record)
     print(f"recorded {head[:12]} for {', '.join(names)}")
 
 
-def report(record, upstream, head):
-    comps, not_ported = record["components"], record.get("not_ported", {})
+def changed_components(comps, upstream, head):
     now = upstream.listing(head)
-    sections, problems = [], []
-
+    sections = []
     for name in sorted(comps):
         base = comps[name]
-        then = upstream.listing(base)
         if name not in now:
             sections.append(f"### `{name}.tsx`: removed upstream\n")
             continue
-        if then.get(name) == now[name]:
+        same_file = upstream.listing(base).get(name) == now[name]
+        if same_file and upstream.style_rules(base, name) == upstream.style_rules(head, name):
             continue
-        lines = diff_strings(strings(upstream.source(base, name)), strings(upstream.source(head, name)))
+        lines = diff_strings(upstream.compared(base, name), upstream.compared(head, name))
         link = f"https://github.com/{upstream.repo}/compare/{base[:12]}...{head[:12]}"
         history = f"https://github.com/{upstream.repo}/commits/{head[:12]}/{upstream.path}/{name}.tsx"
         body = "\n".join(lines) if lines else "  - no string changed (structure, props or types did): see the history"
@@ -172,23 +200,47 @@ def report(record, upstream, head):
             f"### `{name}.tsx` ({what})\n\n"
             f"Ported from `{base[:12]}`; [history]({history}), [compare]({link}).\n\n{body}\n"
         )
+    return sections
 
-    new = sorted(n for n in now if n not in comps and n not in not_ported)
-    if new:
-        sections.append("### New upstream components\n\n" + "\n".join(f"- `{n}.tsx`" for n in new) + "\n")
 
+def new_components(record, upstreams, head):
+    known = {n for source in record["sources"] for n in [*source["components"], *source.get("not_ported", {})]}
+    lines = []
+    for upstream in upstreams:
+        for name in sorted(set(upstream.listing(head)) - known):
+            lines.append(f"- `{name}.tsx` (`{upstream.path}`)")
+            known.add(name)
+    return ["### New upstream components\n\n" + "\n".join(lines) + "\n"] if lines else []
+
+
+def disagreements(record):
+    recorded = {n for source in record["sources"] for n in source["components"]}
+    not_ported = {n for source in record["sources"] for n in source.get("not_ported", {})}
     ported = ported_names()
-    for name in sorted(set(comps) - set(ported)):
-        problems.append(f"- `{name}.tsx` is in tools/upstream.json but no module doc in src/ names it")
-    for name in sorted(set(ported) - set(comps) - set(not_ported)):
-        problems.append(f"- {', '.join(ported[name])} names `{name}.tsx`, which tools/upstream.json does not record")
-    if problems:
-        sections.append("### Record and src/ disagree\n\n" + "\n".join(problems) + "\n")
+    problems = [
+        f"- `{name}.tsx` is in tools/upstream.json but no module doc in src/ names it"
+        for name in sorted(recorded - set(ported))
+    ] + [
+        f"- {', '.join(ported[name])} names `{name}.tsx`, which tools/upstream.json does not record"
+        for name in sorted(set(ported) - recorded - not_ported)
+    ]
+    return ["### Record and src/ disagree\n\n" + "\n".join(problems) + "\n"] if problems else []
 
-    print(f"# shadcn/ui upstream drift\n")
-    print(f"Upstream: `{upstream.repo}` `{upstream.path}` at [`{head[:12]}`](https://github.com/{upstream.repo}/commit/{head}).\n")
+
+def report(record, upstreams, head):
+    sections = []
+    for source, upstream in zip(record["sources"], upstreams):
+        sections += changed_components(source["components"], upstream, head)
+    sections += new_components(record, upstreams, head)
+    sections += disagreements(record)
+
+    repo = record["repo"]
+    paths = ", ".join(f"`{upstream.path}`" for upstream in upstreams)
+    print("# shadcn/ui upstream drift\n")
+    print(f"Upstream: `{repo}` {paths} at [`{head[:12]}`](https://github.com/{repo}/commit/{head}).\n")
     if not sections:
-        print(f"No drift: the {len(comps)} ported components' sources are as they were ported.")
+        count = sum(len(source["components"]) for source in record["sources"])
+        print(f"No drift: the {count} ported components' sources are as they were ported.")
         return 0
     print(f"{len(sections)} finding(s). Port each change (DESIGN.md), then record it: "
           "`python3 -I tools/upstream.py --accept <name>`.\n")
@@ -204,13 +256,14 @@ def main():
     args = parser.parse_args()
 
     record = load_record()
-    upstream = Upstream(record["repo"], record["path"])
+    upstreams = [Upstream(record["repo"], source["path"], source.get("style")) for source in record["sources"]]
     try:
-        head = upstream.commit(args.ref)
+        head = commit(record["repo"], args.ref)
         if args.accept or args.accept_all:
-            accept(record, upstream, head, sorted(record["components"]) if args.accept_all else args.accept)
+            every = sorted(name for source in record["sources"] for name in source["components"])
+            accept(record, head, every if args.accept_all else args.accept)
             return 0
-        return report(record, upstream, head)
+        return report(record, upstreams, head)
     except urllib.error.URLError as e:
         print(f"error: {e}", file=sys.stderr)
         return 2

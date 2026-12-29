@@ -131,6 +131,16 @@ export function Rename() {
 `icon={Rocket}`. `.icon(None::<IconName>)` / `icon={null}` is no icon. `leading` on Button is for content that is not an
 icon (a picture, a spinner). Never draw an icon with an emoji or a character.
 
+## An agent's work
+
+- What it did: `trace()` of `trace_line()`s (`trace_icon`, `trace_title`, `trace_description`; `.running()`, `.error()`,
+  `.pending()`), a line with details in a `trace_collapsible`. Reasoning, tool calls, sources and plans are all Traces.
+- Code, output and diffs: `code_block()` with `code_block_content().code(source)`; line by line with
+  `code_block_line` for added, removed and highlighted lines.
+- Questions to the user: `questionnaire()` of `questionnaire_item("name")`s. It keeps the answers, validates and moves
+  between questions; `on_submit` gives a `QuestionnaireAnswer { name, values, status }` per item. A choice's text is its
+  `label` and `description`. `use_questionnaire()` is its handle, for controls of your own.
+
 ## Items and long lists
 
 - Select, Combobox and Command take `items` as data. Draw a row with `.render_item(|entry: &SelectEntry| ..)`

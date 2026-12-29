@@ -10,8 +10,9 @@ It is an [nshm](https://nsh.dev/docs/nshm.md): one Rust crate that a Rust app ca
 **Live demo and docs: <https://caoxing9.github.io/nsh-shadcn/>**: every component running in the browser on NSH's web
 runtime, with how to use it.
 
-> Status: every component of shadcn/ui's new-york-v4 registry except `form` (it is react-hook-form), each checked
-> against shadcn's own rendering in light and dark. See [DESIGN.md](https://github.com/caoxing9/nsh-shadcn/blob/main/DESIGN.md) for how a component is ported and
+> Status: every component of shadcn/ui's new-york-v4 registry except `form` (it is react-hook-form), and the ones
+> shadcn has added since (Trace, Code Block, Questionnaire), each checked against shadcn's own rendering in light and
+> dark. See [DESIGN.md](https://github.com/caoxing9/nsh-shadcn/blob/main/DESIGN.md) for how a component is ported and
 > verified, and each component's module doc for where NSH differs from the browser.
 
 ## Start an app
@@ -235,7 +236,7 @@ Every component follows at once, in both appearances. A fixed theme can also go 
 | Overlays | Alert Dialog, Dialog, Drawer, Hover Card, Popover, Sheet, Sonner (toasts), Tooltip |
 | Menus | Combobox, Command, Context Menu, Dropdown Menu, Menubar, Navigation Menu, Select |
 | Layout | Accordion, Calendar, Carousel, Chart, Collapsible, Resizable, Scroll Area, Sidebar, Tabs |
-| Chat | Attachment, Bubble, Marker, Message, Message Scroller, Direction |
+| Chat | Attachment, Bubble, Marker, Message, Message Scroller, Trace, Code Block, Questionnaire, Direction |
 
 ¹ Data Table is shadcn's guide, not one of its components. Here it is both: the guide's page, composed of Table, Checkbox,
 Dropdown Menu, Input and Button on `DataTableState`, a small headless state (sort, filters, hidden, resized and pinned

@@ -23,6 +23,7 @@ API = {
     "sonner": ("src/ui/overlays/sonner.rs", ["SonnerToast"], ["toast", "dismiss", "dismiss_all"]),
     "chart": ("src/ui/layout/chart.rs", [], ["chart_bar", "chart_area", "chart_line", "chart_band_scale", "chart_linear_scale"]),
     "sidebar": ("src/ui/layout/sidebar.rs", ["UseSidebar"], ["use_sidebar"]),
+    "questionnaire": ("src/ui/chat/questionnaire/state.rs", ["QuestionnaireHandle"], ["use_questionnaire"]),
     "message-scroller": ("src/ui/chat/message_scroller.rs", ["MessageScrollerHandle"], ["use_message_scroller"]),
 }
 TYPES = "examples/tsx/.nsh/types/nsh-shadcn.d.ts"

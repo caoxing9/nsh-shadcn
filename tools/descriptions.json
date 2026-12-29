@@ -61,5 +61,8 @@
 "bubble": "Displays conversational content in a message bubble. Supports variants, alignment, grouping, reactions, and collapsible content.",
 "attachment": "Displays a file or image attachment with media, metadata, upload state, and actions.",
 "marker": "Displays an inline status, system note, bordered row, or labeled separator in a conversation.",
+"trace": "The building block for reasoning, tool calls, sources and more.",
+"code-block": "Displays code, terminal output and diffs with an optional header, line numbers and a copy button.",
+"questionnaire": "A multi-step questionnaire with single-choice, multiple-choice, freeform, and skippable questions.",
 "direction": "A provider component that sets the text direction for your application."
 }
