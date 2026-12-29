@@ -36,6 +36,7 @@ import { InputExample } from "./components/input";
 import { ItemExample } from "./components/item";
 import { KbdExample } from "./components/kbd";
 import { LabelExample } from "./components/label";
+import { MarkdownExample } from "./components/markdown";
 import { MarkerExample } from "./components/marker";
 import { MenubarExample } from "./components/menubar";
 import { MessageScrollerExample } from "./components/message-scroller";
@@ -104,6 +105,7 @@ const examples = [
   { id: "item", Example: ItemExample },
   { id: "kbd", Example: KbdExample },
   { id: "label", Example: LabelExample },
+  { id: "markdown", Example: MarkdownExample },
   { id: "marker", Example: MarkerExample },
   { id: "menubar", Example: MenubarExample },
   { id: "message-scroller", Example: MessageScrollerExample },

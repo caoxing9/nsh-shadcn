@@ -3,7 +3,7 @@ import { expect, open, test } from "nsh/test";
 const page = (id: string, colorScheme: "light" | "dark") =>
   open("..", { width: 880, height: 640, colorScheme, storage: { page: id, bare: "1" } });
 
-const PAGES = ["message", "message-scroller", "bubble", "attachment", "marker", "trace", "code-block", "questionnaire", "direction"];
+const PAGES = ["message", "message-scroller", "bubble", "attachment", "marker", "trace", "code-block", "markdown", "questionnaire", "direction"];
 
 test("message: a conversation with a footer, reactions and a marker", async () => {
   const app = await page("message", "light");
@@ -192,6 +192,26 @@ test("questionnaire: the keyboard picks by letter, confirms with Return and move
   await app.keyboard.press("b");
   await app.keyboard.press("cmd+Enter");
   expect(app.texts()).toContain("direction: handoffs, signals: decisions, timing: next-cycle");
+});
+
+test("markdown: a link is reported, not opened", async () => {
+  const app = await page("markdown", "light");
+  expect(app.texts()).toContain("Why the install stops");
+  await app.press("text:the pnpm docs");
+  expect(app.texts()).toContain("https://pnpm.io/cli/install");
+});
+
+test("markdown: a reply that streams in grows to the whole of it", async () => {
+  const app = await open("..", { width: 880, height: 640, storage: { page: "markdown", bare: "1" }, clock: {} });
+  await app.press("label:Stream again");
+  await app.clock!.runFor(100);
+  expect(app.shows("text:Checks")).toBe(true);
+  expect(app.shows("text:Lockfile committed")).toBe(false);
+  expect(app.enabled("label:Stream again")).toBe(false);
+  await app.clock!.runFor(5000);
+  expect(app.enabled("label:Stream again")).toBe(true);
+  expect(app.shows("text:Lockfile committed")).toBe(true);
+  expect(app.texts()).toContain("31s");
 });
 
 for (const id of PAGES) {
