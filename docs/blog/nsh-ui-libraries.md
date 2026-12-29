@@ -1,5 +1,6 @@
 ---
 title: Which UI library should I use for NSH (Native Shell)?
+date: 2026-12-29
 description: For an app written in Rust, or one that should look like shadcn/ui, use nsh-shadcn. For a TSX app without the Rust toolchain, use shadcn-nsh. For a look of your own made from design tokens, use nsh-ui. To draw everything yourself, use nsh-ui-sdk or nsh-base.
 ---
 
@@ -99,4 +100,4 @@ cd my-app && nsh run
 
 Or look first: [every component](components/) runs live in the browser. To build something with it, follow
 [Build a Rust desktop app with shadcn/ui](guides/rust-desktop-app/). If you have not settled on NSH yet, read
-[shadcn/ui in Rust: the options](guides/shadcn-ui-in-rust/).
+[shadcn/ui in Rust: the options](blog/shadcn-ui-in-rust/).

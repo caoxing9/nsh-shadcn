@@ -152,4 +152,4 @@ nsh package --target macos   # or windows, linux, web, ios, android
 
 - [Every component](components/), running live, with its Rust and TSX
 - [An AI chat app](guides/ai-chat-app/) that streams a model's reply
-- [The other ways to have shadcn/ui's look in Rust](guides/shadcn-ui-in-rust/), and when to choose them
+- [The other ways to have shadcn/ui's look in Rust](blog/shadcn-ui-in-rust/), and when to choose them
