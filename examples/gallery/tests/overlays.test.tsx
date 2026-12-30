@@ -20,6 +20,13 @@ const shoot = (id: string, show: (app: App) => Promise<void>, shows: string, awa
 const press = (trigger: string) => (app: App) => app.press(trigger);
 const hover = (trigger: string) => (app: App) => app.hover(trigger);
 
+const SLIDE_IN_MS = 600;
+
+const slidIn = async (app: App, text: string) => {
+  await app.waitFor(text);
+  await app.wait(SLIDE_IN_MS);
+};
+
 test("dialog: the trigger opens it, Cancel and the close button close it", async () => {
   const app = await page("dialog", "light");
   expect(app.texts()).not.toContain("Edit profile");
@@ -52,11 +59,11 @@ test("alert-dialog: Cancel and Continue close it, Escape too", async () => {
 test("sheet: the trigger opens it, Close closes it; each side opens its own", async () => {
   const app = await page("sheet", "light");
   await app.press("Open");
-  await app.waitFor("Edit profile");
+  await slidIn(app, "Edit profile");
   await app.press("Close >> nth=1");
   await app.waitFor("Edit profile", { state: "gone" });
   await app.press("bottom");
-  await app.waitFor("Edit profile");
+  await slidIn(app, "Edit profile");
   await app.press("Save changes");
   await app.waitFor("Edit profile", { state: "gone" });
 });
@@ -64,7 +71,7 @@ test("sheet: the trigger opens it, Close closes it; each side opens its own", as
 test("drawer: the goal moves by ten within 200–400, Cancel closes it", async () => {
   const app = await page("drawer", "light");
   await app.press("Open Drawer");
-  await app.waitFor("Move Goal");
+  await slidIn(app, "Move Goal");
   expect(app.texts()).toContain("350");
   await app.press("Increase");
   expect(app.texts()).toContain("360");
@@ -100,7 +107,7 @@ test("tooltip: resting on the trigger shows it", async () => {
 test("sonner: each button shows its toast; Undo dismisses it", async () => {
   const app = await page("sonner", "light");
   await app.press("Show Toast");
-  await app.waitFor("Sunday, December 03, 2023 at 9:00 AM");
+  await slidIn(app, "Sunday, December 03, 2023 at 9:00 AM");
   await app.press("Undo");
   await app.waitFor("Sunday, December 03, 2023 at 9:00 AM", { state: "gone" });
   await app.press("Success");
