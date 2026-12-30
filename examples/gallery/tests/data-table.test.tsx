@@ -71,7 +71,7 @@ test("data-table: Columns hides and shows a column", async () => {
   await openMenu(app, "Columns", "role:menuitemcheckbox >> nth=2");
   await app.press("role:menuitemcheckbox >> nth=2");
   await app.waitFor("$316.00", { state: "gone" });
-  expect(app.texts().filter((t) => t === "Amount")).toHaveLength(1);
+  await app.waitUntil(() => app.texts().filter((t) => t === "Amount").length === 1);
   await openMenu(app, "Columns", "role:menuitemcheckbox >> nth=2");
   await app.press("role:menuitemcheckbox >> nth=2");
   await app.waitFor("$316.00");
