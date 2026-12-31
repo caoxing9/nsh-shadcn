@@ -9,6 +9,6 @@
     "minSize": { "width": 360, "height": 480 }
   },
   "dependencies": {
-    "nsh-shadcn": "0.1.8"
+    "nsh-shadcn": "0.1.10"
   }
 }
