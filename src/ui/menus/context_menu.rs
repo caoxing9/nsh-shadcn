@@ -46,6 +46,10 @@ pub struct ContextMenuProps {
     pub disabled: Prop<bool>,
     /// `ContextMenuContent`'s `className` (a width, `w-52`).
     pub content_class: Prop<Option<SharedString>>,
+    /// Classes after those of the popup itself, the panel with the border and
+    /// the background (`bg-popover/60 backdrop-blur-xl glass`); its submenus
+    /// take them too. A sheet, on a phone, does not.
+    pub popup_class: Prop<Option<SharedString>>,
     /// The area a secondary click opens the menu on.
     pub trigger: Prop<Option<Slot>>,
     /// The items, made on each opening.
@@ -65,13 +69,18 @@ pub enum ContextMenuEvent {
 #[component]
 pub fn ContextMenu(props: ContextMenuProps, cx: Scope<ContextMenuEvent>) -> impl IntoElement {
     let content_class = props.content_class;
+    let popup_class = props.popup_class;
     nsh_base::context_menu()
         .open(props.open)
         .disabled(props.disabled)
         .offset(px(2.0))
         .popup_class(move || {
             Some(touch::popup_or_sheet(touch::menu_is_sheet(), || {
-                common::content_classes(common::CONTENT, common::motion(Some(Placement::Right)), None)
+                common::menu_content_classes(
+                    common::CONTENT,
+                    common::motion(Some(Placement::Right)),
+                    popup_class.get(),
+                )
             }))
         })
         .popup_starting_class(common::starting(Some(Placement::Right)))

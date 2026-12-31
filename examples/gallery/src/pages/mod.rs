@@ -4,6 +4,7 @@ pub mod basics;
 pub mod button;
 pub mod chat;
 pub mod forms;
+pub mod glass;
 pub mod layout;
 pub mod menus;
 pub mod overlays;
@@ -25,6 +26,7 @@ pub fn all() -> Vec<Page> {
     pages.extend(layout::pages());
     pages.extend(chat::pages());
     pages.extend(styles::pages());
+    pages.extend(glass::pages());
     pages
 }
 

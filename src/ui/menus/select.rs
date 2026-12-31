@@ -47,7 +47,7 @@ use nsh_core::prelude::*;
 use super::menu_common;
 use crate::cn::cn;
 use crate::icon::{IconName, icon};
-use crate::style::{Style, data, styled};
+use crate::style::{MenuColor, Style, data, styled};
 use crate::touch;
 
 const ROOT: &str = "w-fit";
@@ -196,7 +196,7 @@ pub fn Select(props: SelectProps, cx: Scope<SelectEvents>) -> impl IntoElement {
             .popup_class(move || {
                 Some(touch::popup_or_sheet(touch::list_is_sheet(), || {
                     let content = Style::current().of(CONTENT, &data::SELECT_CONTENT);
-                    menu_common::content_classes(content, menu_common::motion(None), content_class.get())
+                    menu_common::menu_content_classes(content, menu_common::motion(None), content_class.get())
                 }))
             })
             .popup_starting_class(menu_common::PRESENCE)
@@ -205,7 +205,8 @@ pub fn Select(props: SelectProps, cx: Scope<SelectEvents>) -> impl IntoElement {
             .list_class(styled(VIEWPORT, &data::SELECT_VIEWPORT))
             .item_class(move || {
                 let item = Style::current().of(ITEM, &data::SELECT_ITEM);
-                Some(touch::item_or_sheet_item(touch::list_is_sheet(), item))
+                let item = cn([item, MenuColor::current().item()]);
+                Some(touch::item_or_sheet_item(touch::list_is_sheet(), &item))
             })
             .group_class(styled(LABEL, &data::SELECT_LABEL))
             .render_item(move |entry: &SelectEntry| {

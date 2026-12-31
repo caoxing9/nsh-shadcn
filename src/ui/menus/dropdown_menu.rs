@@ -58,6 +58,10 @@ pub struct DropdownMenuProps {
     /// `DropdownMenuContent`'s `className`: classes after the content's own
     /// (a width, `w-56`).
     pub content_class: Prop<Option<SharedString>>,
+    /// Classes after those of the popup itself, the panel with the border and
+    /// the background (`bg-popover/60 backdrop-blur-xl glass`); its submenus
+    /// take them too. A sheet, on a phone, does not.
+    pub popup_class: Prop<Option<SharedString>>,
     /// What opens it: a [`DropdownMenuTrigger`], or the app's view.
     pub trigger: Prop<Option<Slot>>,
     /// The items, made on each opening.
@@ -77,6 +81,7 @@ pub enum DropdownMenuEvent {
 #[component]
 pub fn DropdownMenu(props: DropdownMenuProps, cx: Scope<DropdownMenuEvent>) -> impl IntoElement {
     let content_class = props.content_class;
+    let popup_class = props.popup_class;
     let side = props.side;
     menu()
         .open(props.open)
@@ -86,7 +91,7 @@ pub fn DropdownMenu(props: DropdownMenuProps, cx: Scope<DropdownMenuEvent>) -> i
         .offset(props.side_offset)
         .popup_class(move || {
             Some(touch::popup_or_sheet(touch::menu_is_sheet(), || {
-                common::dropdown_content_classes(Some(side.get()))
+                common::dropdown_content_classes(Some(side.get()), popup_class.get())
             }))
         })
         .popup_starting_class(move || Some(SharedString::from(common::starting(Some(side.get())))))

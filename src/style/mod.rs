@@ -26,10 +26,13 @@
 //! `registry/bases/radix/ui`), written into `data.rs` by `tools/styles.py`.
 
 pub(crate) mod data;
+mod menu_color;
 
 use std::sync::atomic::{AtomicU8, Ordering};
 
 use nsh_core::prelude::*;
+
+pub use menu_color::MenuColor;
 
 pub(crate) type Part = [&'static str; 8];
 
@@ -157,6 +160,13 @@ impl Styles {
     pub fn set_style(style: Style, cx: CallCx) {
         LAST_APPLIED.store(style as u8, Ordering::Relaxed);
         cx.start(async move { style.apply() });
+    }
+
+    /// Fills the menus from now on: `setMenuColor("translucent")` for
+    /// frosted glass, `"default"` for the solid panel.
+    pub fn set_menu_color(color: MenuColor, cx: CallCx) {
+        color.remember();
+        cx.start(async move { color.apply() });
     }
 }
 
