@@ -156,7 +156,7 @@
   "Reload the preview": "プレビューを再読み込み",
   "Renders Markdown in the look of shadcn/typeset, whole or as a model streams it.": "Markdown を shadcn/typeset の見た目で描画します。全文の一括表示にも、モデルからのストリーミング表示にも対応しています。",
   "Renders an accessible label associated with controls.": "コントロールに関連付けた、アクセシブルなラベルを描画します。",
-  "Requires NSH {nsh} (<code>nsh-core</code> and <code>nsh-base</code>). An app still on NSH 0.11.0 stays on <code>nsh-shadcn = \"=0.1.6\"</code>, one on NSH 0.10 on <code>\"=0.1.3\"</code>, one on NSH 0.9 on <code>\"=0.1.2\"</code>, one on NSH 0.7 on <code>\"=0.1.0\"</code>.": "NSH {nsh}（<code>nsh-core</code> と <code>nsh-base</code>）が必要です。NSH 0.11.0 のアプリでは <code>nsh-shadcn = \"=0.1.6\"</code>、NSH 0.10 では <code>\"=0.1.3\"</code>、NSH 0.9 では <code>\"=0.1.2\"</code>、NSH 0.7 では <code>\"=0.1.0\"</code> を使い続けてください。",
+  "Requires NSH {nsh} (<code>nsh-core</code> and <code>nsh-base</code>). An app still on NSH 0.11.1 stays on <code>nsh-shadcn = \"=0.1.9\"</code>, one on NSH 0.11.0 on <code>\"=0.1.6\"</code>, one on NSH 0.10 on <code>\"=0.1.3\"</code>, one on NSH 0.9 on <code>\"=0.1.2\"</code>, one on NSH 0.7 on <code>\"=0.1.0\"</code>.": "NSH {nsh}（<code>nsh-core</code> と <code>nsh-base</code>）が必要です。NSH 0.11.1 のアプリでは <code>nsh-shadcn = \"=0.1.9\"</code>、NSH 0.11.0 では <code>\"=0.1.6\"</code>、NSH 0.10 では <code>\"=0.1.3\"</code>、NSH 0.9 では <code>\"=0.1.2\"</code>、NSH 0.7 では <code>\"=0.1.0\"</code> を使い続けてください。",
   "Right sidebar": "右側のサイドバー",
   "Rust and TSX": "Rust と TSX",
   "Search components": "コンポーネントを検索",

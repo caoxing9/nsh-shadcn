@@ -156,7 +156,7 @@
   "Reload the preview": "미리보기 새로고침",
   "Renders Markdown in the look of shadcn/typeset, whole or as a model streams it.": "Markdown을 shadcn/typeset의 모양으로 렌더링합니다. 완성된 글은 물론 모델이 스트리밍하는 중인 글도 표시합니다.",
   "Renders an accessible label associated with controls.": "컨트롤과 연결된, 접근성을 갖춘 레이블을 렌더링합니다.",
-  "Requires NSH {nsh} (<code>nsh-core</code> and <code>nsh-base</code>). An app still on NSH 0.11.0 stays on <code>nsh-shadcn = \"=0.1.6\"</code>, one on NSH 0.10 on <code>\"=0.1.3\"</code>, one on NSH 0.9 on <code>\"=0.1.2\"</code>, one on NSH 0.7 on <code>\"=0.1.0\"</code>.": "NSH {nsh}(<code>nsh-core</code>와 <code>nsh-base</code>)이 필요합니다. 아직 NSH 0.11.0을 쓰는 앱은 <code>nsh-shadcn = \"=0.1.6\"</code>, NSH 0.10은 <code>\"=0.1.3\"</code>, NSH 0.9는 <code>\"=0.1.2\"</code>, NSH 0.7은 <code>\"=0.1.0\"</code>을 그대로 사용하세요.",
+  "Requires NSH {nsh} (<code>nsh-core</code> and <code>nsh-base</code>). An app still on NSH 0.11.1 stays on <code>nsh-shadcn = \"=0.1.9\"</code>, one on NSH 0.11.0 on <code>\"=0.1.6\"</code>, one on NSH 0.10 on <code>\"=0.1.3\"</code>, one on NSH 0.9 on <code>\"=0.1.2\"</code>, one on NSH 0.7 on <code>\"=0.1.0\"</code>.": "NSH {nsh}(<code>nsh-core</code>와 <code>nsh-base</code>)이 필요합니다. 아직 NSH 0.11.1을 쓰는 앱은 <code>nsh-shadcn = \"=0.1.9\"</code>, NSH 0.11.0은 <code>\"=0.1.6\"</code>, NSH 0.10은 <code>\"=0.1.3\"</code>, NSH 0.9는 <code>\"=0.1.2\"</code>, NSH 0.7은 <code>\"=0.1.0\"</code>을 그대로 사용하세요.",
   "Right sidebar": "오른쪽 사이드바",
   "Rust and TSX": "Rust와 TSX",
   "Search components": "컴포넌트 검색",
