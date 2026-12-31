@@ -156,7 +156,7 @@
   "Reload the preview": "Recarregar a prévia",
   "Renders Markdown in the look of shadcn/typeset, whole or as a model streams it.": "Renderiza Markdown com o visual do shadcn/typeset, inteiro ou à medida que um modelo o transmite.",
   "Renders an accessible label associated with controls.": "Renderiza um rótulo acessível associado a controles.",
-  "Requires NSH {nsh} (<code>nsh-core</code> and <code>nsh-base</code>). An app still on NSH 0.11.0 stays on <code>nsh-shadcn = \"=0.1.6\"</code>, one on NSH 0.10 on <code>\"=0.1.3\"</code>, one on NSH 0.9 on <code>\"=0.1.2\"</code>, one on NSH 0.7 on <code>\"=0.1.0\"</code>.": "Requer o NSH {nsh} (<code>nsh-core</code> e <code>nsh-base</code>). Um app que ainda usa o NSH 0.11.0 fica em <code>nsh-shadcn = \"=0.1.6\"</code>; com o NSH 0.10, em <code>\"=0.1.3\"</code>; com o NSH 0.9, em <code>\"=0.1.2\"</code>; com o NSH 0.7, em <code>\"=0.1.0\"</code>.",
+  "Requires NSH {nsh} (<code>nsh-core</code> and <code>nsh-base</code>). An app still on NSH 0.11.1 stays on <code>nsh-shadcn = \"=0.1.9\"</code>, one on NSH 0.11.0 on <code>\"=0.1.6\"</code>, one on NSH 0.10 on <code>\"=0.1.3\"</code>, one on NSH 0.9 on <code>\"=0.1.2\"</code>, one on NSH 0.7 on <code>\"=0.1.0\"</code>.": "Requer o NSH {nsh} (<code>nsh-core</code> e <code>nsh-base</code>). Um app que ainda usa o NSH 0.11.1 fica em <code>nsh-shadcn = \"=0.1.9\"</code>; com o NSH 0.11.0, em <code>\"=0.1.6\"</code>; com o NSH 0.10, em <code>\"=0.1.3\"</code>; com o NSH 0.9, em <code>\"=0.1.2\"</code>; com o NSH 0.7, em <code>\"=0.1.0\"</code>.",
   "Right sidebar": "Sidebar à direita",
   "Rust and TSX": "Rust e TSX",
   "Search components": "Buscar componentes",

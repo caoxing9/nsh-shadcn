@@ -156,7 +156,7 @@
   "Reload the preview": "重新加载预览",
   "Renders Markdown in the look of shadcn/typeset, whole or as a model streams it.": "以 shadcn/typeset 的外观渲染 Markdown，可以一次渲染完整内容，也可以随模型输出流式渲染。",
   "Renders an accessible label associated with controls.": "渲染与控件关联的无障碍标签。",
-  "Requires NSH {nsh} (<code>nsh-core</code> and <code>nsh-base</code>). An app still on NSH 0.11.0 stays on <code>nsh-shadcn = \"=0.1.6\"</code>, one on NSH 0.10 on <code>\"=0.1.3\"</code>, one on NSH 0.9 on <code>\"=0.1.2\"</code>, one on NSH 0.7 on <code>\"=0.1.0\"</code>.": "需要 NSH {nsh}（<code>nsh-core</code> 和 <code>nsh-base</code>）。还在用 NSH 0.11.0 的应用请停留在 <code>nsh-shadcn = \"=0.1.6\"</code>，NSH 0.10 用 <code>\"=0.1.3\"</code>，NSH 0.9 用 <code>\"=0.1.2\"</code>，NSH 0.7 用 <code>\"=0.1.0\"</code>。",
+  "Requires NSH {nsh} (<code>nsh-core</code> and <code>nsh-base</code>). An app still on NSH 0.11.1 stays on <code>nsh-shadcn = \"=0.1.9\"</code>, one on NSH 0.11.0 on <code>\"=0.1.6\"</code>, one on NSH 0.10 on <code>\"=0.1.3\"</code>, one on NSH 0.9 on <code>\"=0.1.2\"</code>, one on NSH 0.7 on <code>\"=0.1.0\"</code>.": "需要 NSH {nsh}（<code>nsh-core</code> 和 <code>nsh-base</code>）。还在用 NSH 0.11.1 的应用请停留在 <code>nsh-shadcn = \"=0.1.9\"</code>，NSH 0.11.0 用 <code>\"=0.1.6\"</code>，NSH 0.10 用 <code>\"=0.1.3\"</code>，NSH 0.9 用 <code>\"=0.1.2\"</code>，NSH 0.7 用 <code>\"=0.1.0\"</code>。",
   "Right sidebar": "右侧边栏",
   "Rust and TSX": "Rust 和 TSX",
   "Search components": "搜索组件",
