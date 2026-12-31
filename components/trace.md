@@ -1,6 +1,6 @@
 # Trace
 
-> The building block for reasoning, tool calls, sources and more. shadcn/ui's Trace for native apps: nsh-shadcn 0.1.9, on NSH 0.11.1.
+> The building block for reasoning, tool calls, sources and more. shadcn/ui's Trace for native apps: nsh-shadcn 0.1.9, on NSH 0.12.0.
 
 Live: https://caoxing9.github.io/nsh-shadcn/components/trace/ · Source: https://github.com/caoxing9/nsh-shadcn/blob/main/src/ui/chat/trace.rs · shadcn/ui: https://ui.shadcn.com/docs/components/trace · All components: https://caoxing9.github.io/nsh-shadcn/llms.txt
 

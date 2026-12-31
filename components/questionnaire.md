@@ -1,6 +1,6 @@
 # Questionnaire
 
-> A multi-step questionnaire with single-choice, multiple-choice, freeform, and skippable questions. shadcn/ui's Questionnaire for native apps: nsh-shadcn 0.1.9, on NSH 0.11.1.
+> A multi-step questionnaire with single-choice, multiple-choice, freeform, and skippable questions. shadcn/ui's Questionnaire for native apps: nsh-shadcn 0.1.9, on NSH 0.12.0.
 
 Live: https://caoxing9.github.io/nsh-shadcn/components/questionnaire/ · Source: https://github.com/caoxing9/nsh-shadcn/blob/main/src/ui/chat/questionnaire.rs · shadcn/ui: https://ui.shadcn.com/docs/components/questionnaire · All components: https://caoxing9.github.io/nsh-shadcn/llms.txt
 

@@ -329,7 +329,7 @@ function introPage() {
   const tabs = Object.keys(INSTALL);
   return `<div class="page"><div class="content">
   <section class="hero">
-    <a class="announce" href="${REPO}/releases/tag/v0.1.9"><b>${tr("New")}</b>${tr("v{version} runs on NSH {nsh}", { version: "0.1.9", nsh: "0.11" })} ${ICON.arrow}</a>
+    <a class="announce" href="${REPO}/releases/tag/v0.1.9"><b>${tr("New")}</b>${tr("v{version} runs on NSH {nsh}", { version: "0.1.9", nsh: "0.12" })} ${ICON.arrow}</a>
     <h1>${tr("shadcn/ui, drawn natively.")}</h1>
     <p class="lead">${tr(`shadcn/ui for native Rust apps, on desktop and mobile: every component of new-york-v4, with its own
       classes, variants and look, drawn by <a href="https://nsh.dev">NSH</a> with native views. TSX apps can use it too.`)}</p>
@@ -373,7 +373,7 @@ function introPage() {
   <code>calc()</code>, tw-animate-css…), its page lists what it does instead, under <b>Where NSH differs</b>.`)}</p>
   <div class="callout">${ICON.info}<p>${tr(`Requires NSH {nsh} (<code>nsh-core</code> and <code>nsh-base</code>). An app still
   on NSH 0.11.0 stays on <code>nsh-shadcn = "=0.1.6"</code>, one on NSH 0.10 on <code>"=0.1.3"</code>, one on NSH 0.9 on
-  <code>"=0.1.2"</code>, one on NSH 0.7 on <code>"=0.1.0"</code>.`, { nsh: "0.11.1" })}</p></div>
+  <code>"=0.1.2"</code>, one on NSH 0.7 on <code>"=0.1.0"</code>.`, { nsh: "0.12.0" })}</p></div>
   </div>
   </div>
   <aside class="toc"><p>${tr("On this page")}</p>
