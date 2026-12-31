@@ -15,7 +15,7 @@ concurrency:
 
 env:
   RUST_VERSION: "1.100.1"
-  NSH_VERSION: v0.11.1
+  NSH_VERSION: v0.12.0
   CARGO_INCREMENTAL: "0"
   CARGO_PROFILE_DEV_DEBUG: "0"
   CARGO_TERM_COLOR: always
@@ -209,6 +209,17 @@ jobs:
 
       - name: Clippy
         run: cd "$RUNNER_TEMP/Starter App" && cargo clippy --all-targets -- -D warnings
+
+      - name: Install the NSH CLI of the template's NSH
+        run: |
+          version=$(sed -n '/^name = "nsh-core"$/{n;s/^version = "\(.*\)"$/\1/p;}' "$RUNNER_TEMP/Starter App/Cargo.lock")
+          echo "The template resolves to NSH $version"
+          if [ "v$version" != "$NSH_VERSION" ]; then
+            curl -fsSL https://nsh.dev/install.sh | NSH_VERSION="v$version" sh
+          fi
+          installed=$(nsh --version)
+          echo "$installed"
+          [[ "$installed" == "nsh $version "* ]]
 
       - name: UI tests
         run: cd "$RUNNER_TEMP/Starter App" && nsh test

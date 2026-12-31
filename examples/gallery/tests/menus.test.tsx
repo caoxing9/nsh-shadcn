@@ -9,7 +9,7 @@ test("dropdown-menu: an item chosen closes the menu", async () => {
   await app.waitFor("Billing");
   await app.press("Billing");
   await app.waitFor("Chosen: Billing");
-  expect(app.texts()).not.toContain("Profile");
+  await app.waitFor("Profile", { state: "gone" });
 });
 
 test("dropdown-menu: a submenu opens beside its trigger", async () => {
@@ -80,7 +80,7 @@ test("select: an item chosen shows on the trigger", async () => {
   await app.waitFor("Blueberry");
   await app.press("Banana");
   await app.waitFor("Value: banana");
-  expect(app.texts()).not.toContain("Blueberry");
+  await app.waitFor("Blueberry", { state: "gone" });
 });
 
 for (const scheme of ["light", "dark"] as const) {

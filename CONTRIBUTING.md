@@ -22,7 +22,8 @@ through a pull request; CI runs on each.
   makes an app from `templates/app` with `tools/new.sh`, as a user does, and runs its lints
   and UI tests. It builds with the nsh-shadcn on crates.io, not this repository's: the template may only use what is
   published. When a release moves to a new NSH, set the template's `nsh-*` and `nsh-shadcn` versions once it is on
-  crates.io.
+  crates.io. Until then its UI tests run with the NSH CLI of the NSH it resolves to, as a CLI refuses another NSH's
+  crates.
 
 **Docs site** (`.github/workflows/site.yml`): on every push to `main`, `tools/site.sh` builds the site and the result
 is committed to the `gh-pages` branch, so the site shows main's components and `Cargo.toml`'s version without a manual
