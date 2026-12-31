@@ -29,6 +29,7 @@ import { DrawerExample } from "./components/drawer";
 import { DropdownMenuExample } from "./components/dropdown-menu";
 import { EmptyExample } from "./components/empty";
 import { FieldExample } from "./components/field";
+import { GlassExample } from "./components/glass";
 import { HoverCardExample } from "./components/hover-card";
 import { InputGroupExample } from "./components/input-group";
 import { InputOtpExample } from "./components/input-otp";
@@ -98,6 +99,7 @@ const examples = [
   { id: "dropdown-menu", Example: DropdownMenuExample },
   { id: "empty", Example: EmptyExample },
   { id: "field", Example: FieldExample },
+  { id: "glass", Example: GlassExample },
   { id: "hover-card", Example: HoverCardExample },
   { id: "input-group", Example: InputGroupExample },
   { id: "input-otp", Example: InputOtpExample },

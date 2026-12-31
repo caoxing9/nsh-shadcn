@@ -63,6 +63,10 @@ pub struct MenubarMenuProps {
     pub open: Prop<Option<bool>>,
     /// `MenubarContent`'s `className`.
     pub content_class: Prop<Option<SharedString>>,
+    /// Classes after those of the popup itself, the panel with the border and
+    /// the background (`bg-popover/60 backdrop-blur-xl glass`); its submenus
+    /// take them too. A sheet, on a phone, does not.
+    pub popup_class: Prop<Option<SharedString>>,
     /// `MenubarContent`'s items, made on each opening.
     #[prop(lazy)]
     pub children: Prop<Children>,
@@ -80,6 +84,7 @@ pub enum MenubarMenuEvent {
 #[component]
 pub fn MenubarMenu(props: MenubarMenuProps, cx: Scope<MenubarMenuEvent>) -> impl IntoElement {
     let content_class = props.content_class;
+    let popup_class = props.popup_class;
     let open = signal(false);
     menu()
         .open(props.open)
@@ -87,10 +92,10 @@ pub fn MenubarMenu(props: MenubarMenuProps, cx: Scope<MenubarMenuEvent>) -> impl
         .offset(px(8.0))
         .popup_class(move || {
             Some(touch::popup_or_sheet(touch::menu_is_sheet(), || {
-                common::content_classes(
+                common::menu_content_classes(
                     &cn([common::MENUBAR_CONTENT, ALIGN_OFFSET]),
                     common::motion(Some(Placement::Bottom)),
-                    None,
+                    popup_class.get(),
                 )
             }))
         })

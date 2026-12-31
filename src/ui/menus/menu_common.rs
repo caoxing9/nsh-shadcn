@@ -46,7 +46,7 @@ use nsh_core::prelude::*;
 
 use crate::cn::cn;
 use crate::icon::{IconName, IconSource, icon};
-use crate::style::{Part, Style, data};
+use crate::style::{MenuColor, Part, Style, data};
 use crate::touch;
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -221,17 +221,27 @@ pub(crate) fn item(
         .app_class(move || {
             Some(touch::item_or_sheet_item(
                 touch::menu_is_sheet(),
-                &item_classes(kind.style(), inset.get(), variant.get()),
+                &cn([
+                    item_classes(kind.style(), inset.get(), variant.get()).as_ref(),
+                    MenuColor::current().item(),
+                    match variant.get() {
+                        MenuItemVariant::Destructive => MenuColor::current().item_destructive(),
+                        _ => "",
+                    },
+                ]),
             ))
         })
         .child(dynamic(move || {
             icon_name.get().map(|name| {
-                let class = match variant.get() {
-                    MenuItemVariant::Destructive => ICON_DESTRUCTIVE,
-                    _ => ICON,
-                };
+                let destructive = variant.get() == MenuItemVariant::Destructive;
+                let class = if destructive { ICON_DESTRUCTIVE } else { ICON };
                 icon(name)
-                    .app_class(kind.styled(class, &data::DROPDOWN_GLYPH))
+                    .app_class(move || {
+                        Some(cn([
+                            kind.style().of(class, &data::DROPDOWN_GLYPH),
+                            if destructive { MenuColor::current().glyph_destructive() } else { "" },
+                        ]))
+                    })
                     .into_element()
             })
         }))
@@ -270,7 +280,7 @@ pub(crate) fn checkbox_item(
         .app_class(move || {
             Some(touch::item_or_sheet_item(
                 touch::menu_is_sheet(),
-                checkable_classes(kind.style(), kind),
+                &cn([checkable_classes(kind.style(), kind), MenuColor::current().item()]),
             ))
         })
         .child(dynamic(move || label.get().map(|label| text(label).into_element())))
@@ -302,7 +312,7 @@ pub(crate) fn radio_item(
         .app_class(move || {
             Some(touch::item_or_sheet_item(
                 touch::menu_is_sheet(),
-                checkable_classes(kind.style(), kind),
+                &cn([checkable_classes(kind.style(), kind), MenuColor::current().item()]),
             ))
         })
         .child(dynamic(move || label.get().map(|label| text(label).into_element())))
@@ -339,7 +349,12 @@ pub(crate) fn label_view(
 }
 
 pub(crate) fn separator(kind: Kind) -> MenuSeparatorElement {
-    menu_separator().app_class(kind.styled(SEPARATOR, &data::DROPDOWN_SEPARATOR))
+    menu_separator().app_class(move || {
+        Some(cn([
+            kind.style().of(SEPARATOR, &data::DROPDOWN_SEPARATOR),
+            MenuColor::current().separator(),
+        ]))
+    })
 }
 
 pub(crate) fn shortcut(kind: Kind, keys: Prop<SharedString>) -> Text {
@@ -366,7 +381,11 @@ pub(crate) fn sub(
                 .app_class(move || {
                     Some(touch::item_or_sheet_item(
                         touch::menu_is_sheet(),
-                        &sub_trigger_classes(kind.style(), kind, inset.get(), open.get()),
+                        &cn([
+                            sub_trigger_classes(kind.style(), kind, inset.get(), open.get()).as_ref(),
+                            MenuColor::current().item(),
+                            if open.get() { MenuColor::current().sub_trigger_open() } else { "" },
+                        ]),
                     ))
                 })
                 .child(text(label))
@@ -395,8 +414,19 @@ pub(crate) fn items_view(
         .child(children)
 }
 
-pub(crate) fn dropdown_content_classes(side: Option<Placement>) -> SharedString {
-    content_classes(Style::current().of(CONTENT, &data::DROPDOWN_CONTENT), motion(side), None)
+pub(crate) fn dropdown_content_classes(
+    side: Option<Placement>,
+    class: Option<SharedString>,
+) -> SharedString {
+    menu_content_classes(Style::current().of(CONTENT, &data::DROPDOWN_CONTENT), motion(side), class)
+}
+
+pub(crate) fn menu_content_classes(
+    base: &str,
+    motion: &str,
+    class: Option<SharedString>,
+) -> SharedString {
+    content_classes(&cn([base, MenuColor::current().content()]), motion, class)
 }
 
 pub(crate) fn content_classes(base: &str, motion: &str, class: Option<SharedString>) -> SharedString {

@@ -30,6 +30,7 @@ const ids = [
   "dropdown-menu",
   "empty",
   "field",
+  "glass",
   "hover-card",
   "input-group",
   "input-otp",
@@ -93,8 +94,8 @@ test("every example draws", async () => {
   await ui.waitFor(`Example: ${ids[0]}`);
 });
 
-const example = async (id: string) => {
-  const ui = await open("../Components.tsx", { width: 800, height: 600 });
+const example = async (id: string, platform?: "macos" | "linux") => {
+  const ui = await open("../Components.tsx", { width: 800, height: 600, platform });
   for (let at = 0; at < ids.indexOf(id); at++) await ui.press("Next");
   await ui.waitFor(`Example: ${id}`);
   return ui;
@@ -132,4 +133,38 @@ test("field: validate says what is wrong once asked, and follows the value", asy
   await ui.waitFor("Use at least 8 characters.");
   await ui.type("label:Password", "er-no-more");
   await ui.waitFor("Use at least 8 characters.", { state: "gone" });
+});
+
+const panelOf = async (ui: Awaited<ReturnType<typeof example>>, menu: string, item: string) => {
+  await ui.press(menu);
+  await ui.waitFor(item);
+  const color = ui.viewStyle("role:menu")?.backgroundColor;
+  await ui.press(item);
+  await ui.waitFor(item, { state: "gone" });
+  return color;
+};
+
+const SOLID = "#ffffffff";
+const SEVENTY_PERCENT = "#ffffffb3";
+const FORTY_PERCENT = "#ffffff66";
+
+test("glass: menus are solid until setMenuColor, and again after it", async () => {
+  const ui = await example("glass", "macos");
+  expect(await panelOf(ui, "File", "Share")).toBe(SOLID);
+  await ui.press("Translucent menus");
+  expect(await panelOf(ui, "File", "Share")).toBe(SEVENTY_PERCENT);
+  await ui.press("Solid menus");
+  expect(await panelOf(ui, "File", "Share")).toBe(SOLID);
+});
+
+test("glass: popupClass restyles the panel of one menu", async () => {
+  const ui = await example("glass", "macos");
+  expect(await panelOf(ui, "Liquid Glass", "Paste")).toBe(FORTY_PERCENT);
+  expect(await panelOf(ui, "File", "Share")).toBe(SOLID);
+});
+
+test("glass: menus stay solid on Linux, which draws no blur", async () => {
+  const ui = await example("glass", "linux");
+  await ui.press("Translucent menus");
+  expect(await panelOf(ui, "File", "Share")).toBe(SOLID);
 });

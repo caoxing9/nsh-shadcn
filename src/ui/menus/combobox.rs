@@ -48,7 +48,9 @@ use nsh_base::{ComboboxEvent, SelectEntry, SelectItem};
 use nsh_core::prelude::*;
 
 use super::menu_common;
+use crate::cn::cn;
 use crate::icon::{IconName, icon};
+use crate::style::MenuColor;
 use crate::touch;
 
 const GROUP: &str = "group/input-group relative flex w-auto items-center rounded-md border \
@@ -155,9 +157,9 @@ pub fn Combobox(props: ComboboxProps, cx: Scope<ComboboxEvents>) -> impl IntoEle
         .input_class(INPUT)
         .popup_class(move || {
             Some(touch::popup_or_sheet(touch::list_is_sheet(), || {
-                menu_common::content_classes(
+                menu_common::menu_content_classes(
                     CONTENT,
-                    &crate::cn::cn([menu_common::motion(Some(Placement::Bottom)), DURATION]),
+                    &cn([menu_common::motion(Some(Placement::Bottom)), DURATION]),
                     content_class.get(),
                 )
             }))
@@ -166,7 +168,10 @@ pub fn Combobox(props: ComboboxProps, cx: Scope<ComboboxEvents>) -> impl IntoEle
         .popup_ending_class(menu_common::PRESENCE)
         .backdrop_class(Some(SharedString::from(touch::SHEET_BACKDROP)))
         .list_class(LIST)
-        .item_class(move || Some(touch::item_or_sheet_item(touch::list_is_sheet(), ITEM)))
+        .item_class(move || {
+            let item = cn([ITEM, MenuColor::current().item()]);
+            Some(touch::item_or_sheet_item(touch::list_is_sheet(), &item))
+        })
         .group_class(LABEL)
         .render_item(move |entry: &SelectEntry| {
             view()
@@ -211,7 +216,7 @@ fn all_classes() -> Vec<String> {
         LABEL, EMPTY,
     ]
     .iter()
-    .map(|c| crate::cn::cn([*c]).to_string())
+    .map(|c| cn([*c]).to_string())
     .collect()
 }
 
