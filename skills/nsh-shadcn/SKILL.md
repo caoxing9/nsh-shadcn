@@ -219,6 +219,24 @@ Classes of the app's own that assume New York's sizes (`h-9`, `px-6`) do not fol
 (`.app_class(move || Some(button_variants(..)))`). Sera shows labels in capitals, and a test's `press("Save")` on text
 sees `SAVE`.
 
+## Glass
+
+Menus are solid by default. `nsh_shadcn::style::MenuColor::Translucent.apply()`, in TSX `setMenuColor("translucent")`
+(`"default"` goes back), makes them frosted glass, with any style: Dropdown Menu, Context Menu, Menubar, Select and
+Combobox. It is shadcn's `menuColor`; a destructive item is then in the text color, as in shadcn. On Linux, which draws
+no blur, and as a sheet on a phone they stay solid.
+
+Anything else is glass by its classes: a translucent background and a blur, on what draws the panel.
+
+- `card()`, `popover_content()`, `dialog_content()`: `.app_class("bg-popover/70 backdrop-blur-2xl")`, in TSX `class`.
+- One menu: `popup_class` (`popupClass`) on `dropdown_menu()`, `context_menu()` and `menubar_menu(..)`. Their
+  `content_class` is on the view inside the panel, for a width. On Select and Combobox `content_class` is the panel's.
+- Liquid Glass (iOS 26, macOS 26, Android 13 and later): add `glass`, and keep the blur for the other systems:
+  `bg-popover/40 backdrop-blur-2xl glass rounded-2xl border-transparent`. An opaque background hides it.
+
+These classes have no fallback of their own: on Linux, and on Android before 12, what is behind shows through sharp. Give
+an app that runs there a solid background instead.
+
 ## Check
 
 `nsh check` (types), `nsh test` (headless UI tests), and look for "unknown class" lines in the log of `nsh run`.
