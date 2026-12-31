@@ -131,6 +131,7 @@ shadcn's DropdownMenu: a menu its trigger opens.
 | `align` | `Align` | `Align` | `center` | How the content lines up with the trigger (`align`, default center). |
 | `sideOffset` | `number` | `Points` | `4` | The gap between the trigger and the content (`sideOffset`, 4). |
 | `contentClass` | `string \| null` | `Option<SharedString>` |  | `DropdownMenuContent`'s `className`: classes after the content's own (a width, `w-56`). |
+| `popupClass` | `string \| null` | `Option<SharedString>` |  | Classes after those of the popup itself, the panel with the border and the background (`bg-popover/60 backdrop-blur-xl glass`); its submenus take them too. A sheet, on a phone, does not. |
 | `trigger` | `JSX.Element` | `Option<Slot>` |  | What opens it: a `DropdownMenuTrigger`, or the app's view. |
 | `children` | `JSX.Element` | `.child(..)` |  | The items, made on each opening. |
 

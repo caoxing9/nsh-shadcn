@@ -170,6 +170,7 @@ shadcn's MenubarMenu with its MenubarTrigger and MenubarContent.
 | `label` (required) | `string` | `SharedString` |  | `MenubarTrigger`'s text. |
 | `open` | `boolean \| null` | `Option<bool>` |  | Open (controlled): the app owns it and sets it in `onOpenChange`. |
 | `contentClass` | `string \| null` | `Option<SharedString>` |  | `MenubarContent`'s `className`. |
+| `popupClass` | `string \| null` | `Option<SharedString>` |  | Classes after those of the popup itself, the panel with the border and the background (`bg-popover/60 backdrop-blur-xl glass`); its submenus take them too. A sheet, on a phone, does not. |
 | `children` | `JSX.Element` | `.child(..)` |  | `MenubarContent`'s items, made on each opening. |
 
 | Event | TSX | Rust | When |

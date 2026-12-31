@@ -160,6 +160,7 @@ shadcn's ContextMenu: a menu the secondary button opens on its trigger.
 | `open` | `boolean \| null` | `Option<bool>` |  | Open (controlled): the app owns it and sets it in `onOpenChange`. |
 | `disabled` | `boolean` | `bool` | `false` | `ContextMenuTrigger`'s `disabled`: the secondary button does nothing. |
 | `contentClass` | `string \| null` | `Option<SharedString>` |  | `ContextMenuContent`'s `className` (a width, `w-52`). |
+| `popupClass` | `string \| null` | `Option<SharedString>` |  | Classes after those of the popup itself, the panel with the border and the background (`bg-popover/60 backdrop-blur-xl glass`); its submenus take them too. A sheet, on a phone, does not. |
 | `trigger` | `JSX.Element` | `Option<Slot>` |  | The area a secondary click opens the menu on. |
 | `children` | `JSX.Element` | `.child(..)` |  | The items, made on each opening. |
 
