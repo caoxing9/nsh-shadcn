@@ -1,6 +1,6 @@
 # Typography
 
-> Styles for headings, paragraphs, lists, etc. shadcn/ui's Typography for native apps: nsh-shadcn 0.1.9, on NSH 0.12.0.
+> Styles for headings, paragraphs, lists, etc. shadcn/ui's Typography for native apps: nsh-shadcn 0.1.10, on NSH 0.12.0.
 
 Live: https://caoxing9.github.io/nsh-shadcn/components/typography/ · Source: https://github.com/caoxing9/nsh-shadcn/blob/main/src/ui/basics/mod.rs · shadcn/ui: https://ui.shadcn.com/docs/components/typography · All components: https://caoxing9.github.io/nsh-shadcn/llms.txt
 

@@ -1,6 +1,6 @@
 # Pagination
 
-> Pagination with page navigation, next and previous links. shadcn/ui's Pagination for native apps: nsh-shadcn 0.1.9, on NSH 0.12.0.
+> Pagination with page navigation, next and previous links. shadcn/ui's Pagination for native apps: nsh-shadcn 0.1.10, on NSH 0.12.0.
 
 Live: https://caoxing9.github.io/nsh-shadcn/components/pagination/ · Source: https://github.com/caoxing9/nsh-shadcn/blob/main/src/ui/basics/pagination.rs · shadcn/ui: https://ui.shadcn.com/docs/components/pagination · All components: https://caoxing9.github.io/nsh-shadcn/llms.txt
 

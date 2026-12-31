@@ -1,6 +1,6 @@
 # Item
 
-> A versatile component for displaying content with media, title, description, and actions. shadcn/ui's Item for native apps: nsh-shadcn 0.1.9, on NSH 0.12.0.
+> A versatile component for displaying content with media, title, description, and actions. shadcn/ui's Item for native apps: nsh-shadcn 0.1.10, on NSH 0.12.0.
 
 Live: https://caoxing9.github.io/nsh-shadcn/components/item/ · Source: https://github.com/caoxing9/nsh-shadcn/blob/main/src/ui/basics/item.rs · shadcn/ui: https://ui.shadcn.com/docs/components/item · All components: https://caoxing9.github.io/nsh-shadcn/llms.txt
 

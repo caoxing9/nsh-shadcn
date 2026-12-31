@@ -1,6 +1,6 @@
 # Drawer
 
-> A drawer component for React. shadcn/ui's Drawer for native apps: nsh-shadcn 0.1.9, on NSH 0.12.0.
+> A drawer component for React. shadcn/ui's Drawer for native apps: nsh-shadcn 0.1.10, on NSH 0.12.0.
 
 Live: https://caoxing9.github.io/nsh-shadcn/components/drawer/ · Source: https://github.com/caoxing9/nsh-shadcn/blob/main/src/ui/overlays/drawer.rs · shadcn/ui: https://ui.shadcn.com/docs/components/drawer · All components: https://caoxing9.github.io/nsh-shadcn/llms.txt
 
